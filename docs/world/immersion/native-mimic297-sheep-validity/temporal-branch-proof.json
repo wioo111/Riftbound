@@ -1,0 +1,13 @@
+{
+  "scope": "enumerated local branch expressions from reviewed source; abstract boolean rows may not all be reachable; not actual runtime reproduction or turn timing proof",
+  "source_sha": "daef74aef74e20f7b453d7c3f3db0c49d3be2eda07593c1363bfba6ca2d8f15a",
+  "counts": {
+    "rows": 155648,
+    "fresh_equivalent": 77824,
+    "expired_no_vocalization": 77824,
+    "expired_prevented": 1672,
+    "no_reveal_delay": 45184,
+    "non_sheep_equivalent": 77824
+  },
+  "nativeA": "HOLD max real memory refresh gap144 < 224, no eligible late sample"
+}

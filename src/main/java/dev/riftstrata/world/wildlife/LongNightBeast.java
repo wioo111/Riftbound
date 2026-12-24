@@ -562,12 +562,12 @@ abstract class LongNightBeast extends WildMonster {
                     voice(MimicEcho.Voice.STEP.key,.67f);
                 }
                 if (!quiet && extraStep && !sheepReply && stationary>=5 && opening==MimicEcho.Voice.SHEEP
-                        && recentWitnessStep(now,30)) {
+                        && now<heardUntil && recentWitnessStep(now,30)) {
                     sheepReply=true;
                     voice(MimicEcho.Voice.SHEEP.key,.64f);
                 }
                 boolean close=distanceToSqr(p)<=4.5*4.5;
-                if((extraStep && (opening!=MimicEcho.Voice.SHEEP || sheepReply) && stationary>=8 && close)
+                if((extraStep && (opening!=MimicEcho.Voice.SHEEP || sheepReply || now>=heardUntil) && stationary>=8 && close)
                         || (close && age>=40)) {
                     boolean turned=(getUUID().getLeastSignificantBits()&1L)==0L;
                     form(TURN,now);

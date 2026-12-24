@@ -1,0 +1,929 @@
+{
+  "base": "dfef112f701303e3df1d9d3606ffbae53aaf62ffbcf28007db7ff53ce707fc77",
+  "candidate": "6ce36b917c93f6ef44ed568c554b2b6596006343d2e04e021a5e72497d364210",
+  "classes": 738,
+  "crc": true,
+  "members": 2562,
+  "new_overlay": {
+    "dev/riftstrata/world/wildlife/LongNightBeast$Mimic.class": "d6aaeca2cd191bb067a49ba66c3bc7a0bc55507ba14d9a7e001328c150e89415"
+  },
+  "retained_debug": {
+    "dev/riftstrata/world/wildlife/LongNightBeast$Coffin.class": {
+      "changes": [
+        {
+          "fresh": 367,
+          "method": "<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V",
+          "offset": 2443,
+          "old": 363,
+          "pc": 0
+        },
+        {
+          "fresh": 366,
+          "method": "<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V",
+          "offset": 2447,
+          "old": 362,
+          "pc": 6
+        },
+        {
+          "fresh": 367,
+          "method": "<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V",
+          "offset": 2451,
+          "old": 363,
+          "pc": 17
+        },
+        {
+          "fresh": 368,
+          "method": "profile()Ldev/riftstrata/world/wildlife/LongNightBeast$Profile;",
+          "offset": 2501,
+          "old": 364,
+          "pc": 0
+        },
+        {
+          "fresh": 369,
+          "method": "m_6336_()Lnet/minecraft/world/entity/MobType;",
+          "offset": 2543,
+          "old": 365,
+          "pc": 0
+        },
+        {
+          "fresh": 371,
+          "method": "m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+          "offset": 2798,
+          "old": 367,
+          "pc": 0
+        },
+        {
+          "fresh": 372,
+          "method": "m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+          "offset": 2802,
+          "old": 368,
+          "pc": 41
+        },
+        {
+          "fresh": 373,
+          "method": "m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+          "offset": 2806,
+          "old": 369,
+          "pc": 65
+        },
+        {
+          "fresh": 374,
+          "method": "m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+          "offset": 2810,
+          "old": 370,
+          "pc": 83
+        },
+        {
+          "fresh": 375,
+          "method": "m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+          "offset": 2814,
+          "old": 371,
+          "pc": 104
+        },
+        {
+          "fresh": 376,
+          "method": "m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+          "offset": 2818,
+          "old": 372,
+          "pc": 126
+        },
+        {
+          "fresh": 378,
+          "method": "m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+          "offset": 2822,
+          "old": 374,
+          "pc": 156
+        },
+        {
+          "fresh": 379,
+          "method": "m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+          "offset": 2826,
+          "old": 375,
+          "pc": 164
+        },
+        {
+          "fresh": 380,
+          "method": "m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+          "offset": 2830,
+          "old": 376,
+          "pc": 183
+        },
+        {
+          "fresh": 383,
+          "method": "m_8119_()V",
+          "offset": 2900,
+          "old": 379,
+          "pc": 0
+        },
+        {
+          "fresh": 386,
+          "method": "m_8119_()V",
+          "offset": 2904,
+          "old": 382,
+          "pc": 4
+        },
+        {
+          "fresh": 387,
+          "method": "m_8119_()V",
+          "offset": 2908,
+          "old": 383,
+          "pc": 22
+        }
+      ],
+      "fresh": "35dfb5c0c4e5b73685f79a62136a066c089974e0d93954bd4a1f09502db85788",
+      "normalized": "a33501ececdd6ecc0327b7f4cd2248af8791fdf735031e1842799ecc35007ff8",
+      "old": "017c789fe103c1e684bf97533e8044aba89f7c8c4393a28b7b2d9ffc9b340bdc"
+    },
+    "dev/riftstrata/world/wildlife/LongNightBeast$Drowner.class": {
+      "changes": [
+        {
+          "fresh": 662,
+          "method": "m_8099_()V",
+          "offset": 3186,
+          "old": 569,
+          "pc": 0
+        },
+        {
+          "fresh": 663,
+          "method": "m_8099_()V",
+          "offset": 3190,
+          "old": 570,
+          "pc": 4
+        },
+        {
+          "fresh": 664,
+          "method": "m_8099_()V",
+          "offset": 3194,
+          "old": 571,
+          "pc": 16
+        },
+        {
+          "fresh": 666,
+          "method": "m_8024_()V",
+          "offset": 3245,
+          "old": 573,
+          "pc": 0
+        },
+        {
+          "fresh": 667,
+          "method": "m_8024_()V",
+          "offset": 3249,
+          "old": 574,
+          "pc": 4
+        },
+        {
+          "fresh": 668,
+          "method": "m_8024_()V",
+          "offset": 3253,
+          "old": 575,
+          "pc": 12
+        },
+        {
+          "fresh": 670,
+          "method": "movementAnimation(Z)Lsoftware/bernie/geckolib/core/animation/RawAnimation;",
+          "offset": 3297,
+          "old": 577,
+          "pc": 0
+        },
+        {
+          "fresh": 672,
+          "method": "<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V",
+          "offset": 3353,
+          "old": 579,
+          "pc": 0
+        },
+        {
+          "fresh": 660,
+          "method": "<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V",
+          "offset": 3357,
+          "old": 567,
+          "pc": 6
+        },
+        {
+          "fresh": 672,
+          "method": "<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V",
+          "offset": 3361,
+          "old": 579,
+          "pc": 17
+        },
+        {
+          "fresh": 674,
+          "method": "m_6667_(Lnet/minecraft/world/damagesource/DamageSource;)V",
+          "offset": 3446,
+          "old": 581,
+          "pc": 0
+        },
+        {
+          "fresh": 675,
+          "method": "m_6667_(Lnet/minecraft/world/damagesource/DamageSource;)V",
+          "offset": 3450,
+          "old": 582,
+          "pc": 24
+        },
+        {
+          "fresh": 676,
+          "method": "m_6667_(Lnet/minecraft/world/damagesource/DamageSource;)V",
+          "offset": 3454,
+          "old": 583,
+          "pc": 29
+        },
+        {
+          "fresh": 678,
+          "method": "m_142687_(Lnet/minecraft/world/entity/Entity$RemovalReason;)V",
+          "offset": 3531,
+          "old": 585,
+          "pc": 0
+        },
+        {
+          "fresh": 679,
+          "method": "m_142687_(Lnet/minecraft/world/entity/Entity$RemovalReason;)V",
+          "offset": 3535,
+          "old": 586,
+          "pc": 24
+        },
+        {
+          "fresh": 680,
+          "method": "m_142687_(Lnet/minecraft/world/entity/Entity$RemovalReason;)V",
+          "offset": 3539,
+          "old": 587,
+          "pc": 29
+        },
+        {
+          "fresh": 681,
+          "method": "profile()Ldev/riftstrata/world/wildlife/LongNightBeast$Profile;",
+          "offset": 3581,
+          "old": 588,
+          "pc": 0
+        },
+        {
+          "fresh": 682,
+          "method": "m_6336_()Lnet/minecraft/world/entity/MobType;",
+          "offset": 3623,
+          "old": 589,
+          "pc": 0
+        },
+        {
+          "fresh": 684,
+          "method": "release(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)V",
+          "offset": 3816,
+          "old": 591,
+          "pc": 0
+        },
+        {
+          "fresh": 685,
+          "method": "release(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)V",
+          "offset": 3820,
+          "old": 592,
+          "pc": 23
+        },
+        {
+          "fresh": 686,
+          "method": "release(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)V",
+          "offset": 3824,
+          "old": 593,
+          "pc": 47
+        },
+        {
+          "fresh": 687,
+          "method": "release(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)V",
+          "offset": 3828,
+          "old": 594,
+          "pc": 57
+        },
+        {
+          "fresh": 688,
+          "method": "release(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)V",
+          "offset": 3832,
+          "old": 595,
+          "pc": 63
+        },
+        {
+          "fresh": 689,
+          "method": "release(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)V",
+          "offset": 3836,
+          "old": 596,
+          "pc": 92
+        },
+        {
+          "fresh": 690,
+          "method": "release(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)V",
+          "offset": 3840,
+          "old": 597,
+          "pc": 125
+        }
+      ],
+      "fresh": "3e7731c477880e0b62b16b8c1113921b7f1fc9f3525f0d22937044246ae0c94e",
+      "normalized": "269f7b40febb83dbdd3e41210d140cc1ae7efdac452e045754ac7ef79f07e168",
+      "old": "7f465e42282e689e3ef5f3b866e392b12135f0aaa4d945d6c6522f0e644c8df1"
+    },
+    "dev/riftstrata/world/wildlife/LongNightBeast$Hag$1.class": {
+      "changes": [
+        {
+          "fresh": 642,
+          "method": "<init>(Ldev/riftstrata/world/wildlife/LongNightBeast$Hag;Lnet/minecraft/world/entity/Mob;Ljava/lang/Class;IZZLjava/util/function/Predicate;)V",
+          "offset": 1326,
+          "old": 549,
+          "pc": 0
+        },
+        {
+          "fresh": 646,
+          "method": "<init>(Ldev/riftstrata/world/wildlife/LongNightBeast$Hag;Lnet/minecraft/world/entity/Mob;Ljava/lang/Class;IZZLjava/util/function/Predicate;)V",
+          "offset": 1330,
+          "old": 553,
+          "pc": 19
+        },
+        {
+          "fresh": 648,
+          "method": "m_8045_()Z",
+          "offset": 1409,
+          "old": 555,
+          "pc": 0
+        }
+      ],
+      "fresh": "0e0417733c44ece999a94249b30dde8b556c76f503ad34f4b71d1f987a957c77",
+      "normalized": "58a09b9d3bd6f69a30523d66f7526d3f0f7f8f5487628a1bcc52e67602a2cea5",
+      "old": "369999f92e3ebd132e6f3ac2754ef919ab1742598813af8b1c223d9547b8a996"
+    },
+    "dev/riftstrata/world/wildlife/LongNightBeast$Hag.class": {
+      "changes": [
+        {
+          "fresh": 622,
+          "method": "immersion()Ldev/riftstrata/world/wildlife/NightHagImmersion;",
+          "offset": 4871,
+          "old": 529,
+          "pc": 0
+        },
+        {
+          "fresh": 627,
+          "method": "m_8097_()V",
+          "offset": 4941,
+          "old": 534,
+          "pc": 0
+        },
+        {
+          "fresh": 628,
+          "method": "immersionPose()I",
+          "offset": 4996,
+          "old": 535,
+          "pc": 0
+        },
+        {
+          "fresh": 629,
+          "method": "setImmersionPose(I)V",
+          "offset": 5049,
+          "old": 536,
+          "pc": 0
+        },
+        {
+          "fresh": 630,
+          "method": "immersionBasket()Ljava/util/Optional;",
+          "offset": 5101,
+          "old": 537,
+          "pc": 0
+        },
+        {
+          "fresh": 631,
+          "method": "setImmersionBasket(Ljava/util/Optional;)V",
+          "offset": 5159,
+          "old": 538,
+          "pc": 0
+        },
+        {
+          "fresh": 632,
+          "method": "m_8024_()V",
+          "offset": 5218,
+          "old": 539,
+          "pc": 0
+        },
+        {
+          "fresh": 633,
+          "method": "movementAnimation(Z)Lsoftware/bernie/geckolib/core/animation/RawAnimation;",
+          "offset": 5262,
+          "old": 540,
+          "pc": 0
+        },
+        {
+          "fresh": 634,
+          "method": "announce(Lnet/minecraft/world/entity/LivingEntity;)V",
+          "offset": 5313,
+          "old": 541,
+          "pc": 0
+        },
+        {
+          "fresh": 635,
+          "method": "duringWindup(Lnet/minecraft/world/entity/LivingEntity;)V",
+          "offset": 5360,
+          "old": 542,
+          "pc": 0
+        },
+        {
+          "fresh": 636,
+          "method": "<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V",
+          "offset": 5405,
+          "old": 543,
+          "pc": 0
+        },
+        {
+          "fresh": 637,
+          "method": "profile()Ldev/riftstrata/world/wildlife/LongNightBeast$Profile;",
+          "offset": 5455,
+          "old": 544,
+          "pc": 0
+        },
+        {
+          "fresh": 638,
+          "method": "toleratesGlass()Z",
+          "offset": 5495,
+          "old": 545,
+          "pc": 0
+        },
+        {
+          "fresh": 640,
+          "method": "m_8099_()V",
+          "offset": 5583,
+          "old": 547,
+          "pc": 0
+        },
+        {
+          "fresh": 641,
+          "method": "m_8099_()V",
+          "offset": 5587,
+          "old": 548,
+          "pc": 4
+        },
+        {
+          "fresh": 651,
+          "method": "m_8099_()V",
+          "offset": 5591,
+          "old": 558,
+          "pc": 33
+        },
+        {
+          "fresh": 652,
+          "method": "m_8099_()V",
+          "offset": 5595,
+          "old": 559,
+          "pc": 49
+        },
+        {
+          "fresh": 653,
+          "method": "visibleForHag(Lnet/minecraft/world/entity/LivingEntity;)Z",
+          "offset": 5646,
+          "old": 560,
+          "pc": 0
+        },
+        {
+          "fresh": 655,
+          "method": "release(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)V",
+          "offset": 5737,
+          "old": 562,
+          "pc": 0
+        },
+        {
+          "fresh": 656,
+          "method": "release(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)V",
+          "offset": 5741,
+          "old": 563,
+          "pc": 26
+        },
+        {
+          "fresh": 657,
+          "method": "release(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)V",
+          "offset": 5745,
+          "old": 564,
+          "pc": 43
+        },
+        {
+          "fresh": 642,
+          "method": "lambda$registerGoals$0(Lnet/minecraft/world/entity/LivingEntity;)Z",
+          "offset": 5789,
+          "old": 549,
+          "pc": 0
+        },
+        {
+          "fresh": 623,
+          "method": "<clinit>()V",
+          "offset": 5850,
+          "old": 530,
+          "pc": 0
+        },
+        {
+          "fresh": 624,
+          "method": "<clinit>()V",
+          "offset": 5854,
+          "old": 531,
+          "pc": 5
+        },
+        {
+          "fresh": 625,
+          "method": "<clinit>()V",
+          "offset": 5858,
+          "old": 532,
+          "pc": 11
+        },
+        {
+          "fresh": 626,
+          "method": "<clinit>()V",
+          "offset": 5862,
+          "old": 533,
+          "pc": 16
+        },
+        {
+          "fresh": 625,
+          "method": "<clinit>()V",
+          "offset": 5866,
+          "old": 532,
+          "pc": 22
+        }
+      ],
+      "fresh": "be249924698922405aa6ba34745981dc6c10f437789772a6f28f4b5776258d45",
+      "normalized": "701d949ca61ead9612f4dc34c67e89915afff37cd1cc3977fd6779186ce1795e",
+      "old": "70a3832042c855ae08f1c617ec2e3c31fe812b472148b37ee2706c16324d0a53"
+    },
+    "dev/riftstrata/world/wildlife/LongNightBeast$Shrieker.class": {
+      "changes": [
+        {
+          "fresh": 694,
+          "method": "announce(Lnet/minecraft/world/entity/LivingEntity;)V",
+          "offset": 2150,
+          "old": 601,
+          "pc": 0
+        },
+        {
+          "fresh": 695,
+          "method": "duringWindup(Lnet/minecraft/world/entity/LivingEntity;)V",
+          "offset": 2197,
+          "old": 602,
+          "pc": 0
+        },
+        {
+          "fresh": 696,
+          "method": "m_8024_()V",
+          "offset": 2248,
+          "old": 603,
+          "pc": 0
+        },
+        {
+          "fresh": 698,
+          "method": "cue(Ljava/lang/String;F)V",
+          "offset": 2330,
+          "old": 605,
+          "pc": 0
+        },
+        {
+          "fresh": 699,
+          "method": "cue(Ljava/lang/String;F)V",
+          "offset": 2334,
+          "old": 606,
+          "pc": 18
+        },
+        {
+          "fresh": 700,
+          "method": "cue(Ljava/lang/String;F)V",
+          "offset": 2338,
+          "old": 607,
+          "pc": 33
+        },
+        {
+          "fresh": 701,
+          "method": "<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V",
+          "offset": 2394,
+          "old": 608,
+          "pc": 0
+        },
+        {
+          "fresh": 693,
+          "method": "<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V",
+          "offset": 2398,
+          "old": 600,
+          "pc": 6
+        },
+        {
+          "fresh": 701,
+          "method": "<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V",
+          "offset": 2402,
+          "old": 608,
+          "pc": 17
+        },
+        {
+          "fresh": 702,
+          "method": "profile()Ldev/riftstrata/world/wildlife/LongNightBeast$Profile;",
+          "offset": 2452,
+          "old": 609,
+          "pc": 0
+        },
+        {
+          "fresh": 703,
+          "method": "m_6336_()Lnet/minecraft/world/entity/MobType;",
+          "offset": 2494,
+          "old": 610,
+          "pc": 0
+        },
+        {
+          "fresh": 704,
+          "method": "m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+          "offset": 2568,
+          "old": 611,
+          "pc": 0
+        },
+        {
+          "fresh": 706,
+          "method": "release(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)V",
+          "offset": 2673,
+          "old": 613,
+          "pc": 0
+        },
+        {
+          "fresh": 707,
+          "method": "release(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)V",
+          "offset": 2677,
+          "old": 614,
+          "pc": 32
+        },
+        {
+          "fresh": 708,
+          "method": "release(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)V",
+          "offset": 2681,
+          "old": 615,
+          "pc": 42
+        },
+        {
+          "fresh": 709,
+          "method": "release(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)V",
+          "offset": 2685,
+          "old": 616,
+          "pc": 51
+        }
+      ],
+      "fresh": "8993bff81d8563107afcb546c382b1d1ea36a1d5a6cb6c762e38c5e10a508a2a",
+      "normalized": "0938cebfc87f06f9aa35f5047ba636ca4c6771fceb7eb958c4f2158cfcd2c39d",
+      "old": "6c7fce0be032230a68a8864ecc2d5efc5b9e1482e3306e603b01b5a1b14ca9fd"
+    },
+    "dev/riftstrata/world/wildlife/LongNightBeast$Werewolf.class": {
+      "changes": [
+        {
+          "fresh": 263,
+          "method": "m_8097_()V",
+          "offset": 4634,
+          "old": 243,
+          "pc": 0
+        },
+        {
+          "fresh": 264,
+          "method": "scuffTrace()Ljava/util/Optional;",
+          "offset": 4686,
+          "old": 244,
+          "pc": 0
+        },
+        {
+          "fresh": 265,
+          "method": "markScuff(Lnet/minecraft/core/BlockPos;)V",
+          "offset": 4784,
+          "old": 245,
+          "pc": 0
+        },
+        {
+          "fresh": 266,
+          "method": "<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V",
+          "offset": 4829,
+          "old": 246,
+          "pc": 0
+        },
+        {
+          "fresh": 267,
+          "method": "profile()Ldev/riftstrata/world/wildlife/LongNightBeast$Profile;",
+          "offset": 4879,
+          "old": 247,
+          "pc": 0
+        },
+        {
+          "fresh": 268,
+          "method": "travelTicks()I",
+          "offset": 4920,
+          "old": 248,
+          "pc": 0
+        },
+        {
+          "fresh": 269,
+          "method": "velocity()D",
+          "offset": 4962,
+          "old": 249,
+          "pc": 0
+        },
+        {
+          "fresh": 271,
+          "method": "announce(Lnet/minecraft/world/entity/LivingEntity;)V",
+          "offset": 5014,
+          "old": 251,
+          "pc": 0
+        },
+        {
+          "fresh": 272,
+          "method": "announce(Lnet/minecraft/world/entity/LivingEntity;)V",
+          "offset": 5018,
+          "old": 252,
+          "pc": 13
+        },
+        {
+          "fresh": 276,
+          "method": "onChargeEnd(Z)V",
+          "offset": 5139,
+          "old": 256,
+          "pc": 0
+        },
+        {
+          "fresh": 277,
+          "method": "onChargeEnd(Z)V",
+          "offset": 5143,
+          "old": 257,
+          "pc": 14
+        },
+        {
+          "fresh": 278,
+          "method": "onChargeEnd(Z)V",
+          "offset": 5147,
+          "old": 258,
+          "pc": 30
+        },
+        {
+          "fresh": 279,
+          "method": "onChargeEnd(Z)V",
+          "offset": 5151,
+          "old": 259,
+          "pc": 34
+        },
+        {
+          "fresh": 281,
+          "method": "emitLandedScuff()V",
+          "offset": 5285,
+          "old": 261,
+          "pc": 0
+        },
+        {
+          "fresh": 282,
+          "method": "emitLandedScuff()V",
+          "offset": 5289,
+          "old": 262,
+          "pc": 8
+        },
+        {
+          "fresh": 283,
+          "method": "emitLandedScuff()V",
+          "offset": 5293,
+          "old": 263,
+          "pc": 51
+        },
+        {
+          "fresh": 284,
+          "method": "emitLandedScuff()V",
+          "offset": 5297,
+          "old": 264,
+          "pc": 58
+        },
+        {
+          "fresh": 285,
+          "method": "emitLandedScuff()V",
+          "offset": 5301,
+          "old": 265,
+          "pc": 68
+        },
+        {
+          "fresh": 287,
+          "method": "emitLandedScuff()V",
+          "offset": 5305,
+          "old": 267,
+          "pc": 83
+        },
+        {
+          "fresh": 289,
+          "method": "m_8024_()V",
+          "offset": 5565,
+          "old": 269,
+          "pc": 0
+        },
+        {
+          "fresh": 290,
+          "method": "m_8024_()V",
+          "offset": 5569,
+          "old": 270,
+          "pc": 4
+        },
+        {
+          "fresh": 291,
+          "method": "m_8024_()V",
+          "offset": 5573,
+          "old": 271,
+          "pc": 41
+        },
+        {
+          "fresh": 292,
+          "method": "m_8024_()V",
+          "offset": 5577,
+          "old": 272,
+          "pc": 73
+        },
+        {
+          "fresh": 293,
+          "method": "m_8024_()V",
+          "offset": 5581,
+          "old": 273,
+          "pc": 97
+        },
+        {
+          "fresh": 294,
+          "method": "m_8024_()V",
+          "offset": 5585,
+          "old": 274,
+          "pc": 106
+        },
+        {
+          "fresh": 296,
+          "method": "m_8024_()V",
+          "offset": 5589,
+          "old": 276,
+          "pc": 138
+        },
+        {
+          "fresh": 297,
+          "method": "m_8024_()V",
+          "offset": 5593,
+          "old": 277,
+          "pc": 149
+        },
+        {
+          "fresh": 298,
+          "method": "m_8024_()V",
+          "offset": 5597,
+          "old": 278,
+          "pc": 175
+        },
+        {
+          "fresh": 299,
+          "method": "m_8024_()V",
+          "offset": 5601,
+          "old": 279,
+          "pc": 187
+        },
+        {
+          "fresh": 300,
+          "method": "m_8024_()V",
+          "offset": 5605,
+          "old": 280,
+          "pc": 193
+        },
+        {
+          "fresh": 301,
+          "method": "m_8024_()V",
+          "offset": 5609,
+          "old": 281,
+          "pc": 206
+        },
+        {
+          "fresh": 298,
+          "method": "lambda$customServerAiStep$0(Lnet/minecraft/core/BlockPos;)Z",
+          "offset": 5711,
+          "old": 278,
+          "pc": 0
+        },
+        {
+          "fresh": 299,
+          "method": "lambda$customServerAiStep$0(Lnet/minecraft/core/BlockPos;)Z",
+          "offset": 5715,
+          "old": 279,
+          "pc": 26
+        },
+        {
+          "fresh": 298,
+          "method": "lambda$customServerAiStep$0(Lnet/minecraft/core/BlockPos;)Z",
+          "offset": 5719,
+          "old": 278,
+          "pc": 52
+        },
+        {
+          "fresh": 260,
+          "method": "<clinit>()V",
+          "offset": 5769,
+          "old": 240,
+          "pc": 0
+        },
+        {
+          "fresh": 261,
+          "method": "<clinit>()V",
+          "offset": 5773,
+          "old": 241,
+          "pc": 5
+        },
+        {
+          "fresh": 260,
+          "method": "<clinit>()V",
+          "offset": 5777,
+          "old": 240,
+          "pc": 11
+        }
+      ],
+      "fresh": "4c1e19a80e83f4d03c0f0dcdc1cdb677de7e53ecb0636a60783785b3f15e9b75",
+      "normalized": "894bbf742da9e8a50762e65ffa1b0fdeb9d8e6c2154a14742e52508a627a93e5",
+      "old": "d4c054017f1a80c22f1f9922ad4b2d379d34db9f27d27478f1932e309a83c9f0"
+    }
+  }
+}
