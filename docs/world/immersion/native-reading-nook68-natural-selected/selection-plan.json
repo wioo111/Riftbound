@@ -1,0 +1,71 @@
+{
+  "bounded": 459,
+  "known": [
+    [
+      948123,
+      -259,
+      -54,
+      "prior_actual_accepted_but_new_pool_unseen"
+    ],
+    [
+      -50119,
+      -213,
+      119,
+      "prior_actual_accepted_but_new_pool_unseen"
+    ],
+    [
+      -50119,
+      -23,
+      -211,
+      "prior_actual_accepted_but_new_pool_unseen"
+    ]
+  ],
+  "excluded": [],
+  "donors": {
+    "12001": {
+      "path": "/workspace/scratch/8b668d397669/qa-farrift68-native/variants-r1/FarRift68Synthetic",
+      "count": 43,
+      "tree": "c8a2a93b86585314926078eed938e18c3ad96467da199fc2192855f1a70fa169",
+      "log": "/workspace/scratch/8b668d397669/qa-farrift68-native/variants-r1/raw.log",
+      "raw": "a587a704bbda6dd7856f4e2336345958dc12f57d655dbac6b043117f67b72df7"
+    },
+    "948123": {
+      "path": "/workspace/scratch/8b668d397669/close-crafts/brush/run-mine-and-break-948123/CloseBrushSynthetic",
+      "count": 41,
+      "tree": "404c2ba0e22e65d4bce029e27b8b0aec8ef7f8f86d9ae6c03759ae5460b9eaa0",
+      "log": "/workspace/scratch/8b668d397669/close-crafts/brush/run-mine-and-break-948123/warm.log",
+      "raw": "2fad7d3723cd4e9e887a7304562c33f5480f22e5094132b1d582bdcfdd45df6e"
+    },
+    "-50119": {
+      "path": "/workspace/scratch/8b668d397669/close-crafts/brush/run-ice-archaeology-records--50119/CloseBrushSynthetic",
+      "count": 32,
+      "tree": "f419ddd76d5be0e3f1cc690b3518cf4fff2de3b3630e7775237e92acd292cf5a",
+      "log": "/workspace/scratch/8b668d397669/close-crafts/brush/run-ice-archaeology-records--50119/warm.log",
+      "raw": "3f22225f5f58602bf09c2d51b8f48d5b3806085641fe3c359d92117a7573e348"
+    }
+  },
+  "prior_no_nook": [
+    [
+      12001,
+      -219,
+      -150
+    ],
+    [
+      12001,
+      0,
+      191
+    ],
+    [
+      12001,
+      190,
+      -54
+    ],
+    [
+      12001,
+      207,
+      -213
+    ]
+  ],
+  "plan_sha": "8ce2fcceddae8a711fa3115265200954c5043e841896c2feb65c848b327154a2",
+  "note": "Exact native placement must independently match before any generate. Every candidate 5x5 region/entities/poi absent in own donor."
+}

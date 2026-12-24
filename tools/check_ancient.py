@@ -121,7 +121,7 @@ def main():
         active_templates={
             "start":{"waystation_living_railway"},
             "works":{"rail_station","mechanical_forge","cells","facility_warehouse_works"},
-            "city":{"library","tomb","lower_court_cache"},
+            "city":{"library","tomb","lower_court_cache","library_reading_nook"},
         }[name]
         assert len(actual_locations)==len(active_templates)
         assert set(actual_locations)=={"riftstrata:ancient/"+label for label in active_templates}
@@ -139,7 +139,7 @@ def main():
             for b in blocks.values():
                 if "LootTable" in b[2]:all_tables.add(b[2]["LootTable"])
             generated[label]=blocks
-    assert len(generated)==8
+    assert len(generated)==9
     for t in all_tables:
         assert t.startswith("riftstrata:chests/ancient/") or t=="riftstrata:archaeology/ancient", t
         loot=js("loot_tables/"+t.split(":")[1])
@@ -148,7 +148,12 @@ def main():
             assert any(f.get("function")=="riftstrata:archaeology_reward" and f.get("site")=="ancient"
                        for pool in loot["pools"] for row in pool["entries"] for f in row.get("functions",[]))
         for pool in loot["pools"]:
-            assert all(row["name"].startswith("minecraft:") for row in pool["entries"])
+            for row in pool["entries"]:
+                # The existing ancient tomb includes one vanilla empty result.
+                if row.get("type") == "minecraft:empty":
+                    assert t == "riftstrata:chests/ancient/tomb" and row == {"type": "minecraft:empty", "weight": 4}, row
+                else:
+                    assert row["name"].startswith("minecraft:"), row
     assert js("advancements/ancient_waystation")["criteria"]["arrival"]["conditions"]["player"]["location"]["structure"]=="riftstrata:ancient_waystation"
     actual=generated["waystation_living_railway"]
     root={(x,y-SUBFLOOR,z):v for (x,y,z),v in actual.items() if y>=SUBFLOOR}

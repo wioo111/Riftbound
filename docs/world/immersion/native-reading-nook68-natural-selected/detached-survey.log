@@ -1,0 +1,605 @@
+2026-12-23 23:02:57,139 main WARN Advanced terminal features are not available in this environment
+[23:02:57] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[23:02:57] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[23:02:57] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift-nook68-survey/runtime-20261223-230253/config/fml.toml is not correct. Correcting
+[23:02:57] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[23:02:57] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[23:02:57] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[23:02:57] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[23:02:57] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift-nook68-survey/runtime-20261223-230253/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[23:02:57] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-nook68-survey/runtime-20261223-230253/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[23:02:58] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-nook68-survey/runtime-20261223-230253/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[23:02:58] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-nook68-survey/runtime-20261223-230253/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[23:02:58] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-nook68-survey/runtime-20261223-230253/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[23:02:58] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[23:03:02] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[23:03:02] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[23:03:14] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[23:03:14] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[23:03:17] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[23:03:18] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[23:03:19] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[23:03:19] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[23:03:19] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftstrata (version 0.19.1 -> 0.20.0)
+Things may not work well.
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bell_keeper.ring Expected: 1482 Got: 1574
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bell_keeper.step Expected: 1483 Got: 1575
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.iron_mask_prisoner.drag Expected: 1488 Got: 1576
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.ash_feather_hunter.feather Expected: 1493 Got: 1577
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.ash_feather_hunter.draw Expected: 1494 Got: 1578
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.ash_feather_hunter.release Expected: 1495 Got: 1579
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.acid_beetle.slither Expected: 1500 Got: 1580
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.acid_beetle.vent Expected: 1501 Got: 1581
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.stele_bearer.drag Expected: 1506 Got: 1582
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.stele_bearer.chain Expected: 1507 Got: 1583
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.stele_bearer.fall Expected: 1508 Got: 1584
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.lampless_watchman.clink Expected: 1513 Got: 1585
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.lampless_watchman.failure Expected: 1514 Got: 1586
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.red_clad_ghost.cloth Expected: 1523 Got: 1587
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.red_clad_ghost.appear Expected: 1524 Got: 1588
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.pant Expected: 1529 Got: 1589
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.growl Expected: 1530 Got: 1590
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.gnaw Expected: 1531 Got: 1591
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.branch Expected: 1536 Got: 1592
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.breath Expected: 1537 Got: 1593
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.impact Expected: 1538 Got: 1594
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wraith.drift Expected: 1543 Got: 1595
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wraith.manifest Expected: 1544 Got: 1596
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.coffin_revenant.knock Expected: 1549 Got: 1597
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.coffin_revenant.creak Expected: 1550 Got: 1598
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.coffin_revenant.splinter Expected: 1551 Got: 1599
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.howl Expected: 1556 Got: 1600
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.growl Expected: 1557 Got: 1601
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.scrape Expected: 1558 Got: 1602
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_sheep Expected: 1563 Got: 1603
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_villager Expected: 1564 Got: 1604
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_animal_hurt Expected: 1565 Got: 1605
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_door Expected: 1566 Got: 1606
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_step Expected: 1567 Got: 1607
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.voice_crack Expected: 1568 Got: 1608
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.night_hag.hum Expected: 1573 Got: 1609
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.night_hag.basket Expected: 1574 Got: 1610
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.night_hag.curse Expected: 1575 Got: 1611
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.reverse Expected: 1580 Got: 1612
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.swim Expected: 1581 Got: 1613
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.shore Expected: 1582 Got: 1614
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.enter Expected: 1583 Got: 1615
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.leave Expected: 1584 Got: 1616
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.shriek_wraith.inhale Expected: 1589 Got: 1617
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:floating_whale_call Expected: 1604 Got: 1618
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:floating_whale_hurt Expected: 1605 Got: 1619
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:floating_whale_death Expected: 1606 Got: 1620
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rock_shell_scrape Expected: 1607 Got: 1621
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rock_shell_pebbles Expected: 1608 Got: 1622
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rock_shell_hurt Expected: 1609 Got: 1623
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rock_shell_death Expected: 1610 Got: 1624
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.armor_rise Expected: 1611 Got: 1625
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.shield_set Expected: 1612 Got: 1626
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.step Expected: 1613 Got: 1627
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.strike Expected: 1614 Got: 1628
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.hurt Expected: 1615 Got: 1629
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.death Expected: 1616 Got: 1630
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_wings Expected: 1617 Got: 1631
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_perch Expected: 1618 Got: 1632
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_hurt Expected: 1619 Got: 1633
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_death Expected: 1620 Got: 1634
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.plate Expected: 1621 Got: 1635
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.cloth Expected: 1622 Got: 1636
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.alert Expected: 1623 Got: 1637
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.strike Expected: 1624 Got: 1638
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.hurt Expected: 1625 Got: 1639
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.death Expected: 1626 Got: 1640
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.glide Expected: 1627 Got: 1641
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.open Expected: 1628 Got: 1642
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.snap Expected: 1629 Got: 1643
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.rift Expected: 1630 Got: 1644
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.hurt Expected: 1631 Got: 1645
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.death Expected: 1632 Got: 1646
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.tear Expected: 1633 Got: 1647
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.close Expected: 1634 Got: 1648
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.claw Expected: 1635 Got: 1649
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.bite Expected: 1636 Got: 1650
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.hurt Expected: 1637 Got: 1651
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.death Expected: 1638 Got: 1652
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.hoof Expected: 1639 Got: 1653
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.drink Expected: 1640 Got: 1654
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.antler Expected: 1641 Got: 1655
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.hurt Expected: 1642 Got: 1656
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.death Expected: 1643 Got: 1657
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.sniff Expected: 1644 Got: 1658
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.rootle Expected: 1645 Got: 1659
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.rattle Expected: 1646 Got: 1660
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.grip Expected: 1647 Got: 1661
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.hurt Expected: 1648 Got: 1662
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.death Expected: 1649 Got: 1663
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.ratchet Expected: 1650 Got: 1664
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.lock Expected: 1651 Got: 1665
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.step Expected: 1652 Got: 1666
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.strike Expected: 1653 Got: 1667
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.hurt Expected: 1654 Got: 1668
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.death Expected: 1655 Got: 1669
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_dig Expected: 1656 Got: 1670
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_emerge Expected: 1657 Got: 1671
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_warn Expected: 1658 Got: 1672
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_hurt Expected: 1659 Got: 1673
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_death Expected: 1660 Got: 1674
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corrosion_wing.membrane Expected: 1661 Got: 1675
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corrosion_wing.drip Expected: 1662 Got: 1676
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_pulse Expected: 1663 Got: 1677
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_feet Expected: 1664 Got: 1678
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_tense Expected: 1665 Got: 1679
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_forage Expected: 1666 Got: 1680
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_hurt Expected: 1667 Got: 1681
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_death Expected: 1668 Got: 1682
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.scrape Expected: 1669 Got: 1683
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.push Expected: 1670 Got: 1684
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.recover Expected: 1671 Got: 1685
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.hurt Expected: 1672 Got: 1686
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.death Expected: 1673 Got: 1687
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.step Expected: 1674 Got: 1688
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.pulse Expected: 1675 Got: 1689
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.hurt Expected: 1676 Got: 1690
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.death Expected: 1677 Got: 1691
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.rumble Expected: 1678 Got: 1692
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.rush Expected: 1679 Got: 1693
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.bite Expected: 1680 Got: 1694
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.turn Expected: 1681 Got: 1695
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.hurt Expected: 1682 Got: 1696
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.death Expected: 1683 Got: 1697
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_wood Expected: 1684 Got: 1698
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_feet Expected: 1685 Got: 1699
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_copper Expected: 1686 Got: 1700
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_coral Expected: 1687 Got: 1701
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_hurt Expected: 1688 Got: 1702
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_death Expected: 1689 Got: 1703
+[23:03:19] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_claw Expected: 1690 Got: 1704
+[23:03:20] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift-nook68-survey/runtime-20261223-230253/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[23:03:20] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift-nook68-survey/runtime-20261223-230253/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[23:03:20] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[23:03:20] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[23:03:23] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[23:03:23] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[23:03:24] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[23:03:24] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[23:03:24] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[23:03:24] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[23:03:24] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25731
+[23:03:25] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[23:03:25] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 82:51:2e:25:f0:8b:14:77
+[23:03:25] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[23:03:25] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[23:03:25] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[23:03:25] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[23:03:25] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[23:03:25] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Night293294295Synthetic"
+[23:03:33] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:03:55] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 21673 ms
+[23:03:55] [Server thread/INFO] [minecraft/DedicatedServer]: Done (29.904s)! For help, type "help"
+[23:03:55] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[23:03:55] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+NIGHT293294295_NOOK68_DETACHED_ACTUAL_NATIVE_POOL seed=948123 chunk=[-259, -54] children=[riftstrata:ancient/waystation_living_railway, riftstrata:ancient/living_power, riftstrata:ancient/lower_court_cache, riftstrata:ancient/living_quarters, riftstrata:ancient/facility_warehouse_works, riftstrata:ancient/living_storage] NOOK=false no chunk loading/placement
+NIGHT293294295_NOOK68_DETACHED_ACTUAL_NATIVE_POOL seed=-50119 chunk=[-213, 119] children=[riftstrata:ancient/waystation_living_railway, riftstrata:ancient/living_storage, riftstrata:ancient/living_power, riftstrata:ancient/lower_court_cache, riftstrata:ancient/living_quarters, riftstrata:ancient/rail_station] NOOK=false no chunk loading/placement
+NIGHT293294295_NOOK68_DETACHED_ACTUAL_NATIVE_POOL seed=-50119 chunk=[-23, -211] children=[riftstrata:ancient/waystation_living_railway, riftstrata:ancient/lower_court_cache, riftstrata:ancient/living_storage, riftstrata:ancient/living_power, riftstrata:ancient/living_quarters, riftstrata:ancient/rail_station] NOOK=false no chunk loading/placement
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-332, -324] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-342, -328] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-333, -327] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-336, -302] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-334, -288] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-340, -304] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-320, -262] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-324, -248] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-319, -257] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-335, -227] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-342, -220] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-322, -208] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-334, -175] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-330, -174] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-324, -189] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-325, -151] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-340, -139] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-331, -144] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-321, -92] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-339, -94] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-338, -105] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-326, -57] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-321, -64] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-342, -74] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-325, -36] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-326, -16] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-332, -38] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-327, 19] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-325, 13] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-321, 13] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-334, 58] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-325, 55] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-341, 45] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-325, 88] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-321, 79] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-342, 85] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-322, 126] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-321, 119] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-319, 136] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-323, 161] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-323, 165] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-319, 156] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-339, 190] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-334, 207] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-323, 191] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-321, 228] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-324, 250] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-334, 245] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-340, 287] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-338, 277] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-320, 278] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-325, 320] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-328, 321] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-337, 325] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-326, 346] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-339, 365] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-320, 353] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-295, -340] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-296, -338] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-293, -340] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-304, 365] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-290, 361] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-301, 362] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-266, -324] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-255, -325] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-247, -324] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-251, 342] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-252, 344] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-251, 344] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-205, -340] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-218, -335] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-212, -326] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-216, 355] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-227, 364] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-215, 357] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-185, -338] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-185, -322] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-187, -336] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-177, 342] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-171, 354] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-177, 342] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-151, -329] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-134, -326] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-142, -319] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-141, 344] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-152, 352] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-137, 364] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-107, -324] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-106, -327] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-103, -333] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-112, 360] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-93, 365] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-110, 347] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-67, -336] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-58, -337] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-65, -324] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-55, 346] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-60, 345] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-68, 343] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-24, -320] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-25, -333] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-25, -342] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-26, 363] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-17, 361] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-38, 361] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[1, -332] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[20, -327] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[5, -341] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[21, 358] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[7, 358] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[23, 348] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[38, -341] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[61, -322] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[49, -332] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[50, 351] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[39, 343] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[40, 344] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[79, -337] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[90, -336] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[90, -328] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[81, 351] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[94, 360] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[88, 361] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[119, -339] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[120, -334] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[134, -333] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[128, 346] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[134, 358] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[119, 363] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[171, -325] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[167, -324] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[165, -331] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[156, 348] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[172, 351] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[164, 349] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[190, -328] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[197, -323] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[205, -322] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[193, 348] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[203, 365] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[212, 346] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[231, -324] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[242, -328] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[246, -326] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[242, 361] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[244, 354] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[245, 363] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[289, -340] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[267, -324] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[284, -339] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[267, 342] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[272, 356] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[275, 357] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[322, -336] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[315, -331] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[305, -338] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[319, 360] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[327, 342] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[307, 362] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[348, -323] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[362, -337] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[364, -325] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[351, -291] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[348, -290] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[352, -296] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[349, -245] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[342, -246] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[351, -256] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[364, -207] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[355, -219] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[351, -222] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[352, -187] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[360, -183] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[360, -185] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[353, -132] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[352, -143] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[365, -142] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[342, -105] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[362, -104] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[350, -96] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[349, -74] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[363, -64] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[353, -75] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[349, -26] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[360, -24] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[359, -16] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[359, 13] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[357, 15] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[346, 16] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[346, 54] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[345, 58] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[346, 61] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[355, 97] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[342, 98] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[359, 92] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[360, 125] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[356, 133] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[347, 134] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[364, 161] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[355, 173] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[359, 167] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[359, 208] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[354, 207] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[346, 205] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[361, 234] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[347, 232] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[365, 249] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[360, 267] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[361, 281] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[346, 276] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[364, 314] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[354, 323] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[357, 309] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[358, 362] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[359, 351] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[346, 364] label=new_outer_ring_9
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-365, -361] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-372, -372] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-375, -370] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-364, -331] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-375, -332] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-361, -328] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-379, -298] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-357, -283] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-365, -292] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-370, -259] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-366, -243] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-376, -253] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-370, -220] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-372, -213] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-379, -214] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-375, -167] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-377, -184] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-364, -182] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-371, -139] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-371, -147] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-357, -142] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-374, -92] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-360, -96] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-371, -95] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-368, -69] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-378, -53] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-361, -71] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-370, -28] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-370, -24] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-363, -16] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-369, 13] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-357, 23] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-374, 19] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-377, 38] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-360, 57] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-365, 56] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-361, 89] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-359, 87] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-373, 83] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-365, 119] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=12001 chunk=[-365, 118] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-366, 117] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-368, 155] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-373, 168] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-366, 156] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=-50119 chunk=[-367, 196] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-373, 205] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_TERRAIN seed=948123 chunk=[-360, 198] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=-50119 chunk=[-370, 239] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=12001 chunk=[-360, 248] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_REJECT_PLACEMENT seed=948123 chunk=[-363, 245] label=new_outer_ring_10
+NIGHT293294295_NOOK68_DETACHED_ACTUAL_NATIVE_POOL seed=-50119 chunk=[-359, 267] children=[riftstrata:ancient/waystation_living_railway, riftstrata:ancient/living_power, riftstrata:ancient/living_quarters, riftstrata:ancient/library_reading_nook, riftstrata:ancient/living_storage, riftstrata:ancient/cells] NOOK=true no chunk loading/placement
+NIGHT293294295_NOOK68_ACTUAL_SELECTED seed=-50119 root=-359,267 templateOrigin=BlockPos{x=-5759, y=52, z=4289} rotation=CLOCKWISE_90 attempted=271 valid=4 totalBound=459
+NIGHT293294295_NOOK68_RESULT SELECTED_OTHER_SEED actual detached root=-50119,-359,267 no terrain created; next run must use exact pinned matching donor and --only ticks=0 selected=[-359, 267] noForce=true
+NIGHT293294295_NOOK68_COMPLETE_FOR_STOP
+[23:04:00] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[23:04:00] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[23:04:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[23:04:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[23:04:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[FarRift68Synthetic]'/minecraft:overworld
+[23:04:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[FarRift68Synthetic]'/minecraft:the_end
+[23:04:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[FarRift68Synthetic]'/riftstrata:far_rift
+[23:04:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[FarRift68Synthetic]'/minecraft:the_nether
+[23:04:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Night293294295Synthetic): All chunks are saved
+[23:04:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[23:04:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[23:04:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[23:04:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

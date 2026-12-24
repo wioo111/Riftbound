@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift-nook68-survey/runtime-20261223-230253",
+  "exit": 0,
+  "rawSHA": "03b8222c059ceaac4540196bdbe0fb2788ae517d42588a8611c26b5f54928597",
+  "productionSHA": "aa6027f02ded6747c8abbca3eb2629328d28776936425d07690ba65c8c299542",
+  "fixtureSHA": "3d703430939af9944966c1fefc0e4eab670dd3ba0ba4b7ab0722510838a952ad",
+  "originalMotherTree": [
+    43,
+    "c8a2a93b86585314926078eed938e18c3ad96467da199fc2192855f1a70fa169"
+  ],
+  "originalMotherUnchanged": true
+}

@@ -362,6 +362,11 @@ def wing(name,role,north):
         w.put(5,1,5,"lectern",{"facing":"west","has_book":"true","powered":"false"},
             {"id":T("minecraft:lectern"),"Book":C(note),"Page":I(0)})
         w.chest(3,1,5)
+        if name == "library_reading_nook":
+            # Restore the original optional five-cell reading corner. Never
+            # overwrite another authored cell or add/change the archive barrel.
+            from ancient_reading_nook import append_reading_nook
+            append_reading_nook(w, T, I, B, L, C)
     if role=="tomb":
         w.box((1,1,3),(3,1,7),"polished_deepslate")
         for z in (3,5,7):
@@ -477,7 +482,7 @@ def generate():
     legacy.write("waystation") # Stable ID/bytes: old saved Jigsaw children still resolve here.
     railway(legacy).write("waystation_railway")
     for n,r,north in (("rail_station","rail",False),("mechanical_forge","forge",False),("cells","jail",False),
-        ("library","library",True),("tomb","tomb",True),("lower_court","court",True)):
+        ("library","library",True),("library_reading_nook","library",True),("tomb","tomb",True),("lower_court","court",True)):
         wing(n,r,north)
     living_railway(legacy).write("waystation_living_railway")
     for role in ("power", "storage", "quarters"):
@@ -486,7 +491,14 @@ def generate():
         pool(name, [name])
     pool("start", ["waystation_living_railway"])
     pool("works",["rail_station","mechanical_forge","cells","facility_warehouse_works"])
-    pool("city",["library","tomb","lower_court_cache"])
+    # Retain the reviewed 1:1:1 family distribution while adding the
+    # archived reading nook as one third of the library family's candidates.
+    city_weights = (("library",2),("tomb",3),("lower_court_cache",3),("library_reading_nook",1))
+    j("worldgen/template_pool/ancient/city.json",
+       {"name":"riftstrata:ancient/city","fallback":"minecraft:empty",
+        "elements":[{"weight":weight,"element":{"element_type":"minecraft:single_pool_element",
+         "location":"riftstrata:ancient/"+name,"processors":"minecraft:empty","projection":"rigid"}}
+         for name,weight in city_weights]})
     j("tags/worldgen/biome/has_structure/ancient_waystation.json",{"replace":False,
         "values":["minecraft:windswept_hills","minecraft:windswept_gravelly_hills",
                   "minecraft:meadow","minecraft:grove","minecraft:stony_peaks","minecraft:jagged_peaks"]})
