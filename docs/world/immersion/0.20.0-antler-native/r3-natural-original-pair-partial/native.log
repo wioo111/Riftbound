@@ -1,0 +1,287 @@
+2026-12-23 19:21:38,776 main WARN Advanced terminal features are not available in this environment
+[19:21:38] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[19:21:38] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[19:21:39] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift-antler302304-r3/runtime-20261223-192135/config/fml.toml is not correct. Correcting
+[19:21:39] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[19:21:39] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[19:21:39] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[19:21:39] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[19:21:39] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift-antler302304-r3/runtime-20261223-192135/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[19:21:39] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-antler302304-r3/runtime-20261223-192135/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[19:21:39] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-antler302304-r3/runtime-20261223-192135/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[19:21:39] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-antler302304-r3/runtime-20261223-192135/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[19:21:39] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-antler302304-r3/runtime-20261223-192135/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[19:21:39] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[19:21:42] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[19:21:42] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[19:21:50] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[19:21:50] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[19:21:53] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[19:21:53] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[19:21:53] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[19:21:53] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[19:21:53] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+privatedeer302 (version 1 -> MISSING)
+Things may not work well.
+[19:21:54] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift-antler302304-r3/runtime-20261223-192135/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[19:21:54] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift-antler302304-r3/runtime-20261223-192135/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[19:21:54] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[19:21:54] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:privatedeer302
+[19:21:54] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[19:21:57] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[19:21:58] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[19:21:58] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[19:21:58] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[19:21:58] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[19:21:58] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[19:21:59] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25731
+[19:21:59] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[19:21:59] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: f0:ce:80:2c:68:42:ad:69
+[19:21:59] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[19:21:59] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[19:21:59] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[19:21:59] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[19:21:59] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[19:21:59] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "AntlerR3302Synthetic"
+[19:22:11] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:22:25] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 14338 ms
+[19:22:25] [Server thread/INFO] [minecraft/DedicatedServer]: Done (26.084s)! For help, type "help"
+[19:22:25] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[19:22:25] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+ANTLERR3302304_ISOLATION peaceful original vanilla difficulty; unrelated hostile pressure removed by actual game rule, no animal AI state edits
+[19:22:27] [Server thread/INFO] [minecraft/PlayerList]: AntlerPeaceQA[embedded] logged in with entity id 87 at (80.5, 69.0, 208.5)
+[19:22:27] [Server thread/INFO] [minecraft/MinecraftServer]: AntlerPeaceQA joined the game
+ANTLERR3302304_FRESH_CONTROLLED_OBSERVER uuid=30230400-2026-4000-8000-000000000003 HP=20.0 ordinary iron armor disclosed. CONTROLLED_ACTOR_INITIAL_ONLY actualExistingNaturalDeer=[76edbf62-29d1-4f5b-8646-c29e221c97d8, a42978ba-882e-446e-8ac5-795f25d3e21c, 3038d2d4-e983-4375-aec9-17be92c0f31f] actualOriginalSavedButterflies=[6cea5636-40fc-4618-84f3-eb1d72eaec06, c314a749-7177-49bc-8b1f-e406cae33df3, c4e9785b-eca7-4c76-8eb3-1c8032472c29, 83811051-94ce-4a79-a3d6-3f1ac0e92ed6] no mob moved or created; site=BlockPos{x=229, y=79, z=-156}
+[19:22:29] [Server thread/INFO] [minecraft/MinecraftServer]: AntlerPeaceQA has made the advancement [Suit Up]
+ANTLERR3302304_ACTUAL_DISK_JOIN 3038d2d4-e983-4375-aec9-17be92c0f31f pos=(225.46040403458602, 87.0, -173.42990105016708)
+ANTLERR3302304_ACTUAL_DISK_JOIN c4e9785b-eca7-4c76-8eb3-1c8032472c29 pos=(223.97178044563097, 75.65212195683313, -145.4992015338241)
+ANTLERR3302304_ACTUAL_DISK_JOIN 83811051-94ce-4a79-a3d6-3f1ac0e92ed6 pos=(223.9359501960127, 76.15131389923407, -146.22285285124667)
+ANTLERR3302304_ACTUAL_DISK_JOIN a42978ba-882e-446e-8ac5-795f25d3e21c pos=(223.95445219066747, 79.0, -155.3515658662178)
+ANTLERR3302304_ACTUAL_DISK_JOIN 76edbf62-29d1-4f5b-8646-c29e221c97d8 pos=(223.8929014081768, 79.0, -156.14103306452014)
+ANTLERR3302304_ACTUAL_DISK_JOIN c314a749-7177-49bc-8b1f-e406cae33df3 pos=(223.99258806214834, 81.70138654664166, -156.85773841248258)
+ANTLERR3302304_ACTUAL_DISK_JOIN 6cea5636-40fc-4618-84f3-eb1d72eaec06 pos=(231.24159784516596, 83.10008580159477, -145.59726620279494)
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional.empty motion=(0.0, -0.0784000015258789, 0.0) distPlayer=5.7901096
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional.empty motion=(0.0, -0.0784000015258789, 0.0) distPlayer=5.843718
+ANTLERR3302304_ACTUAL_NATURAL_ANTLER_FOLDED deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 butterfly=c314a749-7177-49bc-8b1f-e406cae33df3 slot=0 actualError=0.06466309567464144
+ANTLERR3302304_ACTUAL_TRACK samePair=true ticks=4 deerMove=0.0 signalMotion=0.0 positionalError=0.009554836284891085 deer=(223.60081808548662, 79.0, -156.47143289730766) butterfly=(222.9185611911185, 81.05760693629556, -156.4698762282637)
+ANTLERR3302304_ACTUAL_TRACK samePair=true ticks=8 deerMove=0.0 signalMotion=0.0 positionalError=0.0014118547137038277 deer=(223.60081808548662, 79.0, -156.47143289730766) butterfly=(222.91637163859292, 81.06177698446633, -156.4765188713265)
+ANTLERR3302304_ACTUAL_TRACK samePair=true ticks=12 deerMove=0.0 signalMotion=0.0 positionalError=5.42716951946113E-4 deer=(223.60081808548662, 79.0, -156.47143289730766) butterfly=(222.91613793761192, 81.06222207282886, -156.47722787107963)
+ANTLERR3302304_ACTUAL_TRACK samePair=true ticks=16 deerMove=0.0 signalMotion=0.0 positionalError=5.42716951946113E-4 deer=(223.60081808548662, 79.0, -156.47143289730766) butterfly=(222.91613793761192, 81.06222207282886, -156.47722787107963)
+ANTLERR3302304_ACTUAL_TRACK samePair=true ticks=20 deerMove=0.0 signalMotion=0.0 positionalError=5.42716951946113E-4 deer=(223.60081808548662, 79.0, -156.47143289730766) butterfly=(222.91613793761192, 81.06222207282886, -156.47722787107963)
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(223.02815740835163, 81.0625, -156.22111860946634)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=5.978631
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional.empty motion=(0.0, -0.0784000015258789, 0.0) distPlayer=3.248127
+ANTLERR3302304_ACTUAL_TRACK samePair=true ticks=24 deerMove=0.0 signalMotion=0.0 positionalError=5.42716951946113E-4 deer=(223.60081808548662, 79.0, -156.47143289730766) butterfly=(222.91613793761192, 81.06222207282886, -156.47722787107963)
+ANTLERR3302304_ACTUAL_TRACK samePair=true ticks=28 deerMove=0.0 signalMotion=0.0 positionalError=5.42716951946113E-4 deer=(223.60081808548662, 79.0, -156.47143289730766) butterfly=(222.91613793761192, 81.06222207282886, -156.47722787107963)
+ANTLERR3302304_ACTUAL_TRACK samePair=true ticks=32 deerMove=0.0 signalMotion=0.0 positionalError=5.42716951946113E-4 deer=(223.60081808548662, 79.0, -156.47143289730766) butterfly=(222.91613793761192, 81.06222207282886, -156.47722787107963)
+ANTLERR3302304_ACTUAL_TRACK samePair=true ticks=36 deerMove=0.0 signalMotion=0.0 positionalError=5.42716951946113E-4 deer=(223.60081808548662, 79.0, -156.47143289730766) butterfly=(222.91613793761192, 81.06222207282886, -156.47722787107963)
+ANTLERR3302304_ACTUAL_TRACK samePair=true ticks=40 deerMove=0.0 signalMotion=0.0 positionalError=5.42716951946113E-4 deer=(223.60081808548662, 79.0, -156.47143289730766) butterfly=(222.91613793761192, 81.06222207282886, -156.47722787107963)
+ANTLERR3302304_ACTUAL_TRACK samePair=true ticks=44 deerMove=0.0 signalMotion=0.0 positionalError=5.42716951946113E-4 deer=(223.60081808548662, 79.0, -156.47143289730766) butterfly=(222.91613793761192, 81.06222207282886, -156.47722787107963)
+ANTLERR3302304_ACTUAL_TRACK samePair=true ticks=48 deerMove=0.0 signalMotion=0.0 positionalError=5.42716951946113E-4 deer=(223.60081808548662, 79.0, -156.47143289730766) butterfly=(222.91613793761192, 81.06222207282886, -156.47722787107963)
+ANTLERR3302304_NATIVE_UNPROMPTED_RELEASE pair=76edbf62-29d1-4f5b-8646-c29e221c97d8/c314a749-7177-49bc-8b1f-e406cae33df3 foldedTicks=51 deerMove=0.0 signalMotion=0.0 maxError=0.040091119318280154
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(222.98105553704937, 81.0625, -156.21906507015228)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=6.0922546
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=3038d2d4-e983-4375-aec9-17be92c0f31f signal=Optional[(232.2759840686102, 86.0625, -166.724019468276)] motion=(0.024540567925852592, -0.0784000015258789, 0.02454048289512823) distPlayer=12.905131
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional.empty motion=(-0.010060689904315205, -0.0784000015258789, -0.03271370511059989) distPlayer=3.0437376
+ANTLERR3302304_ACTUAL_NATURAL_ANTLER_FOLDED deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 butterfly=c314a749-7177-49bc-8b1f-e406cae33df3 slot=0 actualError=0.07943232194885613
+ANTLERR3302304_ACTUAL_TRACK samePair=true ticks=4 deerMove=0.0 signalMotion=0.0 positionalError=0.011737186783758817 deer=(223.501554811184, 79.0, -156.5649999976158) butterfly=(224.062231907178, 81.06675780215025, -156.17074951038947)
+ANTLERR3302304_ACTUAL_TRACK samePair=true ticks=8 deerMove=0.0 signalMotion=0.0 positionalError=0.0017343261561165624 deer=(223.501554811184, 79.0, -156.5649999976158) butterfly=(224.06714905011808, 81.06312914715194, -156.17866858792073)
+ANTLERR3302304_ACTUAL_TRACK samePair=true ticks=12 deerMove=0.0 signalMotion=0.0 positionalError=6.666749744184017E-4 deer=(223.501554811184, 79.0, -156.5649999976158) butterfly=(224.06767387933104, 81.0627418441652, -156.1795138273776)
+ANTLERR3302304_NATIVE_UNPROMPTED_RELEASE pair=76edbf62-29d1-4f5b-8646-c29e221c97d8/c314a749-7177-49bc-8b1f-e406cae33df3 foldedTicks=14 deerMove=0.0 signalMotion=0.0 maxError=0.04924803960828873
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional.empty motion=(0.0, -0.0784000015258789, 0.0) distPlayer=6.0922546
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=3038d2d4-e983-4375-aec9-17be92c0f31f signal=Optional[(232.4600718799411, 86.0625, -166.53993184152813)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=12.773973
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional.empty motion=(0.0, -0.0784000015258789, 0.0) distPlayer=4.091505
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(222.53984730502427, 83.0625, -160.90411041710414)] motion=(-9.692014398008152E-4, -0.0784000015258789, -0.0346430736503151) distPlayer=8.647238
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=3038d2d4-e983-4375-aec9-17be92c0f31f signal=Optional[(232.4600718799411, 86.0625, -166.53993184152813)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=12.773973
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional[(226.52062443222636, 82.0625, -158.7620252909995)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=4.091505
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(224.61705238671416, 84.0625, -162.496319648299)] motion=(0.03452620157566687, -0.0784000015258789, 0.0012359213467553198) distPlayer=9.429568
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=3038d2d4-e983-4375-aec9-17be92c0f31f signal=Optional[(230.49409548055027, 84.0625, -163.36190403652427)] motion=(-0.001393981740159584, -0.0784000015258789, 0.034525167042764204) distPlayer=9.06008
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional.empty motion=(0.0, -0.0784000015258789, 0.0) distPlayer=4.091505
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=3038d2d4-e983-4375-aec9-17be92c0f31f signal=Optional[(230.53161385490554, 85.0625, -165.31426061499337)] motion=(-1.3897461296286546E-4, -0.0784000015258789, -0.024728083863057637) distPlayer=10.075644
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional.empty motion=(0.0, -0.0784000015258789, 0.0) distPlayer=8.694166
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional[(230.63070001143794, 82.0625, -158.499618393783)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=3.2121074
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=3038d2d4-e983-4375-aec9-17be92c0f31f signal=Optional[(230.50378219549654, 86.0625, -168.33516363188053)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=13.23309
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(231.8194011847146, 84.0625, -164.8659508696725)] motion=(0.022822282103357502, -0.0784000015258789, -0.026145867811407552) distPlayer=9.579388
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional[(226.4155744482785, 83.0625, -161.29750139544703)] motion=(-0.03371824988224111, -0.0784000015258789, -0.007996406479240034) distPlayer=6.493878
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=3038d2d4-e983-4375-aec9-17be92c0f31f signal=Optional[(230.50378219549654, 86.0625, -168.33516363188053)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=13.23309
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(230.84843355325788, 84.0625, -164.38147374241836)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=9.671171
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional.empty motion=(0.0, -0.0784000015258789, 0.0) distPlayer=10.259812
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=3038d2d4-e983-4375-aec9-17be92c0f31f signal=Optional.empty motion=(-9.818922325280453E-5, -0.1552320045166016, 0.0347049816294565) distPlayer=9.842839
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(234.64506224152237, 84.0625, -164.5000182622258)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=10.508629
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional[(224.14080586709645, 85.0625, -162.72907181722948)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=10.259812
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=3038d2d4-e983-4375-aec9-17be92c0f31f signal=Optional.empty motion=(0.0, -0.0784000015258789, 0.0) distPlayer=6.3998704
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(230.01977950364062, 82.0625, -160.40440965423858)] motion=(-0.0019738161698500062, -0.0784000015258789, 0.0) distPlayer=5.2294397
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional[(224.14080586709645, 85.0625, -162.72907181722948)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=10.259812
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=3038d2d4-e983-4375-aec9-17be92c0f31f signal=Optional.empty motion=(-0.013178428978071078, -0.0784000015258789, 0.013468969603456123) distPlayer=6.0876455
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(230.01977950364062, 82.0625, -160.40440965423858)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=5.2294397
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional.empty motion=(0.0, -0.0784000015258789, 0.0) distPlayer=10.520177
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=3038d2d4-e983-4375-aec9-17be92c0f31f signal=Optional[(228.75054740010594, 83.0625, -160.76514244201653)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=6.0654483
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(230.04672996729323, 82.0625, -160.29881426113224)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=5.2294397
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional[(224.98884429070424, 85.0625, -163.70515521658822)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=10.520177
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=3038d2d4-e983-4375-aec9-17be92c0f31f signal=Optional[(228.61500258350907, 83.0625, -162.1328550875187)] motion=(-0.014395875004808061, -0.0784000015258789, 0.0) distPlayer=6.4166574
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(230.64622337561073, 83.0625, -162.1195922809979)] motion=(0.007980247968074637, -0.0784000015258789, -0.0337701084727575) distPlayer=6.4141426
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional[(225.08995604547928, 85.0625, -163.66466354621812)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=10.520177
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=3038d2d4-e983-4375-aec9-17be92c0f31f signal=Optional.empty motion=(0.0, -0.0784000015258789, 0.0) distPlayer=9.6266
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(228.7604413033358, 84.0625, -162.47756714125188)] motion=(-0.03462438222705715, -0.0784000015258789, -0.0011093821226266852) distPlayer=7.557069
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional.empty motion=(0.0, -0.0784000015258789, 0.0) distPlayer=10.520177
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=3038d2d4-e983-4375-aec9-17be92c0f31f signal=Optional.empty motion=(0.018186064557490063, -0.0784000015258789, -0.027562252312652472) distPlayer=9.733151
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(225.67523313908413, 85.0625, -163.48204572951548)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=9.404969
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional[(225.93349178905345, 85.0625, -164.79052013876168)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=10.496225
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=3038d2d4-e983-4375-aec9-17be92c0f31f signal=Optional[(222.85180810977533, 85.0625, -165.18335103223296)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=11.836827
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional.empty motion=(0.0, -0.0784000015258789, 0.0) distPlayer=8.120713
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional[(227.5411752065524, 84.0625, -163.50087512754538)] motion=(0.03433840049397737, -0.0784000015258789, 5.573000109797656E-4) distPlayer=8.9456835
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=3038d2d4-e983-4375-aec9-17be92c0f31f signal=Optional.empty motion=(0.0, -0.0784000015258789, 0.0) distPlayer=15.11467
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(226.11269929424623, 84.0625, -162.56112132983301)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=8.0724535
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional[(228.90889918106853, 84.0625, -161.87171356428033)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=7.5775037
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=3038d2d4-e983-4375-aec9-17be92c0f31f signal=Optional[(216.45313111747325, 85.0625, -165.49165171865596)] motion=(-0.03470400218637209, -0.0784000015258789, -1.2991127455045157E-4) distPlayer=16.432732
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(226.0623728282067, 84.0625, -163.02614970070331)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=8.27665
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional[(227.2713103642328, 84.0625, -162.4420009693312)] motion=(-0.03459312533789449, -0.0784000015258789, -0.0011093821226266852) distPlayer=7.6923947
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional.empty motion=(0.0, -0.0784000015258789, 0.0) distPlayer=8.412424
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional[(226.91825739594515, 84.0625, -162.7897371304317)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=7.7685103
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(226.52486870065331, 84.0625, -162.11852829553484)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=8.412424
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional[(226.91825739594515, 84.0625, -162.7897371304317)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=7.7685103
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(225.89069426059723, 84.0625, -163.3437516170383)] motion=(0.0, -0.0784000015258789, -0.01717413263260887) distPlayer=8.67146
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional.empty motion=(-0.028718241720550524, -0.0784000015258789, -0.018371305259036196) distPlayer=10.726032
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(223.76775290139264, 85.0625, -164.69499178889535)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=10.994263
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional[(226.01997637748718, 85.0625, -165.3203827693867)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=11.166484
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=76edbf62-29d1-4f5b-8646-c29e221c97d8 signal=Optional[(223.76775290139264, 85.0625, -164.69499178889535)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=10.994263
+ANTLERR3302304_ACTUAL_ELIGIBILITY deer=a42978ba-882e-446e-8ac5-795f25d3e21c signal=Optional[(225.47655458655208, 85.0625, -165.72393702266686)] motion=(0.0, -0.0784000015258789, 0.0) distPlayer=11.166484
+ANTLERR3302304_END HOLD bounded genuine pair sample; do not invent folded tracking or threat, actual cold entities=[3038d2d4-e983-4375-aec9-17be92c0f31f, 83811051-94ce-4a79-a3d6-3f1ac0e92ed6, a42978ba-882e-446e-8ac5-795f25d3e21c, 76edbf62-29d1-4f5b-8646-c29e221c97d8, 6cea5636-40fc-4618-84f3-eb1d72eaec06, c4e9785b-eca7-4c76-8eb3-1c8032472c29, c314a749-7177-49bc-8b1f-e406cae33df3] ticks=2400 hp=20.0 attachedTicks=0 moveSamples=0 totalDeerMotion=0.0 totalSignalMotion=0.0
+ANTLERR3302304_COMPLETE_FOR_STOP
+[19:24:29] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[19:24:29] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[19:24:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[19:24:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[19:24:30] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[19:24:31] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[19:24:31] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[19:24:31] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[19:24:31] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (AntlerR3302Synthetic): All chunks are saved
+[19:24:31] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[19:24:31] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:24:31] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:24:31] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
