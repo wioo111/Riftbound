@@ -1,0 +1,25 @@
+{
+  "arm": "A",
+  "package": "942303e69643d272caf5f0667fbbdb1dad8b196c2d99eb54852bb4183efe8715",
+  "observer": "8af2e48181d74c239701211c38e1a26282aea9d0ceb22b12c29275c11f96b721",
+  "source": "57bc51d2dc87d0e30d49bca3bab3b3e14bd78ad16ec685dff362d0f5316805c2",
+  "donor_unchanged": true,
+  "raw": "0ef2eb800a33e98f1fc4cded548fcfff7807f2316e435f2fe78cc7b60e82503f",
+  "exit": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "pass": false,
+  "proof": [
+    "FIRE281_ASSERT 1 private sandbox only",
+    "FIRE281_ASSERT 2 actual controlled deer added",
+    "FIRE281_ASSERT 3 actual nonlethal fire aspect hit",
+    "FIRE281_FIRST phase=0 hp=4.0 fire=true uuid=e36e55d1-c8b1-4787-bbf9-6dbaadd3486d",
+    "FIRE281_HOLD java.lang.AssertionError: bounded native burn ticks",
+    "FIRE281_COMPLETE_FOR_STOP"
+  ]
+}
