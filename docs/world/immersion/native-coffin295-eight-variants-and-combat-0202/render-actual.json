@@ -1,0 +1,79 @@
+{
+  "scope": "actual post-render proof and native screenshot file presence; visual inspection remains required; no natural or dynamic combat claim",
+  "raw_sha": "5cd3c8953abc163890562272d851662aa6ff24dcfdc4e3472a31453285134be8",
+  "variants": [
+    {
+      "uuid": "29500000-0000-4000-8000-000000000000",
+      "mask": 0,
+      "resource": "textures/entity/coffin_revenant.png",
+      "resource_sha": "1f11e9d07bb0e69799f9b2fd33acd18ee9cdeb056ee0eb7a6f7383a8e1ca5eeb",
+      "seal_tip_hidden": "false",
+      "lid_chip_hidden": "false",
+      "actual_screenshot_sha": "d91262db191763cf3e8870f89c86441082a480c3c5e53218dfaa37f02f3b5539"
+    },
+    {
+      "uuid": "29500000-0000-4000-8000-000000000001",
+      "mask": 1,
+      "resource": "textures/entity/coffin_revenant_ash.png",
+      "resource_sha": "3943ce15acc44611d4c4a5182802c85c51fa8528a4c096e21b9e7ba70470ebeb",
+      "seal_tip_hidden": "false",
+      "lid_chip_hidden": "false",
+      "actual_screenshot_sha": "aa15561a4687cef7d5e214de8f3f2ee5ae2265ae721b2f19c75bdb4db4eb4ac3"
+    },
+    {
+      "uuid": "29500000-0000-4000-8000-000000000002",
+      "mask": 2,
+      "resource": "textures/entity/coffin_revenant_variant_2.png",
+      "resource_sha": "39d8583a419ea3241d3a115d56ae16580ba8c147af8af66f1456613967b52599",
+      "seal_tip_hidden": "true",
+      "lid_chip_hidden": "false",
+      "actual_screenshot_sha": "fc9d217290ff0a8325098cb5a535b9fd8385fc1d1eb67a2dc3a82373595a91fd"
+    },
+    {
+      "uuid": "29500000-0000-4000-8000-000000000003",
+      "mask": 3,
+      "resource": "textures/entity/coffin_revenant_variant_3.png",
+      "resource_sha": "59be63402212f87d6920985a01bd6d4312048c1bb2e7ba2da46ceb8252ad31ce",
+      "seal_tip_hidden": "true",
+      "lid_chip_hidden": "false",
+      "actual_screenshot_sha": "d372913f9aed8f12bdafb724c441bad0600894f64bef7e0b211df207c31f43cf"
+    },
+    {
+      "uuid": "29500000-0000-4000-8000-000000000004",
+      "mask": 4,
+      "resource": "textures/entity/coffin_revenant_variant_4.png",
+      "resource_sha": "f6978b285884d5dd600b420382df83e042e90ddc481f69f44d53c5ff4c6a902e",
+      "seal_tip_hidden": "false",
+      "lid_chip_hidden": "true",
+      "actual_screenshot_sha": "9430daee5ad1b7c78908a6da3f5643e52479185d3c11ab2529443ca30660bf64"
+    },
+    {
+      "uuid": "29500000-0000-4000-8000-000000000005",
+      "mask": 5,
+      "resource": "textures/entity/coffin_revenant_variant_5.png",
+      "resource_sha": "415131642abf2494ea9d5711fe0520aa0b94fbaf54c3e6459a268e0a8103e616",
+      "seal_tip_hidden": "false",
+      "lid_chip_hidden": "true",
+      "actual_screenshot_sha": "41eb4f02338b439cd3dc6b765fec570d6a2c2a1c2659bf6f45f42227a58632a3"
+    },
+    {
+      "uuid": "29500000-0000-4000-8000-000000000006",
+      "mask": 6,
+      "resource": "textures/entity/coffin_revenant_variant_6.png",
+      "resource_sha": "c1b4fb860cc2b037acb238ea4228cf5315199519f66e40a8796bd9915b640c5e",
+      "seal_tip_hidden": "true",
+      "lid_chip_hidden": "true",
+      "actual_screenshot_sha": "0769cbf4f55cd475c29b99222cb6bf15e7474864d6aa1053d625959db1f21b36"
+    },
+    {
+      "uuid": "29500000-0000-4000-8000-000000000007",
+      "mask": 7,
+      "resource": "textures/entity/coffin_revenant_variant_7.png",
+      "resource_sha": "1a18d631014db944f51a4dffb708f40b2f40581a3eff563ad862ddb40b3f08a8",
+      "seal_tip_hidden": "true",
+      "lid_chip_hidden": "true",
+      "actual_screenshot_sha": "9e4ec68d5ee663ef66bb481f0157d2e6603ad4ee7735a27f2d2c1e616c53954b"
+    }
+  ],
+  "actual_lid_samples": 147
+}

@@ -1,0 +1,1002 @@
+2026-12-24 00:33:43,067 main WARN Advanced terminal features are not available in this environment
+[00:33:43] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--username, Court64Stock, --uuid, 64646400000040008000000000000064, --accessToken, ❄❄❄❄❄❄❄❄, --userType, legacy, --version, 1.20.1-forge-47.3.0, --versionType, release, --gameDir, /tmp/rift295-coffin-gui-0202/instance, --assetsDir, /workspace/scratch/8b668d397669/gui-qa-new/assets, --assetIndex, 5, --width, 640, --height, 360, --launchTarget, forgeclient, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412]
+[00:33:43] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[00:33:43] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift295-coffin-gui-0202/instance/config/fml.toml is not correct. Correcting
+[00:33:43] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[00:33:43] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowControl] was corrected from null to true
+[00:33:43] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[00:33:43] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[00:33:43] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[00:33:43] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[00:33:43] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[00:33:43] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[00:33:43] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[00:33:43] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[00:33:43] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[00:33:43] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[00:33:43] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[00:33:43] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[00:33:43] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.5
+[00:33:44] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.5 got version 4.5
+[00:33:44] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%23141!/ Service=ModLauncher Env=CLIENT
+[00:33:44] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 19.1.7, 256 bits) GL version 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1, Mesa
+[00:33:44] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[00:33:44] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[00:33:44] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[00:33:44] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[00:33:45] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[00:33:46] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[00:33:46] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclient' with arguments [--version, 1.20.1-forge-47.3.0, --gameDir, /tmp/rift295-coffin-gui-0202/instance, --assetsDir, /workspace/scratch/8b668d397669/gui-qa-new/assets, --uuid, 64646400000040008000000000000064, --username, Court64Stock, --accessToken, ❄❄❄❄❄❄❄❄, --userType, legacy, --versionType, release, --assetIndex, 5, --width, 640, --height, 360]
+[00:33:55] [Datafixer Bootstrap/INFO] [mojang/DataFixerBuilder]: 188 Datafixer optimizations took 1096 milliseconds
+[00:33:58] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23152!/assets/.mcassetsroot' uses unexpected schema
+[00:33:58] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23152!/data/.mcassetsroot' uses unexpected schema
+[00:33:59] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[00:33:59] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Court64Stock
+[00:33:59] [Render thread/ERROR] [minecraft/Options]: Error parsing option value 4 for option Simulation Distance: Value 4 outside of range [5:33]
+[00:33:59] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.1 build 7
+[00:33:59] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[00:33:59] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[00:33:59] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2379!/:?] {}
+	... 9 more
+[00:34:04] [Render thread/WARN] [minecraft/Pack]: Missing metadata in pack mod:coffin295qa
+[00:34:06] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources
+[00:34:06] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file /tmp/rift295-coffin-gui-0202/instance/config/forge-client.toml is not correct. Correcting
+[00:34:06] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SimpleCommentedConfig:{}. 
+[00:34:06] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[00:34:06] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[00:34:06] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[00:34:06] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[00:34:06] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.compressLanIPv6Addresses was corrected from null to its default, true. 
+[00:34:06] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.calculateAllNormals was corrected from null to its default, false. 
+[00:34:06] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true. 
+[00:34:07] [Worker-Main-1/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.0.06.hex, loading
+[00:34:12] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: Global Forge version check system disabled, no further processing.
+[00:34:14] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+[00:34:14] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[00:34:14] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device Null Output
+[00:34:14] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+[00:34:15] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/blocks.png-atlas
+[00:34:15] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/signs.png-atlas
+[00:34:15] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[00:34:15] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[00:34:15] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/armor_trims.png-atlas
+[00:34:15] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[00:34:15] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/chest.png-atlas
+[00:34:15] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[00:34:15] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/beds.png-atlas
+[00:34:15] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[00:34:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[00:34:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[00:34:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[00:35:13] [Render thread/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftstrata (version 0.19.1 -> 0.20.2)
+Things may not work well.
+[00:35:14] [Render thread/WARN] [minecraft/Pack]: Missing metadata in pack mod:coffin295qa
+[00:35:14] [Render thread/WARN] [minecraft/MinecraftServer]: Missing data pack mod:coffin295qa
+[00:35:16] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[00:35:17] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[00:35:23] [Render thread/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftstrata (version 0.19.1 -> 0.20.2)
+Things may not work well.
+[00:35:25] [Render thread/WARN] [minecraft/Pack]: Missing metadata in pack mod:coffin295qa
+[00:35:25] [Render thread/WARN] [minecraft/MinecraftServer]: Missing data pack mod:coffin295qa
+[00:35:27] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[00:35:27] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[00:35:28] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[00:35:28] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[00:35:29] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:44] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:44] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:45] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:35:45] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[00:35:46] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[00:35:46] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 16892 ms
+[00:35:46] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 2, from 10
+[00:35:46] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 12, from 0
+[00:35:46] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[00:35:46] [Render thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 86:2c:16:c4:b6:3f:64:13
+[00:35:48] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[00:35:48] [Server thread/INFO] [minecraft/PlayerList]: Court64Stock[local:E:65c5d9a1] logged in with entity id 17 at (4.25, 81.0, -2.5)
+[00:35:48] [Server thread/INFO] [minecraft/MinecraftServer]: Court64Stock joined the game
+[00:35:48] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring chat session from Court64Stock due to missing Services public key
+[00:35:48] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 11 advancements
+[00:35:49] [Worker-Main-1/WARN] [mojang/YggdrasilMinecraftSessionService]: Couldn't look up profile properties for com.mojang.authlib.GameProfile@8f1a1d0[id=64646400-0000-4000-8000-000000000064,name=Court64Stock,properties={},legacy=false]
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService.fillGameProfile(YggdrasilMinecraftSessionService.java:175) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService$1.load(YggdrasilMinecraftSessionService.java:51) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService$1.load(YggdrasilMinecraftSessionService.java:48) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.google.common.cache.LocalCache$LoadingValueReference.loadFuture(LocalCache.java:3533) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.loadSync(LocalCache.java:2282) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.lockedGetOrLoad(LocalCache.java:2159) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.get(LocalCache.java:2049) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache.get(LocalCache.java:3966) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache.getOrLoad(LocalCache.java:3989) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$LocalLoadingCache.get(LocalCache.java:4950) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$LocalLoadingCache.getUnchecked(LocalCache.java:4956) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService.fillProfileProperties(YggdrasilMinecraftSessionService.java:149) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at net.minecraft.client.Minecraft.m_91095_(Minecraft.java:2438) ~[client-1.20.1-20230612.114412-srg.jar%23152!/:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.resources.SkinManager.m_118821_(SkinManager.java:107) ~[client-1.20.1-20230612.114412-srg.jar%23152!/:?] {re:classloading}
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.exec(ForkJoinTask.java:1395) ~[?:?] {}
+	at java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622) ~[?:?] {}
+	at java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165) ~[?:?] {}
+Caused by: java.net.UnknownHostException: sessionserver.mojang.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2379!/:?] {}
+	... 21 more
+[00:36:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Court64Stock has the following entity data: 1
+[00:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Gamerule doMobSpawning is now set to: false]
+[00:36:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Gamerule doMobSpawning is now set to: false
+[00:36:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Gamerule doDaylightCycle is now set to: false]
+[00:36:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Gamerule doDaylightCycle is now set to: false
+[00:36:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Gamerule doWeatherCycle is now set to: false]
+[00:36:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Gamerule doWeatherCycle is now set to: false
+[00:36:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Set the weather to clear]
+[00:36:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set the weather to clear
+[00:36:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Set the time to 18000]
+[00:36:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set the time to 18000
+[00:36:22] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 176.500000, 114.000000, 0.500000]
+[00:36:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 176.500000, 114.000000, 0.500000
+[00:36:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 2013 block(s)]
+[00:36:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 2013 block(s)
+[00:36:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 183 block(s)]
+[00:36:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 183 block(s)
+[00:36:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 183 block(s)]
+[00:36:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 183 block(s)
+[00:36:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 93 block(s)]
+[00:36:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 93 block(s)
+[00:36:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 93 block(s)]
+[00:36:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 93 block(s)
+[00:36:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 176.500000, 110.000000, 0.500000]
+[00:36:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 176.500000, 110.000000, 0.500000
+[00:36:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 9 block(s)]
+[00:36:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 9 block(s)
+[00:36:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Changed the block at 160, 110, -6]
+[00:36:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 160, 110, -6
+[00:36:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Summoned new Coffin Revenant]
+[00:36:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Summoned new Coffin Revenant
+[00:37:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [I; 693108736, 16384, -2147483648, 0]
+[00:37:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 160.500000, 110.000000, -2.300000]
+[00:37:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 160.500000, 110.000000, -2.300000
+COFFIN295_RENDER_POST uuid=29500000-0000-4000-8000-000000000000 mask=0 texture=riftstrata:textures/entity/coffin_revenant.png resourceSHA=1f11e9d07bb0e69799f9b2fd33acd18ee9cdeb056ee0eb7a6f7383a8e1ca5eeb sealTipHidden=false lidChipHidden=false actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=205 worldTick=21898 partial=0.49998164 yaw=-90.0 lidYdeg=0.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=208 worldTick=21901 partial=0.059981585 yaw=-90.0 lidYdeg=-5.9733334 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=209 worldTick=21902 partial=0.8199816 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=210 worldTick=21903 partial=0.97998154 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=220 worldTick=21913 partial=0.7399813 yaw=-76.875 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=230 worldTick=21923 partial=0.13998127 yaw=-35.625 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=240 worldTick=21934 partial=0.7399814 yaw=5.15625 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=260 worldTick=21953 partial=0.2599815 yaw=87.1875 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=270 worldTick=21963 partial=0.2799815 yaw=87.1875 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=280 worldTick=21973 partial=0.43998146 yaw=87.1875 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=290 worldTick=21983 partial=0.41998148 yaw=87.1875 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=300 worldTick=21994 partial=0.7399814 yaw=87.1875 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=310 worldTick=22004 partial=0.7799814 yaw=67.5 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=320 worldTick=22013 partial=0.47998142 yaw=67.5 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+[00:37:14] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 163.700000, 110.000000, -5.500000]
+[00:37:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 163.700000, 110.000000, -5.500000
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=330 worldTick=22023 partial=0.5999813 yaw=48.75 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=340 worldTick=22033 partial=0.21998131 yaw=-1.875 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=350 worldTick=22043 partial=0.49998116 yaw=-45.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=360 worldTick=22053 partial=0.5799811 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=370 worldTick=22063 partial=0.61998105 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=380 worldTick=22073 partial=0.899981 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=390 worldTick=22083 partial=0.41998088 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=400 worldTick=22093 partial=0.59998083 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=410 worldTick=22103 partial=0.69998085 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=420 worldTick=22114 partial=0.83998084 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=440 worldTick=22133 partial=0.15998077 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+[00:37:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 160.500000, 110.000000, -9.700000]
+[00:37:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 160.500000, 110.000000, -9.700000
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=450 worldTick=22143 partial=0.41998088 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=460 worldTick=22154 partial=0.9599807 yaw=-95.15625 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=470 worldTick=22164 partial=0.09998059 yaw=-127.5 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=480 worldTick=22173 partial=0.49998033 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=490 worldTick=22183 partial=0.6599803 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=500 worldTick=22194 partial=0.69998026 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=510 worldTick=22204 partial=0.5399804 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=520 worldTick=22213 partial=0.5599804 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+[00:37:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 9 block(s)]
+[00:37:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 9 block(s)
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=530 worldTick=22223 partial=0.95998037 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=540 worldTick=22233 partial=0.13998032 yaw=-255.46875 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=550 worldTick=22243 partial=0.6599802 yaw=-264.375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=560 worldTick=22253 partial=0.69998014 yaw=-272.8125 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=570 worldTick=22263 partial=0.7599801 yaw=-266.25 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=580 worldTick=22273 partial=0.2599802 yaw=-225.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+[00:37:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Changed the block at 170, 110, -6]
+[00:37:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 170, 110, -6
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=590 worldTick=22283 partial=0.4999801 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=600 worldTick=22293 partial=0.6999799 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=610 worldTick=22303 partial=0.85997987 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=620 worldTick=22314 partial=0.8999798 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=630 worldTick=22324 partial=0.35997987 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=640 worldTick=22334 partial=0.019979715 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=650 worldTick=22344 partial=0.7599796 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=660 worldTick=22354 partial=0.3799796 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=670 worldTick=22364 partial=0.97997963 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=680 worldTick=22374 partial=0.79997957 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=700 worldTick=22394 partial=0.3599794 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=710 worldTick=22404 partial=0.9599793 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=720 worldTick=22413 partial=0.9799793 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+[00:37:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Summoned new Coffin Revenant]
+[00:37:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Summoned new Coffin Revenant
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=730 worldTick=22423 partial=0.45997918 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=740 worldTick=22433 partial=0.71997917 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=750 worldTick=22443 partial=0.83997905 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=760 worldTick=22454 partial=0.9799789 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=770 worldTick=22464 partial=0.19997895 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=780 worldTick=22473 partial=0.23997891 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=790 worldTick=22483 partial=0.2599789 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=800 worldTick=22493 partial=0.27997887 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=810 worldTick=22503 partial=0.31997883 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=820 worldTick=22513 partial=0.3599788 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+[00:37:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [I; 693108736, 16384, -2147483648, 1]
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=830 worldTick=22523 partial=0.5799787 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=840 worldTick=22534 partial=0.8999785 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=850 worldTick=22544 partial=0.9399786 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=860 worldTick=22554 partial=0.97997856 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=870 worldTick=22564 partial=0.039978504 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=880 worldTick=22574 partial=0.13997841 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=890 worldTick=22584 partial=0.17997837 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=900 worldTick=22593 partial=0.31997824 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=910 worldTick=22603 partial=0.39997816 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=920 worldTick=22613 partial=0.4599781 yaw=-180.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+[00:37:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 170.500000, 110.000000, -2.300000]
+[00:37:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 170.500000, 110.000000, -2.300000
+COFFIN295_RENDER_POST uuid=29500000-0000-4000-8000-000000000001 mask=1 texture=riftstrata:textures/entity/coffin_revenant_ash.png resourceSHA=3943ce15acc44611d4c4a5182802c85c51fa8528a4c096e21b9e7ba70470ebeb sealTipHidden=false lidChipHidden=false actualPost=true
+[00:37:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 9 block(s)]
+[00:37:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 9 block(s)
+[00:37:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Changed the block at 180, 110, -6]
+[00:37:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 180, 110, -6
+[00:37:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Summoned new Coffin Revenant]
+[00:37:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Summoned new Coffin Revenant
+[00:38:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [I; 693108736, 16384, -2147483648, 2]
+[00:38:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 180.500000, 110.000000, -2.300000]
+[00:38:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 180.500000, 110.000000, -2.300000
+COFFIN295_RENDER_POST uuid=29500000-0000-4000-8000-000000000002 mask=2 texture=riftstrata:textures/entity/coffin_revenant_variant_2.png resourceSHA=39d8583a419ea3241d3a115d56ae16580ba8c147af8af66f1456613967b52599 sealTipHidden=true lidChipHidden=false actualPost=true
+[00:38:14] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 9 block(s)]
+[00:38:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 9 block(s)
+[00:38:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Changed the block at 190, 110, -6]
+[00:38:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 190, 110, -6
+[00:38:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Summoned new Coffin Revenant]
+[00:38:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Summoned new Coffin Revenant
+[00:38:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [I; 693108736, 16384, -2147483648, 3]
+[00:38:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 190.500000, 110.000000, -2.300000]
+[00:38:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 190.500000, 110.000000, -2.300000
+COFFIN295_RENDER_POST uuid=29500000-0000-4000-8000-000000000003 mask=3 texture=riftstrata:textures/entity/coffin_revenant_variant_3.png resourceSHA=59be63402212f87d6920985a01bd6d4312048c1bb2e7ba2da46ceb8252ad31ce sealTipHidden=true lidChipHidden=false actualPost=true
+[00:38:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 9 block(s)]
+[00:38:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 9 block(s)
+[00:38:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Changed the block at 160, 110, 6]
+[00:38:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 160, 110, 6
+[00:38:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Summoned new Coffin Revenant]
+[00:38:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Summoned new Coffin Revenant
+[00:38:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [I; 693108736, 16384, -2147483648, 4]
+[00:38:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 160.500000, 110.000000, 9.700000]
+[00:38:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 160.500000, 110.000000, 9.700000
+COFFIN295_RENDER_POST uuid=29500000-0000-4000-8000-000000000004 mask=4 texture=riftstrata:textures/entity/coffin_revenant_variant_4.png resourceSHA=f6978b285884d5dd600b420382df83e042e90ddc481f69f44d53c5ff4c6a902e sealTipHidden=false lidChipHidden=true actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2420 worldTick=24113 partial=0.59997046 yaw=-135.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2430 worldTick=24123 partial=0.9199704 yaw=-135.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2440 worldTick=24133 partial=0.15997005 yaw=-135.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2450 worldTick=24143 partial=0.9399698 yaw=-135.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2460 worldTick=24153 partial=0.07996988 yaw=-135.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2470 worldTick=24163 partial=0.5599698 yaw=-135.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2480 worldTick=24174 partial=0.8199698 yaw=-141.5625 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+[00:39:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 9 block(s)]
+[00:39:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 9 block(s)
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2490 worldTick=24184 partial=0.19996977 yaw=-144.375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2500 worldTick=24193 partial=0.19997025 yaw=-169.6875 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2510 worldTick=24203 partial=0.5999701 yaw=-222.1875 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2520 worldTick=24214 partial=0.039970398 yaw=-222.1875 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2550 worldTick=24243 partial=0.7999706 yaw=-222.1875 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+[00:39:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Changed the block at 170, 110, 6]
+[00:39:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 170, 110, 6
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2590 worldTick=24285 partial=0.4399712 yaw=-142.5 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2600 worldTick=24294 partial=0.15997148 yaw=-142.5 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2610 worldTick=24304 partial=0.7599716 yaw=-142.5 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2640 worldTick=24333 partial=0.67997134 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2650 worldTick=24343 partial=0.9599713 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2660 worldTick=24354 partial=0.9999713 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2670 worldTick=24364 partial=0.45997167 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+[00:39:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Summoned new Coffin Revenant]
+[00:39:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Summoned new Coffin Revenant
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2720 worldTick=24414 partial=0.8599715 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2750 worldTick=24445 partial=0.13997173 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2760 worldTick=24455 partial=0.15997171 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2770 worldTick=24465 partial=0.67997146 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2780 worldTick=24473 partial=0.69997144 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2790 worldTick=24483 partial=0.27997124 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+[00:39:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [I; 693108736, 16384, -2147483648, 5]
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2800 worldTick=24493 partial=0.7199712 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2810 worldTick=24503 partial=0.879971 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2830 worldTick=24524 partial=0.95997095 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2840 worldTick=24534 partial=0.97997093 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2860 worldTick=24553 partial=0.17997074 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2870 worldTick=24563 partial=0.2199707 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2880 worldTick=24573 partial=0.65997064 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2890 worldTick=24583 partial=0.6999706 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+[00:39:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 170.500000, 110.000000, 9.700000]
+[00:39:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 170.500000, 110.000000, 9.700000
+COFFIN295_RENDER_POST uuid=29500000-0000-4000-8000-000000000005 mask=5 texture=riftstrata:textures/entity/coffin_revenant_variant_5.png resourceSHA=415131642abf2494ea9d5711fe0520aa0b94fbaf54c3e6459a268e0a8103e616 sealTipHidden=false lidChipHidden=true actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2900 worldTick=24593 partial=0.7199706 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2910 worldTick=24603 partial=0.8999704 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2920 worldTick=24614 partial=0.11997032 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2940 worldTick=24634 partial=0.57997036 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2950 worldTick=24644 partial=0.1399703 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2960 worldTick=24653 partial=0.15997028 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2970 worldTick=24663 partial=0.19997025 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2980 worldTick=24673 partial=0.2799703 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+[00:39:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 9 block(s)]
+[00:39:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 9 block(s)
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3000 worldTick=24694 partial=0.9599701 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3010 worldTick=24704 partial=0.21996987 yaw=-120.9375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3020 worldTick=24713 partial=0.2799698 yaw=-122.8125 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3040 worldTick=24733 partial=0.8999702 yaw=-137.8125 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3050 worldTick=24743 partial=0.81997025 yaw=-137.8125 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+[00:39:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Changed the block at 180, 110, 6]
+[00:39:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 180, 110, 6
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3060 worldTick=24754 partial=0.45997047 yaw=-137.8125 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3070 worldTick=24764 partial=0.11997032 yaw=-119.84375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3080 worldTick=24773 partial=0.6399702 yaw=-119.84375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3090 worldTick=24783 partial=0.31997013 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3100 worldTick=24793 partial=0.89997005 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3110 worldTick=24803 partial=0.6199701 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3120 worldTick=24814 partial=0.6399703 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3130 worldTick=24824 partial=0.83997023 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3140 worldTick=24834 partial=0.8999702 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3150 worldTick=24844 partial=0.93997014 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3170 worldTick=24864 partial=0.39997005 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3180 worldTick=24874 partial=0.95997 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3190 worldTick=24884 partial=0.97997 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3200 worldTick=24894 partial=0.99996996 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+[00:39:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Summoned new Coffin Revenant]
+[00:39:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Summoned new Coffin Revenant
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3210 worldTick=24904 partial=0.13996983 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3220 worldTick=24913 partial=0.7599697 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3230 worldTick=24923 partial=0.8599696 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3240 worldTick=24934 partial=0.8999696 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3250 worldTick=24944 partial=0.91996956 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3260 worldTick=24954 partial=0.9599695 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3270 worldTick=24964 partial=0.059969425 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3280 worldTick=24973 partial=0.63996935 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3290 worldTick=24983 partial=0.9199692 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+[00:39:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [I; 693108736, 16384, -2147483648, 6]
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3300 worldTick=24993 partial=0.8999691 yaw=-90.0 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3310 worldTick=25003 partial=0.17996895 yaw=-80.15625 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3320 worldTick=25013 partial=0.37996876 yaw=-65.15625 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3350 worldTick=25043 partial=0.6399689 yaw=-24.84375 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3390 worldTick=25085 partial=0.739969 yaw=-97.03125 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3400 worldTick=25093 partial=0.13996887 yaw=-97.03125 lidYdeg=-7.0 hp=25.0 pos=(160.5, 110.0, -5.5) actualPost=true
+[00:39:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 180.500000, 110.000000, 9.700000]
+[00:39:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 180.500000, 110.000000, 9.700000
+COFFIN295_RENDER_POST uuid=29500000-0000-4000-8000-000000000006 mask=6 texture=riftstrata:textures/entity/coffin_revenant_variant_6.png resourceSHA=c1b4fb860cc2b037acb238ea4228cf5315199519f66e40a8796bd9915b640c5e sealTipHidden=true lidChipHidden=true actualPost=true
+[00:39:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 9 block(s)]
+[00:39:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 9 block(s)
+[00:39:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Changed the block at 190, 110, 6]
+[00:39:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 190, 110, 6
+[00:40:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Summoned new Coffin Revenant]
+[00:40:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Summoned new Coffin Revenant
+[00:40:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [I; 693108736, 16384, -2147483648, 7]
+[00:40:14] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 190.500000, 110.000000, 9.700000]
+[00:40:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 190.500000, 110.000000, 9.700000
+COFFIN295_RENDER_POST uuid=29500000-0000-4000-8000-000000000007 mask=7 texture=riftstrata:textures/entity/coffin_revenant_variant_7.png resourceSHA=1a18d631014db944f51a4dffb708f40b2f40581a3eff563ad862ddb40b3f08a8 sealTipHidden=true lidChipHidden=true actualPost=true
+[00:40:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 193.700000, 110.000000, 6.500000]
+[00:40:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 193.700000, 110.000000, 6.500000
+[00:40:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 190.500000, 110.000000, 2.300000]
+[00:40:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 190.500000, 110.000000, 2.300000
+[00:40:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Killed Coffin Revenant]
+[00:40:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Killed Coffin Revenant
+[00:40:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Killed Coffin Revenant]
+[00:40:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Killed Coffin Revenant
+[00:40:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Killed Coffin Revenant]
+[00:40:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Killed Coffin Revenant
+[00:40:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Killed Coffin Revenant]
+[00:40:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Killed Coffin Revenant
+[00:40:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Killed Coffin Revenant]
+[00:40:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Killed Coffin Revenant
+[00:41:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Killed Coffin Revenant]
+[00:41:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Killed Coffin Revenant
+[00:41:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Killed Coffin Revenant]
+[00:41:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Killed Coffin Revenant
+[00:41:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 8 block(s)]
+[00:41:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 8 block(s)
+[00:41:13] [Server thread/INFO] [minecraft/MinecraftServer]: Court64Stock has made the advancement [Suit Up]
+[00:41:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Iron Helmet]]
+[00:41:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Court64Stock has made the advancement [Suit Up]
+[00:41:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Iron Helmet]
+[00:41:13] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 19 advancements
+[00:41:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Iron Chestplate]]
+[00:41:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Iron Chestplate]
+[00:41:22] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Iron Leggings]]
+[00:41:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Iron Leggings]
+[00:41:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Iron Boots]]
+[00:41:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Iron Boots]
+[00:41:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Shield]]
+[00:41:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Shield]
+[00:41:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Gave 8 [Bread] to Court64Stock]
+[00:41:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Gave 8 [Bread] to Court64Stock
+[00:41:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [I; 693108736, 16384, -2147483648, 0]
+[00:41:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [157.41447114750588d, 110.0d, -3.6550425520525947d]
+[00:41:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: 25.0f
+[00:41:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Court64Stock has the following entity data: 1
+[00:42:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [147.57958351296924d, 110.0d, -3.420458813770859d]
+[00:42:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: 25.0f
+[00:42:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Wooden Sword]]
+[00:42:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Wooden Sword]
+[00:42:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 155.568123, 110.000000, 3.675089]
+[00:42:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 155.568123, 110.000000, 3.675089
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1 worldTick=28091 partial=0.39995766 yaw=-43.59375 lidYdeg=0.0 hp=25.0 pos=(155.5681231591187, 110.0, 1.575089295748582) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2 worldTick=28092 partial=0.41995764 yaw=-43.59375 lidYdeg=-2.3799999 hp=25.0 pos=(155.5681231591187, 110.0, 1.575089295748582) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3 worldTick=28093 partial=0.41995764 yaw=-43.59375 lidYdeg=-4.7133336 hp=25.0 pos=(155.5681231591187, 110.0, 1.575089295748582) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=4 worldTick=28094 partial=0.43995762 yaw=-43.59375 lidYdeg=-7.0 hp=25.0 pos=(155.5681231591187, 110.0, 1.575089295748582) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=10 worldTick=28100 partial=0.47995758 yaw=-43.59375 lidYdeg=-7.0 hp=25.0 pos=(155.5681231591187, 110.0, 1.575089295748582) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=20 worldTick=28110 partial=0.5799575 yaw=-43.59375 lidYdeg=-7.0 hp=25.0 pos=(155.5681231591187, 110.0, 1.575089295748582) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=30 worldTick=28120 partial=0.079957485 yaw=-43.59375 lidYdeg=-7.0 hp=25.0 pos=(155.5681231591187, 110.0, 1.575089295748582) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=37 worldTick=28127 partial=0.2999574 yaw=47.8125 lidYdeg=-8.296 hp=25.0 pos=(155.37109375, 110.0, 1.7470703125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=39 worldTick=28129 partial=0.31995738 yaw=47.8125 lidYdeg=-9.507999 hp=25.0 pos=(155.28987630208331, 110.0, 1.8173828125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=40 worldTick=28130 partial=0.31995738 yaw=47.8125 lidYdeg=-9.91 hp=25.0 pos=(155.249267578125, 110.0, 1.8525390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=42 worldTick=28132 partial=0.31995738 yaw=47.8125 lidYdeg=-8.91 hp=25.0 pos=(155.16739908854169, 110.0, 1.9231770833333335) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=44 worldTick=28134 partial=0.31995738 yaw=47.8125 lidYdeg=-7.9228573 hp=25.0 pos=(155.08553059895834, 110.0, 1.993896484375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=46 worldTick=28136 partial=0.35995734 yaw=47.8125 lidYdeg=-7.0485716 hp=25.0 pos=(155.003662109375, 110.0, 2.064697265625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=48 worldTick=28138 partial=0.35995734 yaw=47.8125 lidYdeg=-6.1914287 hp=25.0 pos=(154.921630859375, 110.0, 2.135498046875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=50 worldTick=28140 partial=0.37995732 yaw=47.8125 lidYdeg=-5.3257146 hp=25.0 pos=(154.83968098958334, 110.0, 2.2063802083333335) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=54 worldTick=28144 partial=0.7999573 yaw=47.8125 lidYdeg=-6.2200003 hp=25.0 pos=(154.67578125, 110.0, 2.34814453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=58 worldTick=28148 partial=0.81995726 yaw=46.40625 lidYdeg=-7.6000004 hp=25.0 pos=(154.47200520833334, 110.0, 2.5262858072916665) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=60 worldTick=28151 partial=0.81995726 yaw=43.59375 lidYdeg=-8.8 hp=25.0 pos=(154.39208984375, 110.0, 2.599365234375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=62 worldTick=28153 partial=0.81995726 yaw=43.59375 lidYdeg=-10.0 hp=25.0 pos=(154.31526692708331, 110.0, 2.675699869791667) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=64 worldTick=28155 partial=0.9799572 yaw=43.59375 lidYdeg=-8.92 hp=25.0 pos=(154.23876953125, 110.0, 2.7523600260416665) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=66 worldTick=28157 partial=0.9799572 yaw=43.59375 lidYdeg=-7.9314284 hp=25.0 pos=(154.16259765625, 110.0, 2.829345703125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=68 worldTick=28159 partial=0.9799572 yaw=43.59375 lidYdeg=-7.0742855 hp=25.0 pos=(154.08642578125, 110.0, 2.906331380208333) actualPost=true
+[00:42:21] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Set own game mode to Survival Mode]
+[00:42:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set own game mode to Survival Mode
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=70 worldTick=28161 partial=0.9999572 yaw=43.59375 lidYdeg=-6.2085714 hp=25.0 pos=(154.01025390625, 110.0, 2.9833984375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=73 worldTick=28164 partial=0.019957066 yaw=43.59375 lidYdeg=-5.3428574 hp=25.0 pos=(153.93408203125, 110.0, 3.060546875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=78 worldTick=28169 partial=0.019957066 yaw=43.59375 lidYdeg=-6.4 hp=25.0 pos=(153.705810546875, 110.0, 3.291748046875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=80 worldTick=28170 partial=0.039957047 yaw=43.59375 lidYdeg=-7.0 hp=25.0 pos=(153.667724609375, 110.0, 3.3302408854166665) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=82 worldTick=28172 partial=0.059957027 yaw=43.59375 lidYdeg=-8.212 hp=25.0 pos=(153.591552734375, 110.0, 3.4072265625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=84 worldTick=28174 partial=0.07995701 yaw=43.59375 lidYdeg=-9.424 hp=25.0 pos=(153.51554361979169, 110.0, 3.484212239583333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=88 worldTick=28178 partial=0.11995697 yaw=45.0 lidYdeg=-8.46 hp=25.0 pos=(153.36279296875, 110.0, 3.637939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=90 worldTick=28180 partial=0.11995697 yaw=45.0 lidYdeg=-7.5371428 hp=25.0 pos=(153.2861328125, 110.0, 3.714599609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=92 worldTick=28182 partial=0.13995695 yaw=45.0 lidYdeg=-6.6714287 hp=25.0 pos=(153.20955403645834, 110.0, 3.7911783854166665) actualPost=true
+[00:42:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Set own game mode to Creative Mode]
+[00:42:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set own game mode to Creative Mode
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=325 worldTick=28415 partial=0.75995564 yaw=168.75 lidYdeg=-4.8228574 hp=25.0 pos=(151.68619791666666, 110.0, 2.5630696614583335) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=326 worldTick=28416 partial=0.7799556 yaw=168.75 lidYdeg=-3.3832002 hp=25.0 pos=(151.67683919270831, 110.0, 2.509684244791667) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=327 worldTick=28417 partial=0.7799556 yaw=168.75 lidYdeg=-2.0 hp=25.0 pos=(151.66748046875, 110.0, 2.456298828125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=328 worldTick=28418 partial=0.7999556 yaw=170.625 lidYdeg=-4.448 hp=25.0 pos=(151.65885416666666, 110.0, 2.4029134114583335) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=329 worldTick=28419 partial=0.8199556 yaw=172.5 lidYdeg=-6.896 hp=25.0 pos=(151.65022786458331, 110.0, 2.349527994791667) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=330 worldTick=28420 partial=0.8199556 yaw=174.375 lidYdeg=-9.2960005 hp=25.0 pos=(151.6416015625, 110.0, 2.296142578125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=331 worldTick=28421 partial=0.85995555 yaw=174.375 lidYdeg=-11.792 hp=25.0 pos=(151.63736979166666, 110.0, 2.2422688802083335) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=332 worldTick=28422 partial=0.85995555 yaw=174.375 lidYdeg=-13.956923 hp=25.0 pos=(151.63313802083331, 110.0, 2.188395182291667) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=334 worldTick=28424 partial=0.87995553 yaw=174.375 lidYdeg=-12.86923 hp=25.0 pos=(151.626953125, 110.0, 2.0804850260416665) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=337 worldTick=28427 partial=0.33995557 yaw=174.375 lidYdeg=-11.544616 hp=25.0 pos=(151.623046875, 110.0, 1.972412109375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=339 worldTick=28429 partial=0.3999555 yaw=174.375 lidYdeg=-10.435385 hp=25.0 pos=(151.61881510416669, 110.0, 1.864501953125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=340 worldTick=28430 partial=0.4199555 yaw=174.375 lidYdeg=-9.886154 hp=25.0 pos=(151.61669921875, 110.0, 1.810546875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=342 worldTick=28432 partial=0.5199555 yaw=174.375 lidYdeg=-8.755384 hp=25.0 pos=(151.6123046875, 110.0, 1.70263671875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=344 worldTick=28434 partial=0.43995547 yaw=173.90625 lidYdeg=-7.721538 hp=25.0 pos=(151.607666015625, 110.0, 1.5948079427083333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=350 worldTick=28440 partial=0.5199555 yaw=164.53125 lidYdeg=-7.046667 hp=25.0 pos=(151.57625325520834, 110.0, 1.276611328125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=355 worldTick=28445 partial=0.7799555 yaw=147.65625 lidYdeg=-7.9719996 hp=25.0 pos=(151.44775390625, 110.0, 1.0242784288194444) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=357 worldTick=28447 partial=0.7999555 yaw=147.65625 lidYdeg=-9.184 hp=25.0 pos=(151.373046875, 110.0, 0.901123046875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=360 worldTick=28450 partial=0.6799555 yaw=147.65625 lidYdeg=-9.240001 hp=25.0 pos=(151.373046875, 110.0, 0.901123046875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=362 worldTick=28451 partial=0.97995543 yaw=147.65625 lidYdeg=-8.089999 hp=25.0 pos=(151.25862630208331, 110.0, 0.7172037760416667) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=365 worldTick=28454 partial=0.15995538 yaw=147.65625 lidYdeg=-7.142857 hp=25.0 pos=(151.17277018229166, 110.0, 0.579345703125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=367 worldTick=28456 partial=0.45995545 yaw=147.65625 lidYdeg=-6.1571426 hp=25.0 pos=(151.115478515625, 110.0, 0.487548828125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=369 worldTick=28458 partial=0.59995544 yaw=147.65625 lidYdeg=-5.24 hp=25.0 pos=(151.05818684895831, 110.0, 0.39558919270833337) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=370 worldTick=28459 partial=0.59995544 yaw=147.65625 lidYdeg=-5.1466665 hp=25.0 pos=(151.029541015625, 110.0, 0.349609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=373 worldTick=28462 partial=0.6599554 yaw=147.65625 lidYdeg=-6.3945775 hp=25.0 pos=(151.000732421875, 110.0, 0.30322265625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=380 worldTick=28472 partial=0.6399555 yaw=147.65625 lidYdeg=-7.0 hp=25.0 pos=(151.000732421875, 110.0, 0.29931640625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=400 worldTick=28491 partial=0.4999559 yaw=127.5 lidYdeg=-7.0 hp=25.0 pos=(151.000732421875, 110.0, 0.29931640625) actualPost=true
+[00:42:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [I; 693108736, 16384, -2147483648, 0]
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=416 worldTick=28507 partial=0.97995603 yaw=147.65625 lidYdeg=-8.128 hp=25.0 pos=(150.87581380208334, 110.0, -0.10245768229166666) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=418 worldTick=28509 partial=0.999956 yaw=147.65625 lidYdeg=-9.34 hp=25.0 pos=(150.8429633246528, 110.0, -0.22425672743055552) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=423 worldTick=28514 partial=0.11995602 yaw=147.65625 lidYdeg=-8.490001 hp=25.0 pos=(150.77726236979169, 110.0, -0.46818033854166663) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=425 worldTick=28516 partial=0.139956 yaw=147.65625 lidYdeg=-7.5542855 hp=25.0 pos=(150.74918619791666, 110.0, -0.5728352864583334) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=428 worldTick=28519 partial=0.11995602 yaw=164.53125 lidYdeg=-6.277143 hp=25.0 pos=(150.7077907986111, 110.0, -0.7664930555555556) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=430 worldTick=28521 partial=0.139956 yaw=172.96875 lidYdeg=-5.4114285 hp=25.0 pos=(150.694091796875, 110.0, -0.837158203125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=436 worldTick=28527 partial=0.25995588 yaw=172.96875 lidYdeg=-6.72 hp=25.0 pos=(150.655029296875, 110.0, -1.15966796875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=438 worldTick=28529 partial=0.3799559 yaw=172.96875 lidYdeg=-7.6000004 hp=25.0 pos=(150.64249674479169, 110.0, -1.2672526041666665) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=440 worldTick=28530 partial=0.39995587 yaw=172.96875 lidYdeg=-8.812 hp=25.0 pos=(150.63004557291666, 110.0, -1.3748372395833333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=447 worldTick=28537 partial=0.6599556 yaw=174.84375 lidYdeg=-7.9517336 hp=25.0 pos=(150.593994140625, 110.0, -1.7518717447916665) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=450 worldTick=28540 partial=0.9199556 yaw=174.84375 lidYdeg=-7.0 hp=25.0 pos=(150.587646484375, 110.0, -1.968017578125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=460 worldTick=28551 partial=0.37995553 yaw=174.84375 lidYdeg=-7.0 hp=25.0 pos=(150.57373046875, 110.0, -2.45458984375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=469 worldTick=28560 partial=0.47995532 yaw=147.65625 lidYdeg=-8.248 hp=25.0 pos=(150.459716796875, 110.0, -2.912109375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=470 worldTick=28561 partial=0.6399553 yaw=147.65625 lidYdeg=-8.943999 hp=25.0 pos=(150.43221028645834, 110.0, -2.9585774739583335) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=471 worldTick=28562 partial=0.9799553 yaw=147.65625 lidYdeg=-9.748 hp=25.0 pos=(150.40470377604169, 110.0, -3.005045572916667) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=475 worldTick=28566 partial=0.15995514 yaw=147.65625 lidYdeg=-8.62 hp=25.0 pos=(150.293212890625, 110.0, -3.1904296875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=478 worldTick=28569 partial=0.05995512 yaw=147.65625 lidYdeg=-7.288572 hp=25.0 pos=(150.209228515625, 110.0, -3.32958984375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=480 worldTick=28570 partial=0.6999551 yaw=147.65625 lidYdeg=-6.157143 hp=25.0 pos=(150.153076171875, 110.0, -3.422200520833333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=483 worldTick=28573 partial=0.23995507 yaw=147.65625 lidYdeg=-5.0685716 hp=25.0 pos=(150.040771484375, 110.0, -3.607421875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=487 worldTick=28577 partial=0.5999551 yaw=147.65625 lidYdeg=-6.5642667 hp=25.0 pos=(149.989013671875, 110.0, -3.69287109375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=490 worldTick=28580 partial=0.29995513 yaw=147.65625 lidYdeg=-7.0 hp=25.0 pos=(149.984375, 110.0, -3.70458984375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=500 worldTick=28590 partial=0.37995505 yaw=147.65625 lidYdeg=-7.0 hp=25.0 pos=(149.984375, 110.0, -3.70458984375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=510 worldTick=28600 partial=0.25995505 yaw=147.65625 lidYdeg=-7.0 hp=25.0 pos=(149.984375, 110.0, -3.70458984375) actualPost=true
+[00:42:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: 25.0f
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=520 worldTick=28610 partial=0.5399548 yaw=93.28125 lidYdeg=-7.0 hp=25.0 pos=(149.984375, 110.0, -3.70458984375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=530 worldTick=28620 partial=0.29995477 yaw=57.1875 lidYdeg=-7.0 hp=25.0 pos=(149.984375, 110.0, -3.70458984375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=540 worldTick=28630 partial=0.15995479 yaw=-0.9375019 lidYdeg=-7.0 hp=25.0 pos=(149.984375, 110.0, -3.70458984375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=550 worldTick=28640 partial=0.19995475 yaw=-22.5 lidYdeg=-7.0 hp=25.0 pos=(149.984375, 110.0, -3.70458984375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=560 worldTick=28650 partial=0.21995473 yaw=-22.5 lidYdeg=-7.0 hp=25.0 pos=(149.984375, 110.0, -3.70458984375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=570 worldTick=28660 partial=0.27995467 yaw=-22.5 lidYdeg=-7.0 hp=25.0 pos=(149.984375, 110.0, -3.70458984375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=580 worldTick=28670 partial=0.31995463 yaw=-22.5 lidYdeg=-7.0 hp=25.0 pos=(149.984375, 110.0, -3.70458984375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=590 worldTick=28680 partial=0.37995458 yaw=-22.5 lidYdeg=-7.0 hp=25.0 pos=(149.984375, 110.0, -3.70458984375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=600 worldTick=28691 partial=0.079954624 yaw=-22.5 lidYdeg=-7.0 hp=25.0 pos=(149.984375, 110.0, -3.70458984375) actualPost=true
+[00:42:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [149.98444143587656d, 110.0d, -3.7045268302660683d]
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=610 worldTick=28701 partial=0.23995447 yaw=-22.5 lidYdeg=-7.0 hp=25.0 pos=(149.984375, 110.0, -3.70458984375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=620 worldTick=28710 partial=0.7199544 yaw=-22.5 lidYdeg=-7.0 hp=25.0 pos=(149.984375, 110.0, -3.70458984375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=630 worldTick=28720 partial=0.23995423 yaw=-22.5 lidYdeg=-7.0 hp=25.0 pos=(149.984375, 110.0, -3.70458984375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=640 worldTick=28730 partial=0.43995416 yaw=66.09375 lidYdeg=-7.0 hp=25.0 pos=(149.961669921875, 110.0, -3.695068359375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=646 worldTick=28736 partial=0.5199541 yaw=66.09375 lidYdeg=-8.212 hp=25.0 pos=(149.6943359375, 110.0, -3.58203125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=648 worldTick=28738 partial=0.579954 yaw=66.09375 lidYdeg=-9.448 hp=25.0 pos=(149.59505208333331, 110.0, -3.5400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=650 worldTick=28740 partial=0.599954 yaw=58.59375 lidYdeg=-9.450001 hp=25.0 pos=(149.50008138020834, 110.0, -3.4912923177083335) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=652 worldTick=28742 partial=0.599954 yaw=43.59375 lidYdeg=-8.45 hp=25.0 pos=(149.409423828125, 110.0, -3.435791015625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=654 worldTick=28744 partial=0.65995395 yaw=43.59375 lidYdeg=-7.5028567 hp=25.0 pos=(149.33146158854169, 110.0, -3.361735026041667) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=656 worldTick=28746 partial=0.65995395 yaw=43.59375 lidYdeg=-6.6457143 hp=25.0 pos=(149.25472005208334, 110.0, -3.2859700520833335) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=658 worldTick=28748 partial=0.6999539 yaw=43.59375 lidYdeg=-5.7714286 hp=25.0 pos=(149.17919921875, 110.0, -3.20849609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=660 worldTick=28751 partial=0.7199539 yaw=43.59375 lidYdeg=-5.0733333 hp=25.0 pos=(149.10416666666669, 110.0, -3.130533854166667) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=663 worldTick=28754 partial=0.77995384 yaw=43.59375 lidYdeg=-6.0933332 hp=25.0 pos=(148.9541015625, 110.0, -2.97412109375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=667 worldTick=28758 partial=0.09995389 yaw=43.59375 lidYdeg=-7.0 hp=25.0 pos=(148.841796875, 110.0, -2.856689453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=669 worldTick=28760 partial=0.11995387 yaw=43.59375 lidYdeg=-8.212 hp=25.0 pos=(148.76692708333331, 110.0, -2.778564453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=670 worldTick=28761 partial=0.13995385 yaw=43.59375 lidYdeg=-8.824 hp=25.0 pos=(148.7294921875, 110.0, -2.739501953125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=672 worldTick=28763 partial=0.17995381 yaw=43.59375 lidYdeg=-9.96 hp=25.0 pos=(148.65445963541669, 110.0, -2.661214192708333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=674 worldTick=28765 partial=0.21995378 yaw=43.59375 lidYdeg=-8.940001 hp=25.0 pos=(148.57950846354166, 110.0, -2.5830078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=676 worldTick=28767 partial=0.23995376 yaw=43.59375 lidYdeg=-7.94 hp=25.0 pos=(148.504638671875, 110.0, -2.5048828125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=678 worldTick=28769 partial=0.2999537 yaw=44.53125 lidYdeg=-7.057143 hp=25.0 pos=(148.428955078125, 110.0, -2.42724609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=680 worldTick=28770 partial=0.31995368 yaw=45.0 lidYdeg=-6.1914287 hp=25.0 pos=(148.35286458333334, 110.0, -2.35009765625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=682 worldTick=28772 partial=0.33995366 yaw=45.0 lidYdeg=-5.3257146 hp=25.0 pos=(148.2763671875, 110.0, -2.2734375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=687 worldTick=28777 partial=0.43995357 yaw=45.0 lidYdeg=-6.4466662 hp=25.0 pos=(148.08455403645831, 110.0, -2.082356770833333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=690 worldTick=28780 partial=0.47995353 yaw=45.0 lidYdeg=-7.6000004 hp=25.0 pos=(147.969482421875, 110.0, -1.9676920572916667) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=692 worldTick=28782 partial=0.4999535 yaw=45.0 lidYdeg=-8.812 hp=25.0 pos=(147.89274088541666, 110.0, -1.8911946614583333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=694 worldTick=28784 partial=0.4999535 yaw=45.0 lidYdeg=-9.990001 hp=25.0 pos=(147.81591796875, 110.0, -1.814697265625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=696 worldTick=28786 partial=0.5199535 yaw=45.0 lidYdeg=-8.98 hp=25.0 pos=(147.7392578125, 110.0, -1.7383626302083335) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=698 worldTick=28788 partial=0.5199535 yaw=45.0 lidYdeg=-7.982857 hp=25.0 pos=(147.66251627604166, 110.0, -1.6619466145833333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=700 worldTick=28790 partial=0.5399535 yaw=45.0 lidYdeg=-7.117143 hp=25.0 pos=(147.585693359375, 110.0, -1.58544921875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=702 worldTick=28792 partial=0.5399535 yaw=45.0 lidYdeg=-6.2599998 hp=25.0 pos=(147.509033203125, 110.0, -1.5089518229166665) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=704 worldTick=28794 partial=0.55995345 yaw=44.53125 lidYdeg=-5.3942857 hp=25.0 pos=(147.432373046875, 110.0, -1.4324544270833333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=709 worldTick=28799 partial=0.5999534 yaw=43.59375 lidYdeg=-6.373333 hp=25.0 pos=(147.24072265625, 110.0, -1.240966796875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=710 worldTick=28800 partial=0.5999534 yaw=43.59375 lidYdeg=-6.7066665 hp=25.0 pos=(147.20247395833334, 110.0, -1.2027180989583333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=712 worldTick=28802 partial=0.5999534 yaw=43.59375 lidYdeg=-7.6000004 hp=25.0 pos=(147.1259765625, 110.0, -1.126220703125) actualPost=true
+[00:43:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Court64Stock has the following entity data: 1
+[00:43:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: 25.0f
+[00:43:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Wooden Axe]]
+[00:43:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Wooden Axe]
+[00:43:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Court64Stock has the following entity data: 1
+[00:43:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Set own game mode to Survival Mode]
+[00:43:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set own game mode to Survival Mode
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1380 worldTick=29470 partial=0.039949417 yaw=-91.40625 lidYdeg=-7.4 hp=25.0 pos=(152.91748046875, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1383 worldTick=29473 partial=0.059949398 yaw=-91.40625 lidYdeg=-6.5 hp=25.0 pos=(153.04451497395831, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1385 worldTick=29475 partial=0.059949398 yaw=-91.40625 lidYdeg=-5.5 hp=25.0 pos=(153.06534830729166, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1387 worldTick=29477 partial=0.059949398 yaw=-91.40625 lidYdeg=-4.5 hp=25.0 pos=(153.068603515625, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1389 worldTick=29479 partial=0.07994938 yaw=-91.40625 lidYdeg=-3.49 hp=25.0 pos=(153.068603515625, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1390 worldTick=29480 partial=0.07994938 yaw=-91.40625 lidYdeg=-2.9975 hp=25.0 pos=(153.068603515625, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1397 worldTick=29487 partial=0.07994938 yaw=-91.40625 lidYdeg=-2.0 hp=25.0 pos=(153.068603515625, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1398 worldTick=29488 partial=0.09994936 yaw=-91.40625 lidYdeg=-4.448 hp=25.0 pos=(153.068603515625, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1399 worldTick=29489 partial=0.09994936 yaw=-91.40625 lidYdeg=-6.8479996 hp=25.0 pos=(153.068603515625, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1400 worldTick=29490 partial=0.09994936 yaw=-91.40625 lidYdeg=-9.248 hp=25.0 pos=(153.068603515625, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1401 worldTick=29491 partial=0.09994936 yaw=-91.40625 lidYdeg=-11.648 hp=25.0 pos=(153.068603515625, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1402 worldTick=29492 partial=0.09994936 yaw=-91.40625 lidYdeg=-13.98923 hp=25.0 pos=(153.068603515625, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1404 worldTick=29494 partial=0.09994936 yaw=-91.40625 lidYdeg=-12.912308 hp=25.0 pos=(153.068603515625, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1406 worldTick=29496 partial=0.09994936 yaw=-91.40625 lidYdeg=-11.835384 hp=25.0 pos=(153.068603515625, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1408 worldTick=29498 partial=0.11994934 yaw=-91.40625 lidYdeg=-10.747692 hp=25.0 pos=(153.068603515625, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1410 worldTick=29500 partial=0.11994934 yaw=-91.40625 lidYdeg=-9.67077 hp=25.0 pos=(153.068603515625, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1412 worldTick=29502 partial=0.11994934 yaw=-91.40625 lidYdeg=-8.593846 hp=25.0 pos=(153.068603515625, 110.0, 3.5) actualPost=true
+[00:43:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 153.068683, 110.000000, 5.050011]
+[00:43:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 153.068683, 110.000000, 5.050011
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1414 worldTick=29504 partial=0.13994932 yaw=-91.40625 lidYdeg=-7.506154 hp=25.0 pos=(153.068603515625, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1420 worldTick=29510 partial=0.5199493 yaw=-91.40625 lidYdeg=-7.0 hp=25.0 pos=(153.068603515625, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1422 worldTick=29512 partial=0.87994933 yaw=-79.6875 lidYdeg=-7.0 hp=18.0 pos=(153.068603515625, 110.0, 3.5) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1426 worldTick=29516 partial=0.8999493 yaw=-91.40625 lidYdeg=-20.5 hp=18.0 pos=(153.06868260648577, 110.55262643575668, 2.900658283106058) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1427 worldTick=29517 partial=0.9399493 yaw=-91.40625 lidYdeg=-33.977776 hp=18.0 pos=(153.06868260648577, 110.74445286631584, 2.701305704053029) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1433 worldTick=29523 partial=0.49994946 yaw=-91.40625 lidYdeg=-30.88889 hp=18.0 pos=(153.06868260648577, 110.0, 1.7117868600293658) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1435 worldTick=29525 partial=0.85994947 yaw=-91.40625 lidYdeg=-29.57778 hp=18.0 pos=(153.06868260648577, 110.0, 1.6543748337695772) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1438 worldTick=29528 partial=0.059949398 yaw=-91.40625 lidYdeg=-28.51158 hp=18.0 pos=(153.06868260648577, 110.0, 1.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1440 worldTick=29530 partial=0.07994938 yaw=-91.40625 lidYdeg=-27.661053 hp=18.0 pos=(153.06868260648577, 110.0, 1.5208333333333335) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1442 worldTick=29532 partial=0.5599494 yaw=-91.40625 lidYdeg=-26.616842 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1444 worldTick=29534 partial=0.5799494 yaw=-91.40625 lidYdeg=-25.766315 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1448 worldTick=29538 partial=0.19994926 yaw=-91.40625 lidYdeg=-24.242105 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1450 worldTick=29540 partial=0.57994926 yaw=-91.40625 lidYdeg=-23.24 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1452 worldTick=29542 partial=0.59994924 yaw=-91.40625 lidYdeg=-22.389475 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1454 worldTick=29544 partial=0.59994924 yaw=-91.40625 lidYdeg=-21.547369 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1456 worldTick=29546 partial=0.6199492 yaw=-91.40625 lidYdeg=-20.279999 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1457 worldTick=29547 partial=0.6199492 yaw=-91.40625 lidYdeg=-19.28 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1458 worldTick=29548 partial=0.6399492 yaw=-91.40625 lidYdeg=-18.26 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1459 worldTick=29549 partial=0.6399492 yaw=-91.40625 lidYdeg=-17.26 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1460 worldTick=29550 partial=0.6399492 yaw=-91.40625 lidYdeg=-16.26 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1461 worldTick=29551 partial=0.6599492 yaw=-91.40625 lidYdeg=-15.24 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1462 worldTick=29552 partial=0.67994916 yaw=-91.40625 lidYdeg=-14.22 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1463 worldTick=29553 partial=0.67994916 yaw=-91.40625 lidYdeg=-13.22 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1464 worldTick=29554 partial=0.69994915 yaw=-91.40625 lidYdeg=-12.2 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1465 worldTick=29555 partial=0.69994915 yaw=-91.40625 lidYdeg=-11.2 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1466 worldTick=29556 partial=0.7199491 yaw=-91.40625 lidYdeg=-10.18 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1467 worldTick=29557 partial=0.7199491 yaw=-91.40625 lidYdeg=-9.18 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1468 worldTick=29558 partial=0.7199491 yaw=-91.40625 lidYdeg=-8.18 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1469 worldTick=29559 partial=0.7199491 yaw=-91.40625 lidYdeg=-7.18 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1470 worldTick=29560 partial=0.7199491 yaw=-91.40625 lidYdeg=-7.18 hp=18.0 pos=(153.06868260648577, 110.0, 1.511474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1480 worldTick=29570 partial=0.05994892 yaw=-92.8125 lidYdeg=-7.0 hp=18.0 pos=(153.27685546875, 110.0, 1.507568359375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1483 worldTick=29573 partial=0.05994892 yaw=-2.8125 lidYdeg=-8.2 hp=18.0 pos=(153.52783203125, 110.0, 1.551025390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1485 worldTick=29575 partial=0.05994892 yaw=1.875 lidYdeg=-9.4 hp=18.0 pos=(153.55794270833331, 110.0, 1.721435546875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1489 worldTick=29579 partial=0.0799489 yaw=7.03125 lidYdeg=-8.490001 hp=18.0 pos=(153.556640625, 110.0, 2.109130859375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1490 worldTick=29580 partial=0.09994888 yaw=7.96875 lidYdeg=-8.490001 hp=18.0 pos=(153.54378255208334, 110.0, 2.2119954427083335) actualPost=true
+[00:43:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Set own game mode to Creative Mode]
+[00:43:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set own game mode to Creative Mode
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1492 worldTick=29582 partial=0.6799489 yaw=9.84375 lidYdeg=-7.2086005 hp=18.0 pos=(153.51806640625, 110.0, 2.417724609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1495 worldTick=29585 partial=0.6999489 yaw=9.84375 lidYdeg=-6.0 hp=18.0 pos=(153.5048828125, 110.0, 2.521484375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1497 worldTick=29587 partial=0.7199489 yaw=9.84375 lidYdeg=-4.9900002 hp=18.0 pos=(153.5048828125, 110.0, 2.53076171875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1499 worldTick=29589 partial=0.7199489 yaw=9.84375 lidYdeg=-3.9900002 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1500 worldTick=29590 partial=0.75994885 yaw=9.84375 lidYdeg=-3.47 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1504 worldTick=29594 partial=0.7999488 yaw=9.84375 lidYdeg=-2.6125 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1510 worldTick=29600 partial=0.85994875 yaw=9.84375 lidYdeg=-2.105 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1511 worldTick=29601 partial=0.87994874 yaw=9.84375 lidYdeg=-3.7693 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1512 worldTick=29602 partial=0.8999487 yaw=9.84375 lidYdeg=-5.4336 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1513 worldTick=29603 partial=0.8999487 yaw=9.84375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1520 worldTick=29611 partial=0.019948721 yaw=9.84375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1530 worldTick=29621 partial=0.87994874 yaw=-30.9375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1540 worldTick=29630 partial=0.21994877 yaw=-61.40625 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1570 worldTick=29660 partial=0.5999484 yaw=-94.21875 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1580 worldTick=29670 partial=0.63994837 yaw=-38.90625 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1590 worldTick=29680 partial=0.65994835 yaw=-21.5625 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1600 worldTick=29690 partial=0.6999483 yaw=38.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1610 worldTick=29700 partial=0.7399483 yaw=53.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1620 worldTick=29711 partial=0.9599482 yaw=53.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1630 worldTick=29721 partial=0.97994816 yaw=53.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+[00:43:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: 18.0f
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1640 worldTick=29730 partial=0.55994797 yaw=53.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1650 worldTick=29740 partial=0.39994776 yaw=53.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1660 worldTick=29750 partial=0.5799477 yaw=63.28125 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1670 worldTick=29760 partial=0.7999476 yaw=63.28125 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1680 worldTick=29770 partial=0.13994741 yaw=45.9375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1690 worldTick=29780 partial=0.21994734 yaw=8.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1700 worldTick=29790 partial=0.23994732 yaw=8.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1710 worldTick=29800 partial=0.27994728 yaw=8.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1720 worldTick=29811 partial=0.7599473 yaw=8.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+[00:43:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [153.50479111570706d, 110.0d, 2.535510679157425d]
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1730 worldTick=29821 partial=0.79994726 yaw=8.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1740 worldTick=29831 partial=0.89994717 yaw=8.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1750 worldTick=29841 partial=0.9399471 yaw=8.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1760 worldTick=29851 partial=0.85994697 yaw=8.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1790 worldTick=29880 partial=0.73994696 yaw=8.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1800 worldTick=29890 partial=0.6999469 yaw=8.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1810 worldTick=29900 partial=0.3999468 yaw=-53.90625 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1820 worldTick=29910 partial=0.4199468 yaw=-70.3125 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1830 worldTick=29920 partial=0.43994677 yaw=-109.21875 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+[00:43:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Court64Stock has the following entity data: 1
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1840 worldTick=29930 partial=0.4999467 yaw=-109.21875 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1850 worldTick=29940 partial=0.15994668 yaw=-106.875 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1860 worldTick=29951 partial=0.9999465 yaw=-106.875 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1870 worldTick=29961 partial=0.039946556 yaw=-106.875 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1880 worldTick=29970 partial=0.059946537 yaw=-106.875 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1890 worldTick=29980 partial=0.25994658 yaw=-106.875 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1900 worldTick=29990 partial=0.27994657 yaw=-75.0 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1920 worldTick=30011 partial=0.7399466 yaw=8.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+[00:43:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: 18.0f
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1940 worldTick=30030 partial=0.0999465 yaw=8.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1950 worldTick=30040 partial=0.17994642 yaw=8.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1960 worldTick=30050 partial=0.25994635 yaw=8.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1970 worldTick=30060 partial=0.2999463 yaw=8.4375 lidYdeg=-7.0 hp=18.0 pos=(153.5048828125, 110.0, 2.535400390625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1980 worldTick=30070 partial=0.3199463 yaw=-27.65625 lidYdeg=-7.0 hp=18.0 pos=(153.53483072916669, 110.0, 2.564534505208333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1987 worldTick=30077 partial=0.33994627 yaw=-46.40625 lidYdeg=-8.2 hp=18.0 pos=(153.76953125, 110.0, 2.7919921875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1989 worldTick=30079 partial=0.33994627 yaw=-46.40625 lidYdeg=-9.4 hp=18.0 pos=(153.84716796875, 110.0, 2.8671875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1990 worldTick=30080 partial=0.33994627 yaw=-46.40625 lidYdeg=-10.0 hp=18.0 pos=(153.885986328125, 110.0, 2.90478515625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1992 worldTick=30082 partial=0.35994625 yaw=-46.40625 lidYdeg=-8.99 hp=18.0 pos=(153.963623046875, 110.0, 2.980143229166667) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1994 worldTick=30084 partial=0.35994625 yaw=-46.40625 lidYdeg=-7.991429 hp=18.0 pos=(154.04134114583334, 110.0, 3.0555013020833335) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1996 worldTick=30086 partial=0.35994625 yaw=-46.40625 lidYdeg=-7.134286 hp=18.0 pos=(154.119140625, 110.0, 3.130859375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=1998 worldTick=30088 partial=0.35994625 yaw=-46.40625 lidYdeg=-6.277143 hp=18.0 pos=(154.19694010416669, 110.0, 3.206217447916667) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2000 worldTick=30090 partial=0.37994623 yaw=-46.40625 lidYdeg=-5.4114285 hp=18.0 pos=(154.27473958333334, 110.0, 3.2816569010416665) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2005 worldTick=30095 partial=0.37994623 yaw=-46.40625 lidYdeg=-6.346667 hp=18.0 pos=(154.46923828125, 110.0, 3.47021484375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2008 worldTick=30098 partial=0.3999462 yaw=-45.0 lidYdeg=-7.6000004 hp=18.0 pos=(154.585205078125, 110.0, 3.583984375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2010 worldTick=30100 partial=0.3999462 yaw=-45.0 lidYdeg=-8.8 hp=18.0 pos=(154.661865234375, 110.0, 3.660481770833333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2012 worldTick=30102 partial=0.3999462 yaw=-45.0 lidYdeg=-10.0 hp=18.0 pos=(154.73844401041666, 110.0, 3.737060546875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2014 worldTick=30104 partial=0.4199462 yaw=-45.0 lidYdeg=-8.99 hp=18.0 pos=(154.81494140625, 110.0, 3.813720703125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2016 worldTick=30106 partial=0.5599462 yaw=-45.0 lidYdeg=-7.9314284 hp=18.0 pos=(154.8916015625, 110.0, 3.890380859375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2018 worldTick=30108 partial=0.9199462 yaw=-45.0 lidYdeg=-6.92 hp=18.0 pos=(154.96818033854166, 110.0, 3.967041015625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2020 worldTick=30111 partial=0.4199462 yaw=-45.0 lidYdeg=-6.277143 hp=18.0 pos=(155.044677734375, 110.0, 4.043701171875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2023 worldTick=30114 partial=0.27994597 yaw=-45.0 lidYdeg=-5.051429 hp=18.0 pos=(155.159423828125, 110.0, 4.15869140625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2026 worldTick=30117 partial=0.31994593 yaw=-45.0 lidYdeg=-5.9733334 hp=18.0 pos=(155.274169921875, 110.0, 4.273681640625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2029 worldTick=30120 partial=0.31994593 yaw=-45.0 lidYdeg=-6.9733334 hp=18.0 pos=(155.388916015625, 110.0, 4.388671875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2030 worldTick=30121 partial=0.31994593 yaw=-45.0 lidYdeg=-7.0 hp=18.0 pos=(155.42716471354166, 110.0, 4.427001953125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2032 worldTick=30123 partial=0.3399459 yaw=-45.0 lidYdeg=-8.212 hp=18.0 pos=(155.503662109375, 110.0, 4.503662109375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2035 worldTick=30126 partial=0.3399459 yaw=-92.8125 lidYdeg=-7.4040003 hp=18.0 pos=(155.650146484375, 110.0, 4.540283203125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2040 worldTick=30130 partial=0.3599459 yaw=-94.21875 lidYdeg=-7.0 hp=18.0 pos=(155.917724609375, 110.0, 4.533854166666666) actualPost=true
+[00:44:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Wooden Sword]]
+[00:44:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Wooden Sword]
+[00:44:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Court64Stock has the following entity data: 1
+[00:44:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Set own game mode to Survival Mode]
+[00:44:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set own game mode to Survival Mode
+[00:44:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 155.581900, 110.000000, 7.078201]
+[00:44:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 155.581900, 110.000000, 7.078201
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2280 worldTick=30370 partial=0.119944334 yaw=99.84375 lidYdeg=-6.48 hp=18.0 pos=(155.581787109375, 110.0, 5.5283203125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2282 worldTick=30372 partial=0.31994438 yaw=99.84375 lidYdeg=-5.38 hp=18.0 pos=(155.581787109375, 110.0, 5.5283203125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2284 worldTick=30374 partial=0.35994434 yaw=99.84375 lidYdeg=-4.86 hp=14.0 pos=(155.581787109375, 110.0, 5.5283203125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2286 worldTick=30376 partial=0.37994432 yaw=90.0 lidYdeg=-6.3009334 hp=14.0 pos=(155.58186248265434, 110.24053333679834, 5.261574125739065) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2288 worldTick=30378 partial=0.3999443 yaw=90.0 lidYdeg=-31.99 hp=14.0 pos=(155.58190016929402, 110.55262643575668, 4.928891834072398) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2289 worldTick=30379 partial=0.3999443 yaw=90.0 lidYdeg=-55.988888 hp=14.0 pos=(155.58190016929402, 110.74445286631584, 4.729582635786199) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2290 worldTick=30380 partial=0.4199443 yaw=90.0 lidYdeg=-55.422222 hp=14.0 pos=(155.58190016929402, 110.936279296875, 4.5302734375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2295 worldTick=30385 partial=0.27994442 yaw=90.0 lidYdeg=-52.722225 hp=14.0 pos=(155.58190016929402, 110.0, 3.7399770302288746) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2297 worldTick=30387 partial=0.27994442 yaw=90.0 lidYdeg=-51.61111 hp=14.0 pos=(155.58190016929402, 110.0, 3.682527004527583) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2299 worldTick=30389 partial=0.2999444 yaw=90.0 lidYdeg=-50.716923 hp=14.0 pos=(155.58190016929402, 110.0, 3.567626953125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2300 worldTick=30390 partial=0.2999444 yaw=90.0 lidYdeg=-50.40923 hp=14.0 pos=(155.58190016929402, 110.0, 3.5582682291666665) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2303 worldTick=30393 partial=0.33994436 yaw=90.0 lidYdeg=-49.473846 hp=14.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2305 worldTick=30395 partial=0.33994436 yaw=90.0 lidYdeg=-48.85846 hp=13.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2308 worldTick=30398 partial=0.35994434 yaw=90.0 lidYdeg=-47.92923 hp=13.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2310 worldTick=30400 partial=0.37994432 yaw=90.0 lidYdeg=-47.307693 hp=13.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2313 worldTick=30403 partial=0.37994432 yaw=90.0 lidYdeg=-46.384613 hp=13.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2316 worldTick=30406 partial=0.5599443 yaw=90.0 lidYdeg=-45.406155 hp=13.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2319 worldTick=30409 partial=0.59994423 yaw=90.0 lidYdeg=-44.47077 hp=13.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2320 worldTick=30410 partial=0.6199442 yaw=90.0 lidYdeg=-44.156925 hp=13.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2323 worldTick=30413 partial=0.69994414 yaw=90.0 lidYdeg=-43.209232 hp=13.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2324 worldTick=30414 partial=0.69994414 yaw=90.0 lidYdeg=-41.354286 hp=12.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2325 worldTick=30415 partial=0.7399441 yaw=90.0 lidYdeg=-36.005714 hp=12.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2326 worldTick=30416 partial=0.7599441 yaw=90.0 lidYdeg=-30.760002 hp=12.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2327 worldTick=30417 partial=0.7599441 yaw=90.0 lidYdeg=-25.617144 hp=12.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2328 worldTick=30418 partial=0.91994405 yaw=90.0 lidYdeg=-19.65143 hp=12.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2329 worldTick=30419 partial=0.959944 yaw=90.0 lidYdeg=-14.302858 hp=12.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2330 worldTick=30420 partial=0.959944 yaw=90.0 lidYdeg=-9.160002 hp=12.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2335 worldTick=30425 partial=0.019943953 yaw=90.0 lidYdeg=-7.6768007 hp=12.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2340 worldTick=30430 partial=0.6799438 yaw=90.0 lidYdeg=-7.0 hp=12.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2345 worldTick=30435 partial=0.6999438 yaw=90.0 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2349 worldTick=30439 partial=0.15994382 yaw=90.0 lidYdeg=-42.280003 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2350 worldTick=30440 partial=0.15994382 yaw=90.0 lidYdeg=-55.755554 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2352 worldTick=30442 partial=0.39994383 yaw=90.0 lidYdeg=-54.511112 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+[00:44:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Set own game mode to Creative Mode]
+[00:44:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set own game mode to Creative Mode
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2354 worldTick=30444 partial=0.4399438 yaw=90.0 lidYdeg=-53.377777 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2356 worldTick=30446 partial=0.3399439 yaw=90.0 lidYdeg=-52.322224 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2358 worldTick=30448 partial=0.3399439 yaw=90.0 lidYdeg=-51.211113 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2360 worldTick=30450 partial=0.35994387 yaw=90.0 lidYdeg=-50.495384 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2363 worldTick=30453 partial=0.4199438 yaw=83.4375 lidYdeg=-49.553844 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2367 worldTick=30457 partial=0.6999438 yaw=75.78125 lidYdeg=-48.236923 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2370 worldTick=30460 partial=0.83994377 yaw=75.78125 lidYdeg=-47.27077 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2373 worldTick=30463 partial=0.8799437 yaw=75.78125 lidYdeg=-46.335384 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2376 worldTick=30466 partial=0.9399437 yaw=75.78125 lidYdeg=-45.39385 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2379 worldTick=30470 partial=0.95994365 yaw=75.78125 lidYdeg=-44.46462 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2380 worldTick=30471 partial=0.95994365 yaw=75.78125 lidYdeg=-44.156925 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2384 worldTick=30475 partial=0.09994364 yaw=51.09375 lidYdeg=-43.19077 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2386 worldTick=30477 partial=0.7999437 yaw=36.09375 lidYdeg=-32.302856 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2387 worldTick=30478 partial=0.7999437 yaw=28.593748 lidYdeg=-27.16 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2388 worldTick=30479 partial=0.81994367 yaw=21.09375 lidYdeg=-21.914286 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2389 worldTick=30480 partial=0.81994367 yaw=13.593749 lidYdeg=-16.77143 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2390 worldTick=30481 partial=0.81994367 yaw=6.093752 lidYdeg=-11.628572 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2393 worldTick=30484 partial=0.8599436 yaw=-1.40625 lidYdeg=-10.054857 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2394 worldTick=30485 partial=0.8599436 yaw=-1.40625 lidYdeg=-8.512 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2395 worldTick=30486 partial=0.8799436 yaw=-1.40625 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2400 worldTick=30491 partial=0.9199436 yaw=-1.40625 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2410 worldTick=30501 partial=0.059943438 yaw=-1.40625 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2420 worldTick=30510 partial=0.07994342 yaw=-1.40625 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2430 worldTick=30520 partial=0.11994338 yaw=-1.40625 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2440 worldTick=30530 partial=0.15994334 yaw=-1.40625 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2450 worldTick=30540 partial=0.75994337 yaw=-1.40625 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2460 worldTick=30550 partial=0.03994322 yaw=-1.40625 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2470 worldTick=30560 partial=0.5799432 yaw=-1.40625 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2490 worldTick=30581 partial=0.27994347 yaw=19.6875 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+[00:44:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: 11.0f
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2500 worldTick=30590 partial=0.27994347 yaw=41.09375 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2510 worldTick=30600 partial=0.51994336 yaw=57.1875 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2520 worldTick=30611 partial=0.8199432 yaw=81.09375 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2540 worldTick=30630 partial=0.4399433 yaw=58.59375 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2550 worldTick=30640 partial=0.6599432 yaw=-1.40625 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2560 worldTick=30650 partial=0.6799432 yaw=-1.40625 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2580 worldTick=30670 partial=0.039943457 yaw=-1.40625 lidYdeg=-7.0 hp=11.0 pos=(155.58190016929402, 110.0, 3.53955078125) actualPost=true
+[00:44:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [155.38631146629447d, 110.0d, 3.713222459213448d]
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2590 worldTick=30680 partial=0.25994337 yaw=47.8125 lidYdeg=-7.0 hp=11.0 pos=(155.42578125, 110.0, 3.67822265625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2593 worldTick=30683 partial=0.3399433 yaw=47.8125 lidYdeg=-8.248 hp=11.0 pos=(155.30615234375, 110.0, 3.784423828125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2595 worldTick=30685 partial=0.3399433 yaw=47.8125 lidYdeg=-9.448 hp=11.0 pos=(155.22542317708331, 110.0, 3.856038411458333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2599 worldTick=30689 partial=0.37994325 yaw=47.8125 lidYdeg=-8.44 hp=11.0 pos=(155.0634765625, 110.0, 3.999755859375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2600 worldTick=30690 partial=0.39994323 yaw=47.8125 lidYdeg=-7.94 hp=11.0 pos=(155.02303059895834, 110.0, 4.035725911458333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2604 worldTick=30694 partial=0.3199432 yaw=47.8125 lidYdeg=-6.26 hp=11.0 pos=(154.820556640625, 110.0, 4.215576171875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2606 worldTick=30696 partial=0.33994317 yaw=47.8125 lidYdeg=-5.3942857 hp=11.0 pos=(154.780029296875, 110.0, 4.25146484375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2610 worldTick=30700 partial=0.35994315 yaw=47.8125 lidYdeg=-6.0333333 hp=11.0 pos=(154.61808268229169, 110.0, 4.395182291666666) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2613 worldTick=30703 partial=0.61994314 yaw=45.0 lidYdeg=-7.0 hp=11.0 pos=(154.49723307291669, 110.0, 4.503743489583334) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2615 worldTick=30705 partial=0.6599431 yaw=43.59375 lidYdeg=-8.224 hp=11.0 pos=(154.41837565104166, 110.0, 4.577962239583333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2617 worldTick=30707 partial=0.69994307 yaw=43.59375 lidYdeg=-9.448 hp=11.0 pos=(154.341064453125, 110.0, 4.65380859375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2620 worldTick=30711 partial=0.8199431 yaw=43.59375 lidYdeg=-8.900001 hp=11.0 pos=(154.21365017361111, 110.0, 4.781656901041667) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2622 worldTick=30713 partial=0.83994305 yaw=43.59375 lidYdeg=-7.9057145 hp=11.0 pos=(154.11181640625, 110.0, 4.884033203125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2624 worldTick=30715 partial=0.85994303 yaw=43.59375 lidYdeg=-7.0400004 hp=11.0 pos=(154.03548177083331, 110.0, 4.960856119791666) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2626 worldTick=30717 partial=0.879943 yaw=43.59375 lidYdeg=-6.174286 hp=11.0 pos=(153.95914713541666, 110.0, 5.037760416666667) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2628 worldTick=30719 partial=0.879943 yaw=43.59375 lidYdeg=-5.317143 hp=11.0 pos=(153.8828125, 110.0, 5.11474609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2630 worldTick=30721 partial=0.899943 yaw=43.59375 lidYdeg=-5.4266663 hp=11.0 pos=(153.80647786458331, 110.0, 5.191569010416666) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2633 worldTick=30724 partial=0.919943 yaw=43.59375 lidYdeg=-6.4333334 hp=11.0 pos=(153.69197591145831, 110.0, 5.306803385416666) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2636 worldTick=30727 partial=0.93994296 yaw=43.59375 lidYdeg=-7.6000004 hp=11.0 pos=(153.57747395833331, 110.0, 5.422037760416666) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2638 worldTick=30729 partial=0.95994294 yaw=44.0625 lidYdeg=-8.812 hp=11.0 pos=(153.50105794270834, 110.0, 5.498860677083333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2640 worldTick=30731 partial=0.95994294 yaw=45.0 lidYdeg=-9.990001 hp=11.0 pos=(153.424560546875, 110.0, 5.57568359375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2642 worldTick=30733 partial=0.9799429 yaw=45.0 lidYdeg=-8.98 hp=11.0 pos=(153.347900390625, 110.0, 5.652180989583334) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2644 worldTick=30735 partial=0.9799429 yaw=45.0 lidYdeg=-7.982857 hp=11.0 pos=(153.27132161458334, 110.0, 5.728759765625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2646 worldTick=30737 partial=0.9999429 yaw=45.0 lidYdeg=-7.117143 hp=11.0 pos=(153.19482421875, 110.0, 5.805419921875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2648 worldTick=30739 partial=0.9999429 yaw=45.0 lidYdeg=-6.2599998 hp=11.0 pos=(153.1181640625, 110.0, 5.881917317708334) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2650 worldTick=30741 partial=0.01994276 yaw=45.0 lidYdeg=-5.822857 hp=11.0 pos=(153.079833984375, 110.0, 5.920166015625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2657 worldTick=30748 partial=0.0799427 yaw=45.0 lidYdeg=-6.713333 hp=11.0 pos=(152.83732096354166, 110.0, 6.162841796875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2659 worldTick=30750 partial=0.099942684 yaw=45.0 lidYdeg=-7.612 hp=11.0 pos=(152.735107421875, 110.0, 6.264892578125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2660 worldTick=30750 partial=0.099942684 yaw=45.0 lidYdeg=-8.212 hp=11.0 pos=(152.69685872395834, 110.0, 6.30322265625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2662 worldTick=30752 partial=0.119942665 yaw=45.0 lidYdeg=-9.424 hp=11.0 pos=(152.620361328125, 110.0, 6.3798828125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=2666 worldTick=30756 partial=0.13994265 yaw=44.53125 lidYdeg=-8.469999 hp=11.0 pos=(152.467041015625, 110.0, 6.532958984375) actualPost=true
+[00:44:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Court64Stock has the following entity data: 1
+[00:44:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: 11.0f
+[00:44:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Wooden Sword]]
+[00:44:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Wooden Sword]
+[00:44:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Court64Stock has the following entity data: 1
+[00:44:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Set own game mode to Survival Mode]
+[00:44:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set own game mode to Survival Mode
+[00:44:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 153.520969, 110.000000, 10.063822]
+[00:44:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 153.520969, 110.000000, 10.063822
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3124 worldTick=31214 partial=0.89994144 yaw=-108.75 lidYdeg=-4.5453715 hp=11.0 pos=(153.52099609375, 110.0, 8.513916015625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3125 worldTick=31215 partial=0.9799415 yaw=-103.125 lidYdeg=-2.3977141 hp=11.0 pos=(153.52099609375, 110.0, 8.513916015625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3128 worldTick=31218 partial=0.23994136 yaw=-95.625 lidYdeg=-4.9280005 hp=11.0 pos=(153.52099609375, 110.0, 8.513916015625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3129 worldTick=31219 partial=0.25994134 yaw=-95.625 lidYdeg=-7.376 hp=11.0 pos=(153.52099609375, 110.0, 8.513916015625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3130 worldTick=31220 partial=0.27994132 yaw=-95.625 lidYdeg=-9.824 hp=11.0 pos=(153.52099609375, 110.0, 8.513916015625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3131 worldTick=31221 partial=0.4199413 yaw=-95.625 lidYdeg=-9.824 hp=7.0 pos=(153.52099609375, 110.0, 8.513916015625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3132 worldTick=31222 partial=0.63994133 yaw=-95.625 lidYdeg=-8.675573 hp=7.0 pos=(153.52099609375, 110.0, 8.513916015625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3133 worldTick=31223 partial=0.63994133 yaw=-95.625 lidYdeg=-7.73424 hp=7.0 pos=(153.52099609375, 110.0, 8.513916015625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3135 worldTick=31225 partial=0.6999413 yaw=-95.625 lidYdeg=-13.36 hp=7.0 pos=(153.5209778409827, 110.55150956640679, 7.9690907580865975) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3136 worldTick=31226 partial=0.6999413 yaw=-95.625 lidYdeg=-18.82 hp=7.0 pos=(153.5209687145991, 110.82726434961019, 7.696678129317395) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3137 worldTick=31227 partial=0.71994126 yaw=-95.625 lidYdeg=-15.76 hp=7.0 pos=(153.5209687145991, 110.85627844661512, 7.531590758086597) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3140 worldTick=31232 partial=0.7399411 yaw=-95.625 lidYdeg=-9.175 hp=7.0 pos=(153.5209687145991, 110.3046875, 6.828369140625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3142 worldTick=31234 partial=0.05994129 yaw=-95.625 lidYdeg=-8.184999 hp=7.0 pos=(153.5209687145991, 110.3046875, 6.828369140625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3143 worldTick=31235 partial=0.4199413 yaw=-95.625 lidYdeg=-7.165 hp=7.0 pos=(153.5209687145991, 110.203125, 6.745949150008961) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3150 worldTick=31242 partial=0.5599413 yaw=-0.9375 lidYdeg=-7.0 hp=7.0 pos=(153.52254231770831, 110.0, 6.741780598958334) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3159 worldTick=31250 partial=0.9399413 yaw=2.8125 lidYdeg=-6.0 hp=7.0 pos=(153.50830078125, 110.0, 7.54296875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3160 worldTick=31251 partial=0.9399413 yaw=2.8125 lidYdeg=-5.5 hp=7.0 pos=(153.50830078125, 110.0, 7.547688802083333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3162 worldTick=31253 partial=0.95994127 yaw=2.8125 lidYdeg=-4.49 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3164 worldTick=31255 partial=0.99994123 yaw=2.8125 lidYdeg=-3.47 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3169 worldTick=31260 partial=0.25994122 yaw=2.8125 lidYdeg=-2.585 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3170 worldTick=31261 partial=0.73994124 yaw=2.8125 lidYdeg=-2.4 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3178 worldTick=31269 partial=0.23994136 yaw=2.8125 lidYdeg=-6.08 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3180 worldTick=31271 partial=0.03994131 yaw=2.8125 lidYdeg=-10.400001 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3181 worldTick=31272 partial=0.9199413 yaw=2.8125 lidYdeg=-13.795384 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3183 worldTick=31274 partial=0.69994116 yaw=2.8125 lidYdeg=-12.836923 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3185 worldTick=31276 partial=0.45994115 yaw=2.8125 lidYdeg=-11.889231 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3187 worldTick=31278 partial=0.19994116 yaw=2.8125 lidYdeg=-10.952308 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3189 worldTick=31280 partial=0.19994116 yaw=2.8125 lidYdeg=-9.875384 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3190 worldTick=31281 partial=0.21994114 yaw=2.8125 lidYdeg=-9.326154 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3192 worldTick=31283 partial=0.27994108 yaw=2.8125 lidYdeg=-8.216924 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3194 worldTick=31285 partial=0.29994106 yaw=2.8125 lidYdeg=-7.129231 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+[00:44:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Set own game mode to Creative Mode]
+[00:44:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set own game mode to Creative Mode
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3200 worldTick=31290 partial=0.53994095 yaw=2.8125 lidYdeg=-7.0 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3210 worldTick=31300 partial=0.6999408 yaw=2.8125 lidYdeg=-7.0 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3220 worldTick=31311 partial=0.8199407 yaw=9.84375 lidYdeg=-7.0 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3230 worldTick=31321 partial=0.97994053 yaw=28.59375 lidYdeg=-7.0 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3240 worldTick=31330 partial=0.25994062 yaw=103.59375 lidYdeg=-7.0 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3250 worldTick=31340 partial=0.7599406 yaw=103.59375 lidYdeg=-7.0 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3260 worldTick=31350 partial=0.4799404 yaw=196.875 lidYdeg=-7.0 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3270 worldTick=31360 partial=0.8799404 yaw=272.34375 lidYdeg=-7.0 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3280 worldTick=31370 partial=0.13994026 yaw=298.59375 lidYdeg=-7.0 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3290 worldTick=31380 partial=0.29994023 yaw=358.59375 lidYdeg=-7.0 hp=7.0 pos=(153.50830078125, 110.0, 7.55712890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3310 worldTick=31400 partial=0.15994024 yaw=182.8125 lidYdeg=-7.0 hp=7.0 pos=(153.469482421875, 110.0, 7.0791015625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3320 worldTick=31410 partial=0.41994023 yaw=183.75 lidYdeg=-7.0 hp=7.0 pos=(153.49039713541666, 110.0, 6.53955078125) actualPost=true
+[00:45:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: 7.0f
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3340 worldTick=31431 partial=0.0599401 yaw=180.0 lidYdeg=-7.0 hp=7.0 pos=(153.5, 110.0, 5.45849609375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3350 worldTick=31441 partial=0.89994025 yaw=179.53125 lidYdeg=-7.0 hp=7.0 pos=(153.5, 110.0, 4.862711588541666) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3360 worldTick=31451 partial=0.1999402 yaw=179.53125 lidYdeg=-7.0 hp=7.0 pos=(153.5, 110.0, 4.321044921875) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3370 worldTick=31461 partial=0.6999401 yaw=179.53125 lidYdeg=-7.0 hp=7.0 pos=(153.5, 110.0, 3.833740234375) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3380 worldTick=31471 partial=0.75994 yaw=160.15625 lidYdeg=-7.0 hp=7.0 pos=(153.46549479166669, 110.0, 3.246744791666667) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3385 worldTick=31476 partial=0.15994 yaw=150.46875 lidYdeg=-8.2 hp=7.0 pos=(153.373291015625, 110.0, 3.053955078125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3387 worldTick=31478 partial=0.15994 yaw=150.46875 lidYdeg=-9.4 hp=7.0 pos=(153.32071940104169, 110.0, 2.959391276041667) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3390 worldTick=31481 partial=0.21993995 yaw=150.46875 lidYdeg=-8.97 hp=7.0 pos=(153.24153645833331, 110.0, 2.817708333333333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3392 worldTick=31483 partial=0.23993993 yaw=150.46875 lidYdeg=-7.965714 hp=7.0 pos=(153.1884765625, 110.0, 2.7233072916666665) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3394 worldTick=31485 partial=0.23993993 yaw=150.46875 lidYdeg=-7.1085715 hp=7.0 pos=(153.13525390625, 110.0, 2.62890625) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3396 worldTick=31487 partial=0.23993993 yaw=150.46875 lidYdeg=-6.2514286 hp=7.0 pos=(153.08219401041669, 110.0, 2.534505208333333) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3398 worldTick=31489 partial=0.23993993 yaw=150.46875 lidYdeg=-5.3942857 hp=7.0 pos=(153.029052734375, 110.0, 2.4401041666666665) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3400 worldTick=31490 partial=0.2599399 yaw=150.46875 lidYdeg=-5.366667 hp=7.0 pos=(152.975830078125, 110.0, 2.345703125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3403 worldTick=31493 partial=0.2599399 yaw=150.46875 lidYdeg=-6.4555554 hp=7.0 pos=(152.94921875, 110.0, 2.298095703125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3410 worldTick=31500 partial=0.31993985 yaw=150.46875 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3420 worldTick=31510 partial=0.7199398 yaw=150.46875 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3430 worldTick=31520 partial=0.97993994 yaw=150.46875 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+[00:45:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [152.94917483407323d, 110.0d, 2.29398737048823d]
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3440 worldTick=31530 partial=0.09993982 yaw=150.46875 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3450 worldTick=31540 partial=0.21993971 yaw=150.46875 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3460 worldTick=31550 partial=0.27993965 yaw=150.46875 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3470 worldTick=31560 partial=0.51993954 yaw=150.46875 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3480 worldTick=31570 partial=0.69993937 yaw=150.46875 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3490 worldTick=31580 partial=0.21993923 yaw=150.46875 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3500 worldTick=31590 partial=0.41993904 yaw=163.59375 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3510 worldTick=31600 partial=0.61993897 yaw=163.59375 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3520 worldTick=31610 partial=0.7199389 yaw=201.09375 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3530 worldTick=31620 partial=0.7799388 yaw=201.09375 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3540 worldTick=31630 partial=0.63993883 yaw=201.09375 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3550 worldTick=31640 partial=0.2799387 yaw=201.09375 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3560 worldTick=31650 partial=0.45993865 yaw=201.09375 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3570 worldTick=31660 partial=0.03993845 yaw=201.09375 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3580 worldTick=31670 partial=0.25993836 yaw=181.40625 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3590 worldTick=31680 partial=0.47993827 yaw=146.71875 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+COFFIN295_LID_POST uuid=29500000-0000-4000-8000-000000000000 tick=3600 worldTick=31690 partial=0.5599382 yaw=121.875 lidYdeg=-7.0 hp=7.0 pos=(152.94921875, 110.0, 2.2939453125) actualPost=true
+[00:45:18] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[00:45:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:overworld
+[00:45:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_nether
+[00:45:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_end
+[00:45:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/riftstrata:far_rift
+[00:45:27] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Court64Stock lost connection: Disconnected
+[00:45:27] [Server thread/INFO] [minecraft/MinecraftServer]: Court64Stock left the game
+[00:45:27] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[00:45:27] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[00:45:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[00:45:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[00:45:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:overworld
+[00:45:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_nether
+[00:45:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_end
+[00:45:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/riftstrata:far_rift
+[00:45:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Immersion35VisualQA): All chunks are saved
+[00:45:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[00:45:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[00:45:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[00:45:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[00:45:42] [Render thread/INFO] [minecraft/Minecraft]: Stopping!

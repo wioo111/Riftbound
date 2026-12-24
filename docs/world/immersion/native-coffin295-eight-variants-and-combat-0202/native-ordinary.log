@@ -1,0 +1,122 @@
+focus True
+key t
+wait .35
+text /data get entity @s playerGameType
+wait .5
+key Return
+wait 0.65
+
+
+NATIVE_FEEDBACK /data get entity @s playerGameType ['[00:41:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Court64Stock has the following entity data: 1']
+focus True
+key t
+wait .35
+text /data get entity @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] Pos
+wait .5
+key Return
+wait 0.65
+
+
+NATIVE_FEEDBACK /data get entity @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] Pos ['[00:42:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [147.57958351296924d, 110.0d, -3.420458813770859d]']
+focus True
+key t
+wait .35
+text /data get entity @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] Health
+wait .5
+key Return
+wait 0.65
+
+
+NATIVE_FEEDBACK /data get entity @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] Health ['[00:42:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: 25.0f']
+focus True
+key t
+wait .35
+text /item replace entity @s weapon.mainhand with minecraft:wooden_sword
+wait .5
+key Return
+wait 0.65
+
+
+NATIVE_FEEDBACK /item replace entity @s weapon.mainhand with minecraft:wooden_sword ['[00:42:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Wooden Sword]]', '[00:42:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Wooden Sword]']
+focus True
+key t
+wait .35
+text /execute at @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] run tp @s ~ ~ ~2.1 180 12
+wait .5
+key Return
+wait 0.3
+
+
+NATIVE_FEEDBACK /execute at @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] run tp @s ~ ~ ~2.1 180 12 ['[00:42:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 155.568123, 110.000000, 3.675089]', '[00:42:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 155.568123, 110.000000, 3.675089']
+shot native-ordinary-before
+
+
+video-start native-coffin-ordinary 12
+key t
+wait .35
+text /gamemode survival
+wait .5
+key Return
+wait .25
+button-down 3
+wait 1.45
+button-up 3
+wait .1
+button-down 1
+wait .1
+button-up 1
+wait .2
+shot native-ordinary-during
+wait 1.0
+shot native-ordinary-near-recovery
+button-down 3
+wait 1.3
+button-up 3
+key t
+wait .35
+text /gamemode creative
+wait .5
+key Return
+wait 6
+video 0
+
+
+focus True
+key t
+wait .35
+text /data get entity @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] UUID
+wait .5
+key Return
+wait 0.65
+
+
+NATIVE_FEEDBACK /data get entity @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] UUID ['[00:42:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [I; 693108736, 16384, -2147483648, 0]']
+focus True
+key t
+wait .35
+text /data get entity @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] Health
+wait .5
+key Return
+wait 0.65
+
+
+NATIVE_FEEDBACK /data get entity @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] Health ['[00:42:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: 25.0f']
+focus True
+key t
+wait .35
+text /data get entity @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] Pos
+wait .5
+key Return
+wait 0.65
+
+
+NATIVE_FEEDBACK /data get entity @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] Pos ['[00:42:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [149.98444143587656d, 110.0d, -3.7045268302660683d]']
+ACTUAL_NATIVE_HEALTH ordinary 25.0 25.0 accepted False
+Traceback (most recent call last):
+  File "/tmp/rift295-coffin-gui-0202/combat-relative.py", line 109, in <module>
+    elif arm in ('ordinary','axe','fire'):attack(arm,*map(float,sys.argv[2:5]))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rift295-coffin-gui-0202/combat-relative.py", line 100, in attack
+    if after>=before:raise RuntimeError('HOLD ordinary hit was blocked/missed: no lid acceptance')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: HOLD ordinary hit was blocked/missed: no lid acceptance

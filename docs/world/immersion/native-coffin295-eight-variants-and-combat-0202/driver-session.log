@@ -1,0 +1,34 @@
+real Forge client pid 26
+shot /tmp/rift295-coffin-gui-0202/screenshots/starting.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/window-first.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/title-check.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/menu-check.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/menu2.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/menu3.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/world-list.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/world-launch.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/world-enter.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/game-ready.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/controlled-arena.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-coffin-v0-front.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-coffin-v0-side.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-coffin-v0-back.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-coffin-v1-front.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-coffin-v2-front.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-coffin-v3-front.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-coffin-v4-front.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-coffin-v5-front.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-coffin-v6-front.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-coffin-v7-front.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-coffin-v7-side.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-coffin-v7-back.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-ordinary-before.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-ordinary-during.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-ordinary-near-recovery.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-quick-axe-hit.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-quick-fire-hit.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/native-quick-ordinary-hit.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/pause-save.png
+shot /tmp/rift295-coffin-gui-0202/screenshots/title-save.png
+java exit 0
+isolated Xorg/test client terminated

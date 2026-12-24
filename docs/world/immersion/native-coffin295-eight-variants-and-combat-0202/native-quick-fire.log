@@ -1,0 +1,97 @@
+focus True
+key t
+wait .35
+text /data get entity @s playerGameType
+wait .5
+key Return
+wait 0.65
+
+
+NATIVE_FEEDBACK /data get entity @s playerGameType ['[00:43:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Court64Stock has the following entity data: 1']
+focus True
+key t
+wait .35
+text /data get entity @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] Health
+wait .5
+key Return
+wait 0.65
+
+
+NATIVE_FEEDBACK /data get entity @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] Health ['[00:43:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: 18.0f']
+focus True
+key t
+wait .35
+text /item replace entity @s weapon.mainhand with minecraft:wooden_sword{Enchantments:[{id:"minecraft:fire_aspect",lvl:1s}]}
+wait .5
+key Return
+wait 0.65
+
+
+NATIVE_FEEDBACK /item replace entity @s weapon.mainhand with minecraft:wooden_sword{Enchantments:[{id:"minecraft:fire_aspect",lvl:1s}]} ['[00:44:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Wooden Sword]]', '[00:44:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Wooden Sword]']
+focus True
+key t
+wait .35
+text /data get entity @s playerGameType
+wait .5
+key Return
+wait 0.65
+
+
+NATIVE_FEEDBACK /data get entity @s playerGameType ['[00:44:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Court64Stock has the following entity data: 1']
+focus True
+key t
+wait .35
+text /gamemode survival
+wait .5
+key Return
+wait 0.65
+
+
+NATIVE_FEEDBACK /gamemode survival ['[00:44:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Set own game mode to Survival Mode]', '[00:44:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set own game mode to Survival Mode']
+focus True
+video-start native-quick-fire 8
+key t
+wait .2
+text /execute at @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] run tp @s ~ ~ ~1.55 180 12
+wait .3
+key Return
+wait .15
+button-down 1
+wait .1
+button-up 1
+wait .3
+shot native-quick-fire-hit
+wait .65
+button-down 3
+wait .6
+button-up 3
+key t
+wait .2
+text /gamemode creative
+wait .3
+key Return
+wait 3
+video 0
+
+
+focus True
+key t
+wait .35
+text /data get entity @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] Health
+wait .5
+key Return
+wait 0.65
+
+
+NATIVE_FEEDBACK /data get entity @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] Health ['[00:44:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: 11.0f']
+focus True
+key t
+wait .35
+text /data get entity @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] Pos
+wait .5
+key Return
+wait 0.65
+
+
+NATIVE_FEEDBACK /data get entity @e[type=riftstrata:coffin_revenant,tag=qa295v0,limit=1] Pos ['[00:44:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [155.38631146629447d, 110.0d, 3.713222459213448d]']
+QUICK_REAL fire 18.0 11.0

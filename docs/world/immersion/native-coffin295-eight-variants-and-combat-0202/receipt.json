@@ -1,0 +1,58 @@
+{
+  "source_untouched": true,
+  "source_manifest": "4ac2f0b01a8c79fc06d1c90a6e00d99ad6155aad57009da006574f348ba03d50",
+  "source_count": 25,
+  "java_exit": 0,
+  "all_dimensions_saved": true,
+  "render_sha": "46199c0b19123403f0d546f8c4269a1752d7a02e89ae2d72367369ac2603cb3a",
+  "videos": {
+    "native-coffin-ordinary": {
+      "sha256": "331f8ddee957159454c994971760932d970fb878809ac9302987b0a9a6bb865b",
+      "bytes": 785501,
+      "duration": "12.000000",
+      "source_local_name": "native-coffin-ordinary.mkv"
+    },
+    "native-quick-axe": {
+      "sha256": "4efa304e051bc27c554ee48cb47da9c044b885501d14d37622c0b70abeae1a85",
+      "bytes": 856831,
+      "duration": "8.000000",
+      "source_local_name": "native-quick-axe.mkv"
+    },
+    "native-quick-fire": {
+      "sha256": "46649f8b8ccb654fed776e5c3b9946bc749cd9de01d058cc5e0edf83fa08db5a",
+      "bytes": 929945,
+      "duration": "8.000000",
+      "source_local_name": "native-quick-fire.mkv"
+    },
+    "native-quick-ordinary": {
+      "sha256": "e052bc7d56446fa306e821ed4f35c88457ea9e86122b89c7cc51477b3c8206da",
+      "bytes": 796809,
+      "duration": "8.000000",
+      "source_local_name": "native-quick-ordinary.mkv"
+    }
+  },
+  "observed_attack_health": {
+    "initial_ordinary_HOLD": [
+      25,
+      25
+    ],
+    "axe": [
+      25,
+      18
+    ],
+    "fire": [
+      18,
+      11
+    ],
+    "ordinary_retry": [
+      11,
+      7
+    ]
+  },
+  "min_observed_lid_y_degrees": {
+    "initial_ordinary_HOLD": -13.98923,
+    "axe": -33.977776,
+    "fire": -55.755554,
+    "ordinary_retry": -18.82
+  }
+}
