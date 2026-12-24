@@ -1,0 +1,3 @@
+# #302/#304 antler R1 admission HOLD
+
+Actual exact source candidate 92311 on original natural Far Rift deer and butterfly donor. Real original three deer and four butterflies were present by UUID, but the previous synthetic observer was already dead in the sealed mother player NBT (Health 0.0). Actual native tick 1 failed observer health admission, zero attachment/motion samples. Do not interpret this as a production ecological failure. No new mobs or AI state edits. All four dimensions saved normally, Java0, exact original 49-file tree unchanged. R2 uses a separately disclosed healthy synthetic observer without modifying the old player or natural entities.
