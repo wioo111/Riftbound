@@ -1,0 +1,17 @@
+{
+  "arm": "B",
+  "jar": "/tmp/rift-cold-king-build/PRIVATE-IMMERSION-23e8a836-complete.jar",
+  "sha": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "donor": "/workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Immersion35-Low-PRIVATE/instance/saves/Immersion35VisualQA",
+  "donorTree": "4ac2f0b01a8c79fc06d1c90a6e00d99ad6155aad57009da006574f348ba03d50",
+  "original": "/workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Immersion35-Low-PRIVATE/instance/saves/Immersion35VisualQA",
+  "originalTree": "4ac2f0b01a8c79fc06d1c90a6e00d99ad6155aad57009da006574f348ba03d50",
+  "cloneTree": "4ac2f0b01a8c79fc06d1c90a6e00d99ad6155aad57009da006574f348ba03d50",
+  "view": [
+    12.5,
+    81.75,
+    9.5
+  ],
+  "renderer_sha": "f597544f7a08f12206916c5235f5e93f74600c4b9babbfd799174fa6de3b2062",
+  "controls": "same synthetic old test arena, private one identical known camera pedestal and one native command-spawned NoAI body; no natural/playable claim"
+}

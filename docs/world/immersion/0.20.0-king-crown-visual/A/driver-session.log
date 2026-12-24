@@ -1,0 +1,19 @@
+real Forge client pid 22
+shot /tmp/rift253-king-gui-A-a5be27b2-PRIVATE/screenshots/starting.png
+shot /tmp/rift253-king-gui-A-a5be27b2-PRIVATE/screenshots/window-first.png
+shot /tmp/rift253-king-gui-A-a5be27b2-PRIVATE/screenshots/title-check.png
+shot /tmp/rift253-king-gui-A-a5be27b2-PRIVATE/screenshots/title-ready.png
+shot /tmp/rift253-king-gui-A-a5be27b2-PRIVATE/screenshots/worlds.png
+shot /tmp/rift253-king-gui-A-a5be27b2-PRIVATE/screenshots/load-world.png
+shot /tmp/rift253-king-gui-A-a5be27b2-PRIVATE/screenshots/joined.png
+shot /tmp/rift253-king-gui-A-a5be27b2-PRIVATE/screenshots/A-body-F3.png
+shot /tmp/rift253-king-gui-A-a5be27b2-PRIVATE/screenshots/A-body-hitbox.png
+shot /tmp/rift253-king-gui-A-a5be27b2-PRIVATE/screenshots/A-body-clean.png
+shot /tmp/rift253-king-gui-A-a5be27b2-PRIVATE/screenshots/A-crown-F3.png
+shot /tmp/rift253-king-gui-A-a5be27b2-PRIVATE/screenshots/A-crown-clean1.png
+shot /tmp/rift253-king-gui-A-a5be27b2-PRIVATE/screenshots/A-crown-clean2.png
+shot /tmp/rift253-king-gui-A-a5be27b2-PRIVATE/screenshots/A-return.png
+shot /tmp/rift253-king-gui-A-a5be27b2-PRIVATE/screenshots/pause.png
+shot /tmp/rift253-king-gui-A-a5be27b2-PRIVATE/screenshots/return-title.png
+java exit 0
+isolated Xorg/test client terminated

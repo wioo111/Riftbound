@@ -1,0 +1,27 @@
+{
+  "crop": [
+    320,
+    180,
+    960,
+    540
+  ],
+  "predicate": "r>g>b and r>100 and g>70 and r-b>50",
+  "counts": {
+    "A-crown-clean1.png": {
+      "gold_px": 0,
+      "sha": "681ac5814b7273737bfda1eef69047b1bc5ed68c22889a6115e04140bcbb1702"
+    },
+    "A-crown-clean2.png": {
+      "gold_px": 0,
+      "sha": "681ac5814b7273737bfda1eef69047b1bc5ed68c22889a6115e04140bcbb1702"
+    },
+    "B-crown-clean1.png": {
+      "gold_px": 5424,
+      "sha": "045f7434f3349d1d9b55d88aad316cfa4db13d1ed103b1130f664b9523fefb44"
+    },
+    "B-crown-clean2.png": {
+      "gold_px": 5424,
+      "sha": "045f7434f3349d1d9b55d88aad316cfa4db13d1ed103b1130f664b9523fefb44"
+    }
+  }
+}

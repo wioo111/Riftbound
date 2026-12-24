@@ -1,0 +1,21 @@
+{
+  "A": "a5be27b229dfc2b96d84091bcc64a294a541a53badbea817bac18067d6e88eb6",
+  "B": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "memberCount": 2519,
+  "diff": {
+    "dev/riftstrata/client/KingSlimeRenderer$Model.class": {
+      "A": "659745de98d7c33b62c8862e2869488e65b81255dcfe947ccfe0bff2a4f8aa97",
+      "B": "37fa043c37721334477fde91e7ebbbc44b138f3eda53d23564b4d154d96fafae"
+    },
+    "dev/riftstrata/client/KingSlimeRenderer.class": {
+      "A": "4410e7051906e6c0845f8fe8b7153bcd0e6d1134b3c3ddfa6bc02ce55514ced3",
+      "B": "f597544f7a08f12206916c5235f5e93f74600c4b9babbfd799174fa6de3b2062"
+    },
+    "dev/riftstrata/encounter/ColdFrontHint.class": {
+      "A": "215b13ec2be1160b172fa39a3113fadd27c303c4ced1b37d39c3d42acd56aa61",
+      "B": "c68321cc8c083a8820fed1ee6ac96b4fdc9d5bc1f0778c110cbad5a419b23d52"
+    }
+  },
+  "nestedMappedJavapSHA": "a825d076295467fbb777ecf0430af9d520d7fd3eda992562afa5f893bc3d8bd4",
+  "scope": "nested Model mapped javap -p -c text identical; no claim identical full class bytes"
+}

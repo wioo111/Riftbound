@@ -1,0 +1,99 @@
+{
+  "arm": "A",
+  "cold_world_files": {
+    "level.dat": "d0b70127d496bff9e62570987bcaf2c465f7423b9b6e95910c0bc5e902561d27",
+    "level.dat_old": "a21ecc0f7ad8f189e03b18d281ba3d006b8d72d9af141f3f554e768dab1eeece",
+    "icon.png": "a17c9e81cdd684d115a97e6ec858a3e49812e48bb6c0412dfd75238f754cae44",
+    "poi/r.0.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.0.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-1.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stats/64646400-0000-4000-8000-000000000064.json": "cad4cae0353dbc893544bcf7d0f4528760cc80f7d9ddc82cca2e9acfd481b010",
+    "serverconfig/forge-server.toml": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+    "advancements/64646400-0000-4000-8000-000000000064.json": "3d9cb0a3f1d253745076363ea32cc3cf29630428e2bd360bae683e8df57b619a",
+    "region/r.-1.-1.mca": "35a73ec715c4b729398747ecce934a02987c9dfa0bae89768505d26f5dcb42b1",
+    "region/r.0.0.mca": "999309278c310febde7d3ac179b23b7c04bf1593f7466e4151ecdc5c552f8c0e",
+    "region/r.-1.0.mca": "3c8ae4afc31e61fa535e06c8c200ef68d0095f8e0794e12116e5d69901c1c0cc",
+    "region/r.0.-1.mca": "027593ce63560c7a86e97d400c63e54976b193630141df8c666a97d0273047e4",
+    "playerdata/64646400-0000-4000-8000-000000000064.dat": "5b309b41eda7d6463ec07d14520523cb1243d111e185a07cb20447b51a2bcbac",
+    "playerdata/64646400-0000-4000-8000-000000000064.dat_old": "b3f8c3caf4b9cfd9aac408d295fa9d75ed05573a9c9222940d4acfd139c11da2",
+    "data/riftstrata_blood_night.dat": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+    "data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "data/raids.dat": "f1ac6f4b413229addd89c051cba7acff3718b205166ed6daa8556f6b002ed5d9",
+    "entities/r.-1.-1.mca": "a19a2905121bb0224d8b73593f268be321a3c5ee165a2743d2f3037b006023f9",
+    "entities/r.0.0.mca": "2b186d6d7d3020c4f900d6b86feae64a1b7011939a6f65bc96a6e82d5a1a88e7",
+    "entities/r.-1.0.mca": "786130354f3b7faa4bf7086c1f56a4cd8344f6c860526810b9d50467af4662b4",
+    "entities/r.0.-1.mca": "59e3652a9f7396f92ed8cd06668dfe640f70eb74adfcce7ea5a542dbc273327d",
+    "dimensions/riftstrata/far_rift/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "dimensions/riftstrata/far_rift/data/raids.dat": "f1ac6f4b413229addd89c051cba7acff3718b205166ed6daa8556f6b002ed5d9",
+    "DIM-1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM-1/data/raids.dat": "f1ac6f4b413229addd89c051cba7acff3718b205166ed6daa8556f6b002ed5d9",
+    "DIM1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM1/data/raids_end.dat": "f1ac6f4b413229addd89c051cba7acff3718b205166ed6daa8556f6b002ed5d9"
+  },
+  "cold_world_tree": "f6c8ac834eeab3eb6082bb943847c943ecf61c53f78c8ec6d0fa92d08a4ba0fb",
+  "original_tree": "4ac2f0b01a8c79fc06d1c90a6e00d99ad6155aad57009da006574f348ba03d50",
+  "original_files": 25,
+  "java_exit": 0,
+  "king": {
+    "id": "riftstrata:king_slime",
+    "Pos": [
+      12.5,
+      80.0,
+      12.5
+    ],
+    "UUID": [
+      1856738976,
+      560941643,
+      -1598897557,
+      -1113842173
+    ],
+    "Health": 140.0,
+    "NoAI": 1,
+    "NoGravity": 1,
+    "Tags": [
+      "qa253_king"
+    ]
+  },
+  "player": {
+    "UUID": [
+      1684300800,
+      16384,
+      -2147483648,
+      100
+    ],
+    "Pos": [
+      12.5,
+      81.75,
+      9.5
+    ],
+    "Rotation": [
+      0.0,
+      0.0
+    ],
+    "Health": 20.0,
+    "OnGround": 1,
+    "Dimension": "minecraft:overworld"
+  },
+  "raw_sha": "4cc1bdb2bd3acd378274014530299ee257508036060a81f60ca4c091e3136f51",
+  "driver_sha": "2eb5a3e0b3fdcc60589c62482d85c01b9a3af852512ead32171576db99a70c11",
+  "screens": {
+    "A-body-F3.png": "034126bf54e4ce85702f9476f572ba572749a7179b3b1452077d182b96127bfc",
+    "A-body-clean.png": "dc091282baf5f0b769366adb772e8124e7115e6746cd98e58684736f8bb409b5",
+    "A-body-hitbox.png": "6f1d4febceb10427994f24df6c8c62bd02a538843458fb9af13393136609cefd",
+    "A-crown-F3.png": "e65164df242806284180488d1c5c2d10ffb19c4f7c65e849d94f55b4ef8c1464",
+    "A-crown-clean1.png": "681ac5814b7273737bfda1eef69047b1bc5ed68c22889a6115e04140bcbb1702",
+    "A-crown-clean2.png": "681ac5814b7273737bfda1eef69047b1bc5ed68c22889a6115e04140bcbb1702",
+    "A-return.png": "4d1fead4b80037eea30b11905c8e2ed04433ee707938896fd9194c54501b7528",
+    "joined.png": "b285ee3478460641567913c7252d9828937b002359bc85ab0907462bfd03dca7",
+    "load-world.png": "b28061cee8d0326c96afc7625dba477c0eaaa68411e04a619038c48ace76a81e",
+    "pause.png": "026cc9ba5c11b4c2839eb7bccc22b34b9124e20635edb811342d206af6ef76b0",
+    "return-title.png": "65e2b8a6a98f8049dfc60387243ef458e26616eba847995516b461b4f0ab2a36",
+    "starting.png": "5cf9f17946604597012f4742c5354f20df56e0d94de7ff50c84ced7e7b1da67c",
+    "title-check.png": "488b2d3ba8141ce5e2e7c8b27ca221df7dddfd37c4b010e66bf8e56d032b8744",
+    "title-ready.png": "9497047c192d4ebe8e1c84184703bfd6bd892c832f896852c44d0787c75e2230",
+    "window-first.png": "3263b0d7a5a7f28833aeca7fee8d4eb7be4d1510ef8804a153794739b4c5d8c2",
+    "worlds.png": "ddf9404694b75df8c9903a2df9870862885475849a7033261847236adcd620ff"
+  },
+  "copy_sha": "a5be27b229dfc2b96d84091bcc64a294a541a53badbea817bac18067d6e88eb6"
+}
