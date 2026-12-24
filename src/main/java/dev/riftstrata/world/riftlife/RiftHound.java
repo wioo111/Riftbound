@@ -32,6 +32,7 @@ public final class RiftHound extends Monster implements GeoEntity {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     private static final RawAnimation BOUND = RawAnimation.begin().thenLoop("bound");
     private static final RawAnimation BITE = RawAnimation.begin().thenPlay("bite");
+    private static final RawAnimation SIGNAL = RawAnimation.begin().thenPlay("answer_alarm");
     private static final EntityDataAccessor<Byte> POSTURE=SynchedEntityData.defineId(RiftHound.class,EntityDataSerializers.BYTE);
     private static final RawAnimation STALK=RawAnimation.begin().thenLoop("stalk");
     private static final RawAnimation GATHER=RawAnimation.begin().thenPlayAndHold("gather");
@@ -185,6 +186,8 @@ public final class RiftHound extends Monster implements GeoEntity {
                         && ally.distanceToSqr(player) <= 100) {
                     ally.setTarget(player);
                     ally.alarmDelay = 100;
+                    // Acknowledge only this existing accepted relay, never ordinary aggro or a blocked attempt.
+                    ally.triggerAnim("signal", "answer_alarm");
                     if (++alerted == 2) break;
                 }
             }
@@ -249,6 +252,13 @@ public final class RiftHound extends Monster implements GeoEntity {
                 default -> !onGround()?AIR:state.isMoving()?BOUND:IDLE;
             });
         }).triggerableAnim("bite", BITE).receiveTriggeredAnimations());
+        // Dedicated ears/hackle bones only: never override movement, attack or death pose.
+        controllers.add(new AnimationController<>(this,"signal",0,state ->
+            isDeadOrDying() ? software.bernie.geckolib.core.object.PlayState.STOP :
+            state.getController().isPlayingTriggeredAnimation()
+                ? software.bernie.geckolib.core.object.PlayState.CONTINUE
+                : software.bernie.geckolib.core.object.PlayState.STOP)
+            .triggerableAnim("answer_alarm", SIGNAL).receiveTriggeredAnimations());
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
 }

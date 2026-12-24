@@ -1,0 +1,20 @@
+{
+  "candidate_sha": "34273e1c8001d2904cf2cdada28e981e9c99b87c8bd464a3d71b29b28d6821d7",
+  "old_donor_unchanged": true,
+  "java_exit": 0,
+  "four_dimensions_saved": true,
+  "hp_before": 14,
+  "hp_after": 13,
+  "observed_same_caller_uuid": [
+    -1919676621,
+    57887021,
+    -1954338535,
+    -659123469
+  ],
+  "accepted_hit": true,
+  "actual_visual": "independent non-red left ally ear raised/rotated relative to skull around actual hit; shoulder/backplate occluded, full 22t phase and both visual identities unverified; native two exact packet recipients verified separately",
+  "clip_sha256": "a4ee9a49173d3d542f021387e36ceecf538db7bfdff6263024017bc794e3ecf2",
+  "clip_seconds": 8,
+  "native_input_only": true,
+  "subtitle": "Rift hound snaps together existing cue, not proof of new independent alarm audio"
+}

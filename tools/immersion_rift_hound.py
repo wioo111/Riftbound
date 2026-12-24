@@ -64,13 +64,25 @@ def hound():
     r.clip('recover',9,{'shoulder.position':{0:[0,1,-1],9:zero},'haunch.position':{0:[0,.5,1],9:zero},
        'jaw':{0:[28,0,0],9:zero},'left_fore':{0:[-34,0,0],9:zero},'right_fore':{0:[-34,0,0],9:zero}},False)
     r.clip('bite',12,{'jaw':{0:zero,3:[24,0,0],12:zero}},False)
+    # Only relocate existing already-atlased cubes into dedicated signal bones.
+    # Their rest transforms, cube pivots, UVs and original locomotion parents are unchanged.
+    for side,name in ((-1,'left'),(1,'right')):
+        parent=name+'_skull';ear=name+'_alert_ear'
+        b(ear,[side*3,12,-10],parent)
+        r.bones[ear]['cubes'].append(r.bones[parent]['cubes'].pop())
+    b('hackles',[0,12,-9],'shoulder')
+    r.bones['hackles']['cubes'].append(r.bones['shoulder']['cubes'].pop(1))
+    r.clip('answer_alarm',22,{
+        'left_alert_ear':{0:zero,3:[-24,-25,-14],9:[-23,-11,-10],16:[-13,0,-5],22:zero},
+        'right_alert_ear':{0:zero,3:[-22,24,14],9:[-21,14,10],16:[-10,0,5],22:zero},
+        'hackles':{0:zero,4:[-53,0,0],11:[-48,0,0],18:[-24,0,0],22:zero}},False)
     r.output()
     # UUID parity variant: preserve joint/paw roots, vary cranial and tail shard silhouette.
     geo=ASSETS/'geo/rift_hound.geo.json';data=json.loads(geo.read_text());g=data['minecraft:geometry'][0]
     g['description']['identifier']='geometry.rift_hound_alt'
     for bone in g['bones']:
-        if bone['name']=='right_skull':
-            bone['cubes'][-1]['rotation'][2]=32
+        if bone['name']=='right_alert_ear':
+            bone['cubes'][0]['rotation'][2]=32
         if bone['name']=='tail_2':
             bone['cubes'][0]['rotation'][0]=-14
     (ASSETS/'geo/rift_hound_alt.geo.json').write_text(json.dumps(data,indent=2)+'\n')
