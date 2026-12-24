@@ -392,6 +392,18 @@ def loot(name,entries):
             rows.append({"type":"minecraft:item","name":"minecraft:"+item,"weight":weight,"functions":[
                 {"function":"minecraft:set_count","count":n}]})
         pools.append({"rolls":rolls,"entries":rows})
+    if name == "tomb":
+        # Optional original enchanted-book reward; leave the two old rolls
+        # and every existing reward unchanged. Vanilla turns BOOK into a
+        # stored-enchantment book; avoid curses and rare treasure enchantments.
+        pools.append({"rolls":1,"entries":[
+            {"type":"minecraft:empty","weight":4},
+            {"type":"minecraft:item","name":"minecraft:book","weight":1,
+             "functions":[{"function":"minecraft:enchant_randomly","enchantments":[
+                "minecraft:protection","minecraft:unbreaking","minecraft:efficiency",
+                "minecraft:feather_falling"
+             ]}]}
+        ]})
     j("loot_tables/chests/ancient/"+name+".json",{"type":"minecraft:chest","pools":pools})
 
 def watchtower():
