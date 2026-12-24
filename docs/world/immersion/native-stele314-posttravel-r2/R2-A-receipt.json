@@ -1,0 +1,169 @@
+{
+  "scope": "same actual natural resident native posttravel cues and idle only; no new site/entity/goal writes",
+  "arm": "A",
+  "production": "1db731a3e89962abfdea44941120811377c4d64b1285f596f0d777de1138c8dd",
+  "observer": "8f7e1601572c1cb260eab67670c80d4cf147b0a00fe9850eb27ca573f013486e",
+  "startup": [
+    7857016,
+    7857596
+  ],
+  "raw": "40f0c456cf5e3803058d55aff0c8fd89759c1507ea31973cc53f5c6068141a7a",
+  "proof": [
+    "STELEDRAG314 SOLE_DISCLOSED_SPECTATOR_OBSERVER_ADMISSION (-373.5, 82.0, 1614.5) within actual native sound range; no entity movement/target changes",
+    "STELEDRAG314 ACTUAL_AUTHORED_DISK_JOIN c433549e-2e17-47b7-9389-1b9d6dcc30a1 pos=(-377.15627817764016, 77.0, 1614.0270411757629) persistent=true",
+    "STELEDRAG314 SAMPLE t=2328 tick=4 phase=0 from=(-377.1086053145912, 77.0, 1614.0085566486348) to=(-377.07711767239635, 77.0, 1614.0084240452704) d2=9.914891946438383E-4 actualGround=true contact=BlockPos{x=-378, y=76, z=1614} supported=true graveIdle=false traceEligible=false chainEligible=false dust=[] drag=[] chain=[] dragEvent=[] chainEvent=[]",
+    "STELEDRAG314 ACTUAL_ROOT BoundingBox{minX=-386, minY=70, minZ=1600, maxX=-352, maxY=87, maxZ=1642} 4 original memorials; no modified geometry",
+    "STELEDRAG314 SAMPLE t=2340 tick=16 phase=12 from=(-376.67076246036544, 77.0, 1614.0067820601846) to=(-376.63315729544325, 77.0, 1614.0066085311016) d2=0.0014141785411672678 actualGround=true contact=BlockPos{x=-377, y=76, z=1614} supported=true graveIdle=false traceEligible=true chainEligible=false dust=[] drag=[] chain=[] dragEvent=[] chainEvent=[]",
+    "STELEDRAG314 SAMPLE t=2352 tick=28 phase=0 from=(-376.219451567375, 77.0, 1614.0053545332164) to=(-376.18184065913925, 77.0, 1614.0052792270924) d2=0.0014145860893312967 actualGround=true contact=BlockPos{x=-377, y=76, z=1614} supported=true graveIdle=false traceEligible=true chainEligible=true dust=[] drag=[] chain=[] dragEvent=[] chainEvent=[]",
+    "STELEDRAG314 SAMPLE t=2364 tick=40 phase=12 from=(-375.7681215084634, 77.0, 1614.0043411755933) to=(-375.7305107959852, 77.0, 1614.0042445874994) d2=0.0014145750223796933 actualGround=true contact=BlockPos{x=-376, y=76, z=1614} supported=true graveIdle=false traceEligible=true chainEligible=false dust=[] drag=[] chain=[] dragEvent=[] chainEvent=[]",
+    "STELEDRAG314 SAMPLE t=2376 tick=52 phase=0 from=(-375.4603902605285, 77.0, 1614.1163744551545) to=(-375.4603902605285, 77.0, 1614.1163744551545) d2=0.0 actualGround=true contact=BlockPos{x=-376, y=76, z=1614} supported=true graveIdle=true traceEligible=false chainEligible=false dust=[] drag=[] chain=[] dragEvent=[] chainEvent=[]",
+    "STELEDRAG314 SAMPLE t=2388 tick=64 phase=12 from=(-375.4603902605285, 77.0, 1614.1163744551545) to=(-375.4603902605285, 77.0, 1614.1163744551545) d2=0.0 actualGround=true contact=BlockPos{x=-376, y=76, z=1614} supported=true graveIdle=true traceEligible=false chainEligible=false dust=[] drag=[] chain=[] dragEvent=[] chainEvent=[]",
+    "STELEDRAG314 SAMPLE t=2400 tick=76 phase=0 from=(-375.4603902605285, 77.0, 1614.1163744551545) to=(-375.4603902605285, 77.0, 1614.1163744551545) d2=0.0 actualGround=true contact=BlockPos{x=-376, y=76, z=1614} supported=true graveIdle=true traceEligible=false chainEligible=false dust=[] drag=[] chain=[] dragEvent=[] chainEvent=[]",
+    "STELEDRAG314 SAMPLE t=2412 tick=88 phase=12 from=(-375.4603902605285, 77.0, 1614.1163744551545) to=(-375.4603902605285, 77.0, 1614.1163744551545) d2=0.0 actualGround=true contact=BlockPos{x=-376, y=76, z=1614} supported=true graveIdle=true traceEligible=false chainEligible=false dust=[] drag=[] chain=[] dragEvent=[] chainEvent=[]",
+    "STELEDRAG314 SAMPLE t=2424 tick=100 phase=0 from=(-375.4603902605285, 77.0, 1614.1163744551545) to=(-375.4603902605285, 77.0, 1614.1163744551545) d2=0.0 actualGround=true contact=BlockPos{x=-376, y=76, z=1614} supported=true graveIdle=true traceEligible=false chainEligible=false dust=[] drag=[] chain=[] dragEvent=[] chainEvent=[]",
+    "STELEDRAG314 SAMPLE t=2436 tick=112 phase=12 from=(-375.4603902605285, 77.0, 1614.1163744551545) to=(-375.4603902605285, 77.0, 1614.1163744551545) d2=0.0 actualGround=true contact=BlockPos{x=-376, y=76, z=1614} supported=true graveIdle=true traceEligible=false chainEligible=false dust=[] drag=[] chain=[] dragEvent=[] chainEvent=[]",
+    "STELEDRAG314 SAMPLE t=2448 tick=124 phase=0 from=(-375.4603902605285, 77.0, 1614.1163744551545) to=(-375.4603902605285, 77.0, 1614.1163744551545) d2=0.0 actualGround=true contact=BlockPos{x=-376, y=76, z=1614} supported=true graveIdle=true traceEligible=false chainEligible=false dust=[] drag=[] chain=[] dragEvent=[] chainEvent=[]",
+    "STELEDRAG314 SAMPLE t=2460 tick=136 phase=12 from=(-375.4603902605285, 77.0, 1614.1163744551545) to=(-375.4603902605285, 77.0, 1614.1163744551545) d2=0.0 actualGround=true contact=BlockPos{x=-376, y=76, z=1614} supported=true graveIdle=true traceEligible=false chainEligible=false dust=[] drag=[] chain=[] dragEvent=[] chainEvent=[]",
+    "STELEDRAG314 SAMPLE t=2472 tick=148 phase=0 from=(-375.4603902605285, 77.0, 1614.1163744551545) to=(-375.4603902605285, 77.0, 1614.1163744551545) d2=0.0 actualGround=true contact=BlockPos{x=-376, y=76, z=1614} supported=true graveIdle=true traceEligible=false chainEligible=false dust=[] drag=[] chain=[] dragEvent=[] chainEvent=[]",
+    "STELEDRAG314 SUMMARY reason=PASS arm=A disk=true root=true uid=c433549e-2e17-47b7-9389-1b9d6dcc30a1 sampled=151 nativeMovedTicks=50 physicalPath=1.730256421199525 maxD2=0.0014145861599476474 speedThresholdTicks=42 eligible12=3 eligible24=1 actualDust=0 actualDrag=0 actualChain=0 maxStationaryVigil=100 idle12=9 idle24=5 lowMovingAligned=1 noEntityOrTargetWrites=true",
+    "STELEDRAG314 COMPLETE_FOR_STOP"
+  ],
+  "summary": "STELEDRAG314 SUMMARY reason=PASS arm=A disk=true root=true uid=c433549e-2e17-47b7-9389-1b9d6dcc30a1 sampled=151 nativeMovedTicks=50 physicalPath=1.730256421199525 maxD2=0.0014145861599476474 speedThresholdTicks=42 eligible12=3 eligible24=1 actualDust=0 actualDrag=0 actualChain=0 maxStationaryVigil=100 idle12=9 idle24=5 lowMovingAligned=1 noEntityOrTargetWrites=true",
+  "coldNative": {
+    "root": {
+      "BB": [
+        -386,
+        70,
+        1600,
+        -352,
+        87,
+        1642
+      ],
+      "PosZ": 1600,
+      "PosX": -352,
+      "pool_element": {
+        "location": "riftstrata:wild_badlands/settlement_b",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 70,
+      "rotation": "CLOCKWISE_90",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 1,
+      "junctions": []
+    },
+    "residents": [
+      {
+        "id": "riftstrata:bone_stitcher",
+        "uuid": "08e9b8a9-377a-4376-8234-3b17332ed070",
+        "pos": [
+          -380.5,
+          71.0,
+          1610.5
+        ],
+        "ground": 1,
+        "persistent": 1,
+        "HP": 16.0
+      },
+      {
+        "id": "riftstrata:stele_bearer",
+        "uuid": "c433549e-2e17-47b7-9389-1b9d6dcc30a1",
+        "pos": [
+          -375.4603902605285,
+          77.0,
+          1614.1163744551545
+        ],
+        "ground": 1,
+        "persistent": 1,
+        "HP": 24.0
+      },
+      {
+        "id": "riftstrata:red_clad_ghost",
+        "uuid": "b58ee4e2-7ac9-4294-bd02-ee2c5889ff86",
+        "pos": [
+          -379.27703348419533,
+          77.0,
+          1628.501040344228
+        ],
+        "ground": 1,
+        "persistent": 1,
+        "HP": 17.0
+      },
+      {
+        "id": "riftstrata:bell_keeper",
+        "uuid": "499c4dd1-ee5c-4e8e-9e04-8481ed58f1cc",
+        "pos": [
+          -358.47843212608694,
+          78.0,
+          1607.5726134498095
+        ],
+        "ground": 1,
+        "persistent": 1,
+        "HP": 20.0
+      }
+    ]
+  },
+  "coldTree": "d1f2ffc90a73c070d9e9b9f48344fc13fd0529244cf22eb41e6c0f760e4f4d45",
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "coldForce": {
+    "overworld": [],
+    "DIM-1": [],
+    "DIM1": [],
+    "dimensions/riftstrata/far_rift": []
+  },
+  "passed": true,
+  "donor_unchanged": true,
+  "world_after": {
+    "DIM-1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM-1/data/raids.dat": "855c4a3ece13b6d2e8c95ceb009cb15aac7f3e8ab2f798b35f76d52cd67cff03",
+    "DIM1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM1/data/raids_end.dat": "855c4a3ece13b6d2e8c95ceb009cb15aac7f3e8ab2f798b35f76d52cd67cff03",
+    "advancements/974e83a1-271c-4025-ad8c-caf5fb31c102.json": "6ecc596a43780dbd25e710611dc439bb680658996a27cf7db3af89dcf8636f36",
+    "data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "data/raids.dat": "855c4a3ece13b6d2e8c95ceb009cb15aac7f3e8ab2f798b35f76d52cd67cff03",
+    "data/random_sequences.dat": "380bb26c663478d94a0fd3ace1fb700386b425cefe4165e7e64a2f3ab38b7ec8",
+    "data/riftstrata_blood_night.dat": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+    "dimensions/riftstrata/far_rift/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "dimensions/riftstrata/far_rift/data/raids.dat": "855c4a3ece13b6d2e8c95ceb009cb15aac7f3e8ab2f798b35f76d52cd67cff03",
+    "entities/r.-1.-1.mca": "108808475c70030b072c71214a70da2777645eedc9a5cb8116263f35ef8621c7",
+    "entities/r.-1.0.mca": "3b659c7078119c22428cfe207d5eba6a9827ae9db78c259ce40f126a8e7aced0",
+    "entities/r.-1.2.mca": "fc881e06f6a30eaaa9efe92aa5346e542b832b5e1d2d50bf60da0fcca0fab5c9",
+    "entities/r.-1.3.mca": "b5a33a48a3413d9d5a462f7bc7cd7a9b3029cce7f4ef5fbd5045be063b6eba19",
+    "entities/r.0.-1.mca": "ce37130c1d5bc16c2871bcfe61ce6c220d236ffcdf82ff72b6443bdbe504eb5f",
+    "entities/r.0.0.mca": "fcbadefe7a4b92dfcca4ad1797764993f5f2f347290ee87fc352c691e9092174",
+    "level.dat": "b1c6a993856e730f1341aa90611924b8608c1cec447bab17e78bca8cbf037a1c",
+    "level.dat_old": "ded5741a5bc2b2cdb9888bc7ed0c2994315bbb666a74ac1d354fc403a220dc3d",
+    "playerdata/974e83a1-271c-4025-ad8c-caf5fb31c102.dat": "a593a0d3655603acba4ee919aefd060db62a1579f0e75bb04f3ce6ae67170ce8",
+    "playerdata/974e83a1-271c-4025-ad8c-caf5fb31c102.dat_old": "b9740e856e34f17d94d2722ed4946a8d417e2ed87e3e73e97398ca7cbfd69fca",
+    "poi/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-1.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-1.2.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-1.3.mca": "f098b010baab5fe97cceabb0139f74cbaf503c9821d2a78e1040e181930e83af",
+    "poi/r.-2.2.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-2.3.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.0.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.0.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "region/r.-1.-1.mca": "3325be136a5ebc7ae40cf7f9fe1cecaaea8332863052cc746097ab88817841ed",
+    "region/r.-1.0.mca": "6c1403c91c705a32ce95955fbb72b99e17a98f3ee230c98191c30bbb0d783f5f",
+    "region/r.-1.2.mca": "219850610fa0fc88b21e2221fc0dc66e162a7f1ce0dbaed71fcff5f9e420270f",
+    "region/r.-1.3.mca": "9805361b49d35e56597cc51d5ecd5a7d7792640ce04b8021359b2a6dc93eebea",
+    "region/r.-2.2.mca": "65a97b0219408c948df5838a924f44c3dcbb8b45b84acef10882c95bdf703c93",
+    "region/r.-2.3.mca": "5b7e6cb77419f5641ecd41eb9a856a40a3b65b401842ffdf8301ac2ef011e39f",
+    "region/r.0.-1.mca": "c62f5a12bc0ceb849ca8b994c9e46945ad78cd67fb912bf7ac36d0e6ffdabfc1",
+    "region/r.0.0.mca": "8d38c29285495f3c396b19632de83e0aca174d89a27cb10b3509da04163ef013",
+    "serverconfig/forge-server.toml": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+    "stats/974e83a1-271c-4025-ad8c-caf5fb31c102.json": "2b12cc67a3ee300964e5b987ef5b620e9d2e97cc05172646b45ff741942faeb7"
+  }
+}

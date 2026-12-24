@@ -26,12 +26,14 @@ public final class SteleBearer extends WildMonster {
     static AttributeSupplier.Builder attributes() { return basic(24, .20, 4, 10); }
     @Override protected void registerGoals() { commonGoals(true); visibleTargets(); addMelee(); goalSelector.addGoal(5,new SteleGraveGoal(this)); }
     // Local actual movement; existing combat, damage and death lifecycle retained.
-    @Override protected void customServerAiStep(){
-        super.customServerAiStep();
+    @Override public void tick(){
+        super.tick();
+        // The native entity position snapshot precedes tick; sample completed travel.
         if (!(level() instanceof ServerLevel world) || !isAlive() || !onGround()) return;
         double dx=getX()-xo,dz=getZ()-zo;
         double speed=dx*dx+dz*dz;
-        if(speed<.0036 || speed>1 || Math.floorMod(tickCount+getId(),12)!=0)return;
+        // Actual slow grave/stroll movement is about .038-.045 blocks/tick.
+        if(speed<.001225 || speed>1 || Math.floorMod(tickCount+getId(),12)!=0)return;
         var contact=net.minecraft.core.BlockPos.containing(getX()-dx*1.5,getY()-.06,getZ()-dz*1.5);
         if(!world.hasChunkAt(contact))return;
         var ground=world.getBlockState(contact);
