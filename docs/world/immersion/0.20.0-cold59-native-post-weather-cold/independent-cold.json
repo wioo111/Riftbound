@@ -1,0 +1,42 @@
+{
+  "arm": "cold",
+  "originalTree": "dd31de348c6bf5e87cba70b339d9cfafac9116daf491d3f3ea8655fac88d22cb",
+  "rawSha": "ddc8f2dc8fa46919dedcf5410e9bbf4315e1d32d373c9aa3e08bf359d682bfac",
+  "terminalSha": "c2b1d8c1fbc8408ca6b9d1b44d0f4e79179ef39a556f409a4761591383ec61b9",
+  "blocks": 4,
+  "typedStates": {
+    "(5430, 103, 3655)": {
+      "Name": "minecraft:snow_block"
+    },
+    "(5439, 103, 3655)": {
+      "Name": "minecraft:stone"
+    },
+    "(5439, 104, 3655)": {
+      "Name": "minecraft:air"
+    },
+    "(5439, 105, 3655)": {
+      "Name": "minecraft:air"
+    }
+  },
+  "event": {
+    "Due": 0,
+    "Next": 49220,
+    "Manual": 0,
+    "Expires": 0
+  },
+  "actor": {
+    "UUID": [
+      -105261935,
+      1314931260,
+      -1777270784,
+      345
+    ],
+    "Pos": [
+      5430.5,
+      104.0,
+      3655.5
+    ],
+    "Health": 20.0,
+    "Inventory": []
+  }
+}
