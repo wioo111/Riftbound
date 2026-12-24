@@ -44,16 +44,32 @@ public final class SilentMiner extends WildMonster {
     private Vec3 vibration;
     private long disturbedUntil;
     private int nextProbe;
-    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> DIGGING =
+    // One transient native entity-data value, updated only when actual work begins or stops.
+    // Both the authoritative contact and client sampling share this exact game-time origin.
+    private static final int WORK_PERIOD=28, WORK_IMPACT=12;
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Long> DIG_START =
             net.minecraft.network.syncher.SynchedEntityData.defineId(SilentMiner.class,
-                    net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+                    net.minecraft.network.syncher.EntityDataSerializers.LONG);
+
+    // Actual contacted wall and face; transient, dirty only on first impact/stop.
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Optional<BlockPos>> SCRATCH_WALL =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(SilentMiner.class,
+                    net.minecraft.network.syncher.EntityDataSerializers.OPTIONAL_BLOCK_POS);
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Byte> SCRATCH_FACE =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(SilentMiner.class,
+                    net.minecraft.network.syncher.EntityDataSerializers.BYTE);
 
     public SilentMiner(EntityType<? extends Monster> type, Level level) { super(type, level); addSoundGoals(); }
     @Override public net.minecraft.world.entity.MobType getMobType() { return net.minecraft.world.entity.MobType.UNDEAD; }
     static AttributeSupplier.Builder attributes() { return basic(18, .24, 3, 10); }
 
-    @Override protected void defineSynchedData() { super.defineSynchedData(); entityData.define(DIGGING, false); }
-    boolean digging() { return entityData.get(DIGGING); }
+    @Override protected void defineSynchedData() { super.defineSynchedData(); entityData.define(DIG_START, -1L);
+        entityData.define(SCRATCH_WALL,Optional.empty());entityData.define(SCRATCH_FACE,(byte)0);
+    }
+    boolean digging() { return entityData.get(DIG_START)>=0; }
+
+    Optional<BlockPos> scratchWall(){return digging()&&!isDeadOrDying()?entityData.get(SCRATCH_WALL):Optional.empty();}
+    Direction scratchFace(){return Direction.from3DDataValue(entityData.get(SCRATCH_FACE));}
 
     /** The first-trail cue may describe only a genuine loaded working wall, never replay a pick sound. */
     public Optional<BlockPos> workingWall(){
@@ -64,10 +80,12 @@ public final class SilentMiner extends WildMonster {
     private boolean solidBarren(BlockPos pos,Direction side){
         if(!(level() instanceof ServerLevel server)||!server.hasChunkAt(pos))return false;
         BlockState rock=server.getBlockState(pos);
-        return (rock.is(BlockTags.BASE_STONE_OVERWORLD)||rock.is(Blocks.COBBLESTONE)||rock.is(Blocks.COBBLED_DEEPSLATE)
+        return barrenRock(rock) && rock.isFaceSturdy(server,pos,side);
+    }
+    static boolean barrenRock(BlockState rock){
+        return rock.is(BlockTags.BASE_STONE_OVERWORLD)||rock.is(Blocks.COBBLESTONE)||rock.is(Blocks.COBBLED_DEEPSLATE)
                 ||rock.is(Blocks.STONE_BRICKS)||rock.is(Blocks.CRACKED_STONE_BRICKS)||rock.is(Blocks.MOSSY_STONE_BRICKS)
-                ||rock.is(Blocks.DEEPSLATE_BRICKS)||rock.is(Blocks.CRACKED_DEEPSLATE_BRICKS))
-                && rock.isFaceSturdy(server,pos,side);
+                ||rock.is(Blocks.DEEPSLATE_BRICKS)||rock.is(Blocks.CRACKED_DEEPSLATE_BRICKS);
     }
 
     private Vec3 impactPoint(BlockPos wall,Direction facing){
@@ -273,7 +291,7 @@ public final class SilentMiner extends WildMonster {
                 return;
             }
             getNavigation().stop();holdFacing();started=level().getGameTime();
-            entityData.set(DIGGING,true);
+            entityData.set(DIG_START,started);
         }
         @Override public void tick() {
             if(returning){
@@ -288,8 +306,13 @@ public final class SilentMiner extends WildMonster {
                 stop();return;
             }
             holdFacing();
-            if((level().getGameTime()-started)%28!=12 || !(level() instanceof ServerLevel server))return;
+            if((level().getGameTime()-started)%WORK_PERIOD!=WORK_IMPACT || !(level() instanceof ServerLevel server))return;
             Vec3 point=impactPoint(activeWall,workFacing);
+            // A visual scrape is owned solely by the actual accepted contact, never a predicted wall.
+            if(entityData.get(SCRATCH_WALL).isEmpty()){
+                entityData.set(SCRATCH_FACE,(byte)workFacing.getOpposite().get3DDataValue());
+                entityData.set(SCRATCH_WALL,Optional.of(activeWall.immutable()));
+            }
             // Only one real accepted contact creates the spatial sound and short ash/stone particles.
             server.playSound(null,point.x,point.y,point.z,creatureSound("action"),getSoundSource(),.48F,.93F+getRandom().nextFloat()*.14F);
             server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,server.getBlockState(activeWall)),
@@ -297,7 +320,7 @@ public final class SilentMiner extends WildMonster {
             server.sendParticles(ParticleTypes.ASH,point.x,point.y-.12,point.z,1,.02,.035,.02,.001);
         }
         @Override public void stop() {
-            entityData.set(DIGGING,false);activeWall=null;pendingRoute=null;
+            entityData.set(DIG_START,-1L);entityData.set(SCRATCH_WALL,Optional.empty());activeWall=null;pendingRoute=null;
             long age=level().getGameTime()-started;
             boolean failedReturn=returning&&calm()&&workStand!=null&&!atSavedWall()
                     &&(settling?(age>=32||!canSettle()):((getNavigation().isDone()||age>=120)&&!canSettle()));
@@ -322,7 +345,24 @@ public final class SilentMiner extends WildMonster {
             state.getController().transitionLength(3);
             if(state.getController().isPlayingTriggeredAnimation())return software.bernie.geckolib.core.object.PlayState.CONTINUE;
             return state.setAndContinue(movementAnimation(state.isMoving()));
-        }).receiveTriggeredAnimations();
+        }){
+            @Override protected double adjustTick(double tick){
+                // Keep Gecko's own transition/reset bookkeeping for every animation.
+                double ordinary=super.adjustTick(tick);
+                long origin=entityData.get(DIG_START);
+                if(origin<0 || isDeadOrDying() || !level().isClientSide
+                        || !DIG.equals(getCurrentRawAnimation())
+                        || getAnimationState()!=software.bernie.geckolib.core.animation.AnimationController.State.RUNNING)
+                    return ordinary;
+                // Gecko 4.8.6 passes the entity age plus frame-time fraction to its
+                // controller. Replace only the running dig clip's age, not the
+                // animation resource or any other clip's clock. Modulo keeps it
+                // strictly within the native 28-tick loop, including after reload.
+                long elapsed=level().getGameTime()-origin;
+                if(elapsed<0)return 0;
+                return (elapsed%WORK_PERIOD)+(tick-Math.floor(tick));
+            }
+        }.receiveTriggeredAnimations();
         for(String name:new String[]{"attack","hurt","listen","action"})
             controller.triggerableAnim(name,RawAnimation.begin().thenPlay(name));
         c.add(controller);

@@ -1,0 +1,35 @@
+real Forge client pid 24
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/starting.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/window-first.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/title-observed.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/main-title.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/world-list.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/load-stage.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/loading-world.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/first-world.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/initial-f3.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/move-north-1.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/west-pos.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/north-pos.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/camera-north-west.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/wall-aim-f3.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/target-exposed-f3.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/creative-inventory.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/creative-snowball-search.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/held-snowball.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/pause-for-mute.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/master-mute-ui.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/fixed-view-precheck.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/C-scar-on1.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/C-scar-off.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/C-scar-on2.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/C-scar-recovered-on2.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/block-aim-2-f3.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/block-aim-2-real-f3.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/C-block-on1.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/C-block-off.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/C-block-on2.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/final-pause.png
+shot /tmp/rift312-wall-scar-c/C-gui/screenshots/saving-or-title.png
+java exit 0
+isolated Xorg/test client terminated

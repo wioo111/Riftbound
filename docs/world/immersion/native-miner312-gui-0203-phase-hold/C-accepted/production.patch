@@ -1,0 +1,15 @@
+--- a/src/main/java/dev/riftstrata/world/wildlife/SilentMinerRenderer.java
++++ b/src/main/java/dev/riftstrata/world/wildlife/SilentMinerRenderer.java
+@@ -53,9 +53,9 @@
+         pose.translate(p.x,p.y,p.z);
+         pose.mulPose(Axis.YP.rotationDegrees(-face.toYRot()));
+         // Three shallow irregular scratches. Local +Z faces the real open side.
+-        scratch(pose,buffers,grit,-.12,.04,.026F,.21F,-19,light);
+-        scratch(pose,buffers,grit, .015,-.015,.031F,.28F,-15,light);
+-        scratch(pose,buffers,grit, .12,.055,.023F,.17F,-24,light);
++        scratch(pose,buffers,grit,-.30,.10,.041F,.24F,-19,light);
++        scratch(pose,buffers,grit, .23,.16,.047F,.29F,-15,light);
++        scratch(pose,buffers,grit, .34,-.10,.035F,.19F,-24,light);
+         pose.popPose();
+     }
+     private static void scratch(PoseStack pose,MultiBufferSource buffers,BlockState grit,double u,double v,float width,float height,float angle,int light){

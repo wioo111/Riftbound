@@ -1,0 +1,24 @@
+{
+  "base": "1bc72743caa73c53e163123e133ccd7341f21c45ece5c42685fa5c436b25444f",
+  "mappedBase": "60963fbb9e23c1de7d6147406eaca29df76eedcea28cfa60ec80815b53474d64",
+  "candidate": "bab8d00548a50bff9796d9742856fa172c400cbb1fb5725f87b5f3d636d4ac35",
+  "candidateMapped": "45979f6817788f9e4be43ca74cdc07e45aa3bc08cde03717b11481194de2897b",
+  "onlyChanged": "dev/riftstrata/world/wildlife/SilentMinerRenderer.class",
+  "nestedKeptExact": {
+    "remapped": {
+      "old": "cabfa0e1aa4cb35c04ac9efce93761d0ee2fecdc6f5029c326c68a3c66b686d8",
+      "fresh": "f85d6021f3df1c512c7445304b17babd1fd1be3fc0fedfc711d6c3edc23c913f",
+      "stripped": "6d1bcf474bda257a91c3077da6114467d18819521612b9329442f1a72481c75a",
+      "preserved": true
+    },
+    "mapped": {
+      "old": "4fadb9a1317afa6e65203dcc00de72a5374b51428109d483a1be5e2aa7060f76",
+      "fresh": "13650dc4107dd08f6cceca62a04db5c634f7307edc82245058fb222b4ffdf98b",
+      "stripped": "b4feae75cd20e87bc1027914b16f6e4f0fb5a9f3890bf33e144f6a3df1b8d4ef",
+      "preserved": true
+    }
+  },
+  "patch": "e60ef6352a07de014c165a042fe47b3635b6a77a62b89e299203a98f487daf9c",
+  "source": "87c85b813666b796015b304012a89a73ff43a505f3544f9f75097ad40bbb582c",
+  "privateOnly": true
+}

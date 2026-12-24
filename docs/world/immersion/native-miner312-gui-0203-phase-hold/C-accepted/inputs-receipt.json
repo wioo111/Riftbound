@@ -1,0 +1,41 @@
+{
+  "source_jar": "/tmp/rift312-wall-scar-c/build-1bc72743/PRIVATE-MinerScar312-C-complete.jar",
+  "sha256": "bab8d00548a50bff9796d9742856fa172c400cbb1fb5725f87b5f3d636d4ac35",
+  "production_mod": "instance/mods/riftstrata-current-complete.jar",
+  "observer": "instance/mods/NEVER-SHIP-Miner312Observer.jar",
+  "observer_sha": "2f339276a367c6c79de7c4471bd5c74574468f27765f51a858cf543fa4ac4d78",
+  "old_test_donor": "/tmp/rift312-native-r2/runtime-20261223-211156/Miner312NaturalR2Synthetic",
+  "old_test_donor_manifest_sha": "3a870b0afcbac9bf837f2aad40013fd121d49699c4031c9d1262f4b7fd969743",
+  "old_test_donor_members": 281,
+  "clone": "/tmp/rift312-wall-scar-c/C-gui/instance/saves/Miner312NaturalR2Synthetic",
+  "clone_verified": true,
+  "actual_saved_actor": "31200000-2026-4000-8000-000000000001",
+  "actorPos": [
+    13065.5,
+    -12.0,
+    23549.5
+  ],
+  "original_miner": {
+    "id": "riftstrata:silent_miner",
+    "UUID": [
+      466894043,
+      -856667651,
+      -1310739800,
+      -9965967
+    ],
+    "Pos": [
+      13065.5,
+      -12.0,
+      23545.5
+    ],
+    "Rotation": [
+      -90.0,
+      0.0
+    ],
+    "Health": 18.0,
+    "PersistenceRequired": 1
+  },
+  "world_seed": 948123,
+  "test_only_observer": true,
+  "production_unchanged": true
+}

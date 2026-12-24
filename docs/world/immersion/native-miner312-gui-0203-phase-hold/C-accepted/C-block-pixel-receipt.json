@@ -1,0 +1,62 @@
+{
+  "scope": "pixel comparison supports but does not prove scar identity; actual native logs and visible wall face required",
+  "screenshots": {
+    "C-block-on1.png": "e93d9e1252c7540c66406e33ab262c47c23760e2d0d39cc5698579e0268168ba",
+    "C-block-off.png": "c575eaa1ef96b0ce851a0c2872e20223436fce41ab813ac2057db4ea6f3bb633",
+    "C-block-on2.png": "13d6bfe34fd8db72cd7fb27e456f0f25019afd5ab64edddc56fa54f67f0cadf2"
+  },
+  "wall": {
+    "roi": [
+      684,
+      370,
+      23,
+      48
+    ],
+    "area": 1104,
+    "meanOn1Off": 8.966485507246377,
+    "meanOn2Off": 10.129528985507246,
+    "meanOn1On2": 3.1503623188405796,
+    "stableChangedComponents": [
+      {
+        "pixels": 109,
+        "bbox": [
+          697,
+          380,
+          706,
+          396
+        ]
+      },
+      {
+        "pixels": 67,
+        "bbox": [
+          692,
+          376,
+          697,
+          398
+        ]
+      },
+      {
+        "pixels": 6,
+        "bbox": [
+          705,
+          395,
+          706,
+          398
+        ]
+      }
+    ]
+  },
+  "control": {
+    "roi": [
+      640,
+      363,
+      26,
+      30
+    ],
+    "area": 780,
+    "meanOn1Off": 0.23974358974358975,
+    "meanOn2Off": 1.0423076923076924,
+    "meanOn1On2": 1.0423076923076924,
+    "stableChangedComponents": []
+  }
+}
