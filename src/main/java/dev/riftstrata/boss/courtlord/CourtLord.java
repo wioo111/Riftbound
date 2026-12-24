@@ -66,7 +66,22 @@ public final class CourtLord extends Monster implements GeoEntity {
     @Override public void startSeenByPlayer(ServerPlayer p) { super.startSeenByPlayer(p); bar.addPlayer(p); }
     @Override public void stopSeenByPlayer(ServerPlayer p) { super.stopSeenByPlayer(p); bar.removePlayer(p); }
     @Override public boolean isPushable() { return false; }
-    @Override protected void doPush(Entity e) {}
+    @Override protected void doPush(Entity e) {
+        int phase=entityData.get(PHASE);
+        // Native grounded contact only. Keep scripted attacks, riding and
+        // airborne movement free of this neutral stance correction.
+        if (level().isClientSide || (phase!=GUARD && phase!=RECOVER)
+                || !(e instanceof ServerPlayer p) || !p.isAlive() || p.isSpectator() || p.isCreative()
+                || !onGround() || !p.onGround() || p.isPassenger() || p.isVehicle()
+                || !getBoundingBox().intersects(p.getBoundingBox())) return;
+        Vec3 before=p.getDeltaMovement();
+        super.doPush(e);
+        // Entity.push marks hasImpulse; the owning player is excluded from
+        // that ordinary tracking broadcast. Use the native self-inclusive
+        // tracking flag only for a genuine nonzero horizontal push.
+        if (p.getDeltaMovement().subtract(before).horizontalDistanceSqr()>1.0E-8)
+            p.hurtMarked=true;
+    }
     @Override protected boolean shouldDespawnInPeaceful() { return false; }
     private void phase(int phase) { entityData.set(PHASE,phase);age=0; }
     private void face(Vec3 v) {
