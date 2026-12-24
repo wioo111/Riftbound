@@ -1,0 +1,6 @@
+arm0: water12 switches4 dry ice21, 317 connected dry floor nodes
+arm1: water12 switches4 dry ice21, 317 connected dry floor nodes
+historical 0 semantic exact 5244 cells (vanilla default water level normalized) fe7354fee0360e5af0cf37bda288738cb751434223aa9825ae2350ec0aa36b2a
+historical 1 semantic exact 5244 cells (vanilla default water level normalized) e783ceca9c6e20d708967e1e372b63c05d8520c1b1b127f747aeed655b782f1a
+10488 exact dense authored cells across templates; 8 rotation/footprint/approach combinations.
+NOT compiled, detached worldgen, actual natural placement, survival movement, fluids or redstone.

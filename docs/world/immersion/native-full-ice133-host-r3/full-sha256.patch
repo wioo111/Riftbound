@@ -1,0 +1,799 @@
+diff --git a/art/wayfinding/en_us.json b/art/wayfinding/en_us.json
+index 66038cd5b33f2991d8213ff74ba36b186cfcb3bff8161a679b81ccb932f10c17..564f7f17dab53ba0cc49d4e0da0c3aeb7bb2dd8bc13a627307cf56831e01dad5 100644
+--- a/art/wayfinding/en_us.json
++++ b/art/wayfinding/en_us.json
+@@ -37,6 +37,7 @@
+   "riftstrata.wayfinding.sign.broken_ring": "Find broken ring",
+   "riftstrata.wayfinding.map.ice_temple": "Icefield Explorer Chart",
+   "riftstrata.wayfinding.short.ice_temple": "Ice Temple",
++  "riftstrata.wayfinding.short.expansion_ice_temple": "Frozen Hall",
+   "riftstrata.wayfinding.clue.ice_spires": "Look for raised ice spires on the icefield.",
+   "riftstrata.wayfinding.sign.ice_spires": "Follow ice spires",
+   "riftstrata.wayfinding.missing": "The entrance is not charted yet.",
+diff --git a/art/wayfinding/zh_cn.json b/art/wayfinding/zh_cn.json
+index 64da18a7b377a8d66ee4b8b3067acf35b438f3d100cafd9ce5e9fb429d13fc51..3884385a0f318a286872929249e5b7e7e4162ef5f3782c984a7da2f9dd01e998 100644
+--- a/art/wayfinding/zh_cn.json
++++ b/art/wayfinding/zh_cn.json
+@@ -37,6 +37,7 @@
+   "riftstrata.wayfinding.sign.broken_ring": "找断裂石环",
+   "riftstrata.wayfinding.map.ice_temple": "冰原探险图",
+   "riftstrata.wayfinding.short.ice_temple": "冰封神庙",
++  "riftstrata.wayfinding.short.expansion_ice_temple": "冰封大殿",
+   "riftstrata.wayfinding.clue.ice_spires": "循冰原上高出的冰柱找入口。",
+   "riftstrata.wayfinding.sign.ice_spires": "循冰柱前行",
+   "riftstrata.wayfinding.missing": "入口尚未勘明。",
+diff --git a/docs/world/full-ice-temple-133.md b/docs/world/full-ice-temple-133.md
+new file mode 100644
+index 0000000000000000000000000000000000000000000000000000000000000000..bf8962b0994db6d53d1bd711eaec37523f28ca40b508a3e982663bd746cef0d9
+--- /dev/null
++++ b/docs/world/full-ice-temple-133.md
+@@ -0,0 +1,19 @@
++# #133 independent full ice hall prototype
++
++The original two 19×12×23 halls retain all 5,244 cells each from PR #133 (water implicit vanilla state is written explicitly as level 0). Both retain 12 contained source water blocks, 4 separate vanilla switches/lamps, a 21-cell dry blue-ice lane, original igloo loot, and two open doorways. The two original compact shallow_ice_temple layouts, existing map trade, worldgen pool and entry validation are unchanged.
++
++The additional original structure ID riftstrata:expansion_ice_temple is admitted through a separate full_ice_temple structure set and exactly one deterministic orientation/arm. Its new structure type accepts only ordinary Overworld noise, Frozen Peaks surfaces (all vanilla biome zoom quart corners along both entrances), 24 existing dry, sturdy external approach columns, every 437 foundation support, and all 5,244 owned footprint cells free of fluid, unstable/foreign blocks and bedrock. It retains native packed-ice construction, no terrain clearing outside the owned shell, no getChunk, and no call into neighbour generation. It rejects prospective nearby pre-existing structure placements, including protected vanilla strongholds and the compact temples; any unknown placement fails closed. It does not add a map or advertise an exact entrance until natural evidence exists; the catalog entry is region-only. This is intentionally more conservative than the original generic jigsaw. Existing chunks are not backfilled by this code.
++
++Reproduction:
++
++    python -B tools/generate_full_ice_temple.py --write
++    python -B tools/generate_full_ice_temple.py --check
++    python -B tools/check_full_ice_temple.py
++    # Optional only with the preserved historical commit accessible:
++    python -B tools/check_full_ice_temple.py --historical-repo .
++
++Unverified integration draft: compiler/native validation is NOT yet established. A bounded detached vanilla GenerationContext preflight over fixed three seeds (12001, 948123, −50119), evaluating only true placement candidates and at most the first 24 cold-host candidates per seed, must find an actual arm0 and arm1 admission; no forced chunks, no expanding the search endlessly. If no sample, retain the compact version and do not enable the prototype in the release. Once admitted, a normal private new noise world, vanilla actor ticket (explicit controlled travel), natural structure starts and all touched chunks MUST be observed. Same actor with ordinary gear enters each arm's exterior, traverses dry blue-ice route, switches all four individually and checks real native lamp power/off-delay, opens original unspent barrel exactly once, and exits by the opposite real mouth. Cold rejoin must retain the same unmodified natural structure, twelve source water, dry supported route and empty barrel. Chunk seam and current compact natural regression are required before public enablement. Static admission cannot prove feature-stage snow/terrain state or actual fluid/redstone behavior; never claim those tests passed on this draft.
++
++R2 seam candidate (not enabled): root recentered at its southeast chunk corner. Both rotations and exterior 3×4 walks fit exactly the four neighboring chunks. The full halls alone use full_ice_seam_guard, a native pre-write finalizeProcessing callback. It reads only the 2×2 supplied WorldGenRegion chunks at STRUCTURE_REFERENCES or later, with create=false; each must carry the exact same start reference, with the owner start/piece/bounds matching. Refused start metadata may exist; the area-only catalog never exposes an entrance or sale. No external chunk, no server tick scan, no player edits, no original compact change. Normal mixed seam proof remains essential: old exact candidate package first generates one boundary FULL chunk with the other prospective root absent (read sealed Anvil metadata); new package uses an ordinary private test actor ticket over the other three chunks. If prior root status was already saved, do not claim an old/new rejection; prefer naturally valid prior boundary or explicitly disclosed isolated controlled old-FULL seam copy retaining actual old FULL payload and omitting ONLY other candidate chunks. Confirm old payload terrain intact, actual new root and three native fresh clip chunks, zero authored placement in all new clips when old chunk lacks the exact full-hall reference. Fresh arm 0/1 each must instead naturally materialize all four clips, real water/lamps/return, and normal save/exit. If the callback is not invoked on all original 5,244 records or the neighbor references cannot be confirmed, the prototype remains disabled; do not relax the guard blindly.
++
++R3 host restoration: original frozen_peaks AND snowy_slopes and historical spacing 42/separation 22; unique salt 1044695602 (the compact temple already owns historical salt 80362486). The full hall yields to existing native possibleStructureSets for the actual vanilla Overworld biome source, excluding impossible dimensions by native filter only, retaining the original protection distances for all possible sets. To handle Snowy Slopes powder snow/surface differences, R3 pre-write guard also checks actual post-surface/carver 24 external approach columns and the entire 437-cell natural supporting layer beneath the template, unchanged by every clip. It refuses powder snow, obstructing snow, liquids, cavities and non-natural bearing. Detached test expanded once to finite radius24 with same three fixed seeds and at most24 actual cold candidates each. R2 real detached normal exit: 1607 placement, 2 climate, 1 exact cold, 0 admitted arms. No R3 result claimed.
+diff --git a/src/main/java/dev/riftstrata/Riftstrata.java b/src/main/java/dev/riftstrata/Riftstrata.java
+index e7f0de45b06eae97dd07e2a07f4cef23ed0437dc115e1ba85775093ddcc96623..fcc43af615c1625c678e0d44ecf02f9ee227cf5c4cced4ace1bdab685258b5f2 100644
+--- a/src/main/java/dev/riftstrata/Riftstrata.java
++++ b/src/main/java/dev/riftstrata/Riftstrata.java
+@@ -165,6 +165,7 @@ public final class Riftstrata {
+         dev.riftstrata.world.dungeon.ShallowLibraryStructure.register(bus);
+         dev.riftstrata.world.facilities.CoastalLighthouseStructure.register(bus);
+         dev.riftstrata.world.dungeon.MicroIceTempleStructure.register(bus);
++        dev.riftstrata.world.dungeon.FullIceTempleStructure.register(bus);
+         dev.riftstrata.world.farrift.CollapsedPalaceStructure.register(bus);
+         dev.riftstrata.world.farrift.StarlitObservatoryStructure.register(bus);
+         dev.riftstrata.world.farrift.FarRiftRelay.register(bus);
+diff --git a/src/main/java/dev/riftstrata/world/dungeon/FullIceSeamGuard.java b/src/main/java/dev/riftstrata/world/dungeon/FullIceSeamGuard.java
+new file mode 100644
+index 0000000000000000000000000000000000000000000000000000000000000000..2f01467765f0e64984b65b317e94e61a9f0abfb59be5b91bbdea7e18c415ed71
+--- /dev/null
++++ b/src/main/java/dev/riftstrata/world/dungeon/FullIceSeamGuard.java
+@@ -0,0 +1,112 @@
++package dev.riftstrata.world.dungeon;
++
++import com.mojang.serialization.Codec;
++import com.mojang.serialization.JsonOps;
++import net.minecraft.resources.RegistryOps;
++import net.minecraft.world.level.block.Blocks;
++import net.minecraft.world.level.block.state.properties.BlockStateProperties;
++import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
++import java.util.List;
++import net.minecraft.core.BlockPos;
++import net.minecraft.core.registries.Registries;
++import net.minecraft.resources.ResourceLocation;
++import net.minecraft.server.level.WorldGenRegion;
++import net.minecraft.world.level.ChunkPos;
++import net.minecraft.world.level.ServerLevelAccessor;
++import net.minecraft.world.level.block.Mirror;
++import net.minecraft.world.level.chunk.ChunkAccess;
++import net.minecraft.world.level.chunk.ChunkStatus;
++import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
++import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
++import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
++import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
++import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
++import net.minecraftforge.eventbus.api.IEventBus;
++import net.minecraftforge.registries.*;
++
++/** #133 only. Refuse every clip of a full hall if any touched chunk predates
++ * this exact native structure start/reference. Never requests generation or writes state.
++ * A refused start can remain in native structure metadata; no player map may advertise an entrance.
++ */
++public final class FullIceSeamGuard extends StructureProcessor {
++    private static final ResourceLocation STRUCTURE=new ResourceLocation("riftstrata","expansion_ice_temple");
++    private static final FullIceSeamGuard INSTANCE=new FullIceSeamGuard();
++    private static final Codec<FullIceSeamGuard> CODEC=Codec.unit(INSTANCE);
++    private static final DeferredRegister<StructureProcessorType<?>> TYPES=DeferredRegister.create(Registries.STRUCTURE_PROCESSOR,"riftstrata");
++    private static final RegistryObject<StructureProcessorType<?>> TYPE=TYPES.register("full_ice_seam_guard",
++        ()->(StructureProcessorType<FullIceSeamGuard>)()->CODEC);
++    public static void register(IEventBus bus){TYPES.register(bus);}
++    private FullIceSeamGuard(){}
++    @Override protected StructureProcessorType<?> getType(){return TYPE.get();}
++
++    @Override public List<StructureTemplate.StructureBlockInfo> finalizeProcessing(ServerLevelAccessor level,BlockPos origin,BlockPos pivot,
++            List<StructureTemplate.StructureBlockInfo> original,List<StructureTemplate.StructureBlockInfo> processed,StructurePlaceSettings settings){
++        // Deliberately not used by other templates or direct /place calls.
++        if(!(level instanceof WorldGenRegion region)||settings.getMirror()!=Mirror.NONE||!settings.getRotationPivot().equals(BlockPos.ZERO)||original.size()!=5244||processed.size()!=5244)return List.of();
++        try{
++            var center=origin.offset(StructureTemplate.transform(new BlockPos(9,0,11),Mirror.NONE,settings.getRotation(),BlockPos.ZERO));
++            if((center.getX()&15)!=0||(center.getZ()&15)!=0)return List.of();
++            var key=new ChunkPos((center.getX()-1)>>4,(center.getZ()-1)>>4);
++            var now=region.getCenter();
++            if(now.x<key.x||now.x>key.x+1||now.z<key.z||now.z>key.z+1)return List.of();
++            var type=region.registryAccess().registryOrThrow(Registries.STRUCTURE).get(STRUCTURE);
++            if(type==null)return List.of();
++            // FEATURES provides neighbouring STRUCTURE_REFERENCES. Only inspect its
++            // supplied 2x2 region, at distance at most 1 from this clip, with create=false.
++            var chunks=new ChunkAccess[4];
++            for(int dx=0;dx<2;dx++)for(int dz=0;dz<2;dz++){
++                int x=key.x+dx,z=key.z+dz;
++                if(Math.abs(now.x-x)>1||Math.abs(now.z-z)>1||!region.hasChunk(x,z))return List.of();
++                var c=region.getChunk(x,z,ChunkStatus.STRUCTURE_REFERENCES,false);
++                if(c==null||c.isOldNoiseGeneration()||!c.getPos().equals(new ChunkPos(x,z))||!c.getReferencesForStructure(type).contains(key.toLong()))return List.of();
++                chunks[dx*2+dz]=c;
++            }
++            var start=chunks[0].getStartForStructure(type);
++            if(start==null||!start.isValid()||!start.getChunkPos().equals(key)||start.getPieces().size()!=1
++                ||!(start.getPieces().get(0) instanceof PoolElementStructurePiece piece)
++                ||!piece.getPosition().equals(origin)||piece.getRotation()!=settings.getRotation())return List.of();
++            var box=piece.getBoundingBox();
++            if((box.minX()>>4)!=key.x||(box.maxX()>>4)!=key.x+1||(box.minZ()>>4)!=key.z||(box.maxZ()>>4)!=key.z+1
++                ||box.getYSpan()!=12||!(box.getXSpan()==19&&box.getZSpan()==23||box.getXSpan()==23&&box.getZSpan()==19))return List.of();
++            // Snowy Slopes can have powder snow from the actual surface rules even when
++            // the noise column looked safe. Inspect every original exterior column AFTER
++            // the actual surface/carvers, before the first written block of any clip.
++            if(!(piece.getElement() instanceof SinglePoolElement element))return List.of();
++            var encoded=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(JsonOps.INSTANCE,region.registryAccess()),element).result();
++            if(encoded.isEmpty()||!encoded.get().isJsonObject())return List.of();
++            var obj=encoded.get().getAsJsonObject();
++            if(!obj.has("location")||!obj.get("location").isJsonPrimitive())return List.of();
++            int front=switch(obj.get("location").getAsString()){
++              case "riftstrata:ancient/expansion_ice_temple_0" -> 5;
++              case "riftstrata:ancient/expansion_ice_temple_1" -> 13;
++              default -> -1;
++            };
++            if(front<0)return List.of();
++            for(int u=-1;u<=1;u++)for(int v=1;v<=4;v++){
++                if(!realApproach(region,origin,settings,front+u,-v)||!realApproach(region,origin,settings,9+u,22+v))return List.of();
++            }
++            // The level beneath every authored floor is outside the template, so it
++            // remains stable across independently clipped placement. Carver gaps or
++            // powder-snow support cannot hide behind the earlier noise-column preview.
++            for(int u=0;u<19;u++)for(int v=0;v<23;v++){
++                var q=origin.offset(StructureTemplate.transform(new BlockPos(u,-1,v),Mirror.NONE,settings.getRotation(),BlockPos.ZERO));
++                var state=region.getBlockState(q);
++                if(!FullIceTempleStructure.rock(state,q)||!state.isFaceSturdy(region,q,net.minecraft.core.Direction.UP))return List.of();
++            }
++            return processed;
++        }catch(RuntimeException missingOrInvalid){return List.of();}
++    }
++    private static boolean realApproach(WorldGenRegion region,BlockPos origin,StructurePlaceSettings settings,int x,int z){
++        var floor=origin.offset(StructureTemplate.transform(new BlockPos(x,0,z),Mirror.NONE,settings.getRotation(),BlockPos.ZERO));
++        if(!FullIceTempleStructure.rock(region.getBlockState(floor),floor)||!region.getBlockState(floor).isFaceSturdy(region,floor,net.minecraft.core.Direction.UP))return false;
++        if(!FullIceTempleStructure.coldHost(region.getBiome(floor.above())))return false;
++        for(int h=1;h<=3;h++){
++            var q=floor.above(h);var state=region.getBlockState(q);
++            // Thin natural snow is non-obstructing. Powder snow, multi-layer snow,
++            // fluids, vegetation, fallen material, and all collision shapes reject.
++            if(!state.getFluidState().isEmpty()||!state.getCollisionShape(region,q).isEmpty())return false;
++            if(!state.isAir()&&!(h==1&&state.is(Blocks.SNOW)&&state.getValue(BlockStateProperties.LAYERS)==1))return false;
++        }
++        return true;
++    }
++}
+diff --git a/src/main/java/dev/riftstrata/world/dungeon/FullIceTempleStructure.java b/src/main/java/dev/riftstrata/world/dungeon/FullIceTempleStructure.java
+new file mode 100644
+index 0000000000000000000000000000000000000000000000000000000000000000..423587ab6ebb90cec2b182656f88391a5d36326c67b0a1f37c66b9547f78920e
+--- /dev/null
++++ b/src/main/java/dev/riftstrata/world/dungeon/FullIceTempleStructure.java
+@@ -0,0 +1,205 @@
++package dev.riftstrata.world.dungeon;
++
++import com.google.gson.JsonElement;
++import com.mojang.serialization.Codec;
++import com.mojang.serialization.JsonOps;
++import com.mojang.serialization.codecs.RecordCodecBuilder;
++import java.util.*;
++import net.minecraft.core.*;
++import net.minecraft.core.registries.Registries;
++import net.minecraft.nbt.CompoundTag;
++import net.minecraft.resources.*;
++import net.minecraft.world.level.*;
++import net.minecraft.world.level.block.*;
++import net.minecraft.world.level.block.state.BlockState;
++import net.minecraft.world.level.biome.*;
++import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
++import net.minecraft.world.level.levelgen.*;
++import net.minecraft.world.level.levelgen.structure.*;
++import net.minecraft.world.level.levelgen.structure.placement.*;
++import net.minecraft.world.level.levelgen.structure.pools.*;
++import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
++import net.minecraftforge.eventbus.api.IEventBus;
++import net.minecraftforge.registries.*;
++
++/** Independent #133 hall; never changes the active compact shrines or their map routing.
++ * One bounded vanilla pool piece, founded entirely on native dry cold rock.
++ */
++public final class FullIceTempleStructure extends Structure {
++    private static final String MOD="riftstrata", NAME="expansion_ice_temple", SET="full_ice_temple";
++    private static final int SALT=0x35E89C67; // shape/rotation RNG only, independent of placement salt
++    private static final Codec<FullIceTempleStructure> CODEC=RecordCodecBuilder.create(i->i.group(
++        settingsCodec(i),StructureTemplatePool.CODEC.fieldOf("west_pool").forGetter(s->s.west),
++        StructureTemplatePool.CODEC.fieldOf("east_pool").forGetter(s->s.east)).apply(i,FullIceTempleStructure::new));
++    private static final DeferredRegister<StructureType<?>> TYPES=DeferredRegister.create(Registries.STRUCTURE_TYPE,MOD);
++    private static final RegistryObject<StructureType<FullIceTempleStructure>> TYPE=TYPES.register("full_ice_temple",()->()->CODEC);
++    private final Holder<StructureTemplatePool> west,east;
++    private FullIceTempleStructure(StructureSettings s,Holder<StructureTemplatePool> w,Holder<StructureTemplatePool> e){super(s);west=w;east=e;}
++    public static void register(IEventBus bus){TYPES.register(bus);FullIceSeamGuard.register(bus);}
++    @Override public StructureType<?> type(){return TYPE.get();}
++
++    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
++        if(c.chunkGenerator().getClass()!=NoiseBasedChunkGenerator.class||
++           !((NoiseBasedChunkGenerator)c.chunkGenerator()).stable(NoiseGeneratorSettings.OVERWORLD)||
++           c.biomeSource().getClass()!=MultiNoiseBiomeSource.class||
++           !((MultiNoiseBiomeSource)c.biomeSource()).stable(MultiNoiseBiomeSourceParameterLists.OVERWORLD))return Optional.empty();
++        var gen=(NoiseBasedChunkGenerator)c.chunkGenerator();
++        // Both 19x23 rotations plus each 4-cell exterior fit exactly the 2x2 supplied footprint.
++        int x=c.chunkPos().getMinBlockX()+16,z=c.chunkPos().getMinBlockZ()+16;
++        int floor=gen.getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState())-1;
++        if(floor<64||floor+11>=c.heightAccessor().getMaxBuildHeight()||!cold(c,new BlockPos(x,floor+1,z)))return Optional.empty();
++        // Exactly one deterministic arm and rotation. Never search repeatedly for candidate terrain.
++        var r=new WorldgenRandom(new LegacyRandomSource(0));r.setLargeFeatureWithSalt(c.seed(),c.chunkPos().x,c.chunkPos().z,SALT);
++        int arm=r.nextInt(2),front=arm==0?5:13;Rotation rot=Rotation.getRandom(r);
++        BlockPos origin=new BlockPos(x,floor,z).subtract(StructureTemplate.transform(new BlockPos(9,0,11),Mirror.NONE,rot,BlockPos.ZERO));
++        var holder=arm==0?west:east;
++        String name="ancient/"+NAME+"_"+arm;
++        if(holder.unwrapKey().filter(k->k.location().equals(new ResourceLocation(MOD,name))).isEmpty()||holder.value().size()!=1)return Optional.empty();
++        var element=holder.value().getRandomTemplate(r);
++        if(!(element instanceof SinglePoolElement single)||single.getProjection()!=StructureTemplatePool.Projection.RIGID)return Optional.empty();
++        var encoded=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(JsonOps.INSTANCE,c.registryAccess()),single).result();
++        if(encoded.isEmpty()||!encoded.get().isJsonObject())return Optional.empty();
++        var obj=encoded.get().getAsJsonObject();
++        if(!str(obj.get("location")).equals(MOD+":"+name)||!str(obj.get("processors")).equals(MOD+":full_ice_seam_guard")||!str(obj.get("projection")).equals("rigid"))return Optional.empty();
++        var bounds=element.getBoundingBox(c.structureTemplateManager(),origin,rot);
++        if(bounds.getYSpan()!=12||!(bounds.getXSpan()==19&&bounds.getZSpan()==23||bounds.getXSpan()==23&&bounds.getZSpan()==19)
++                ||(bounds.minX()>>4)!=c.chunkPos().x||(bounds.maxX()>>4)!=c.chunkPos().x+1
++                ||(bounds.minZ()>>4)!=c.chunkPos().z||(bounds.maxZ()>>4)!=c.chunkPos().z+1)return Optional.empty();
++        // Check both exterior mouths FIRST; all 3x4 columns must already be dry, safe and connected.
++        var columns=new HashMap<BlockPos,NoiseColumn>();
++        for(int u=-1;u<=1;u++)for(int v=1;v<=4;v++){
++            if(!exterior(c,gen,columns,origin,rot,front+u,-v)||!exterior(c,gen,columns,origin,rot,9+u,22+v))return Optional.empty();
++        }
++        // Reject natural cliffs/cavities, all liquids, falling blocks, vegetation and foreign blocks.
++        // Exactly 437 columns on the authored dense footprint, no live chunk accesses.
++        for(int u=0;u<19;u++)for(int v=0;v<23;v++){
++            var p=point(origin,rot,u,0,v);var col=column(c,gen,columns,p);
++            if(!rock(col.getBlock(floor-1),p.below()))return Optional.empty();
++            for(int h=0;h<12;h++){
++                BlockState state=col.getBlock(floor+h);
++                if(!state.isAir()&&!rock(state,p.above(h)))return Optional.empty();
++                // Both entrances are open inside; the footprint's own shell may replace dry rock.
++            }
++        }
++        var template=c.structureTemplateManager().get(new ResourceLocation(MOD,name));
++        if(template.isEmpty()||!exactMask(template.get(),arm))return Optional.empty();
++        try{if(!separate(c))return Optional.empty();}catch(RuntimeException unknownPlacement){return Optional.empty();}
++        return Optional.of(new GenerationStub(new BlockPos(x,floor+1,z),builder->builder.addPiece(
++            new PoolElementStructurePiece(c.structureTemplateManager(),element,origin,element.getGroundLevelDelta(),rot,bounds))));
++    }
++    private static String str(JsonElement e){return e!=null&&e.isJsonPrimitive()&&e.getAsJsonPrimitive().isString()?e.getAsString():"";}
++    private static BlockPos point(BlockPos o,Rotation r,int x,int y,int z){
++        return o.offset(StructureTemplate.transform(new BlockPos(x,y,z),Mirror.NONE,r,BlockPos.ZERO));
++    }
++    private static NoiseColumn column(GenerationContext c,NoiseBasedChunkGenerator gen,Map<BlockPos,NoiseColumn> cache,BlockPos p){
++        return cache.computeIfAbsent(p,q->gen.getBaseColumn(q.getX(),q.getZ(),c.heightAccessor(),c.randomState()));
++    }
++    static boolean rock(BlockState q,BlockPos p){
++        return q.getFluidState().isEmpty()&&q.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE,p)&&
++            (q.is(Blocks.STONE)||q.is(Blocks.DEEPSLATE)||q.is(Blocks.ANDESITE)||q.is(Blocks.DIORITE)||q.is(Blocks.GRANITE)||
++             q.is(Blocks.TUFF)||q.is(Blocks.CALCITE)||q.is(Blocks.DIRT)||q.is(Blocks.COARSE_DIRT)||q.is(Blocks.GRASS_BLOCK)||
++             q.is(Blocks.SNOW_BLOCK)||q.is(Blocks.PACKED_ICE)||q.is(Blocks.BLUE_ICE));
++    }
++    private static boolean exterior(GenerationContext c,NoiseBasedChunkGenerator gen,Map<BlockPos,NoiseColumn> cache,
++                                    BlockPos o,Rotation rot,int u,int v){
++        var p=point(o,rot,u,0,v);
++        if(!cold(c,p.above()))return false;
++        var col=column(c,gen,cache,p);
++        if(!rock(col.getBlock(p.getY()),p))return false;
++        for(int h=1;h<=3;h++)if(!col.getBlock(p.getY()+h).isAir())return false;
++        return true;
++    }
++    // Both historically authorised cold hosts; actual post-surface footing is rechecked by the seam guard.
++    static boolean coldHost(Holder<Biome> h){return h.is(Biomes.FROZEN_PEAKS)||h.is(Biomes.SNOWY_SLOPES);}
++    private static boolean cold(GenerationContext c,BlockPos p){
++        if(!c.validBiome().test(c.biomeSource().getNoiseBiome(p.getX()>>2,p.getY()>>2,p.getZ()>>2,c.randomState().sampler())))return false;
++        var bm=new BiomeManager((x,y,z)->c.biomeSource().getNoiseBiome(x,y,z,c.randomState().sampler()),BiomeManager.obfuscateSeed(c.seed()));
++        for(int dy=-1;dy<=2;dy++){
++            var cell=p.offset(0,dy,0);
++            if(!coldHost(bm.getBiome(cell)))return false;
++            int x=(cell.getX()-2)>>2,y=(cell.getY()-2)>>2,z=(cell.getZ()-2)>>2;
++            for(int a=0;a<2;a++)for(int b=0;b<2;b++)for(int e=0;e<2;e++)
++                if(!coldHost(c.biomeSource().getNoiseBiome(x+a,y+b,z+e,c.randomState().sampler())))return false;
++        }
++        return true;
++    }
++    // One-sided conservative reservation: the new hall yields to existing structure sets.
++    // Never invokes a neighbour's generation hook or introduces an old-generator dependency.
++    private record Rings(long seed,List<ChunkPos> points){}
++    private static final Map<RandomState,Rings> RINGS=new WeakHashMap<>();
++    private static boolean separate(GenerationContext c){
++        var reg=c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET);
++        var state=ChunkGeneratorStructureState.createForNormal(c.randomState(),c.seed(),c.biomeSource(),reg.asLookup());
++        int x=c.chunkPos().x,z=c.chunkPos().z;
++        // Native filtered sets, not every registry entry (other dimensions cannot have a root here).
++        var holders=state.possibleStructureSets();
++        if(holders.size()>128)return false;
++        for(var h:holders){
++            ResourceLocation id=h.unwrapKey().orElseThrow().location();
++            if(id.getNamespace().equals(MOD)&&id.getPath().equals(SET))continue;
++            if(h.value().placement() instanceof RandomSpreadStructurePlacement){
++                int radius=id.getNamespace().equals("minecraft")?switch(id.getPath()){
++                    case "mineshafts"->10;
++                    case "ancient_cities","woodland_mansions","villages","pillager_outposts","trail_ruins","trial_chambers"->8;
++                    default->4;
++                }:8;
++                if(state.hasStructureChunkInRange(h,x,z,radius))return false;
++            }else if(h.value().placement() instanceof ConcentricRingsStructurePlacement ring&&id.toString().equals("minecraft:strongholds")){
++                if(ring.count()<1||ring.count()>128)return false;
++                List<ChunkPos> actual;
++                synchronized(RINGS){
++                    var cached=RINGS.get(c.randomState());
++                    if(cached==null||cached.seed()!=c.seed()){
++                        var filtered=reg.asLookup().filterElements(set->set==h.value());
++                        var nativeState=ChunkGeneratorStructureState.createForNormal(c.randomState(),c.seed(),c.biomeSource(),filtered);
++                        var result=nativeState.getRingPositionsFor(ring);
++                        if(result==null||result.size()!=ring.count())return false;
++                        cached=new Rings(c.seed(),List.copyOf(result));
++                        RINGS.put(c.randomState(),cached);
++                    }
++                    actual=cached.points();
++                }
++                if(actual.stream().anyMatch(p->Math.abs(p.x-x)<=10&&Math.abs(p.z-z)<=10))return false;
++            }else return false; // unknown placement cannot be proven safe
++        }
++        return true;
++    }
++    // Verify every authored block is bounded and retains the expected material and support.
++    private static boolean exactMask(StructureTemplate t,int arm){
++        var n=t.save(new CompoundTag());var recs=n.getList("blocks",10);var pal=n.getList("palette",10);
++        if(recs.size()!=5244||pal.isEmpty()||!n.getList("entities",10).isEmpty())return false;
++        var positions=new HashSet<BlockPos>();
++        for(var tag:recs){
++            var rec=(CompoundTag)tag;var p=rec.getList("pos",3);
++            if(p.size()!=3)return false;
++            int x=p.getInt(0),y=p.getInt(1),z=p.getInt(2),state=rec.getInt("state");
++            if(x<0||x>=19||y<0||y>=12||z<0||z>=23||state<0||state>=pal.size()||!positions.add(new BlockPos(x,y,z)))return false;
++            var block=pal.getCompound(state);String expected=expected(x,y,z,arm);
++            if(!block.getString("Name").equals("minecraft:"+expected))return false;
++            var props=block.getCompound("Properties");
++            if(expected.equals("water")&&!props.getString("level").equals("0"))return false;
++            if(expected.equals("lever")&&(!props.getString("face").equals("wall")||!props.getString("facing").equals("east")||!props.getString("powered").equals("false")))return false;
++            if(expected.equals("redstone_lamp")&&!props.getString("lit").equals("false"))return false;
++            if(expected.equals("barrel")){
++                var loot=rec.getCompound("nbt");
++                if(!loot.getString("id").equals("minecraft:barrel")||!loot.getString("LootTable").equals("minecraft:chests/igloo_chest")||loot.contains("Items"))return false;
++            }else if(rec.contains("nbt"))return false;
++        }
++        return true;
++    }
++    private static String expected(int x,int y,int z,int arm){
++        int front=arm==0?5:13;
++        if(x==3&&y==1&&z==18)return "barrel";
++        if(x>=2&&x<=4&&y>=1&&y<=3&&z==14)return "packed_ice";
++        if(z==4||z==9||z==14||z==19){
++            if(x==5&&y==3)return "redstone_lamp";
++            if(x==6&&y==3)return "lever";
++            if(x==5&&y==2)return "blue_ice";
++        }
++        if(y==1&&x==8&&(z==4||z==17))return "packed_ice";
++        if(y==1&&z>=5&&z<=16&&(x==7||x==8||x==9))return x==8?"water":"packed_ice";
++        if(x==11&&y==0&&z>=1&&z<=21)return "blue_ice";
++        if(y>=1&&y<=3&&(z==0&&Math.abs(x-front)<=1||z==22&&Math.abs(x-9)<=1))return "air";
++        return x>0&&x<18&&y>0&&y<11&&z>0&&z<22?"air":"packed_ice";
++    }
++}
+diff --git a/src/main/java/dev/riftstrata/world/wayfinding/WayfindingTargets.java b/src/main/java/dev/riftstrata/world/wayfinding/WayfindingTargets.java
+index 51ed96c3b744b0dbe7063700220b168b8972daaf25b37368e4c5c4f122bdb152..69f15aaaf726f44eac78e77a9b5f48e6d01e3a51c703cdbe986f0ee0fd0bfaa2 100644
+--- a/src/main/java/dev/riftstrata/world/wayfinding/WayfindingTargets.java
++++ b/src/main/java/dev/riftstrata/world/wayfinding/WayfindingTargets.java
+@@ -63,6 +63,8 @@ final class WayfindingTargets {
+         alias(m, "far_rift_gate", "far_rift_ring");
+         put(m, "ice_temple", "shallow_ice_temple", "shallow_ice_temple", 69, "ice", Level.OVERWORLD);
+         alias(m, "shallow_ice_temple", "ice_temple");
++        // The optional full hall is region-only until independent natural entrance verification.
++        put(m, "expansion_ice_temple", "expansion_ice_temple", "full_ice_temple", 90, "", Level.OVERWORLD);
+         put(m, "shallow_library", "shallow_library", "shallow_library", 68, "", Level.OVERWORLD);
+         put(m, "expansion_prison", "expansion_prison", "expansion_prison", 45, "", Level.OVERWORLD);
+         put(m, "expansion_corrupt_altar", "expansion_corrupt_altar", "expansion_corrupt_altar", 68, "", Level.OVERWORLD);
+diff --git a/src/main/resources/assets/riftstrata/lang/en_us.json b/src/main/resources/assets/riftstrata/lang/en_us.json
+index d255ba3728809a53873e234b66c7ca5fd0ebf87c943814403b233fa096630559..84846efa0c636ebcc8bf8f553bb50287de81a6927faa39757c798b297fddcb06 100644
+--- a/src/main/resources/assets/riftstrata/lang/en_us.json
++++ b/src/main/resources/assets/riftstrata/lang/en_us.json
+@@ -781,6 +781,7 @@
+   "riftstrata.wayfinding.sign.broken_ring": "Find broken ring",
+   "riftstrata.wayfinding.map.ice_temple": "Icefield Explorer Chart",
+   "riftstrata.wayfinding.short.ice_temple": "Ice Temple",
++  "riftstrata.wayfinding.short.expansion_ice_temple": "Frozen Hall",
+   "riftstrata.wayfinding.clue.ice_spires": "Look for raised ice spires on the icefield.",
+   "riftstrata.wayfinding.sign.ice_spires": "Follow ice spires",
+   "riftstrata.wayfinding.missing": "The entrance is not charted yet.",
+diff --git a/src/main/resources/assets/riftstrata/lang/zh_cn.json b/src/main/resources/assets/riftstrata/lang/zh_cn.json
+index 04b977e0dcd86ebe80d14d73c8d5c38bd057d232641be935c17bada2bce084d1..b3a0e4bd7f2bf3201ab67af0c07d5262c5ca7da053cb0d2786f4d3a7586e43c6 100644
+--- a/src/main/resources/assets/riftstrata/lang/zh_cn.json
++++ b/src/main/resources/assets/riftstrata/lang/zh_cn.json
+@@ -781,6 +781,7 @@
+   "riftstrata.wayfinding.sign.broken_ring": "找断裂石环",
+   "riftstrata.wayfinding.map.ice_temple": "冰原探险图",
+   "riftstrata.wayfinding.short.ice_temple": "冰封神庙",
++  "riftstrata.wayfinding.short.expansion_ice_temple": "冰封大殿",
+   "riftstrata.wayfinding.clue.ice_spires": "循冰原上高出的冰柱找入口。",
+   "riftstrata.wayfinding.sign.ice_spires": "循冰柱前行",
+   "riftstrata.wayfinding.missing": "入口尚未勘明。",
+diff --git a/src/main/resources/data/riftstrata/structures/ancient/expansion_ice_temple_0.nbt b/src/main/resources/data/riftstrata/structures/ancient/expansion_ice_temple_0.nbt
+new file mode 100644
+index 0000000000000000000000000000000000000000000000000000000000000000..71fc47e863030a046877bafd67b0f70f0f45bcd398ac0c3b5b9057a936b931d8
+GIT binary patch
+literal 12713
+zcmeHO4NMbh8s;C$kDQB2*s8s_hDKc_r*l>;YXObMM9L+Y>}`(N#x+u-OG)Y$h+JC=
+zi*fHfc0+DiD`QK{%DK7IX3Z`lKhsKfIm5OcL+)A?sc2|5)E21x)J|t^3hht?Wxn3t
+z=CUdI(meV4P5&~_`@YZnKCu3j6y^VmA<hpLUtf3N=+N+)uWxnU`g)Xi@Jy5Iv%hy6
+zw<mp*^v!Q~efXDme!o6#V{U@7rnYAEpAE;eFMQV17*+Udmuu?14X(PQYRQqmwztnr
+zVSOf^92W~@*t1TSjF|d2UMb_sUOMHnb7Epb-`<{%V1GlfnNjQue9Ys`;StzZ*u=nT
+zWF6sg^JLZDnMSJ*?-$E4tW!<c($#Wrx&U{I5%2TncAo4s;kk@>aCHyHW1W=a7Q0J^
+z4dgWPhzastJ^hU%|G=7A@|j-p0eAKnPe1VZnu+ldZ@XDu<sB%)Ce^$reL3>!0TU0y
+z`>is<!y?8q)maGPw70t})d=yd|AD#ZK2kc9gWMnQG$DD9pQw3q!snCvCYoF_Vp`nS
+zY~uN9h=~W|y*#;RBn6k7TL`oKg`FkGCVYa@7ma2H@#3st&q%X?@Ts?bZoOu$A$rBc
+zaGOBZ$iuH=YlyMlVma0{Gr${vjy<yrWGC@Swm^IYjT3Ev5+OE}2{BYmRccYKt@cXc
+zfaV#RD$0gZRB47p(Vjv#LxsHLs4^|pwQx8O3?W+qM@eHW0APdVoRF=AlcWG3*0EM-
+zkK!g;a&^XN=?bkx0n^!1!WoVhp*@bvw&d!K3@KkLp|Q11E2)K39Hl~g3^&u#p)<xy
+zX>9RhxD3ZeZIccFNa|pwV^C;M;BqV-dSjZjTuWzbyXB6MT?eO10YHp2*|JI4rhw@K
+zdo<VdzN4$>F5O#6-p`Nct~SEScK#=lw%Z*g!-H2VoQHQ+Zf>EuEo`fW6QpljPJn=C
+z!nQhig><(C03=wlgk=giS_%Ld(rn8GVVM#J0JU(ubdBW$VHtgJPgqt5r%88O0KgD_
+z^Yc1ee32r%P?9exloT{+I$H0bt3>NXo1rw-3WMT!;SJ3_v_@fj2U2UQ#S-5o*!;eu
+zUJOO6k_^!Xh9SO4X=}*dTcWAfTty+#ZYWm8Fes1jbw{fj(Hf<#+c0@%8KPG><Fpw%
+zeiS#_L4keR3_U-NyV9{N$Xr>vuVSVC`|;J8!%RbpDypd7rm)r9l-UK6y-lr~&^+|8
+z=xu0S4=16tY~i;lCcn*cOrPGqL=d1)@6aH?)^{JG*sipzGxCU*M;?2eiN~(ObM<Z$
+z<C2^|hDrQSVer<#hLBwg$4TF^9Q1>E+7Eww(Yr<Zn4?Nj#Tn9y8m{EK^GjM!pr=I%
+zP=+dAeude?*^}>HsVYXXe<62|X`A%?1a6k&*sjX$E!-?4oNDJcNZ7p{O~ZqCDx8bA
+z1IPW>MRVgFtF$FLKX6ti54u*}v~H?EN*>ADbUuEq7mk@;_{8kV;3esnYMn7wx?by6
+zz=@7LAsHW*-y&aK?~e+O!&(3UX$N%tSZ<mF0IYMI)(+_TiCp@?7{!fsq-uBQK!DyD
+z$IWmY((a%S-qqgF8DqF94gkP(oU+uH&#fwfzQMeo)3x)~@V9r<uAeWj`sj4;$;-?m
+z%!gz5pT6=GdA8^&wGy~uq`YcKQ(cguIft%AThLN;qo`c89g0^as*;Q9uI$~Rxq!Ya
+z+6l2Vo+JZXH1wbZDYH+m<_<II#}hvT-&_Z@ghquxc%Ts#UX2{aasLMc3lIKa7YGmb
+z*@V_o0SDODSNdpoI<#7qP;|C0@6m3OaE1n3Y@V&L0xm|o+B;+>iulHmn&8o3NLg@c
+z%gy;3fjY%-RtC6Ek$zbKS_sUR3uN@@`EKhUO><F!3J)|uFcbs{J|7%jzq35!mxv3I
+zAV5Y80Pa(P!XE_Am(y8QtjUIlPZuwe|8k52<%nXSm8w`(#%t1y|E`Bvt)4i;nTw;-
+zWYKq&U2~a%?h~yL@kQH2Z$TU=OBG{?E&Ak2!9Z&kdPuYeVye>7ntEFX<of8E^~S4-
+zpQ-?6fkLu`PyiGGe#MYG`@vox%zCGPP>e4AaKW-4`xJh{G%(B^nuF*ddaUZl_-lb|
+zTlHh?wH>V=pr=H8bRXhL=HM?8Q~^Cl?bv?F?T-V$#d=BYXrLZh@21{y>`UJ5kM|U~
+zhiosqy}@L!x89o%1Y|itRRMbUsd>eK8^4%S4&ZWti~{oSjppyZa^3s6bU_$Vz*)K3
+za#h%-gp;KJ09Xu=$^lpm><&W=M28^;l;C23R1TyV=)6m7xh@ZBnGY8)q5Zje`VUBf
+zTbZ4o(VDBtZ4KQ2qGTwL{Ep`bZvMGSb1w6ZZjs*RytWQkMH}jm7u;y|L>Uf<=5G4;
+zmdNoTT3}&F2*?DQ>L9cZSQ}0+KoKkfmXHB&+zO)?K-LWNl%Fg3m(BePL;?L?Ksk*(
+zKd%{rhkv%r4@`J}bRanl+y($r|AE6m>OXK8Nd3<p22%fl!=(CO%wwRPS<?TxCqnub
+z;07Q+tOj6&^i*d6G|NXwU*_)*{zRnj?v9W?LVB{@=Wi26GQD3A{PHusvnxXS2<aoF
+z4-x;reA2Tbqz_}hA1UvtMt>N6JaX_CDeu81`ah|rH~-EGG|VdnALjYzWp5tlE#db8
+zH}xdZH}WjB`_MJ=kVFr$`-DvFK)gNkEqdDS9@<78vU4Be00M8`r-GY$NCyz@+5Lh^
+z9>DaT8ubHA@2OEg{pme5>Ia$LQ=@+R(|c;v|G%B!y>7~<bx)0s=8MrT4bVK!{qj?I
+z>^xAzf1z_{$!>kv?w<MneIlTVFTj036JLP)rC=t$;IN-gxBitgVa@KDj>WzC<#(v`
+zO&<XJcILPbKCnv$b??nK`vKj1{{B6vd(W>1E&#gs{QY}C_ug!-C*6CF{ha@1S*pF0
+z9S)9&zK?f$r`dHcV&k1R`)&)Xix1%5Z3<d_LzDRbrHwb7GM`G~0Dwy3006|V7s&Wv
+ze!aPjPbF~xK-q8rKmwQa>}YT3jkLj_s|$bp8^Op{9Ov+?;^9u@%td16p$oyL`b>z|
+zBbK>6eJrF#j*Jj5deeD?*+l-|LjMEA>pmd&S`qApyO_W`5duHU!lwlCi5$TwKH*i9
+Zmv-jxe51sw;paru4_5eBC!WMa{Rg%pxG4Yt
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/main/resources/data/riftstrata/structures/ancient/expansion_ice_temple_1.nbt b/src/main/resources/data/riftstrata/structures/ancient/expansion_ice_temple_1.nbt
+new file mode 100644
+index 0000000000000000000000000000000000000000000000000000000000000000..9562e845892d2d3927d38732b1044ed7f10f6098d1635d4b6ebcb4c9b970b9f7
+GIT binary patch
+literal 12708
+zcmeHOeM}qY9R|!t%%`YB5h0D&CIuyJf?94ca1uk3Hi}xzA0S0tJ?ym&cGd*bnI6zM
+zHeX}vsuX3Z#^P|XS*x&YZR`zghK6!>ya`pAjU%RVDG<kE_(C`WiJ`{$<7OLUoIu6B
+zbgQb?=#};8z1RQ1J-^@cKEDU%dz&JBKT+hFQN#OBAAaqkr7-nuM#k9;bZqxYNy=A0
+zeKRLXpP+xWQ}FNYj6bx}e*4!5eg5sMc~4hY5^rhlK56>VpQb+fSf9l_G*N)Re)`mV
+zBD>7xvf<=c69bBVr^PN3P0QLfb3?VH?Inq`y|n+c(+d;Bw(BZ%kI0dtK*<NTLEhaQ
+zrgdt!8y_SWCZ@;PQoAz;b>FwmNIe(W63;YS;<$>s?`e3qJPS9yr#x1tZ1Djpx#D(+
+z6{z!mDZ0<&8X;W{Jcs>-W|1d#SyH?oj;lHBpNR(SJkLP;jJbleOqcTR56e8iVWO_F
+zQZ_m3%#k_WxXh*JNshTZR~6>>&8Iz{t{f51Sw;TRg1V|EYZbEke@rUaGSWQ{dmiX&
+zQPQcIo3NF#d8q3x*X$rq>S!g+KgP-V6t`o5iAu=ybocn%*Vt}LdyZqmE+e~M`aomL
+zH<Pm?vW3ZZ_IMll=e~ckU9&?>vcxs1T7X@1wj3EmF6xFaq(hPNO(jj%25U>!L2+@J
+z^0H~vwATa)3n7}EZfL4JXp5A$nIuhCmFJ8#2Cm@a8~KRB==|&kBmxEio8YIgclp^(
+z2mokAqT$D|Bm8XYpg?Pkgp<|c282dz<>L{oIE>0xHddfB(qWET+=MWQ4n7{uqOg_S
+zj3mO(W1sT@K(E#q1Mg9b8<7Np%g3Ww=@^x*7-F-!Ov{O60e~1*8d0t;({ZQ+aWmq4
+z2Cgs*qo7oIv?0<!FKM+lT`DT;?Cq>q9yiqpV<Cn-#?We|LCj7^v;jSaN3v2nzS+W#
+z^Sc_6Sa=HvD8wfDUCl@`3;-hGSS*7tXg~l!6GDfxu=9KYb?^#b(1^sqk7EEJ54*`1
+zG$Tnc0MM|j{-dlfW+>k^?GPplIl||mbSOq1Z%8uGN}4Yn%vGK@JuA$Em`cYcL$>hN
+z2p1LL^Jy$gW=TWVfpf|NWkKiXCa!6-a2J#hr9esYWJ5#cfo|nZlcd4A9a1RkMPm2G
+zb%@@<iX@`d3@s;O1*8&()C?Ubnzb%?Av!&kd#L)X_Jyc)I(NtV!1zJ1D6CKMp7yoa
+zzX7Uy3ql6*hWeb26YB$Yo&vpXFyo@kIO`I(;)>k8WQWCpCl0a&zDI*60+0NMm%kN4
+zchwk|_ZJ3wqr>!uaE~w^N|R^G<K(d=zpgCG?R;f+rbaKz4E)tRcg@0hY$v~~0f~a+
+zJ6JJBBnsy=io3MEWw%FnR^QwFliJnWf#bgKH6iivF6^=&*jZ`!YIlv!l=qk~SEFSX
+zY1cJ3=T}Z7KJ>vuU&$m!`FJcVAM4c_li(_~w?eGH)nl&je=S?`A;`N~h6=u=B4B6H
+zh(vX+))+w@=#0@U2Jx~wmpXV>-K{l7u@VRXkV%}tTB?>-9Z%Of{9=Az-lvwo-AGcM
+zsj53!qkr?m%!<sh*)Q)r^2mF(<W6wKvP5WA-7TQn;QjrB)`rsmb8T3uA5kniu|s`M
+z%b^ZdB*4H?qObqP)@p<yPc+1oG!Aerg@JO{R<C_K3rdhD8RF{x#k3SISG;8n&=Dd7
+zuJwk9gS|(qSCm5V6rdLH3kM(>5D*JjRG8z-zt8OhQ3C<#0HOv0(qRJyKrPn0jW%DW
+zF(k+%N?Njt#YN%+=Q?|pJ5A-nD&aQa7U&6iq@ks<xVzI4VK^+@Uu?T&UEIe?A|UmU
+zmP4ZsbeuTW6GV-Ah&o8@F=qhEfCg|GaDD?a;BlV}&{x$^TFyV_6ECi@uzKgXxf7)L
+zeg}oY|Bn10iJ&+xzH}qH{oK(W<B~kmzrL*+30#V{*$(#@mlaY#`#aKD1Nm~=mB4#D
+z`}=3Oc&oMXQt^=Gxs)Db;MHw&Z0F((Xy)V<bN8}3SUA5scr);6fuL}>D7YTHE6nD;
+zx}*+3uLAxW;8k(Fk>B+TmQ+Dd9#8<wQXr@aD1h}l{u;VqBO<{29)?ALPXwH)qO$6k
+z^Q~idRxe-w?>8?d$*CIxpBd&)!4+On+J7Tj_!LB!)8v76dFg=opsi>~IcZ81270A%
+z{{b6aZqFN@xk(Q@0baiVzyJuk1yrv6YnTH720+j)pl$#JT7LN&e5SOuO>JvH;)uO`
+zpDlpZYmGFR!WKxo4{8JI?LMdtKvlo*iU6qk{Z|A))$hL|=!~m*47B4Xy<jd(`mp`y
+z_X@+LU#bw_f6~uPhe;nMeVFtiF2MJn^tE`H^kLG6N&kZ)J$XA!`Y`Fkr2j#YzI8Dc
+zbc&)<VRY&tj#C$=?5jrjtB3lJ?ogQSubB8thk+(|fx}y=$9O`+KFcFKuw>7&g}*$r
+zUm5v-{SKFUj3?C3^G@?A*!2&e37zFr@a=tre~`I-h{Z?UybHDXz|H$D8;J2FZy?6=
+zU7X*2&6uwl(eQY2?=)Luz+yVXM~M~@<piML@COL+1=4;%0luZfM?eC6fy3ZU-p_sD
+z2%kUb7qsL7z#iZTpO5=s0lsf}WZw*K-21r?Hm+at?}L^+002+zXu(rEFK-~VlR%tM
+zcmF*9({HkL#u3%vF|^p$lvTv&JYw2vT00wNIw9O&WJ{Hon))=o(m`Va(WeFf2+is}
+z+SWs2d=EdOl;?Z6;{#@P{2f2EiLamV3r2k@C3aWkda3mHN6&;daq8(E@JW4qAhbuZ
+z(Jv+Zs7CZcT7AAxBT$;ttvYo)9NY!S>juKT<5GM+z0L8l=)N6wINnJxyT?Xc12a-`
+zLc^AN#s+1!3xjOW!i00`6IT~gy5K;i9)sQc-wR_3wsVB^Omrz^i*~cyZTJ2gfW{mA
+hM<uGM>oYRXJ$$C$HK!uWS~MiBy!sbk93PL0_%B<=&b0sl
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/main/resources/data/riftstrata/tags/worldgen/biome/has_structure/full_ice_temple.json b/src/main/resources/data/riftstrata/tags/worldgen/biome/has_structure/full_ice_temple.json
+new file mode 100644
+index 0000000000000000000000000000000000000000000000000000000000000000..a42ec44f3350de4f3dcda30a8643d635dee201cafee9e62fa8c027d3618b2be8
+--- /dev/null
++++ b/src/main/resources/data/riftstrata/tags/worldgen/biome/has_structure/full_ice_temple.json
+@@ -0,0 +1,7 @@
++{
++  "replace": false,
++  "values": [
++    "minecraft:frozen_peaks",
++    "minecraft:snowy_slopes"
++  ]
++}
+diff --git a/src/main/resources/data/riftstrata/worldgen/processor_list/full_ice_seam_guard.json b/src/main/resources/data/riftstrata/worldgen/processor_list/full_ice_seam_guard.json
+new file mode 100644
+index 0000000000000000000000000000000000000000000000000000000000000000..99be3b8f747a3a183815ac6cb17eec9fefc4ebac1ed352b11c71404a81c5b6d0
+--- /dev/null
++++ b/src/main/resources/data/riftstrata/worldgen/processor_list/full_ice_seam_guard.json
+@@ -0,0 +1,7 @@
++{
++  "processors": [
++    {
++      "processor_type": "riftstrata:full_ice_seam_guard"
++    }
++  ]
++}
+diff --git a/src/main/resources/data/riftstrata/worldgen/structure/expansion_ice_temple.json b/src/main/resources/data/riftstrata/worldgen/structure/expansion_ice_temple.json
+new file mode 100644
+index 0000000000000000000000000000000000000000000000000000000000000000..f78aa14e8e2b392e759a3ec868fbca1cd45486969ce58ed0f85b2b00d4d1fa81
+--- /dev/null
++++ b/src/main/resources/data/riftstrata/worldgen/structure/expansion_ice_temple.json
+@@ -0,0 +1,9 @@
++{
++  "type": "riftstrata:full_ice_temple",
++  "biomes": "#riftstrata:has_structure/full_ice_temple",
++  "step": "surface_structures",
++  "terrain_adaptation": "none",
++  "spawn_overrides": {},
++  "west_pool": "riftstrata:ancient/expansion_ice_temple_0",
++  "east_pool": "riftstrata:ancient/expansion_ice_temple_1"
++}
+diff --git a/src/main/resources/data/riftstrata/worldgen/structure_set/full_ice_temple.json b/src/main/resources/data/riftstrata/worldgen/structure_set/full_ice_temple.json
+new file mode 100644
+index 0000000000000000000000000000000000000000000000000000000000000000..08c5425017d6baf09f1609a583807115faec1f4b1625cb5fee93bb115d01f5a0
+--- /dev/null
++++ b/src/main/resources/data/riftstrata/worldgen/structure_set/full_ice_temple.json
+@@ -0,0 +1,18 @@
++{
++  "structures": [
++    {
++      "structure": "riftstrata:expansion_ice_temple",
++      "weight": 1
++    }
++  ],
++  "placement": {
++    "type": "minecraft:random_spread",
++    "spacing": 42,
++    "separation": 22,
++    "salt": 1044695602,
++    "exclusion_zone": {
++      "other_set": "riftstrata:shallow_ice_temple",
++      "chunk_count": 8
++    }
++  }
++}
+diff --git a/src/main/resources/data/riftstrata/worldgen/template_pool/ancient/expansion_ice_temple_0.json b/src/main/resources/data/riftstrata/worldgen/template_pool/ancient/expansion_ice_temple_0.json
+new file mode 100644
+index 0000000000000000000000000000000000000000000000000000000000000000..69a29683dbac0bf20cb9b61da04ed3569abf2ebc383caa0ab2ce627f48fea061
+--- /dev/null
++++ b/src/main/resources/data/riftstrata/worldgen/template_pool/ancient/expansion_ice_temple_0.json
+@@ -0,0 +1,15 @@
++{
++  "name": "riftstrata:ancient/expansion_ice_temple_0",
++  "fallback": "minecraft:empty",
++  "elements": [
++    {
++      "weight": 1,
++      "element": {
++        "element_type": "minecraft:single_pool_element",
++        "location": "riftstrata:ancient/expansion_ice_temple_0",
++        "processors": "riftstrata:full_ice_seam_guard",
++        "projection": "rigid"
++      }
++    }
++  ]
++}
+diff --git a/src/main/resources/data/riftstrata/worldgen/template_pool/ancient/expansion_ice_temple_1.json b/src/main/resources/data/riftstrata/worldgen/template_pool/ancient/expansion_ice_temple_1.json
+new file mode 100644
+index 0000000000000000000000000000000000000000000000000000000000000000..57204b1f07d4eb76b8605049f9eeda063c12e2540f76813218968081eb74edb3
+--- /dev/null
++++ b/src/main/resources/data/riftstrata/worldgen/template_pool/ancient/expansion_ice_temple_1.json
+@@ -0,0 +1,15 @@
++{
++  "name": "riftstrata:ancient/expansion_ice_temple_1",
++  "fallback": "minecraft:empty",
++  "elements": [
++    {
++      "weight": 1,
++      "element": {
++        "element_type": "minecraft:single_pool_element",
++        "location": "riftstrata:ancient/expansion_ice_temple_1",
++        "processors": "riftstrata:full_ice_seam_guard",
++        "projection": "rigid"
++      }
++    }
++  ]
++}
+diff --git a/tools/check_full_ice_temple.py b/tools/check_full_ice_temple.py
+new file mode 100644
+index 0000000000000000000000000000000000000000000000000000000000000000..b4cd58869a1eddc296cc6f7fb0f6e628712b6474fcc260aea8676424c086c7b7
+--- /dev/null
++++ b/tools/check_full_ice_temple.py
+@@ -0,0 +1,60 @@
++"""Standalone source/template verification for #133. No runtime claims."""
++from argparse import ArgumentParser
++from pathlib import Path
++import json,gzip,subprocess,hashlib
++from crafts_stonework_veins import read_nbt,int_value
++import generate_full_ice_temple as gen
++def decode(raw):
++    _,d=read_nbt(gzip.decompress(raw))
++    assert tuple(map(int_value,d[b'size'][1][1]))==(19,12,23)
++    pal=d[b'palette'][1][1]
++    states={}
++    for r in d[b'blocks'][1][1]:
++        pos=tuple(map(int_value,r[b'pos'][1][1]));st=pal[int_value(r[b'state'][1])]
++        name=st[b'Name'][1].decode();props={n.decode():v[1].decode()for n,v in st.get(b'Properties',(10,{}))[1].items()}
++        if name=='minecraft:water':props.setdefault('level','0')
++        payload=r.get(b'nbt')
++        assert pos not in states
++        states[pos]=(name,props,payload)
++    assert len(states)==5244 and not d[b'entities'][1][1]
++    return states
++def expected(x,y,z,arm):
++    # Independently replay the Java exactMask classification, not Build's overwrites.
++    front=5 if arm==0 else 13
++    if (x,y,z)==(3,1,18):return 'barrel'
++    if 2<=x<=4 and 1<=y<=3 and z==14:return 'packed_ice'
++    if z in (4,9,14,19):
++        if (x,y)==(5,3):return 'redstone_lamp'
++        if (x,y)==(6,3):return 'lever'
++        if (x,y)==(5,2):return 'blue_ice'
++    if y==1 and x==8 and z in (4,17):return 'packed_ice'
++    if y==1 and 5<=z<=16 and x in (7,8,9):return 'water' if x==8 else 'packed_ice'
++    if x==11 and y==0 and 1<=z<=21:return 'blue_ice'
++    if 1<=y<=3 and ((z==0 and abs(x-front)<=1)or(z==22 and abs(x-9)<=1)):return 'air'
++    return 'air' if 0<x<18 and 0<y<11 and 0<z<22 else 'packed_ice'
++def turn(p,r):
++    x,y,z=p
++    return ((x,y,z),(-z,y,x),(-x,y,-z),(z,y,-x))[r]
++p=ArgumentParser();p.add_argument('--historical-repo',type=Path);p.add_argument('--historical-ref',default='1e6a088778a9e2f8d05df8bf7693475abdf8339c1b353466640bb796dd79afc5');a=p.parse_args()
++changes=0;geometry=0
++for path,data in gen.files().items():assert (gen.ROOT/path).read_bytes()==data,path
++for arm in range(2):
++    raw=(gen.ROOT/f'structures/ancient/expansion_ice_temple_{arm}.nbt').read_bytes()
++    cells=decode(raw)
++    if a.historical_repo:
++        old=subprocess.check_output(['git','-C',str(a.historical_repo),'show',f'{a.historical_ref}:src/main/resources/data/riftbound/structures/ancient/expansion_ice_temple_{arm}.nbt'])
++        prev=decode(old);delta=[k for k in cells if cells[k]!=prev[k]]
++        assert not delta,delta
++        print('historical',arm,'semantic exact 5244 cells (vanilla default water level normalized)',hashlib.sha256(old).hexdigest())
++    for cell,info in cells.items():
++        assert info[0]=='minecraft:'+expected(*cell,arm),cell
++        changes+=1
++    for r in range(4):
++        footprint={turn((x,0,z),r)for x in range(19)for z in range(23)}
++        front=5 if arm==0 else 13
++        outside={turn((u,0,z),r)for u in range(front-1,front+2)for z in range(-4,0)}|{turn((u,0,z),r)for u in range(8,11)for z in range(23,27)}
++        assert len(footprint)==437 and len(outside)==24 and footprint.isdisjoint(outside)
++        assert len({turn(pos,r) for pos in cells})==5244
++        geometry+=1
++print(f'{changes} exact dense authored cells across templates; {geometry} rotation/footprint/approach combinations.')
++print('NOT compiled, detached worldgen, actual natural placement, survival movement, fluids or redstone.')
+diff --git a/tools/generate_full_ice_temple.py b/tools/generate_full_ice_temple.py
+new file mode 100644
+index 0000000000000000000000000000000000000000000000000000000000000000..a7848ae919cfb0ebe2fbe02edca3df90d94f88ee2f3928cca89cc52729d8ee57
+--- /dev/null
++++ b/tools/generate_full_ice_temple.py
+@@ -0,0 +1,84 @@
++"""#133: authored full ice hall, independent from the certified compact shrines.
++Only these owned resource paths are owned here. Default is read-only --check.
++"""
++from pathlib import Path
++from argparse import ArgumentParser
++from collections import deque
++from itertools import product
++import gzip,io,json,zlib
++import generate_ancient as nb
++ROOT=Path(__file__).resolve().parents[1]/'src/main/resources/data/riftstrata'
++NAME='expansion_ice_temple'; SIZE=(19,12,23)
++def build(arm):
++    a=nb.Build(SIZE)
++    a.box((0,0,0),(18,11,22),'packed_ice')
++    a.box((1,1,1),(17,10,21),'air')
++    ent=5 if arm==0 else 13
++    a.box((ent-1,1,0),(ent+1,3,0),'air')
++    a.box((8,1,22),(10,3,22),'air')
++    for z in range(1,22):a.put(11,0,z,'blue_ice')
++    for z in range(5,17):
++        a.put(8,1,z,'water',{'level':'0'})
++        for x in (7,9):a.put(x,1,z,'packed_ice')
++    for z in (4,17):a.put(8,1,z,'packed_ice')
++    for z in (4,9,14,19):
++        a.put(5,3,z,'redstone_lamp',{'lit':'false'})
++        a.put(6,3,z,'lever',{'face':'wall','facing':'east','powered':'false'})
++        a.put(5,2,z,'blue_ice')
++    a.box((2,1,14),(4,3,14),'packed_ice')
++    a.put(3,1,18,'barrel',{'facing':'up','open':'false'},{'id':nb.T('minecraft:barrel'),'LootTable':nb.T('minecraft:chests/igloo_chest')})
++    return a
++
++def validate(a,arm):
++    def name(p):return a.blocks[p][0]
++    assert len(a.blocks)==19*12*23 and not a.entities
++    wet={(8,1,z)for z in range(5,17)}
++    assert {p for p,b in a.blocks.items()if b[0]=='water'}==wet
++    for x,y,z in wet:
++        assert dict(a.blocks[x,y,z][1])=={'level':'0'}
++        for nx,ny,nz in ((x-1,y,z),(x+1,y,z),(x,y-1,z),(x,y,z-1),(x,y,z+1)):
++            assert name((nx,ny,nz)) in ('water','packed_ice')
++    assert all(name((11,0,z))=='blue_ice' and name((11,1,z))==name((11,2,z))=='air' for z in range(1,22))
++    switches={(6,3,z)for z in (4,9,14,19)}
++    assert {p for p,b in a.blocks.items()if b[0]=='lever'}==switches
++    assert all(name((5,3,z))=='redstone_lamp' and name((5,2,z))=='blue_ice' and dict(a.blocks[6,3,z][1])=={'face':'wall','facing':'east','powered':'false'} for z in (4,9,14,19))
++    assert not any(b[0]=='ice' for b in a.blocks.values())
++    target={(9,22),(3,17),(3,19)}|{(6,z)for z in (4,9,14,19)}|{(11,z)for z in range(1,22)}
++    entry=(5 if arm==0 else 13,0);vis={entry};q=deque([entry])
++    while q:
++        x,z=q.popleft()
++        for u,v in ((x+1,z),(x-1,z),(x,z+1),(x,z-1)):
++            if 0<=u<19 and 0<=v<23 and (u,v)not in vis and name((u,1,v))==name((u,2,v))=='air' and name((u,0,v))!='air':
++                vis.add((u,v));q.append((u,v))
++    assert target<=vis
++    assert a.blocks[3,1,18][2]['LootTable']==nb.T('minecraft:chests/igloo_chest')
++    # Doors are the only perimeter breaches. Both are exactly 3×3.
++    front=entry[0]
++    expected={(x,y,0)for x in range(front-1,front+2)for y in range(1,4)}|{(x,y,22)for x in range(8,11)for y in range(1,4)}
++    assert {p for p in a.blocks if (p[0] in (0,18)or p[1]in (0,11)or p[2]in(0,22))and name(p)=='air'}==expected
++    return len(vis)
++def encoded(a):
++    buf=io.BytesIO()
++    with gzip.GzipFile(fileobj=buf,mode='wb',mtime=0) as gz:gz.write(b'\x0a\x00\x00'+nb.value(10,a.to_data()))
++    return buf.getvalue()
++def jsonb(x):return (json.dumps(x,indent=2)+'\n').encode()
++def files():
++    out={}
++    for arm in range(2):
++        a=build(arm);nodes=validate(a,arm)
++        out[f'structures/ancient/{NAME}_{arm}.nbt']=encoded(a)
++        desc=f'riftstrata:ancient/{NAME}_{arm}'
++        out[f'worldgen/template_pool/ancient/{NAME}_{arm}.json']=jsonb({'name':desc,'fallback':'minecraft:empty','elements':[{'weight':1,'element':{'element_type':'minecraft:single_pool_element','location':desc,'processors':'riftstrata:full_ice_seam_guard','projection':'rigid'}}]})
++        print(f'arm{arm}: water12 switches4 dry ice21, {nodes} connected dry floor nodes')
++    out[f'worldgen/structure/{NAME}.json']=jsonb({'type':'riftstrata:full_ice_temple','biomes':'#riftstrata:has_structure/full_ice_temple','step':'surface_structures','terrain_adaptation':'none','spawn_overrides':{},'west_pool':f'riftstrata:ancient/{NAME}_0','east_pool':f'riftstrata:ancient/{NAME}_1'})
++    out['worldgen/structure_set/full_ice_temple.json']=jsonb({'structures':[{'structure':f'riftstrata:{NAME}','weight':1}],'placement':{'type':'minecraft:random_spread','spacing':42,'separation':22,'salt':zlib.crc32(f'riftstrata:{NAME}'.encode())&0x7fffffff,'exclusion_zone':{'other_set':'riftstrata:shallow_ice_temple','chunk_count':8}}})
++    out['worldgen/processor_list/full_ice_seam_guard.json']=jsonb({'processors':[{'processor_type':'riftstrata:full_ice_seam_guard'}]})
++    out['tags/worldgen/biome/has_structure/full_ice_temple.json']=jsonb({'replace':False,'values':['minecraft:frozen_peaks','minecraft:snowy_slopes']})
++    return out
++if __name__=='__main__':
++    p=ArgumentParser();p.add_argument('--write',action='store_true');p.add_argument('--check',action='store_true');a=p.parse_args()
++    for path,data in files().items():
++        target=ROOT/path
++        if a.write:target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
++        else:assert target.read_bytes()==data,path
++    print('Full ice temple generator owned files byte-exact.')

@@ -1,0 +1,29 @@
+{
+  "scope": "actual Forge detached GenerationContext, original sealed R2 clone, no natural placement or gameplay",
+  "source_unchanged": true,
+  "base": "54805db600e592e626e5ea0e66023682d00a904b96d5c282c793027896eb16bf",
+  "candidate": "0146a70a2922ac30d32faa03947c8899d4f07442f763f167151de222cc8e88a5",
+  "observer": "4d34472d2f9e7c6b2159fe30e7cf1a3769c3af4a4b0e7debb305fe76fc910bcd",
+  "startup": [
+    4370176,
+    4379584
+  ],
+  "raw": "f8a4a4e11f880fedf944a533e760642a1f086ad80c2c1a05ea21dde3210be8ad",
+  "proof": [
+    "NATIVE_FULL133 START private real Forge detached worldgen; three fixed seeds; no candidate load/place/force",
+    "NATIVE_FULL133 HOLD java.lang.StackOverflowError",
+    "NATIVE_FULL133 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "zero_lines": 4,
+  "passed": false
+}
