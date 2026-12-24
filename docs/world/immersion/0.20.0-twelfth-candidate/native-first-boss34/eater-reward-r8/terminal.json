@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift34-eater-reward/runtime-20261223-173250",
+  "exit": 0,
+  "rawSHA": "f4c5971789aa83c7837da7fa0c65d0b3688f98c9d4e4fb5a3ca1f4871d00f006",
+  "productionSHA": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "fixtureSHA": "4dd36b6c63a7592693498eed79caa7d805334c60cb208f03653999bd31b373ef",
+  "originalMotherTree": [
+    42,
+    "58faa93f63f8cc93180ea94177c75b6f371b5250bd260af9d8bad921261e4019"
+  ],
+  "originalMotherUnchanged": true
+}
