@@ -1,0 +1,35 @@
+{
+  "arm": "B",
+  "production_sha": "5d99103c999695c2354d290cf6d617ad198e4f1b6e42d8db57a6b85ec964a527",
+  "observer_sha": "7acc0153ef7d43b39eb34d1402fea02aefc69ca0a5da2b969b39e3f6b05af3d4",
+  "raw_sha": "41086590927ee91fa7d3673276ac4cf0fa798ad8db4fcc30da7b2d1a2d74317e",
+  "java_exit": 0,
+  "four_save": true,
+  "stop": [
+    "observer-terminal"
+  ],
+  "cases": [
+    "VENT61 arm=B rot=0 variant=capped placed=true changed=9 magma=3 scheduled=3",
+    "VENT61 arm=B rot=0 variant=uncapped placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=B rot=0 variant=broken_lane placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=B rot=0 variant=open_mineral placed=true changed=14 magma=0 scheduled=0",
+    "VENT61 arm=B rot=1 variant=capped placed=true changed=9 magma=3 scheduled=3",
+    "VENT61 arm=B rot=1 variant=uncapped placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=B rot=1 variant=broken_lane placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=B rot=1 variant=open_mineral placed=true changed=14 magma=0 scheduled=0",
+    "VENT61 arm=B rot=2 variant=capped placed=true changed=9 magma=3 scheduled=3",
+    "VENT61 arm=B rot=2 variant=uncapped placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=B rot=2 variant=broken_lane placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=B rot=2 variant=open_mineral placed=true changed=14 magma=0 scheduled=0",
+    "VENT61 arm=B rot=3 variant=capped placed=true changed=9 magma=3 scheduled=3",
+    "VENT61 arm=B rot=3 variant=uncapped placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=B rot=3 variant=broken_lane placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=B rot=3 variant=open_mineral placed=true changed=14 magma=0 scheduled=0"
+  ],
+  "terminal": [
+    "VENT61 PASS arm=B actualRegistry=true controlledProtoChunk=true cases=16 noSavedWorldMutation=true"
+  ],
+  "donor_unchanged": true,
+  "donor_manifest_sha": "2112ab369a0b943226d2ecb74bc7c24eeaccf622920a8838ea6ec88dc2cb83e0",
+  "pass": true
+}

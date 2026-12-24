@@ -15,8 +15,11 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.state.BlockState;
+import java.util.LinkedHashMap;
 
-/** An inert submarine mineral habitat; no vent physics, growth job or fluid source is created. */
+/** Local mineral habitat with an optional naturally capped vanilla thermal vent. No new fluids or jobs. */
 final class HydrothermalSeep extends Feature<NoneFeatureConfiguration> {
     HydrothermalSeep(){super(NoneFeatureConfiguration.CODEC);}
     @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> c){
@@ -31,6 +34,11 @@ final class HydrothermalSeep extends Feature<NoneFeatureConfiguration> {
         if(chunk.getClass()!=ProtoChunk.class||chunk.isUpgrading()||chunk.isOldNoiseGeneration()
             ||!chunk.getAllStarts().isEmpty()||!chunk.getAllReferences().isEmpty())return false;
         int turn=c.random().nextInt(4);
+        // Recover the original #112/#120 bed-only vent only where its genuine
+        // short natural caps and old side approaches are both proven. Otherwise
+        // preserve the current inert habitat and its exact random draw/order.
+        if(CappedThermalVentPlan.contained(pos.getX(),pos.getZ(),center.x,center.z,turn)
+                && tryCappedBelow(level,(ProtoChunk)chunk,pos,turn)) return true;
         if(!MineralSeepPlan.approachesContained(pos.getX(),pos.getZ(),center.x,center.z,turn))return false;
         if(!MineralSeepPlan.ready(turn, cell->{
             var s=chunk.getBlockState(at(pos,cell));
@@ -63,6 +71,62 @@ final class HydrothermalSeep extends Feature<NoneFeatureConfiguration> {
             };
             level.setBlock(at(pos,MineralSeepPlan.rot(entry.at(),turn)),state,2);
         }
+        return true;
+    }
+    private static BlockPos thermalAt(BlockPos p,CappedThermalVentPlan.Cell c){return p.offset(c.x(),c.y(),c.z());}
+    private static boolean thermalRock(ProtoChunk chunk,BlockPos p){
+        var s=chunk.getBlockState(p);
+        return (s.is(BlockTags.BASE_STONE_OVERWORLD)||s.is(Blocks.CALCITE)||s.is(Blocks.SANDSTONE)
+                ||s.is(Blocks.RED_SANDSTONE))&&s.getFluidState().isEmpty()&&s.isCollisionShapeFullBlock(chunk,p);
+    }
+    private static boolean thermalFloor(ProtoChunk chunk,BlockPos p){
+        var s=chunk.getBlockState(p);
+        if(s.is(Blocks.SAND)||s.is(Blocks.RED_SAND)||s.is(Blocks.GRAVEL))
+            return s.getFluidState().isEmpty()&&s.isCollisionShapeFullBlock(chunk,p)&&thermalRock(chunk,p.below());
+        return thermalRock(chunk,p);
+    }
+    private static boolean deep(ProtoChunk chunk,BlockPos p){
+        var h=chunk.getNoiseBiome(QuartPos.fromBlock(p.getX()),QuartPos.fromBlock(p.getY()),QuartPos.fromBlock(p.getZ()));
+        return h.is(Biomes.DEEP_OCEAN)||h.is(Biomes.DEEP_COLD_OCEAN)||h.is(Biomes.DEEP_LUKEWARM_OCEAN);
+    }
+    private static boolean tryCappedBelow(WorldGenRegion level,ProtoChunk chunk,BlockPos sampled,int turn){
+        // A solid natural roof can raise OCEAN_FLOOR_WG above the water cavity.
+        // Walk only this one vertical column (maximum nine cheap local reads);
+        // never scan another chunk or consume an extra random number.
+        return CappedThermalVentPlan.tryBelow(sampled.getY(),y->{
+            var p=sampled.atY(y);var s=chunk.getBlockState(p);
+            return s.is(Blocks.WATER)&&s.getFluidState().is(Fluids.WATER)&&s.getFluidState().isSource()
+                    &&thermalFloor(chunk,p.below());
+        },y->placeCapped(level,chunk,sampled.atY(y),turn));
+    }
+    private static boolean placeCapped(WorldGenRegion level,ProtoChunk chunk,BlockPos origin,int turn){
+        if(origin.getY()-2<level.getMinBuildHeight()||origin.getY()+CappedThermalVentPlan.MAX_CAP>=level.getMaxBuildHeight()
+                ||origin.getY()>level.getSeaLevel()-10)return false;
+        if(!CappedThermalVentPlan.ready(turn,c->thermalFloor(chunk,thermalAt(origin,c)),
+                c->thermalRock(chunk,thermalAt(origin,c)),c->{
+                    var s=chunk.getBlockState(thermalAt(origin,c));
+                    return s.is(Blocks.WATER)&&s.getFluidState().is(Fluids.WATER)&&s.getFluidState().isSource();
+                },c->{var s=chunk.getBlockState(thermalAt(origin,c));return s.isAir()&&s.getFluidState().isEmpty();},
+                c->deep(chunk,thermalAt(origin,c)),c->level.ensureCanWrite(thermalAt(origin,c))))return false;
+        var before=new LinkedHashMap<BlockPos,BlockState>();
+        for(var row:CappedThermalVentPlan.bed()){
+            var p=thermalAt(origin,CappedThermalVentPlan.rot(row.cell(),turn));before.put(p,chunk.getBlockState(p));
+        }
+        for(var row:CappedThermalVentPlan.bed()){
+            var p=thermalAt(origin,CappedThermalVentPlan.rot(row.cell(),turn));
+            var b=switch(row.material()){case MAGMA->Blocks.MAGMA_BLOCK;case BLACKSTONE->Blocks.BLACKSTONE;case TUFF->Blocks.TUFF;};
+            if(!level.setBlock(p,b.defaultBlockState(),2)){
+                for(var old:before.entrySet())if(!chunk.getBlockState(old.getKey()).equals(old.getValue())
+                        &&!level.setBlock(old.getKey(),old.getValue(),2))
+                    throw new IllegalStateException("Thermal vent unable to restore prevalidated bed");
+                return false;
+            }
+        }
+        // Normal vanilla magma block updates create only downward bubbles in
+        // existing contiguous source water. No bubble blocks or fluid ticks
+        // are manufactured; the original rock caps stop the ordinary update.
+        for(var row:CappedThermalVentPlan.bed())if(row.material()==CappedThermalVentPlan.Material.MAGMA)
+            level.scheduleTick(thermalAt(origin,CappedThermalVentPlan.rot(row.cell(),turn)),Blocks.MAGMA_BLOCK,20);
         return true;
     }
     private static net.minecraft.world.level.block.state.BlockState pickle(int n){

@@ -1,0 +1,35 @@
+{
+  "arm": "A",
+  "production_sha": "775c2508dcc27d019680bc04596f13844e4095b2c127826d4ba0c3363d6eef58",
+  "observer_sha": "7acc0153ef7d43b39eb34d1402fea02aefc69ca0a5da2b969b39e3f6b05af3d4",
+  "raw_sha": "1971379aa0ba1ade2dce008947fd1b06bed892c7685cadeec7c582125dda7f7b",
+  "java_exit": 0,
+  "four_save": true,
+  "stop": [
+    "observer-terminal"
+  ],
+  "cases": [
+    "VENT61 arm=A rot=0 variant=capped placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=A rot=0 variant=uncapped placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=A rot=0 variant=broken_lane placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=A rot=0 variant=open_mineral placed=true changed=14 magma=0 scheduled=0",
+    "VENT61 arm=A rot=1 variant=capped placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=A rot=1 variant=uncapped placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=A rot=1 variant=broken_lane placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=A rot=1 variant=open_mineral placed=true changed=14 magma=0 scheduled=0",
+    "VENT61 arm=A rot=2 variant=capped placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=A rot=2 variant=uncapped placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=A rot=2 variant=broken_lane placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=A rot=2 variant=open_mineral placed=true changed=14 magma=0 scheduled=0",
+    "VENT61 arm=A rot=3 variant=capped placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=A rot=3 variant=uncapped placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=A rot=3 variant=broken_lane placed=false changed=0 magma=0 scheduled=0",
+    "VENT61 arm=A rot=3 variant=open_mineral placed=true changed=14 magma=0 scheduled=0"
+  ],
+  "terminal": [
+    "VENT61 PASS arm=A actualRegistry=true controlledProtoChunk=true cases=16 noSavedWorldMutation=true"
+  ],
+  "donor_unchanged": true,
+  "donor_manifest_sha": "2112ab369a0b943226d2ecb74bc7c24eeaccf622920a8838ea6ec88dc2cb83e0",
+  "pass": true
+}

@@ -1,0 +1,21 @@
+{
+  "arm": "B",
+  "production_sha": "5d99103c999695c2354d290cf6d617ad198e4f1b6e42d8db57a6b85ec964a527",
+  "observer_sha": "d0c827f8c818d9ac6f005926da5c86ab3bff26f9ee5742bb19c701988e838df9",
+  "raw_sha": "2015245ae3219b5b29fec04f3b1f19d4be1f2705f93475c253cc95ca03c0e5f7",
+  "java_exit": 0,
+  "four_save": true,
+  "stop": [
+    "observer-terminal"
+  ],
+  "cases": [
+    "VENT_LIVE_SETUP actual native scheduled magma=3 expected bubble=9 bounded private clone test fixture; no natural claim; origin=BlockPos{x=8, y=180, z=8}"
+  ],
+  "terminal": [
+    "VENT_LIVE_PASS nativeTickAge=40 downward=9 outside=0 lane=30 untouched roof=35 unchanged exterior dry; controlled clone only",
+    "VENT_LIVE_RESTORED states=441 actual=true (disposable clone not original)"
+  ],
+  "donor_unchanged": true,
+  "donor_manifest_sha": "2112ab369a0b943226d2ecb74bc7c24eeaccf622920a8838ea6ec88dc2cb83e0",
+  "pass": true
+}
