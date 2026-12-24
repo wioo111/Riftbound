@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "baseline_sha": "15cf3586b0dfc9939f95ceeb41491368af39c9286107a6282290501cd55f541c",
+  "firsttrail_sha": "775c2508dcc27d019680bc04596f13844e4095b2c127826d4ba0c3363d6eef58",
+  "hydro_sha": "5d99103c999695c2354d290cf6d617ad198e4f1b6e42d8db57a6b85ec964a527",
+  "final_sha": "54805db600e592e626e5ea0e66023682d00a904b96d5c282c793027896eb16bf",
+  "final_members": 2525,
+  "changed_members": [
+    "dev/riftstrata/world/landforms/HydrothermalSeep$1.class",
+    "dev/riftstrata/world/landforms/HydrothermalSeep.class",
+    "dev/riftstrata/world/longnight/FirstTrail$SiteClue.class",
+    "dev/riftstrata/world/longnight/FirstTrail.class"
+  ],
+  "new_members": [
+    "dev/riftstrata/world/landforms/CappedThermalVentPlan$Bed.class",
+    "dev/riftstrata/world/landforms/CappedThermalVentPlan$Cell.class",
+    "dev/riftstrata/world/landforms/CappedThermalVentPlan$Material.class",
+    "dev/riftstrata/world/landforms/CappedThermalVentPlan$Test.class",
+    "dev/riftstrata/world/landforms/CappedThermalVentPlan.class"
+  ],
+  "all_expected_bytes_equal": true
+}

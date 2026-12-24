@@ -1,0 +1,26 @@
+real Forge client pid 30
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/starting.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/window-first.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/current.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/current2.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/loading-world.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/current3.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/flare-cn-inventory-layout.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/flare-zh_cn-ordinary.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/flare-zh_cn-shift.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/cn-pause.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/cn-options.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/language-list.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/language-scroll.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/language-scroll2.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/language-scroll3.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/english-options.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/english-options2.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/english-current.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/flare-en-inventory-layout.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/flare-en_us-ordinary.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/flare-en_us-shift.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/en-pause.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-FinalCommon261242-PRIVATE/screenshots/after-save-title.png
+java exit 0
+isolated Xorg/test client terminated

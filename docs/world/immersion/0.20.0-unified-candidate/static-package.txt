@@ -1,0 +1,3 @@
+PASS production class inventory (718) and vanilla recipe shapes (48)
+PASS package: 2 active settlement variants with both ramps, exact original resident records, two ordinary hunter display remnants, 12 wilderness caches, bilingual sound assets
+PASS: 13 unchanged recipes and unlock paths, 10 unchanged loot tables, 23 hints in each locale, source mode/compatibility checks. Live Forge verification remains separate.

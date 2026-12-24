@@ -1,0 +1,24 @@
+{
+  "jar_sha256": "54805db600e592e626e5ea0e66023682d00a904b96d5c282c793027896eb16bf",
+  "old_donor_sha": "4ac2f0b01a8c79fc06d1c90a6e00d99ad6155aad57009da006574f348ba03d50",
+  "old_donor_members": 25,
+  "source_unchanged": true,
+  "actual_gui": true,
+  "native_x_test_only": true,
+  "old_synthetic_copy": true,
+  "chinese_and_english": true,
+  "ordinary_and_shift": true,
+  "screen": "854x480 GUI scale 2",
+  "normal_game_exit": 0,
+  "saved_four_dimensions": true,
+  "screenshots": {
+    "flare-zh_cn-ordinary.png": "800af42a09d82a46719045b4ebae1567c8587224eac42f71d3380ab1bd07216e",
+    "flare-zh_cn-shift.png": "6014da6bdaaae21b82aa28036a01dc7f759781de8fb601dd20ddb16710a4de57",
+    "flare-en_us-ordinary.png": "25934301bee89ce58829bc20ef0e5c099456f787eeb94a8f4434809d3d529b0a",
+    "flare-en_us-shift.png": "6d8962c7e7aad54daa2e724a49615d3e6d27e39139585c00988d3aae68ea4fe5",
+    "after-save-title.png": "90be01b9417a95e8f00fbd84cd3dedf02669c08aa01fd9ae42ca46062bb50ab9"
+  },
+  "raw_log_sha256": "7ef4959ab9e076ef249218bbc31d19c8b8a77192351ccf660f3ab1236ee71a00",
+  "driver_log_sha256": "257dacc3d3fb659ef23f2ea6ba11db2d62c71a132910a6356e214a98d580928f",
+  "limits": "controlled command staging, one final common representative smoke; full prior visual acceptance separately referenced; no new natural or player personal save claim"
+}

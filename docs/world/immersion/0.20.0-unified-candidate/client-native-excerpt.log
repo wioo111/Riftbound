@@ -1,0 +1,22 @@
+[22:25:18] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources
+[22:25:34] [Render thread/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftstrata (version 0.19.1 -> 0.20.0)
+[22:26:11] [Render thread/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftstrata (version 0.19.1 -> 0.20.0)
+[22:26:54] [Server thread/INFO] [minecraft/PlayerList]: Court64Stock[local:E:a3e3ef4a] logged in with entity id 17 at (4.25, 81.0, -2.5)
+[22:26:54] [Server thread/INFO] [minecraft/MinecraftServer]: Court64Stock加入了游戏
+[22:27:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: 已将Court64Stock传送至0.500000, 80.000000, -12.500000]
+[22:27:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将Court64Stock传送至0.500000, 80.000000, -12.500000
+[22:27:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: 已将自己的游戏模式设置为生存模式]
+[22:27:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将自己的游戏模式设置为生存模式
+[22:27:14] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: 已用[敌对信号弹]替换Court64Stock的槽位]
+[22:27:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已用[敌对信号弹]替换Court64Stock的槽位
+[22:28:18] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources
+[22:29:08] [Server thread/INFO] [minecraft/MinecraftServer]: Court64Stock left the game
+[22:29:08] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[22:29:12] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Immersion35VisualQA): All chunks are saved
+[22:29:12] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[22:29:12] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[22:29:12] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[22:29:12] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[22:29:18] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
