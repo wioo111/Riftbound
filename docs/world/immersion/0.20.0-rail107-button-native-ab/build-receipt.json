@@ -1,0 +1,12 @@
+{
+  "source": "de767da0e2202e3f4e0ef141b000fd495cf7939ab75912d34c0317822bea923f",
+  "stock": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "candidate": "afefe4e0d21e3dfabdf6c1e855fcfde97cfc5d3a87251ad2046fcccdf7464af0",
+  "observer": "b8444d5c7eae85deb59ce327099bd3006178a00cc3f6998319effa1644ac6891",
+  "changed": [
+    "dev/riftstrata/world/echoes/RailwayRepairEcho.class"
+  ],
+  "added": [
+    "dev/riftstrata/world/echoes/RailwayRepairEcho$ButtonQuery.class"
+  ]
+}

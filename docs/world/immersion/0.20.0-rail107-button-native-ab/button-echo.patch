@@ -1,0 +1,129 @@
+--- a/src/main/java/dev/riftstrata/world/echoes/RailwayRepairEcho.java
++++ b/src/main/java/dev/riftstrata/world/echoes/RailwayRepairEcho.java
+@@ -1,6 +1,8 @@
+ package dev.riftstrata.world.echoes;
+ 
+ import dev.riftstrata.Riftstrata;
++import java.util.LinkedHashMap;
++import java.util.WeakHashMap;
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.core.Direction;
+ import net.minecraft.core.particles.ParticleTypes;
+@@ -11,6 +13,7 @@
+ import net.minecraft.server.level.ServerPlayer;
+ import net.minecraft.sounds.SoundEvents;
+ import net.minecraft.sounds.SoundSource;
++import net.minecraft.world.InteractionHand;
+ import net.minecraft.world.level.ChunkPos;
+ import net.minecraft.world.level.GameType;
+ import net.minecraft.world.level.Level;
+@@ -23,11 +26,15 @@
+ import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+ import net.minecraftforge.common.util.FakePlayer;
+ import net.minecraftforge.event.level.BlockEvent;
++import net.minecraftforge.event.level.LevelEvent;
++import net.minecraftforge.event.TickEvent;
++import net.minecraftforge.event.entity.player.PlayerInteractEvent;
++import net.minecraftforge.eventbus.api.Event;
+ import net.minecraftforge.eventbus.api.EventPriority;
+ import net.minecraftforge.eventbus.api.SubscribeEvent;
+ import net.minecraftforge.fml.common.Mod;
+ 
+-/** One confirmation for the final successful survival placement at a natural living waystation. */
++/** Repair placement and real departure-button confirmations at a natural living waystation. */
+ @Mod.EventBusSubscriber(modid = Riftstrata.ID)
+ public final class RailwayRepairEcho {
+     private static final ResourceLocation WAYSTATION = new ResourceLocation(Riftstrata.ID, "ancient_waystation");
+@@ -35,6 +42,12 @@
+     private static final BlockPos GAP = new BlockPos(11, 2, 7);
+     private static final BlockPos TORCH = new BlockPos(11, 2, 6);
+     private static final BlockPos LAMP = TORCH.above();
++    private static final BlockPos WEST_BUTTON = new BlockPos(2, 2, 8);
++    private static final BlockPos EAST_BUTTON = new BlockPos(22, 2, 8);
++    private static final int MAX_PENDING = 4;
++    /** One-tick transient queries only; no persistent marks or chunk tickets. */
++    private static final WeakHashMap<ServerLevel, LinkedHashMap<BlockPos, ButtonQuery>> BUTTONS = new WeakHashMap<>();
++    private record ButtonQuery(boolean west, long checkAt, PlayerInteractEvent.RightClickBlock input) {}
+ 
+     private RailwayRepairEcho() {}
+ 
+@@ -57,6 +70,79 @@
+         server.tell(new TickTask(server.getTickCount(), () -> confirm(level, root)));
+     }
+ 
++    /** Native interaction is fired before the vanilla button updates its redstone neighbors. */
++    @SubscribeEvent(priority = EventPriority.LOWEST)
++    public static void onButton(PlayerInteractEvent.RightClickBlock event) {
++        if (!(event.getLevel() instanceof ServerLevel level) || !Level.OVERWORLD.equals(level.dimension())
++                || !(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer
++                || player.isSpectator() || event.getHand() != InteractionHand.MAIN_HAND
++                || event.getUseBlock() == Event.Result.DENY) return;
++        BlockPos button = event.getPos();
++        var block = state(level, button);
++        if (block == null || !block.is(Blocks.STONE_BUTTON) || block.getValue(BlockStateProperties.POWERED)) return;
++        boolean west = naturalRoot(level, button, WEST_BUTTON) != null;
++        if (!west && naturalRoot(level, button, EAST_BUTTON) == null) return;
++        var pending = BUTTONS.computeIfAbsent(level, ignored -> new LinkedHashMap<>());
++        var previous = pending.get(button);
++        // A listener registered later at the same priority can veto this action.
++        // Only replace a now-vetoed entry; an actual earlier press remains unique.
++        if (previous != null ? vetoed(previous.input()) : pending.size() < MAX_PENDING)
++            pending.put(button.immutable(), new ButtonQuery(west, level.getGameTime() + 1, event));
++    }
++
++    private static boolean vetoed(PlayerInteractEvent.RightClickBlock input) {
++        return input.isCanceled() || input.getUseBlock() == Event.Result.DENY;
++    }
++
++    @SubscribeEvent
++    public static void unload(LevelEvent.Unload event) {
++        if (event.getLevel() instanceof ServerLevel level) BUTTONS.remove(level);
++    }
++
++    @SubscribeEvent
++    public static void afterButton(TickEvent.LevelTickEvent event) {
++        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)) return;
++        var pending = BUTTONS.get(level);
++        if (pending == null) return;
++        long now = level.getGameTime();
++        for (var it = pending.entrySet().iterator(); it.hasNext();) {
++            var entry = it.next();
++            var query = entry.getValue();
++            if (now < query.checkAt()) continue;
++            it.remove();
++            BlockPos button = entry.getKey();
++            var block = state(level, button);
++            if (now != query.checkAt() || vetoed(query.input()) || block == null || !block.is(Blocks.STONE_BUTTON)
++                    || !block.getValue(BlockStateProperties.POWERED)) continue;
++            // Re-read the real, still loaded natural start instead of carrying a stale structure reference.
++            var root = naturalRoot(level, button, query.west() ? WEST_BUTTON : EAST_BUTTON);
++            if (root == null || !departurePassable(level, root, query.west())) continue;
++            var gap = world(root, GAP);
++            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, gap.getX() + .5, gap.getY() + .22, gap.getZ() + .5,
++                8, .36, .08, .36, .012);
++            level.playSound(null, button, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, .8f, .78f);
++        }
++        if (pending.isEmpty()) BUTTONS.remove(level);
++    }
++
++    /** Vanilla carts brake on an unpowered rail; only the opposite docking terminal may be unpowered. */
++    private static boolean departurePassable(ServerLevel level, PoolElementStructurePiece root, boolean west) {
++        int departure = west ? 2 : 22, terminal = west ? 22 : 2;
++        RailShape shape = axis(root);
++        for (int x = 2; x <= 22; x++) {
++            var rail = state(level, world(root, new BlockPos(x, 2, 7)));
++            if (rail == null || !rail.hasProperty(BlockStateProperties.WATERLOGGED)
++                    || rail.getValue(BlockStateProperties.WATERLOGGED)) return false;
++            boolean regular = rail.is(Blocks.RAIL) && rail.getValue(RailBlock.SHAPE) == shape;
++            boolean powered = rail.is(Blocks.POWERED_RAIL) && rail.getValue(PoweredRailBlock.SHAPE) == shape;
++            boolean energized = powered && rail.getValue(BlockStateProperties.POWERED);
++            if (x == departure || x == 6 || x == 17) {
++                if (!energized) return false;
++            } else if (!(regular || (powered && (energized || x == terminal)))) return false;
++        }
++        return true;
++    }
++
+     private static void confirm(ServerLevel level, PoolElementStructurePiece root) {
+         var gap = world(root, GAP);
+         var lamp = state(level, world(root, LAMP));

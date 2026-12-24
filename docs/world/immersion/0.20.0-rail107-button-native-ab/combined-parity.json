@@ -1,0 +1,13 @@
+{
+  "base": "3f07e66112ee3add616921bf37cdbb14a5d2afd23c606819bcb095f019dfced6",
+  "tested_isolated": "afefe4e0d21e3dfabdf6c1e855fcfde97cfc5d3a87251ad2046fcccdf7464af0",
+  "combined_candidate": "0149ad4e6d78305a181d59c6d4145fbda5470096298187151e6bb346ec7ed028",
+  "changed": [
+    "dev/riftstrata/world/echoes/RailwayRepairEcho.class"
+  ],
+  "added": [
+    "dev/riftstrata/world/echoes/RailwayRepairEcho$ButtonQuery.class"
+  ],
+  "member_count": 2520,
+  "source_sha": "2d1b8cbf799e365a5095b6c8677dac03c8a036fe4c7bbb97f0a147073d2a8fa6"
+}
