@@ -1,0 +1,215 @@
+{
+  "raw": "90d2a82c3c0e7caa28d2eb8f38c6e757b171a42f00ec2cd292dfb2a179ebba49",
+  "donor_manifest": "6cbd892dab7264a047673bf16bfdcff8b8ac8779f055a09f9c48215131afa22b",
+  "prior_manifest": "4be01e534cbe7295452caa0616f0cdc9f1a8f168c2eca61b848cd46cd9a141b7",
+  "current_manifest": {
+    "DIM-1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM-1/data/raids.dat": "d817d1fabc9e335fd14f3d9d7ea00f7b0f938f7aff6c02590c8fd075217d116d",
+    "DIM1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM1/data/raids_end.dat": "d817d1fabc9e335fd14f3d9d7ea00f7b0f938f7aff6c02590c8fd075217d116d",
+    "advancements/66006600-0000-4000-8000-000000000066.json": "47e4d890e93e93fcdf4b2adae8411f03d2df572c524d462d52e317adf3ab4571",
+    "data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "data/raids.dat": "d817d1fabc9e335fd14f3d9d7ea00f7b0f938f7aff6c02590c8fd075217d116d",
+    "data/random_sequences.dat": "a81eeaf4e5de26c9e865b250e5fa0a21be90c626f9616f0d50b0b24429acd6d6",
+    "data/riftstrata_blood_night.dat": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+    "dimensions/riftstrata/far_rift/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "dimensions/riftstrata/far_rift/data/raids.dat": "d817d1fabc9e335fd14f3d9d7ea00f7b0f938f7aff6c02590c8fd075217d116d",
+    "entities/r.-1.-1.mca": "5439de078634acd656478cedfc72a9c268ad8187385c7d31f8b7b5765718e80e",
+    "entities/r.-1.0.mca": "ac49c667f2317391caa7f80cfb53408a61f3ff1fb1c394bde23c0db81a6dbba2",
+    "entities/r.-10.14.mca": "db5f1024d24d79f14efc3c42c91d33c95fb86f675c91064a1cdcc7f9ae6008a8",
+    "entities/r.0.-1.mca": "6c25e95caccb270f33f14d73df1f6dfdb02780754d6f003ddc84f09be5ad8198",
+    "entities/r.0.0.mca": "a3b4e7277a8013e09cde197af52447dfc623ee5ba504b6be6720dbddd171e189",
+    "level.dat": "af1020fd63d5b8af73614d28a0a3f63998e8a22317652bb4ef46db07ce8d330f",
+    "level.dat_old": "d84236afedf951954a2d79349e0d5094a2e901b499c917d8d7882a57c9ae2b47",
+    "playerdata/66006600-0000-4000-8000-000000000066.dat": "1a05901e17d6fc607ab56ca3cb2f9e246e512d63e74f45dd93eb8efaa1961564",
+    "playerdata/66006600-0000-4000-8000-000000000066.dat_old": "1a05901e17d6fc607ab56ca3cb2f9e246e512d63e74f45dd93eb8efaa1961564",
+    "poi/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-1.0.mca": "0677d3553e51bbbec97eb19fb815d8322c69d02d85608c196f74a2ba61520970",
+    "poi/r.-10.14.mca": "9e47ded473fa83a66c6db8e68d3f2b6869363e5dd9a42eccc230de0e7b6359a3",
+    "poi/r.-10.15.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-11.14.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-11.15.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.0.-1.mca": "f245c182e4210f79072c9be2ab02c9b6608e44876f1dda26fd8db38180f702ff",
+    "poi/r.0.0.mca": "10212f396453c2614991fb671a8ef1d3a37dc4dae5309055b1f77c59bcd22e54",
+    "region/r.-1.-1.mca": "d6d6c5c88ab66cf24a0209f0c7aa1142cbb2528119b6efc706a52692544194a9",
+    "region/r.-1.0.mca": "c07315a81fdf23096985cb961a2bb69cd4c0641f954a80e37ddaaa75765a74c7",
+    "region/r.-10.14.mca": "455313a57b0c7c9df4ac79f7c5991466e2b966566aa62afd7f7c215972ea30cc",
+    "region/r.-10.15.mca": "def6fcf9354f5c52c0f5f007f6356205fa693ce820ffe70b5e0109dc556467e9",
+    "region/r.-11.14.mca": "739de997d3b05f106d31d2cd1296b58d489cc8bea01fc072f20442d983451aae",
+    "region/r.-11.15.mca": "7e10400cab3f5730f889894da4be290281b355ad008e9fc70441eb8f2ee7686c",
+    "region/r.0.-1.mca": "fdf698fff27b6565dae9cf9a2c878ad33308f51f82d741b31cc5ffcee73aaff3",
+    "region/r.0.0.mca": "c4be8af7fcc8cb5825c1d737d66372a5d6a513bb0c7f1ef3ef87a426878630ad",
+    "serverconfig/forge-server.toml": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+    "stats/66006600-0000-4000-8000-000000000066.json": "b63810b6e0ec90f4c6b8a509ce27c2b5061d7fae6ffa451f04050cebc63d02f0"
+  },
+  "same_actor": {
+    "Pos": [
+      -4961.540654447477,
+      77.0,
+      7568.499982984026
+    ],
+    "Inventory": [
+      {
+        "Slot": 0,
+        "id": "minecraft:iron_pickaxe",
+        "Count": 1,
+        "tag": {
+          "Damage": 1
+        }
+      },
+      {
+        "Slot": 1,
+        "id": "minecraft:cracked_deepslate_bricks",
+        "Count": 1
+      }
+    ],
+    "Health": 20.0,
+    "Air": 300,
+    "UUID": [
+      1711302144,
+      16384,
+      -2147483648,
+      102
+    ],
+    "playerGameType": 0
+  },
+  "prior_pos": [
+    -4961.540654114066,
+    77.0,
+    7568.499982985431
+  ],
+  "bubbles": {
+    "(-4967, 78, 7568)": {
+      "Properties": {
+        "drag": "false"
+      },
+      "Name": "minecraft:bubble_column"
+    },
+    "(-4967, 79, 7568)": {
+      "Properties": {
+        "drag": "false"
+      },
+      "Name": "minecraft:bubble_column"
+    },
+    "(-4967, 80, 7568)": {
+      "Properties": {
+        "drag": "false"
+      },
+      "Name": "minecraft:bubble_column"
+    },
+    "(-4967, 81, 7568)": {
+      "Properties": {
+        "drag": "false"
+      },
+      "Name": "minecraft:bubble_column"
+    },
+    "(-4967, 82, 7568)": {
+      "Properties": {
+        "drag": "false"
+      },
+      "Name": "minecraft:bubble_column"
+    },
+    "(-4967, 83, 7568)": {
+      "Properties": {
+        "drag": "false"
+      },
+      "Name": "minecraft:bubble_column"
+    },
+    "(-4967, 84, 7568)": {
+      "Properties": {
+        "drag": "false"
+      },
+      "Name": "minecraft:bubble_column"
+    },
+    "(-4967, 85, 7568)": {
+      "Properties": {
+        "drag": "false"
+      },
+      "Name": "minecraft:bubble_column"
+    }
+  },
+  "ladder": {
+    "(-4968, 77, 7565)": {
+      "Properties": {
+        "waterlogged": "false",
+        "facing": "south"
+      },
+      "Name": "minecraft:ladder"
+    },
+    "(-4968, 78, 7565)": {
+      "Properties": {
+        "waterlogged": "false",
+        "facing": "south"
+      },
+      "Name": "minecraft:ladder"
+    },
+    "(-4968, 79, 7565)": {
+      "Properties": {
+        "waterlogged": "false",
+        "facing": "south"
+      },
+      "Name": "minecraft:ladder"
+    },
+    "(-4968, 80, 7565)": {
+      "Properties": {
+        "waterlogged": "false",
+        "facing": "south"
+      },
+      "Name": "minecraft:ladder"
+    },
+    "(-4968, 81, 7565)": {
+      "Properties": {
+        "waterlogged": "false",
+        "facing": "south"
+      },
+      "Name": "minecraft:ladder"
+    },
+    "(-4968, 82, 7565)": {
+      "Properties": {
+        "waterlogged": "false",
+        "facing": "south"
+      },
+      "Name": "minecraft:ladder"
+    },
+    "(-4968, 83, 7565)": {
+      "Properties": {
+        "waterlogged": "false",
+        "facing": "south"
+      },
+      "Name": "minecraft:ladder"
+    },
+    "(-4968, 84, 7565)": {
+      "Properties": {
+        "waterlogged": "false",
+        "facing": "south"
+      },
+      "Name": "minecraft:ladder"
+    },
+    "(-4968, 85, 7565)": {
+      "Properties": {
+        "waterlogged": "false",
+        "facing": "south"
+      },
+      "Name": "minecraft:ladder"
+    },
+    "(-4968, 86, 7565)": {
+      "Properties": {
+        "waterlogged": "false",
+        "facing": "south"
+      },
+      "Name": "minecraft:ladder"
+    }
+  },
+  "barrel": {
+    "keepPacked": 0,
+    "x": -4962,
+    "y": 77,
+    "Items": [],
+    "z": 7566,
+    "id": "minecraft:barrel"
+  },
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "normal_log_end": "[19:04:11] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved",
+  "wrapper": "root reports proc.wait returned 0, postassert tried previously archived/reclaimed R1/R2 intermediates; source prior cold and original revalidated independently; no fabricated wrapper receipt"
+}
