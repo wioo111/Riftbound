@@ -1,0 +1,48 @@
+{
+  "mode": "warm",
+  "package": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "base": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "byte_changes": [],
+  "observer": "e5488fa038d142563d0db710b546a54d9bacf155a957b3a3d9b9684f898cf0f4",
+  "source_manifest": "6cbd892dab7264a047673bf16bfdcff8b8ac8779f055a09f9c48215131afa22b",
+  "source": "/workspace/scratch/8b668d397669/qa-bench-current/pregen/948123/Bench948123",
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "startup": [
+    3701588,
+    3704944
+  ],
+  "raw": "2255e3defd3eafb7258457e6bcff94f07380847f176e056794c2e53e3016206a",
+  "proof": [
+    "NATIVE_LIFT66 CONTROLLED_GENERATION ordinary player ticket fixed seed chunk=-310,472",
+    "NATIVE_LIFT66 TRUE_NATURAL_ROOT origin=BlockPos{x=-4952, y=76, z=7560} rotation=CLOCKWISE_90 box=BoundingBox{minX=-4973, minY=76, minZ=7560, maxX=-4952, maxY=88, maxZ=7579}",
+    "NATIVE_LIFT66 CONTROLLED_SURVIVAL_ADMISSION natural lower entrance, one ordinary iron pick only",
+    "NATIVE_LIFT66 NATIVE_ORIGINAL_SOUL_SAND acquired1",
+    "NATIVE_LIFT66 NATIVE_STAND phase=3 BlockPos{x=-4963, y=77, z=7568} actual=(-4962.480000000002, 77.0, 7568.5) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=3 BlockPos{x=-4964, y=77, z=7568} actual=(-4963.460000000005, 77.0, 7568.5) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=3 BlockPos{x=-4965, y=78, z=7568} actual=(-4964.440000000007, 78.0, 7568.5) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=3 BlockPos{x=-4966, y=78, z=7568} actual=(-4965.420000000009, 78.0, 7568.5) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_MINE_START cracked base",
+    "NATIVE_LIFT66 NATIVE_REPAIR real placement",
+    "NATIVE_LIFT66 NATIVE_STAND phase=6 BlockPos{x=-4965, y=78, z=7568} actual=(-4964.580000000007, 78.0, 7568.5) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_ASCENT lower=78.0 high=85.0712351211729 poweredTicks=13",
+    "NATIVE_LIFT66 NATIVE_STAND phase=11 BlockPos{x=-4965, y=85, z=7568} actual=(-4964.600000000009, 85.0, 7568.5) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=11 BlockPos{x=-4964, y=85, z=7568} actual=(-4963.5, 85.0, 7568.5) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=11 BlockPos{x=-4964, y=85, z=7569} actual=(-4963.5, 85.0, 7569.480000000002) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=11 BlockPos{x=-4964, y=85, z=7570} actual=(-4963.5, 85.0, 7570.460000000005) hp=20.0",
+    "NATIVE_LIFT66 HOLD phase=11 age=6000 java.lang.IllegalStateException: bounded real actor",
+    "NATIVE_LIFT66 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": false,
+  "old_items_sha": null
+}

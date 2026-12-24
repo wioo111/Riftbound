@@ -1,0 +1,72 @@
+{
+  "seed": 948123,
+  "files": 22,
+  "bytes": 12482889,
+  "region_windows": [
+    {
+      "chunk": [
+        -311,
+        471
+      ],
+      "absent": true
+    },
+    {
+      "chunk": [
+        -311,
+        472
+      ],
+      "absent": true
+    },
+    {
+      "chunk": [
+        -311,
+        473
+      ],
+      "absent": true
+    },
+    {
+      "chunk": [
+        -310,
+        471
+      ],
+      "absent": true
+    },
+    {
+      "chunk": [
+        -310,
+        472
+      ],
+      "absent": true
+    },
+    {
+      "chunk": [
+        -310,
+        473
+      ],
+      "absent": true
+    },
+    {
+      "chunk": [
+        -309,
+        471
+      ],
+      "absent": true
+    },
+    {
+      "chunk": [
+        -309,
+        472
+      ],
+      "absent": true
+    },
+    {
+      "chunk": [
+        -309,
+        473
+      ],
+      "absent": true
+    }
+  ],
+  "level_sha": "15f59ccf7dc15170111cc37915deb8ae8902ac16a2bf1d1a3a7b61e5a58adc54",
+  "source_manifest": "6cbd892dab7264a047673bf16bfdcff8b8ac8779f055a09f9c48215131afa22b"
+}
