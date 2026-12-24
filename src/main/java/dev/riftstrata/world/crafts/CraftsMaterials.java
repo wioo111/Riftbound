@@ -8,6 +8,7 @@ import dev.riftstrata.world.riftlife.RiftLife;
 import com.mojang.serialization.Codec;
 import java.util.List;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
@@ -63,8 +64,13 @@ public final class CraftsMaterials {
     }
     static void drops(LivingDropsEvent e){
         var victim=e.getEntity();
-        if(!(victim.level() instanceof ServerLevel level)||!level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)
-                ||!(e.getSource().getEntity() instanceof Player))return;
+        if(!(victim.level() instanceof ServerLevel level)||!level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT))return;
+        boolean direct=e.getSource().getEntity() instanceof Player;
+        // Vanilla ON_FIRE has no causing entity. Retain actual recent player
+        // credit and a player as last attacker, not the tame-owner fallback.
+        boolean delayedPlayerBurn=e.getSource().getEntity()==null && e.isRecentlyHit()
+                && victim.getLastHurtByMob() instanceof Player && e.getSource().is(DamageTypes.ON_FIRE);
+        if(!direct&&!delayedPlayerBurn)return;
         var t=victim.getType();
         RegistryObject<Item> id;
         int max;
@@ -76,14 +82,16 @@ public final class CraftsMaterials {
         else if(t==RiftLife.ROCK_SHELL.get()){id=ROCK_SHELL_FRAGMENT;max=3;food=false;}
         else if(t==AncientMobContent.RUIN_SCAVENGER.get()){id=RUSTED_IRON_PARTS;max=2;food=false;}
         else if(t==AncientMobContent.COPPER_SENTINEL.get()){
+            if(!direct)return; // Preserve the original non-food drop and RNG semantics.
             boolean iron=victim.getRandom().nextBoolean();
             id=iron?RUSTED_IRON_PARTS:SCRAP_COPPER_PARTS;max=iron?2:3;food=false;
         }else return;
+        if(!direct&&!food)return;
         int looting=Math.min(3,Math.max(0,e.getLootingLevel()));
         // Looting tilts the roll inside the reviewed per-mob bounds; one new drop per death.
         int count=1+Math.min(max-1,(victim.getRandom().nextInt(max)+victim.getRandom().nextInt(looting+1)));
         var stack=new ItemStack(id.get(),count);
-        if(food&&victim.isOnFire())stack=cooked(level,stack);
+        if(food&&(victim.isOnFire()||delayedPlayerBurn))stack=cooked(level,stack);
         for(var old:e.getDrops())if(old.getItem().is(id.get())||old.getItem().is(stack.getItem())
                 ||(t==AncientMobContent.COPPER_SENTINEL.get()
                     && (old.getItem().is(RUSTED_IRON_PARTS.get())||old.getItem().is(SCRAP_COPPER_PARTS.get()))))return;
