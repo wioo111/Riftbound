@@ -2,6 +2,10 @@
 
 Riftstrata 是 Minecraft Java 的单一生存模组。保留原版采集、战斗与配方书，增加大型首领、地下与深海探索、世界事件和裂隙彼岸。探索路线可跳过；没有新货币、技能树、职业、强制任务链或专用配置菜单。
 
+## 0.20.3 · 万物有灵（生态与自然陨坑补验）
+
+[候选发行页](https://github.com/wioo111/Riftstrata/releases/tag/v0.20.3) · [自然陨坑实机验收](docs/world/immersion/native-crater59-b3/README.md) · [世界事件跨维度实机验收](docs/world/immersion/native-world-event59-cross-dimension-controlled-0202/README.md) · [裂隙猎犬冷读](docs/world/immersion/native-hound306-cooldown-r2/README.md) · [同猎物原生竞争](docs/world/immersion/native-hound306-single-prey/README.md) · [棺甲亡灵八种模型贴图及战斗](docs/world/immersion/native-coffin295-eight-variants-and-combat-0202/README.md)。仅一份完整安装包，保留历史版本和剩余专项验收。
+
 ## 0.20.2 · 万物有灵（冰庙验收候选）
 
 [候选发行页](https://github.com/wioo111/Riftstrata/releases/tag/v0.20.2) · [完整冰庙实现与验收范围](docs/world/full-ice-temple-133.md)。两个完整冰庙保留原版机关、独立蓝冰水道和双向出口；旧版本完整安装包继续保留。
