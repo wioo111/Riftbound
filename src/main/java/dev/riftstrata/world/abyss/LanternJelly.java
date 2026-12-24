@@ -207,7 +207,8 @@ public final class LanternJelly extends WaterAnimal implements GeoEntity {
 
         @Override public boolean canContinueToUse() {
             long now = level().getGameTime();
-            return calm() && window.active(now) && (!window.recheck(now) || localShelf());
+            return calm() && window.active(now) && level() instanceof ServerLevel server
+                    && wetBox(server,getBoundingBox()) && (!window.recheck(now) || localShelf());
         }
 
         @Override public void stop() { resting = false;entityData.set(RESTING,false); }
@@ -228,7 +229,8 @@ public final class LanternJelly extends WaterAnimal implements GeoEntity {
             // Magma can still have ordinary source water above before its bubble column forms.
             return !floor.is(Blocks.MAGMA_BLOCK) && floor.getFluidState().isEmpty()
                     && !floor.getBlock().hasDynamicShape()
-                    && floor.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE, floorPos);
+                    && floor.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE, floorPos)
+                    && wetBox(server,getBoundingBox());
         }
     }
 
@@ -287,6 +289,15 @@ public final class LanternJelly extends WaterAnimal implements GeoEntity {
                 }else if(!recoverBelowSurface(world,body)){
                     // Native collision still decides motion; do not add active thrust into dry/blocked cells.
                     Vec3 damp=getDeltaMovement().scale(.55);
+                    setDeltaMovement(wetMove(world,body,damp)?damp:Vec3.ZERO);
+                }
+            }else if(level() instanceof ServerLevel world && resting && hurtTime==0 && !isPassenger()){
+                // Preserve harmless shelf drift, but never let resting inertia
+                // bypass the same water-volume and collision checks as swimming.
+                AABB body=getBoundingBox();
+                Vec3 residual=getDeltaMovement();
+                if(!wetMove(world,body,residual)&&!recoverBelowSurface(world,body)){
+                    Vec3 damp=residual.scale(.55);
                     setDeltaMovement(wetMove(world,body,damp)?damp:Vec3.ZERO);
                 }
             }
