@@ -236,12 +236,6 @@ public final class IronMaskPrisoner extends WildMonster {
     @Override public boolean hurt(DamageSource source, float damage) {
         if (level().isClientSide) return super.hurt(source, damage);
         long now = level().getGameTime();
-        if (source.getEntity() instanceof LivingEntity attacker && attacker.getMainHandItem().getItem() instanceof net.minecraft.world.item.AxeItem
-                && source.getDirectEntity() == attacker && damage >= 3) {
-            guardUntil = now + 45;
-            cue("alert", .8F);
-            triggerAnim("body", "action");
-        }
         if (source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow && now >= guardUntil
                 && incomingWallFacing(arrow.getDeltaMovement())) {
             // AbstractArrow handles physical reversal and pickup on a rejected hit.
@@ -249,11 +243,24 @@ public final class IronMaskPrisoner extends WildMonster {
             triggerAnim("body", "listen");
             return false;
         }
-        if (damage >= 6 && source.getDirectEntity() != null && source.getDirectEntity() == source.getEntity()) {
-            addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 22, 0));
-            guardUntil = Math.max(guardUntil, now + 22);
-        }
+        boolean axeImpact = source.getEntity() instanceof LivingEntity attacker
+                && attacker.getMainHandItem().getItem() instanceof net.minecraft.world.item.AxeItem
+                && source.getDirectEntity() == attacker && damage >= 3;
+        boolean heavyImpact = damage >= 6 && source.getDirectEntity() != null && source.getDirectEntity() == source.getEntity();
+        float healthBefore = getHealth(), absorptionBefore = getAbsorptionAmount();
         boolean applied=super.hurt(source,damage);
+        // Only genuine health or absorption damage opens the guard.
+        if(applied && isAlive() && (getHealth() < healthBefore || getAbsorptionAmount() < absorptionBefore)) {
+            if (axeImpact) {
+                guardUntil = now + 45;
+                cue("alert", .8F);
+                triggerAnim("body", "action");
+            }
+            if (heavyImpact) {
+                addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 22, 0));
+                guardUntil = Math.max(guardUntil, now + 22);
+            }
+        }
         if(applied&&warningStarted>=0)stopWarning();
         return applied;
     }
