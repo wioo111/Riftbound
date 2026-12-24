@@ -1,0 +1,44 @@
+{
+  "sourceTree": "91a000d6981f348b3dbcac22c1c8a66495ff06ef3d7b00e93aeea4e1fc50fdc3",
+  "rawSha": "318d34c7beab44da2385388c3f4eec60a5eb66a1c2563940f7b2926d3dbfcd34",
+  "world": {
+    "Time": 2450,
+    "DayTime": 253750,
+    "Difficulty": 0
+  },
+  "scheduler": {
+    "Due": 0,
+    "Next": 11,
+    "BloodClockMoving": 1,
+    "Manual": 1,
+    "Expires": 2,
+    "BloodClockOffset": 251300
+  },
+  "player": {
+    "UUID": [
+      -105261935,
+      1314931260,
+      -1777270784,
+      345
+    ],
+    "Dimension": "minecraft:overworld",
+    "Pos": [
+      5430.5,
+      104.0,
+      3655.5
+    ],
+    "Health": 20.0,
+    "Inventory": [
+      {
+        "Slot": 0,
+        "id": "minecraft:clock",
+        "Count": 1
+      }
+    ],
+    "ForgeData": {
+      "RiftstrataBloodNightSeenDay": 10,
+      "RiftstrataBloodNightSeen": 5
+    }
+  },
+  "forced": []
+}
