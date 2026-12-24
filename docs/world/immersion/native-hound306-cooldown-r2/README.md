@@ -1,0 +1,7 @@
+# #306 real cold hunt deadline and ordinary movement
+
+Controlled actual Forge A/B with genuine registered Rift Hound and isolated Star Deer, no manually injected target. A public 0.20.1 stock acquired prey at native tick33, wrote huntReady0, then the same UUID re-acquired the same live deer immediately on cold at tick66. B private candidate with identical arena acquired at tick33, ready633 and on disk634. The same B cold UUID retained deadline634 and null prey target for 120 native ticks; ordinary idle motion was unobserved in that arm (HOLD retained).
+
+Independent continuation of that exact sealed B cold donor with private 0.20.2 candidate SHA `1b515b7b33f6fe33d17ea6baa291554ced75692db42eadc7e3c56f4ad19f5ee3` (same verified production Hound class bytes; no newly edited AI) observed 4.608 actual ordinary idle movement, 55 real path ticks within 100 native ticks, same ready634, no reacquisition. A real nearby player transitioned to Survival, native AI selected the actual player and moved1.683 toward them at tick337, still before deadline634. No claim of attack damage (0 observed); no manual AI steering, target, time, forced chunk, or additional prey injected. Exact B donor unchanged, four dimensions saved and Java0. Raw `5fabe6e7ecb51ed0eaa728fb48fea29decfc96cdf4ee194cd62e8e6950d19315`.
+
+The narrow saved cooldown and native ordinary navigation defect is resolved. Individual future pack/prey, complete original #306 natural encounter, graphics, audio and cross-creature requirements remain separately tracked.

@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "idle_motion_observed": true,
+  "player_pursuit_observed": true,
+  "hunt_cooldown_control_passed": true,
+  "original_donor_tree": [
+    28,
+    "2b8d7c501c6ad68f8bb9523043ccd2c76a3632a9849c7611e05d1f9e78edf22c"
+  ],
+  "donor_unchanged": true,
+  "clean": true,
+  "rc": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "native-result"
+  ],
+  "markers": [
+    "HUNT306_COLD uuid=ea6b4ec1-8cd3-4278-af9b-1329e8d854d9 deer=e1da0809-386e-49a0-a3c1-871711c7efc4 now=217 ready=634 target=null",
+    "HUNT306_IDLE tick=237 motion=1.6925076829404402 ownTicks=50 noAction=3 navigationDone=false playerDistance=4.258482",
+    "HUNT306_IDLE tick=257 motion=3.376428700528771 ownTicks=70 noAction=3 navigationDone=false playerDistance=3.8377426",
+    "HUNT306_IDLE tick=277 motion=4.318888280510569 ownTicks=90 noAction=3 navigationDone=true playerDistance=3.5716302",
+    "HUNT306_IDLE tick=297 motion=4.318888280510569 ownTicks=110 noAction=3 navigationDone=true playerDistance=3.5716302",
+    "HUNT306_IDLE tick=317 motion=4.608436090099851 ownTicks=130 noAction=3 navigationDone=false playerDistance=3.701947",
+    "HUNT306_IDLE_RESULT movement=4.608436090099851 ticks=100 pathTicks=55 observed=true",
+    "HUNT306_CONTROL_ADMIT tick=317 actor=(8.5, -60.0, 0.5) hound=(7.430695191618154, -60.0, 4.0441498900201545) distance=3.701947",
+    "HUNT306_CONTROL tick=327 targetPlayer=false pursuitTravel=0.8367417580084062 actorHP=20.0 navDone=false",
+    "HUNT306_CONTROL tick=337 targetPlayer=true pursuitTravel=1.6826809081455887 actorHP=20.0 navDone=false",
+    "HUNT306_PLAYER_PURSUIT uuid=ea6b4ec1-8cd3-4278-af9b-1329e8d854d9 actualTravel=1.6826809081455887 actualDamage=0.0 until=634 now=337 idleMoved=true",
+    "HUNT306_TERMINAL PASS actual idle travel and native player pursuit under same deer cooldown"
+  ],
+  "forced": false,
+  "raw_sha": "5fabe6e7ecb51ed0eaa728fb48fea29decfc96cdf4ee194cd62e8e6950d19315",
+  "production": "1b515b7b33f6fe33d17ea6baa291554ced75692db42eadc7e3c56f4ad19f5ee3",
+  "observer": "69992958695121d0ddebc0bdd6828ce7ba745690246c324ecfd6655be135efc6",
+  "elapsed": 62.298056497005746,
+  "saved_tree": [
+    28,
+    "98f5bd06556a5a33fc6fdea7230f340f3b448c6148d98eca3f31fd5234a3ac6e"
+  ],
+  "disk_pair": {
+    "riftstrata:star_deer": {
+      "uuid": "e1da0809-386e-49a0-a3c1-871711c7efc4",
+      "health": 14.0,
+      "position": [
+        0.8582923626687223,
+        -60.0,
+        -3.498703900535196
+      ],
+      "ready": null,
+      "region_sha": "5b3163e377d4e06b5dead7484649bb5bf01cc2142a8c14aa7bd2fea708908731"
+    },
+    "riftstrata:rift_hound": {
+      "uuid": "ea6b4ec1-8cd3-4278-af9b-1329e8d854d9",
+      "health": 14.0,
+      "position": [
+        5.663600141942951,
+        -60.0,
+        4.019409402922508
+      ],
+      "ready": 634,
+      "region_sha": "8b51a59dfb91468f08f5089cf7fe2586827fbb742dcc114439329f12f63c3630"
+    }
+  }
+}

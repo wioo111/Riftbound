@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "clean": true,
+  "rc": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "native-result"
+  ],
+  "markers": [
+    "HUNT306_WARM uuid=d76568aa-b656-4c24-a7ba-4a42bc316773 deer=650b14a7-1c83-4b91-80e3-7c6ec9be64dd now=33 ready=0 target=actual isolated deer",
+    "HUNT306_TERMINAL PASS warm real acquisition, keep entities for cold"
+  ],
+  "forced": false,
+  "raw_sha": "881957f167263588c4f87991f517a58d7cc407836db0dbe90e5b680efd2334f3",
+  "production": "ae2844a0eed34e854326c6a7b5eec74b4472b2a291ce114110f92364b63a829e",
+  "observer": "f0b8e7e0fb5c7c90cd0a328d2087df8dc2d66999625cd20fde2c4ef65538af68",
+  "elapsed": 49.011484621005366,
+  "saved_tree": [
+    23,
+    "dea5fc1e37986b40d99c4742e43006ae6f609c5b9324bc92f33b736de91b132e"
+  ],
+  "disk_pair": {
+    "riftstrata:rift_hound": {
+      "uuid": "d76568aa-b656-4c24-a7ba-4a42bc316773",
+      "health": 14.0,
+      "position": [
+        2.5,
+        -60.0,
+        0.5
+      ],
+      "ready": 0,
+      "region_sha": "bde3a63143efe2f066f8b8ac7dd59ec0a42a2e389a58c615046f60c4de56cb21"
+    },
+    "riftstrata:star_deer": {
+      "uuid": "650b14a7-1c83-4b91-80e3-7c6ec9be64dd",
+      "health": 14.0,
+      "position": [
+        8.5,
+        -60.0,
+        0.5
+      ],
+      "ready": null,
+      "region_sha": "bde3a63143efe2f066f8b8ac7dd59ec0a42a2e389a58c615046f60c4de56cb21"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "passed": false,
+  "clean": true,
+  "rc": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "native-result"
+  ],
+  "markers": [
+    "HUNT306_COLD uuid=ea6b4ec1-8cd3-4278-af9b-1329e8d854d9 deer=e1da0809-386e-49a0-a3c1-871711c7efc4 now=65 ready=634 target=null",
+    "HUNT306_ROAM movement=0.0 now=185 ready=634",
+    "HUNT306_TERMINAL HOLD java.lang.IllegalStateException: cold active cooldown preserves observed ordinary motion; A must genuinely reacquire"
+  ],
+  "forced": false,
+  "raw_sha": "934bdfba6d1309ccafe32760651a2b1f0cbe7aa4ebb1dfff34feefedf6af0501",
+  "production": "501686fcb97e2dcce7a1318252172ba7f1b9bcf5e83a7a394d5d898dd9a38a72",
+  "observer": "f0b8e7e0fb5c7c90cd0a328d2087df8dc2d66999625cd20fde2c4ef65538af68",
+  "elapsed": 45.028129489001,
+  "saved_tree": [
+    28,
+    "2b8d7c501c6ad68f8bb9523043ccd2c76a3632a9849c7611e05d1f9e78edf22c"
+  ],
+  "disk_pair": {
+    "riftstrata:rift_hound": {
+      "uuid": "ea6b4ec1-8cd3-4278-af9b-1329e8d854d9",
+      "health": 14.0,
+      "position": [
+        2.5,
+        -60.0,
+        0.5
+      ],
+      "ready": 634,
+      "region_sha": "790472a42fb10e9f7f1d05e6d86a2a08bdab25cbb1d79b6d9a1d245d04a3ffb1"
+    },
+    "riftstrata:star_deer": {
+      "uuid": "e1da0809-386e-49a0-a3c1-871711c7efc4",
+      "health": 14.0,
+      "position": [
+        10.501055223043767,
+        -60.0,
+        0.4244063949204867
+      ],
+      "ready": null,
+      "region_sha": "790472a42fb10e9f7f1d05e6d86a2a08bdab25cbb1d79b6d9a1d245d04a3ffb1"
+    }
+  }
+}

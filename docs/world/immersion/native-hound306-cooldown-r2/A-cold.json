@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "clean": true,
+  "rc": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "native-result"
+  ],
+  "markers": [
+    "HUNT306_COLD uuid=d76568aa-b656-4c24-a7ba-4a42bc316773 deer=650b14a7-1c83-4b91-80e3-7c6ec9be64dd now=65 ready=0 target=StarDeer['Star Deer'/2, l='ServerLevel[HoundHunt306Synthetic]', x=9.60, y=-60.00, z=-3.27]",
+    "HUNT306_REACQUIRED uuid=d76568aa-b656-4c24-a7ba-4a42bc316773 now=66 target=650b14a7-1c83-4b91-80e3-7c6ec9be64dd",
+    "HUNT306_TERMINAL PASS A actual reacquisition without saved deadline"
+  ],
+  "forced": false,
+  "raw_sha": "fa0f3f6526e566303f4bf68f3d379b0a8f63c6e7dc2be350eacaa9a17b509ebb",
+  "production": "ae2844a0eed34e854326c6a7b5eec74b4472b2a291ce114110f92364b63a829e",
+  "observer": "f0b8e7e0fb5c7c90cd0a328d2087df8dc2d66999625cd20fde2c4ef65538af68",
+  "elapsed": 43.3316628029861,
+  "saved_tree": [
+    28,
+    "aa2bf77a28a3c8bfd5ed5df1609a4303b2c76334345e873e552c7c77701ea35b"
+  ],
+  "disk_pair": {
+    "riftstrata:star_deer": {
+      "uuid": "650b14a7-1c83-4b91-80e3-7c6ec9be64dd",
+      "health": 14.0,
+      "position": [
+        9.094613467073579,
+        -60.0,
+        -3.362933511854556
+      ],
+      "ready": null,
+      "region_sha": "96e8ad307aa9e98b2278df3a65da9e5378f2af0feed0d5761a390ef445cdf034"
+    },
+    "riftstrata:rift_hound": {
+      "uuid": "d76568aa-b656-4c24-a7ba-4a42bc316773",
+      "health": 14.0,
+      "position": [
+        3.8108128612185266,
+        -60.0,
+        0.12279582971915387
+      ],
+      "ready": 0,
+      "region_sha": "69b78ff91ca84703f7e43c9b77319f49afe6e2c496b95a656e7969fee53fe6e3"
+    }
+  }
+}
