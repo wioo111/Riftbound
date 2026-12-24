@@ -1,0 +1,47 @@
+{
+  "mode": "resume",
+  "package": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "base": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "byte_changes": [],
+  "observer": "db1f25b2bc70deefaa5427a7a710269bf5039ac77e5f148d5b8edf0a9ce91acf",
+  "source_manifest": "819d9dc4cadde36c184aa80ac652da7dc5298a9f7f2c59a78d7947b36123cf69",
+  "source": "/tmp/rift15-blast-native/run-warm/Moon15BlastSynthetic",
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "startup": [
+    3711680,
+    3714456
+  ],
+  "raw": "0c72dfb3cdf928f283c9cc306655eec55e7a60b402e1805815d2157668cfdc64",
+  "proof": [
+    "NATIVE_MOON15BLAST EXACT_SAVED_ACTOR (18.5, 106.0, 20.480000000000004) hp=20.0 original reward retained",
+    "NATIVE_MOON15BLAST REAL_COLD_EXISTING_BOSS 7ff36edc-2e9d-451b-8cba-da905bb89b5f root=(18.500106950975972, 106.0, 23.544759658780443) bbox=AABB[17.765106936670858, 106.0, 22.809759644475328] -> [19.235106965281087, 110.30000019073486, 24.279759673085557] actual core=(18.500106950975972, 107.0, 22.904759658780442) adjacent=BlockPos{x=18, y=106, z=21}",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=3 BlockPos{x=18, y=106, z=20} actual=(18.5, 106.0, 20.395947625759412) hp=19.771734",
+    "NATIVE_MOON15BLAST ACTUAL_PLACE result=CONSUME target=MutableBlockPos{x=18, y=105, z=21} face=up remaining=0 block=Block{minecraft:tnt}[unstable=false]",
+    "NATIVE_MOON15BLAST NATIVE_PRIMED owner=15151500-0000-4000-8000-000000000015 tnt=0f782270-bc6a-47a7-93a8-2ffae78ebe3a fuse=80",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=4 BlockPos{x=18, y=106, z=19} actual=(18.5, 106.0, 19.549688404248116) hp=20.0",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=4 BlockPos{x=18, y=106, z=18} actual=(18.5, 106.0, 18.56968840424811) hp=20.0",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=4 BlockPos{x=18, y=106, z=17} actual=(18.5, 106.0, 17.589688404248108) hp=20.0",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=4 BlockPos{x=18, y=106, z=16} actual=(18.5, 106.0, 16.5) hp=20.0",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=4 BlockPos{x=18, y=106, z=15} actual=(18.5, 106.0, 15.519999999999996) hp=20.0",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=4 BlockPos{x=18, y=106, z=14} actual=(18.5, 106.0, 14.539999999999992) hp=20.0",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=4 BlockPos{x=18, y=106, z=13} actual=(18.5, 106.0, 13.559999999999988) hp=20.0",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=4 BlockPos{x=18, y=106, z=12} actual=(18.5, 106.0, 12.579999999999984) hp=20.0",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=4 BlockPos{x=18, y=106, z=11} actual=(18.5, 106.0, 11.59999999999998) hp=20.0",
+    "NATIVE_MOON15BLAST ACTUAL_DETONATE tnt=0f782270-bc6a-47a7-93a8-2ffae78ebe3a position=(18.328450384762274, 106.0612500011921, 21.60772379061106) parts=15 opened=2 broken=0 root=170.0 eyes=[84.0, 64.0, 64.0] affected=9",
+    "NATIVE_MOON15BLAST WARM_PASS actual_det=1 locked_core=170 organ_changes=1 after=[84.0, 30.0, 64.0] hp=20.0 moves=77 eyeMask=15",
+    "NATIVE_MOON15BLAST STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": true,
+  "old_items_sha": null
+}

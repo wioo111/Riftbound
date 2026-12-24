@@ -1,0 +1,472 @@
+{
+  "scope": "sealed actual gameplay cold readback, no new run; controlled original arena and TNT negative; not all launch or visual original Issue cases",
+  "original_manifest": "9e2d13355b0ab957a94cd7a8cc52b6f44d8aaea89057982ec6d67926bf149857",
+  "r1_manifest": "819d9dc4cadde36c184aa80ac652da7dc5298a9f7f2c59a78d7947b36123cf69",
+  "r2_manifest": "d5a6d25c0f1a32892af0dcc2948f668fc5b41de6b7b59a10b6b5db6bd0db1668",
+  "r1_raw": "e699643ed0fadf448ac3171b5649d159cb16b901005a019f75761575e1eeb55c",
+  "r2_raw": "0c72dfb3cdf928f283c9cc306655eec55e7a60b402e1805815d2157668cfdc64",
+  "observer": "db1f25b2bc70deefaa5427a7a710269bf5039ac77e5f148d5b8edf0a9ce91acf",
+  "package": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "original": {
+    "actor_pos": [
+      22.234774186508,
+      106.0,
+      20.419890615676472
+    ],
+    "actor_hp": 20.0,
+    "dimension": "minecraft:the_end",
+    "inventory": [
+      {
+        "Slot": 0,
+        "id": "riftstrata:lunar_ward",
+        "Count": 1,
+        "tag": {
+          "Damage": 1
+        }
+      },
+      {
+        "Slot": 1,
+        "id": "minecraft:bow",
+        "Count": 1,
+        "tag": {
+          "Damage": 23,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:power"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 2,
+        "id": "minecraft:arrow",
+        "Count": 41
+      },
+      {
+        "Slot": 3,
+        "id": "minecraft:arrow",
+        "Count": 64
+      },
+      {
+        "Slot": 4,
+        "id": "minecraft:arrow",
+        "Count": 64
+      },
+      {
+        "Slot": 5,
+        "id": "minecraft:arrow",
+        "Count": 64
+      },
+      {
+        "Slot": 6,
+        "id": "minecraft:golden_apple",
+        "Count": 14
+      },
+      {
+        "Slot": 9,
+        "id": "riftstrata:luminite_shard",
+        "Count": 1
+      },
+      {
+        "Slot": 100,
+        "id": "minecraft:diamond_boots",
+        "Count": 1,
+        "tag": {
+          "Damage": 3,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 101,
+        "id": "minecraft:diamond_leggings",
+        "Count": 1,
+        "tag": {
+          "Damage": 3,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 102,
+        "id": "minecraft:diamond_chestplate",
+        "Count": 1,
+        "tag": {
+          "Damage": 3,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 103,
+        "id": "minecraft:diamond_helmet",
+        "Count": 1,
+        "tag": {
+          "Damage": 3,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": -106,
+        "id": "minecraft:shield",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      }
+    ],
+    "bosses": [],
+    "reward_drops": [],
+    "primed": [],
+    "entity_chunks": 66
+  },
+  "r1": {
+    "actor_pos": [
+      18.5,
+      106.0,
+      20.480000000000004
+    ],
+    "actor_hp": 20.0,
+    "dimension": "minecraft:the_end",
+    "inventory": [
+      {
+        "Slot": 0,
+        "id": "minecraft:flint_and_steel",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 1,
+        "id": "minecraft:bow",
+        "Count": 1,
+        "tag": {
+          "Damage": 23,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:power"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 2,
+        "id": "minecraft:arrow",
+        "Count": 41
+      },
+      {
+        "Slot": 3,
+        "id": "minecraft:arrow",
+        "Count": 64
+      },
+      {
+        "Slot": 4,
+        "id": "minecraft:arrow",
+        "Count": 64
+      },
+      {
+        "Slot": 5,
+        "id": "minecraft:arrow",
+        "Count": 64
+      },
+      {
+        "Slot": 6,
+        "id": "minecraft:golden_apple",
+        "Count": 14
+      },
+      {
+        "Slot": 8,
+        "id": "minecraft:tnt",
+        "Count": 1
+      },
+      {
+        "Slot": 9,
+        "id": "riftstrata:luminite_shard",
+        "Count": 1
+      },
+      {
+        "Slot": 10,
+        "id": "riftstrata:lunar_ward",
+        "Count": 1,
+        "tag": {
+          "Damage": 1
+        }
+      },
+      {
+        "Slot": 100,
+        "id": "minecraft:diamond_boots",
+        "Count": 1,
+        "tag": {
+          "Damage": 3,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 101,
+        "id": "minecraft:diamond_leggings",
+        "Count": 1,
+        "tag": {
+          "Damage": 3,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 102,
+        "id": "minecraft:diamond_chestplate",
+        "Count": 1,
+        "tag": {
+          "Damage": 3,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 103,
+        "id": "minecraft:diamond_helmet",
+        "Count": 1,
+        "tag": {
+          "Damage": 3,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": -106,
+        "id": "minecraft:shield",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      }
+    ],
+    "bosses": [
+      {
+        "dimension": "DIM1",
+        "uuid": "7ff36edc-2e9d-451b-8cba-da905bb89b5f",
+        "pos": [
+          18.500106950975972,
+          106.0,
+          23.544759658780443
+        ],
+        "hp": 170.0,
+        "organs": [
+          84.0,
+          64.0,
+          64.0
+        ],
+        "death": 0,
+        "summoner": [
+          353703168,
+          16384,
+          -2147483648,
+          21
+        ],
+        "core_grace": 0
+      }
+    ],
+    "reward_drops": [],
+    "primed": [],
+    "entity_chunks": 67
+  },
+  "r2": {
+    "actor_pos": [
+      18.5,
+      106.0,
+      10.5
+    ],
+    "actor_hp": 20.0,
+    "dimension": "minecraft:the_end",
+    "inventory": [
+      {
+        "Slot": 0,
+        "id": "minecraft:flint_and_steel",
+        "Count": 1,
+        "tag": {
+          "Damage": 1
+        }
+      },
+      {
+        "Slot": 1,
+        "id": "minecraft:bow",
+        "Count": 1,
+        "tag": {
+          "Damage": 23,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:power"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 2,
+        "id": "minecraft:arrow",
+        "Count": 41
+      },
+      {
+        "Slot": 3,
+        "id": "minecraft:arrow",
+        "Count": 64
+      },
+      {
+        "Slot": 4,
+        "id": "minecraft:arrow",
+        "Count": 64
+      },
+      {
+        "Slot": 5,
+        "id": "minecraft:arrow",
+        "Count": 64
+      },
+      {
+        "Slot": 6,
+        "id": "minecraft:golden_apple",
+        "Count": 14
+      },
+      {
+        "Slot": 9,
+        "id": "riftstrata:luminite_shard",
+        "Count": 1
+      },
+      {
+        "Slot": 10,
+        "id": "riftstrata:lunar_ward",
+        "Count": 1,
+        "tag": {
+          "Damage": 1
+        }
+      },
+      {
+        "Slot": 100,
+        "id": "minecraft:diamond_boots",
+        "Count": 1,
+        "tag": {
+          "Damage": 4,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 101,
+        "id": "minecraft:diamond_leggings",
+        "Count": 1,
+        "tag": {
+          "Damage": 4,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 102,
+        "id": "minecraft:diamond_chestplate",
+        "Count": 1,
+        "tag": {
+          "Damage": 4,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 103,
+        "id": "minecraft:diamond_helmet",
+        "Count": 1,
+        "tag": {
+          "Damage": 4,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": -106,
+        "id": "minecraft:shield",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      }
+    ],
+    "bosses": [
+      {
+        "dimension": "DIM1",
+        "uuid": "7ff36edc-2e9d-451b-8cba-da905bb89b5f",
+        "pos": [
+          18.500106950975972,
+          106.0,
+          23.544759658780443
+        ],
+        "hp": 170.0,
+        "organs": [
+          84.0,
+          30.0,
+          64.0
+        ],
+        "death": 0,
+        "summoner": [
+          353703168,
+          16384,
+          -2147483648,
+          21
+        ],
+        "core_grace": 0
+      }
+    ],
+    "reward_drops": [],
+    "primed": [],
+    "entity_chunks": 66
+  }
+}
