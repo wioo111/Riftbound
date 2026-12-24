@@ -230,7 +230,7 @@ public final class VillageWaypointTrades {
         var candidates = VillageWayfinding.routes().stream().filter(r -> r.level() <= tier)
             .sorted(java.util.Comparator
                 .comparingInt((VillageWayfinding.Route route) -> priority(route.target(), preferred)))
-            .map(route -> VillageWayfinding.chart(level, origin, route.target()))
+            .map(route -> VillageWayfinding.merchantChart(level, origin, route.target()))
             .flatMap(java.util.Optional::stream).toList();
         if (candidates.isEmpty() && !merchant.getPersistentData().getBoolean(OFFER_FLAG)) {
             showAreaLead(event,level,origin,crystalCapable); return;
@@ -247,7 +247,7 @@ public final class VillageWaypointTrades {
         for (var chart : candidates) {
             if (offered.size() >= slots) break;
             if (offered.contains(chart.route().target())) continue;
-            VillageWayfinding.newExplorationMap(level, origin, chart.route().target()).ifPresent(map -> {
+            VillageWayfinding.newMerchantExplorationMap(level, origin, chart.route().target()).ifPresent(map -> {
                 offers.add(new MerchantOffer(new ItemStack(Items.EMERALD, chart.route().emeralds()),
                     new ItemStack(Items.COMPASS), map, merchant instanceof WanderingTrader ? 1 : 4, 5, .05f));
                 offered.add(chart.route().target());

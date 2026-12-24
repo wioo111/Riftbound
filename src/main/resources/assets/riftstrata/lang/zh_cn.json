@@ -764,6 +764,7 @@
   "riftstrata.wayfinding.sign.crystal_growth": "找晶簇和微光",
   "riftstrata.wayfinding.ask_crystal": "空手蹲下交谈，可问晶洞线索。",
   "riftstrata.wayfinding.map.corruption_ravine": "紫土勘界图",
+  "riftstrata.wayfinding.map.planned": "%s（勘探地点，入口待核验）",
   "riftstrata.wayfinding.short.corruption_ravine": "腐化裂谷",
   "riftstrata.wayfinding.clue.purple_outcrop": "找紫岩露头，沿裂口下降。",
   "riftstrata.wayfinding.sign.purple_outcrop": "找紫岩裂口",

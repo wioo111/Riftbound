@@ -43,6 +43,7 @@ public final class VillageWayfinding {
         public String shortKey() { return "riftstrata.wayfinding.short." + target.getPath(); }
     }
     public record Chart(Route route, BlockPos anchor) {}
+    public record MerchantChart(Route route,BlockPos anchor,@javax.annotation.Nullable Long surveyRoot) {}
 
     private VillageWayfinding() {}
     private static ResourceLocation id(String value) { return new ResourceLocation(Riftstrata.ID, value); }
@@ -62,6 +63,37 @@ public final class VillageWayfinding {
             || match.position() == null || !level.getWorldBorder().isWithinBounds(match.position())
             || level.isOutsideBuildHeight(match.position())) return Optional.empty();
         return Optional.of(new Chart(route, match.position().immutable()));
+    }
+
+    /** A vanilla explorer chart can identify an authentic planned or stored structure root.
+     * This does not claim that its ground-level entrance has already been witnessed. */
+    public static Optional<MerchantChart> merchantChart(ServerLevel level, BlockPos origin, ResourceLocation target) {
+        var real=chart(level,origin,target).filter(c->!Wayfinding.isInvalidated(level,target,c.anchor()));
+        if(real.isPresent()){var c=real.get();return Optional.of(new MerchantChart(c.route(),c.anchor(),null));}
+        if(!CORRUPTION.equals(target))return Optional.empty();
+        var r=Wayfinding.resolve(level,origin,target);
+        if(r.status()!=Wayfinding.Status.AREA || r.surveyRoot()==null || !level.dimension().equals(r.dimension())
+                || !Wayfinding.knownSurvey(level,r.surveyRoot())) return Optional.empty();
+        var root=new net.minecraft.world.level.ChunkPos(r.surveyRoot());
+        var site=new BlockPos(root.getMiddleBlockX(),64,root.getMiddleBlockZ());
+        return Optional.of(new MerchantChart(ROUTES.get(target),site,r.surveyRoot()));
+    }
+
+    public static Optional<ItemStack> newMerchantExplorationMap(ServerLevel level, BlockPos origin, ResourceLocation target) {
+        return merchantChart(level,origin,target).flatMap(c->{
+            if(c.surveyRoot()==null)return newExplorationMap(level,origin,target);
+            if(!Wayfinding.knownSurvey(level,c.surveyRoot()))return Optional.empty();
+            var map=createMap(level,new Chart(c.route(),c.anchor()));
+            var proof=map.getOrCreateTagElement(MAP_TAG);
+            proof.putString("kind","planned_structure");proof.putLong("root",c.surveyRoot());
+            map.setHoverName(Component.translatable("riftstrata.wayfinding.map.planned",Component.translatable(c.route().nameKey())));
+            return Optional.of(map);
+        });
+    }
+
+    public static boolean isSurvey(ItemStack map) {
+        var proof=map.getTagElement(MAP_TAG);
+        return proof!=null && "planned_structure".equals(proof.getString("kind"));
     }
 
     public static Optional<ItemStack> newExplorationMap(ServerLevel level, BlockPos origin, ResourceLocation target) {
@@ -105,9 +137,18 @@ public final class VillageWayfinding {
     /** Only confirmed invalidation of this exact anchor removes a future trade. Held maps stay untouched. */
     public static boolean isOfferInvalidated(ServerLevel level, ItemStack map) {
         ResourceLocation target = mapTarget(map);
-        if (target == null) return false;
         var proof = map.getTagElement(MAP_TAG);
-        if (proof == null || !proof.contains("anchor", net.minecraft.nbt.Tag.TAG_LONG)
+        if(isSurvey(map)){
+            if(!CORRUPTION.equals(target) || !proof.contains("root",net.minecraft.nbt.Tag.TAG_LONG)
+                    || !proof.contains("anchor",net.minecraft.nbt.Tag.TAG_LONG)
+                    || !"minecraft:overworld".equals(proof.getString("dimension")))return true;
+            var root=new net.minecraft.world.level.ChunkPos(proof.getLong("root"));
+            var site=BlockPos.of(proof.getLong("anchor"));
+            if(site.getX()!=root.getMiddleBlockX() || site.getZ()!=root.getMiddleBlockZ() || site.getY()!=64)return true;
+            // Old maps held by players are never edited. This only filters new merchant offers.
+            return level.dimension().equals(net.minecraft.world.level.Level.OVERWORLD) && !Wayfinding.knownSurvey(level,root.toLong());
+        }
+        if (target == null || proof == null || !proof.contains("anchor", net.minecraft.nbt.Tag.TAG_LONG)
             || !level.dimension().location().toString().equals(proof.getString("dimension"))) return false;
         return Wayfinding.isInvalidated(level, target, BlockPos.of(proof.getLong("anchor")));
     }

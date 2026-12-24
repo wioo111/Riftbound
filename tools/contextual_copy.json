@@ -1374,5 +1374,9 @@
   "riftstrata.wayfinding.sign.mechanical_yard_outward": [
     "背井向野",
     "Face open land"
+  ],
+  "riftstrata.wayfinding.map.planned": [
+    "%s（勘探地点，入口待核验）",
+    "%s (survey site, entrance unverified)"
   ]
 }

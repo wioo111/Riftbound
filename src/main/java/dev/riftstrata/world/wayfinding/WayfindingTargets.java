@@ -168,7 +168,9 @@ final class WayfindingTargets {
         if (start == null || !start.isValid() || start.getPieces().size() > 8) return null;
         var center = start.getBoundingBox().getCenter();
         if (!level.getWorldBorder().isWithinBounds(center)) return null;
-        Wayfinding.Result best = lead(level, center, "generated_structure_area");
+        Long surveyRoot="corruption".equals(t.recipe()) && start.getPieces().size()==1
+            ? start.getChunkPos().toLong():null;
+        Wayfinding.Result best = new Wayfinding.Result(AREA,level.dimension(),center,"generated_structure_area",surveyRoot);
         for (var raw : start.getPieces()) {
             if (!(raw instanceof PoolElementStructurePiece piece)) continue;
             var entry = switch (t.recipe()) {
@@ -532,6 +534,45 @@ final class WayfindingTargets {
                 ? lead(l,origin,"feature_cave_range") : null;
     }
 
+    /** Raw vanilla header presence only (four bytes), no chunk data or creation.
+     *  An absent slot must independently agree with the native pending-write scanner.
+     *  Existing or unreadable slots never become detached predictions. */
+    private static boolean noSavedChunkHeader(ServerLevel level,ChunkPos candidate) {
+        var file=level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
+            .resolve("region").resolve("r."+Math.floorDiv(candidate.x,32)+"."+Math.floorDiv(candidate.z,32)+".mca");
+        try {
+            if(java.nio.file.Files.notExists(file,java.nio.file.LinkOption.NOFOLLOW_LINKS))return true;
+            if(!java.nio.file.Files.isRegularFile(file,java.nio.file.LinkOption.NOFOLLOW_LINKS))return false;
+            try(var channel=java.nio.channels.FileChannel.open(file,java.nio.file.StandardOpenOption.READ)){
+                if(channel.size()<8192)return false;
+                var header=java.nio.ByteBuffer.allocate(4);
+                long offset=4L*(Math.floorMod(candidate.x,32)+32*Math.floorMod(candidate.z,32));
+                while(header.hasRemaining()){
+                    int n=channel.read(header,offset+header.position());
+                    if(n<=0)return false;
+                }
+                header.flip(); return header.getInt()==0;
+            }
+        }catch(java.io.IOException|SecurityException unreadable){return false;}
+    }
+
+    private static final class RootPresence extends net.minecraft.nbt.visitors.CollectToTag {
+        boolean seen;
+        @Override public net.minecraft.nbt.StreamTagVisitor.ValueResult visitRootEntry(net.minecraft.nbt.TagType<?> type) {
+            seen=true;return net.minecraft.nbt.StreamTagVisitor.ValueResult.HALT;
+        }
+        @Override public net.minecraft.nbt.StreamTagVisitor.ValueResult visitEnd() {
+            seen=true;return net.minecraft.nbt.StreamTagVisitor.ValueResult.HALT;
+        }
+    }
+
+    static boolean hasCorruptionRoot(ServerLevel level, LevelChunk chunk) {
+        var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(id("corruption_rift"));
+        if(type==null)return false;
+        var start=chunk.getStartForStructure(type);
+        return start!=null && start.isValid() && start.getChunkPos().equals(chunk.getPos()) && start.getPieces().size()==1;
+    }
+
     @Nullable static Wayfinding.Result potential(ServerLevel level, Target t, BlockPos origin, int dx, int dz) {
         int x, z;
         Structure structure = null;
@@ -556,6 +597,39 @@ final class WayfindingTargets {
                 var start = already.getStartForStructure(structure);
                 return start != null && start.isValid() && level.getWorldBorder().isWithinBounds(start.getBoundingBox().getCenter())
                         ? fromStart(level,t,start,origin) : null;
+            }
+            if ("corruption".equals(t.recipe())) {
+                if (!(structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure)
+                        || set.structures().size()!=1 || set.structures().get(0).structure().value()!=structure
+                        || !Wayfinding.surveyUsable(level,candidate.toLong())) return null;
+                // Native locator metadata can refute an already generated old chunk
+                // without loading its terrain. No actual world chunk is requested.
+                boolean absentHeader=noSavedChunkHeader(level,candidate);
+                var presence=level.structureManager().checkStructurePresence(candidate,structure,false);
+                if (presence==net.minecraft.world.level.levelgen.structure.StructureCheckResult.START_NOT_PRESENT) return null;
+                var site=new BlockPos(candidate.getMiddleBlockX(),64,candidate.getMiddleBlockZ());
+                if(!level.getWorldBorder().isWithinBounds(site))return null;
+                if(presence==net.minecraft.world.level.levelgen.structure.StructureCheckResult.START_PRESENT)
+                    return new Wayfinding.Result(AREA,level.dimension(),site,"stored_corruption_site",candidate.toLong());
+                // CHUNK_LOAD_NEEDED also covers old or unreadable metadata. Only
+                // a positively absent region slot AND no native pending/stored root
+                // may be treated as ungenerated. An I/O error never guesses a map.
+                if(!absentHeader)return null;
+                var witness=new RootPresence();
+                try{chunks.chunkScanner().scanChunk(candidate,witness).join();}
+                catch(java.util.concurrent.CompletionException|java.util.concurrent.CancellationException unreadable){return null;}
+                if(witness.seen || chunks.getChunkNow(candidate.x,candidate.z)!=null)return null;
+                // Detached original jigsaw generation plan only: local generator,
+                // exact seed/registry/templates and official biome predicate;
+                // no ChunkAccess requests or placement into the world.
+                var generator=chunks.getGenerator();
+                var start=structure.generate(level.registryAccess(),generator,generator.getBiomeSource(),chunks.randomState(),
+                        level.getStructureManager(),level.getSeed(),candidate,0,level,structure.biomes()::contains);
+                if(!start.isValid() || !start.getChunkPos().equals(candidate) || start.getPieces().size()!=1
+                        || !(start.getPieces().get(0) instanceof PoolElementStructurePiece)) return null;
+                var center=start.getBoundingBox().getCenter();
+                if(level.isOutsideBuildHeight(center)||!level.getWorldBorder().isWithinBounds(center))return null;
+                return new Wayfinding.Result(AREA,level.dimension(),site,"detached_corruption_plan",candidate.toLong());
             }
         } else {
             x = ((origin.getX() >> 7) << 7) + 64 + dx * 384;

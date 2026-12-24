@@ -16,7 +16,7 @@ import net.minecraft.world.item.MapItem;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.ChunkPos;
 
-/** Records only witnessed access points. A missing or unloaded chunk is never a negative observation. */
+/** Witnessed entrances and separately registered survey roots. An unloaded chunk is not a negative observation. */
 final class WayfindingDirectory extends SavedData {
     static final int PER_TARGET = 8;
     private static final int OVERALL = 96;
@@ -34,6 +34,25 @@ final class WayfindingDirectory extends SavedData {
     private final java.util.Set<RetiredAnchor> demolitions = new java.util.LinkedHashSet<>();
 
     private final Map<Integer,ItemStack> replacements = new LinkedHashMap<>();
+
+    // Explicit surveyed corruption roots are separate from true entrances and
+    // demolition records. Cap permanently; never forget a witnessed negative.
+    private static final int MAX_SURVEYS=4096;
+    private final Map<Long,Boolean> surveys=new LinkedHashMap<>();
+    boolean hasSurvey(long root){return surveys.containsKey(root);}
+    boolean surveyUsable(long root){
+        return surveys.containsKey(root)?!surveys.get(root):surveys.size()<MAX_SURVEYS;
+    }
+    boolean rememberSurvey(long root){
+        if(!surveyUsable(root))return false;
+        if(surveys.putIfAbsent(root,false)==null)setDirty();
+        return true;
+    }
+    void observeSurvey(long root,boolean actual){
+        if(!actual && Boolean.FALSE.equals(surveys.get(root))){
+            surveys.put(root,true);setDirty();
+        }
+    }
 
     ItemStack replacement(int oldId) { return replacements.getOrDefault(oldId,ItemStack.EMPTY).copy(); }
 
@@ -215,6 +234,11 @@ final class WayfindingDirectory extends SavedData {
                     d.rememberRechart(oldId,map);
             } catch (NumberFormatException ignored) {}
         }
+        var surveyed=value.getList("CorruptionSurveys",Tag.TAG_COMPOUND);
+        for(int i=0;i<Math.min(surveyed.size(),MAX_SURVEYS);i++){
+            var row=surveyed.getCompound(i);
+            if(row.contains("Root",Tag.TAG_LONG))d.surveys.putIfAbsent(row.getLong("Root"),row.getBoolean("Invalid"));
+        }
         d.setDirty(false);
         return d;
     }
@@ -244,6 +268,13 @@ final class WayfindingDirectory extends SavedData {
             var maps=new CompoundTag();
             replacements.forEach((id,stack)->maps.put(Integer.toString(id),stack.save(new CompoundTag())));
             value.put("Recharts",maps);
+        }
+        if(!surveys.isEmpty()){
+            var surveyed=new ListTag();
+            surveys.forEach((root,invalid)->{
+                var row=new CompoundTag();row.putLong("Root",root);row.putBoolean("Invalid",invalid);surveyed.add(row);
+            });
+            value.put("CorruptionSurveys",surveyed);
         }
         return value;
     }
