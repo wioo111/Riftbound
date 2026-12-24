@@ -59,6 +59,9 @@ final class CaveCascade extends Feature<NoneFeatureConfiguration> {
         // Qualify the cave as naturally damp. Preserve these existing native source cells;
         // placed sealed water is a separate pair, never a drain connection to the aquifer.
         if (!nearNaturalWater(level,o)) return false;
+        if (!CaveCascadeShape.preservesFlatThroughRoutes(
+                (dx,dy,dz)->dry(level,o.offset(dx,dy,dz)),
+                (dx,dy,dz)->support(level,o.offset(dx,dy,dz)))) return false;
         var before=new LinkedHashMap<BlockPos,BlockState>();
         for (var c:CaveCascadeShape.containment()) {
             var p=o.offset(c.x(),c.y(),c.z());
