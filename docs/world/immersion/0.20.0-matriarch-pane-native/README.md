@@ -1,0 +1,3 @@
+# #64 Matriarch native thin-pane geometry regression
+
+Exact current 92311 production candidate and original live Matriarch UUID `6769967b-104e-4826-a1e8-821fa9c4d57e` in sealed earlier natural cavern donor. Two real ordinary survival actor collision-free AABBs placed in controlled stock-stone/pane scenario; both midpoint positions within production beam radius. Actual production clip+insideBeam: OPEN front/rear true; real GLASS_PANE clips at x148.4375, front true/rear false; REMOVED both true. Three true native collision predicate arms passed; no attempted damage or phase replay and no GUI claim. All four dimensions saved normally, exit0, source unchanged, no force.

@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "clean": true,
+  "rc": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "native-result"
+  ],
+  "markers": [
+    "MATPANE64_CASE OPEN uuid=6769967b-104e-4826-a1e8-821fa9c4d57e end=(150.5, -31.064000024795533, 132.5) front=true back=true frontPos=(148.12, -32.0, 132.5) backPos=(148.88, -32.0, 132.5) realPane=false nativeCollisionFree=true",
+    "MATPANE64_CASE GLASS_PANE uuid=6769967b-104e-4826-a1e8-821fa9c4d57e end=(148.4375, -31.064000024795533, 132.5) front=true back=false frontPos=(148.12, -32.0, 132.5) backPos=(148.88, -32.0, 132.5) realPane=true nativeCollisionFree=true",
+    "MATPANE64_CASE REMOVED uuid=6769967b-104e-4826-a1e8-821fa9c4d57e end=(150.5, -31.064000024795533, 132.5) front=true back=true frontPos=(148.12, -32.0, 132.5) backPos=(148.88, -32.0, 132.5) realPane=false nativeCollisionFree=true",
+    "MATPANE64_TERMINAL PASS 3 actual native collider predicates; no attempted damage or phase replay"
+  ],
+  "old_donor_unchanged": true,
+  "forced": false,
+  "raw_sha": "c04aab0d69f9fcc47d347d6ffd3bde1b71578b736b00d0bb005fe50a2d566253",
+  "production": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "observer": "26aa5b5445d6a1e4c1a32bd246b36f1e07d7eddf8f686158b24a18e3f52531d4",
+  "elapsed": 46.45292670899653
+}
