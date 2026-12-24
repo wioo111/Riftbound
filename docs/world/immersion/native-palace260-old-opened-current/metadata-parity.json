@@ -1,0 +1,10 @@
+{
+  "original": "462080c5f2263aaeed1f05b78509ac559a63d931aa0f40561925c2116175095b",
+  "retargeted": "d394478cef1c33e9605ef9acb64e77da3f955d0e5047d9b501b17206e0e0f54e",
+  "changed": [
+    "META-INF/mods.toml"
+  ],
+  "class_sha": "5fac4d929f57550d57935308305b17cebca8ac04ba8bbfeec96878261846eafe",
+  "side": "SERVER",
+  "scope": "private observer Maven singleton dependency metadata only; original valid singleton syntax retained, no fixture class change"
+}

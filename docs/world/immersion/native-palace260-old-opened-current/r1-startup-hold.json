@@ -1,0 +1,210 @@
+{
+  "passed": false,
+  "rc": 0,
+  "eof": true,
+  "stop": [],
+  "dims": [],
+  "actual_route": false,
+  "identical_inventory_and_open_barrel": true,
+  "donor_unchanged": true,
+  "raw_sha": "4502672935c3fc18f346f96bd852b397c08e9a4678fb3c8b6ed5e8691b8bfb97",
+  "before": {
+    "player_sha": "49e7454b95923df558546c0408d4620c031c44688acce03e03f481fb0db9525f",
+    "inventory": [
+      {
+        "Slot": 1,
+        "id": "riftstrata:nameless_dagger",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 2,
+        "id": "minecraft:experience_bottle",
+        "Count": 1
+      },
+      {
+        "Slot": 3,
+        "id": "minecraft:gold_nugget",
+        "Count": 12
+      },
+      {
+        "Slot": 4,
+        "id": "minecraft:lapis_lazuli",
+        "Count": 4
+      },
+      {
+        "Slot": 5,
+        "id": "minecraft:iron_nugget",
+        "Count": 2
+      },
+      {
+        "Slot": 6,
+        "id": "minecraft:iron_ingot",
+        "Count": 3
+      },
+      {
+        "Slot": 7,
+        "id": "riftstrata:drowned_heart",
+        "Count": 1
+      },
+      {
+        "Slot": 8,
+        "id": "minecraft:emerald",
+        "Count": 12
+      },
+      {
+        "Slot": 100,
+        "id": "minecraft:iron_boots",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 101,
+        "id": "minecraft:iron_leggings",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 102,
+        "id": "minecraft:iron_chestplate",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 103,
+        "id": "minecraft:iron_helmet",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      }
+    ],
+    "barrel": {
+      "keepPacked": 0,
+      "x": -1013,
+      "y": 42,
+      "Items": [],
+      "z": -3234,
+      "id": "minecraft:barrel"
+    },
+    "pos": [
+      -1033.5,
+      63.0,
+      -3228.5
+    ],
+    "hp": 20.0,
+    "air": 300,
+    "forced": {
+      "data/chunks.dat": []
+    }
+  },
+  "after": {
+    "player_sha": "49e7454b95923df558546c0408d4620c031c44688acce03e03f481fb0db9525f",
+    "inventory": [
+      {
+        "Slot": 1,
+        "id": "riftstrata:nameless_dagger",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 2,
+        "id": "minecraft:experience_bottle",
+        "Count": 1
+      },
+      {
+        "Slot": 3,
+        "id": "minecraft:gold_nugget",
+        "Count": 12
+      },
+      {
+        "Slot": 4,
+        "id": "minecraft:lapis_lazuli",
+        "Count": 4
+      },
+      {
+        "Slot": 5,
+        "id": "minecraft:iron_nugget",
+        "Count": 2
+      },
+      {
+        "Slot": 6,
+        "id": "minecraft:iron_ingot",
+        "Count": 3
+      },
+      {
+        "Slot": 7,
+        "id": "riftstrata:drowned_heart",
+        "Count": 1
+      },
+      {
+        "Slot": 8,
+        "id": "minecraft:emerald",
+        "Count": 12
+      },
+      {
+        "Slot": 100,
+        "id": "minecraft:iron_boots",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 101,
+        "id": "minecraft:iron_leggings",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 102,
+        "id": "minecraft:iron_chestplate",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 103,
+        "id": "minecraft:iron_helmet",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      }
+    ],
+    "barrel": {
+      "keepPacked": 0,
+      "x": -1013,
+      "y": 42,
+      "Items": [],
+      "z": -3234,
+      "id": "minecraft:barrel"
+    },
+    "pos": [
+      -1033.5,
+      63.0,
+      -3228.5
+    ],
+    "hp": 20.0,
+    "air": 300,
+    "forced": {
+      "data/chunks.dat": []
+    }
+  },
+  "prod": "54805db600e592e626e5ea0e66023682d00a904b96d5c282c793027896eb16bf",
+  "observer": "462080c5f2263aaeed1f05b78509ac559a63d931aa0f40561925c2116175095b",
+  "elapsed": 21.66497617700952
+}

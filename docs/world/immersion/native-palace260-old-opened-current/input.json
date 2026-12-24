@@ -1,0 +1,108 @@
+{
+  "product": "54805db600e592e626e5ea0e66023682d00a904b96d5c282c793027896eb16bf",
+  "observer": "d394478cef1c33e9605ef9acb64e77da3f955d0e5047d9b501b17206e0e0f54e",
+  "old_donor": [
+    42,
+    "e695431b1587145d7733c765ff29384f409a151dff8b7796ea0c7c6af03b9522"
+  ],
+  "old_package": "12042c9763970c7010fe7d2fe923329f1ea45f0f7e8703c567d734a3ce7c749b",
+  "before": {
+    "player_sha": "49e7454b95923df558546c0408d4620c031c44688acce03e03f481fb0db9525f",
+    "inventory": [
+      {
+        "Slot": 1,
+        "id": "riftstrata:nameless_dagger",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 2,
+        "id": "minecraft:experience_bottle",
+        "Count": 1
+      },
+      {
+        "Slot": 3,
+        "id": "minecraft:gold_nugget",
+        "Count": 12
+      },
+      {
+        "Slot": 4,
+        "id": "minecraft:lapis_lazuli",
+        "Count": 4
+      },
+      {
+        "Slot": 5,
+        "id": "minecraft:iron_nugget",
+        "Count": 2
+      },
+      {
+        "Slot": 6,
+        "id": "minecraft:iron_ingot",
+        "Count": 3
+      },
+      {
+        "Slot": 7,
+        "id": "riftstrata:drowned_heart",
+        "Count": 1
+      },
+      {
+        "Slot": 8,
+        "id": "minecraft:emerald",
+        "Count": 12
+      },
+      {
+        "Slot": 100,
+        "id": "minecraft:iron_boots",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 101,
+        "id": "minecraft:iron_leggings",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 102,
+        "id": "minecraft:iron_chestplate",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 103,
+        "id": "minecraft:iron_helmet",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      }
+    ],
+    "barrel": {
+      "keepPacked": 0,
+      "x": -1013,
+      "y": 42,
+      "Items": [],
+      "z": -3234,
+      "id": "minecraft:barrel"
+    },
+    "pos": [
+      -1033.5,
+      63.0,
+      -3228.5
+    ],
+    "hp": 20.0,
+    "air": 300,
+    "forced": {
+      "data/chunks.dat": []
+    }
+  },
+  "scope": "same original survival UUID rejoined with no initial relocation, no altered terrain, one actual five-leg return to older opened barrel, no loot reroll"
+}
