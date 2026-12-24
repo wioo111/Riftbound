@@ -1,0 +1,32 @@
+{
+  "mode": "cold",
+  "package": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "base": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "byte_changes": [],
+  "observer": "6a35b67956c85a0e997f8aeb9557a9fe390103dca2000c0b43c7beb27626b898",
+  "source_manifest": "d748163adab35cfad7e37ab0591529b755f8ed5709d9a79a3c5e1c5f1187f430",
+  "source": "/tmp/rift19-wings-native/run-warm/Wings19Synthetic",
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "startup": [
+    3789032,
+    3788876
+  ],
+  "raw": "41ca990abcb95ad6dde6028d2844e3662f9174537acf3f39109b8ba78157445f",
+  "proof": [
+    "NATIVE_WINGS19 COLD_PASS original lamps and loot unpack persistence digest=11deaf2bbc8394a0196f4e40b4b916be9710269e292385e50c9c716577e0d70c",
+    "NATIVE_WINGS19 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": true,
+  "old_items_sha": "11deaf2bbc8394a0196f4e40b4b916be9710269e292385e50c9c716577e0d70c"
+}

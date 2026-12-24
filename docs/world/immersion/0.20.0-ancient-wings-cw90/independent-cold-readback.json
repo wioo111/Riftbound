@@ -1,0 +1,168 @@
+{
+  "warm": {
+    "pos": [
+      -3504.5,
+      108.0,
+      -2396.5
+    ],
+    "hp": 20.0,
+    "inventory": [
+      {
+        "Slot": 7,
+        "id": "minecraft:amethyst_shard",
+        "Count": 1
+      },
+      {
+        "Slot": 8,
+        "id": "minecraft:iron_ingot",
+        "Count": 2
+      }
+    ],
+    "remaining": [
+      [
+        {
+          "Slot": 4,
+          "id": "minecraft:iron_ingot",
+          "Count": 1
+        },
+        {
+          "Slot": 5,
+          "id": "minecraft:piston",
+          "Count": 1
+        },
+        {
+          "Slot": 26,
+          "id": "minecraft:repeater",
+          "Count": 1
+        }
+      ],
+      [
+        {
+          "Slot": 4,
+          "id": "minecraft:amethyst_shard",
+          "Count": 2
+        },
+        {
+          "Slot": 7,
+          "id": "minecraft:amethyst_shard",
+          "Count": 2
+        },
+        {
+          "Slot": 13,
+          "id": "minecraft:amethyst_shard",
+          "Count": 1
+        },
+        {
+          "Slot": 23,
+          "id": "minecraft:amethyst_shard",
+          "Count": 2
+        }
+      ]
+    ],
+    "lights": [
+      {
+        "Properties": {
+          "lit": "true"
+        },
+        "Name": "minecraft:redstone_lamp"
+      },
+      {
+        "Properties": {
+          "lit": "true"
+        },
+        "Name": "minecraft:redstone_lamp"
+      },
+      {
+        "Properties": {
+          "lit": "true"
+        },
+        "Name": "minecraft:redstone_lamp"
+      }
+    ],
+    "original_unchanged": true,
+    "manifest_verified": true
+  },
+  "cold": {
+    "pos": [
+      -3504.5,
+      108.0,
+      -2396.5
+    ],
+    "hp": 20.0,
+    "inventory": [
+      {
+        "Slot": 7,
+        "id": "minecraft:amethyst_shard",
+        "Count": 1
+      },
+      {
+        "Slot": 8,
+        "id": "minecraft:iron_ingot",
+        "Count": 2
+      }
+    ],
+    "remaining": [
+      [
+        {
+          "Slot": 4,
+          "id": "minecraft:iron_ingot",
+          "Count": 1
+        },
+        {
+          "Slot": 5,
+          "id": "minecraft:piston",
+          "Count": 1
+        },
+        {
+          "Slot": 26,
+          "id": "minecraft:repeater",
+          "Count": 1
+        }
+      ],
+      [
+        {
+          "Slot": 4,
+          "id": "minecraft:amethyst_shard",
+          "Count": 2
+        },
+        {
+          "Slot": 7,
+          "id": "minecraft:amethyst_shard",
+          "Count": 2
+        },
+        {
+          "Slot": 13,
+          "id": "minecraft:amethyst_shard",
+          "Count": 1
+        },
+        {
+          "Slot": 23,
+          "id": "minecraft:amethyst_shard",
+          "Count": 2
+        }
+      ]
+    ],
+    "lights": [
+      {
+        "Properties": {
+          "lit": "true"
+        },
+        "Name": "minecraft:redstone_lamp"
+      },
+      {
+        "Properties": {
+          "lit": "true"
+        },
+        "Name": "minecraft:redstone_lamp"
+      },
+      {
+        "Properties": {
+          "lit": "true"
+        },
+        "Name": "minecraft:redstone_lamp"
+      }
+    ],
+    "original_unchanged": true,
+    "manifest_verified": true
+  }
+}
