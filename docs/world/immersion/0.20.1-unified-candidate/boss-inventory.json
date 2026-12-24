@@ -1,0 +1,175 @@
+{
+  "bytes": 9151637,
+  "expected_bosses": 14,
+  "limits": "Known package paths and static Boss markers only; no proof of Forge registration, source checkout, live loot, gameplay or arbitrarily named content.",
+  "rows": [
+    {
+      "exclusion_reason": null,
+      "expected_ship": true,
+      "id": "riftstrata:froststone_guardian",
+      "markers": {
+        "data/riftstrata/loot_tables/entities/froststone_guardian.json": true,
+        "dev/riftstrata/FroststoneGuardian.class": true,
+        "en_us": true,
+        "zh_cn": true
+      }
+    },
+    {
+      "exclusion_reason": null,
+      "expected_ship": true,
+      "id": "riftstrata:rift_ray",
+      "markers": {
+        "data/riftstrata/loot_tables/entities/rift_ray.json": true,
+        "dev/riftstrata/RiftRay.class": true,
+        "en_us": true,
+        "zh_cn": true
+      }
+    },
+    {
+      "exclusion_reason": null,
+      "expected_ship": true,
+      "id": "riftstrata:eye_of_cthulhu",
+      "markers": {
+        "data/riftstrata/loot_tables/entities/eye_of_cthulhu.json": true,
+        "dev/riftstrata/CthulhuEye.class": true,
+        "en_us": true,
+        "zh_cn": true
+      }
+    },
+    {
+      "exclusion_reason": null,
+      "expected_ship": true,
+      "id": "riftstrata:deerclops",
+      "markers": {
+        "data/riftstrata/loot_tables/entities/deerclops.json": true,
+        "dev/riftstrata/Deerclops.class": true,
+        "en_us": true,
+        "zh_cn": true
+      }
+    },
+    {
+      "exclusion_reason": null,
+      "expected_ship": true,
+      "id": "riftstrata:king_slime",
+      "markers": {
+        "data/riftstrata/loot_tables/entities/king_slime.json": true,
+        "dev/riftstrata/kingslime/KingSlime.class": true,
+        "en_us": true,
+        "zh_cn": true
+      }
+    },
+    {
+      "exclusion_reason": null,
+      "expected_ship": true,
+      "id": "riftstrata:eater_of_worlds",
+      "markers": {
+        "data/riftstrata/loot_tables/entities/eater_of_worlds.json": true,
+        "dev/riftstrata/Eater.class": true,
+        "en_us": true,
+        "zh_cn": true
+      }
+    },
+    {
+      "exclusion_reason": null,
+      "expected_ship": true,
+      "id": "riftstrata:brain_of_cthulhu",
+      "markers": {
+        "data/riftstrata/loot_tables/entities/brain_of_cthulhu.json": true,
+        "dev/riftstrata/brain/CthulhuBrain.class": true,
+        "en_us": true,
+        "zh_cn": true
+      }
+    },
+    {
+      "exclusion_reason": null,
+      "expected_ship": true,
+      "id": "riftstrata:the_destroyer",
+      "markers": {
+        "data/riftstrata/loot_tables/entities/the_destroyer.json": true,
+        "dev/riftstrata/Destroyer.class": true,
+        "en_us": true,
+        "zh_cn": true
+      }
+    },
+    {
+      "exclusion_reason": null,
+      "expected_ship": true,
+      "id": "riftstrata:eidolon_wyrm",
+      "markers": {
+        "data/riftstrata/loot_tables/entities/eidolon_wyrm.json": true,
+        "dev/riftstrata/wyrm/EidolonWyrm.class": true,
+        "en_us": true,
+        "zh_cn": true
+      }
+    },
+    {
+      "exclusion_reason": null,
+      "expected_ship": true,
+      "id": "riftstrata:moon_lord",
+      "markers": {
+        "data/riftstrata/loot_tables/entities/moon_lord.json": true,
+        "dev/riftstrata/moon/MoonLord.class": true,
+        "en_us": true,
+        "zh_cn": true
+      }
+    },
+    {
+      "exclusion_reason": null,
+      "expected_ship": true,
+      "id": "riftstrata:sky_whale",
+      "markers": {
+        "assets/riftstrata/animations/sky_whale.animation.json": true,
+        "assets/riftstrata/geo/sky_whale.geo.json": true,
+        "assets/riftstrata/textures/entity/sky_whale.png": true,
+        "data/riftstrata/loot_tables/entities/sky_whale.json": true,
+        "dev/riftstrata/boss/skywhale/SkyWhale.class": true,
+        "en_us": true,
+        "zh_cn": true
+      }
+    },
+    {
+      "exclusion_reason": null,
+      "expected_ship": true,
+      "id": "riftstrata:crystal_matriarch",
+      "markers": {
+        "assets/riftstrata/animations/crystal_matriarch.animation.json": true,
+        "assets/riftstrata/geo/crystal_matriarch.geo.json": true,
+        "assets/riftstrata/textures/entity/crystal_matriarch.png": true,
+        "data/riftstrata/loot_tables/entities/crystal_matriarch.json": true,
+        "dev/riftstrata/matriarch/CrystalMatriarch.class": true,
+        "en_us": true,
+        "zh_cn": true
+      }
+    },
+    {
+      "exclusion_reason": null,
+      "expected_ship": true,
+      "id": "riftstrata:court_lord",
+      "markers": {
+        "assets/riftstrata/animations/court_lord.animation.json": true,
+        "assets/riftstrata/geo/court_lord.geo.json": true,
+        "assets/riftstrata/textures/entity/court_lord.png": true,
+        "data/riftstrata/loot_tables/entities/court_lord.json": true,
+        "dev/riftstrata/boss/courtlord/CourtLord.class": true,
+        "en_us": true,
+        "zh_cn": true
+      }
+    },
+    {
+      "exclusion_reason": null,
+      "expected_ship": true,
+      "id": "riftstrata:wall_of_flesh",
+      "markers": {
+        "assets/riftstrata/animations/wall_of_flesh.animation.json": true,
+        "assets/riftstrata/geo/wall_of_flesh.geo.json": true,
+        "assets/riftstrata/textures/entity/wall_of_flesh.png": true,
+        "data/riftstrata/loot_tables/entities/wall_of_flesh.json": true,
+        "dev/riftstrata/wall/WallOfFlesh.class": true,
+        "en_us": true,
+        "zh_cn": true
+      }
+    }
+  ],
+  "sha256": "ae2844a0eed34e854326c6a7b5eec74b4472b2a291ce114110f92364b63a829e",
+  "version": "0.20.1"
+}

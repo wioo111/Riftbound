@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "base": "54805db600e592e626e5ea0e66023682d00a904b96d5c282c793027896eb16bf",
+  "hound_actual_overlay": "34273e1c8001d2904cf2cdada28e981e9c99b87c8bd464a3d71b29b28d6821d7",
+  "nook_actual_overlay": "aa6027f02ded6747c8abbca3eb2629328d28776936425d07690ba65c8c299542",
+  "final": "ae2844a0eed34e854326c6a7b5eec74b4472b2a291ce114110f92364b63a829e",
+  "members": 2526,
+  "changed_tests": [
+    "assets/riftstrata/animations/rift_hound.animation.json",
+    "assets/riftstrata/geo/rift_hound.geo.json",
+    "assets/riftstrata/geo/rift_hound_alt.geo.json",
+    "data/riftstrata/worldgen/template_pool/ancient/city.json",
+    "dev/riftstrata/world/riftlife/RiftHound$RiftPounceGoal.class",
+    "dev/riftstrata/world/riftlife/RiftHound.class"
+  ],
+  "new": [
+    "data/riftstrata/structures/ancient/library_reading_nook.nbt"
+  ],
+  "version_only": [
+    "META-INF/MANIFEST.MF",
+    "META-INF/mods.toml"
+  ],
+  "all_tested_merge_bytes_exact": true
+}

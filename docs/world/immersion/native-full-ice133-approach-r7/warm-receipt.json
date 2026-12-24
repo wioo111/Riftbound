@@ -1,0 +1,45 @@
+{
+  "scope": "actual natural worldgen, controlled initial admission, native survival route and original loot",
+  "arm": 0,
+  "mode": "warm",
+  "seed": 948123,
+  "root": [
+    773,
+    267
+  ],
+  "selectedFloor": 64,
+  "rotation": "NONE",
+  "origin": [
+    12375,
+    64,
+    4277
+  ],
+  "detached_overall_passed": false,
+  "digest": null,
+  "source_unchanged": true,
+  "base": "54805db600e592e626e5ea0e66023682d00a904b96d5c282c793027896eb16bf",
+  "candidate": "2a00331fbcd891b5f75a39b98875821a93835f8f51506dfc0bf8fe04edc13a7a",
+  "observer": "9681cf71904bff4b722bf818553f918cc5260ca852e54748bf9b699e871abd92",
+  "startup": [
+    4279092,
+    4278924
+  ],
+  "raw": "2c52882d510191697a3461ba5cf9dc9f868b099c55ffbd6204993efc26a8c288",
+  "proof": [
+    "NATIVE_ICE133 START private actual normal natural generator, controlled initial ordinary player ticket",
+    "NATIVE_ICE133 HOLD java.lang.IllegalStateException: actual native full template block BlockPos{x=12375, y=64, z=4277} expected=minecraft:packed_ice actual=Block{minecraft:snow_block} moves=0 HP=20.0 pos=(12384.5, 240.0, 4288.5) digest=4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "NATIVE_ICE133 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "zero_lines": 4,
+  "passed": false
+}

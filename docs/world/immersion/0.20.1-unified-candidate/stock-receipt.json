@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "actual_final_sha": "ae2844a0eed34e854326c6a7b5eec74b4472b2a291ce114110f92364b63a829e",
+  "sole_jar": true,
+  "old_synthetic_nook_donor": "/tmp/rift-nook68-survey/runtime-20261223-230422/Night293294295Synthetic",
+  "source_files": 45,
+  "source_tree_sha": "091dd12dbff13555d9287eedeb33e39b65bf2a576b85a1a2faf25dd985ab91e5",
+  "source_unchanged": true,
+  "real_forge_started": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload_all4": true,
+  "four_dimensions_saved": true,
+  "raw_sha": "f9d688625683a9d4c4b51c812038b3f25fb0e01e78614d33b7bd370cb17cd674",
+  "scope": "real exact sole jar stock dedicated server cold startup on isolated older native nook test save; no new route or GUI claim"
+}
