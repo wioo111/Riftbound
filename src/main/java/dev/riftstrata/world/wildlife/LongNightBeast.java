@@ -359,6 +359,7 @@ abstract class LongNightBeast extends WildMonster {
         }
     }
     static final class Coffin extends LongNightBeast {
+        private final CoffinPresence presence=new CoffinPresence();
         Coffin(EntityType<? extends Monster> type,Level level){super(type,level);}
         @Override Profile profile(){return Profile.COFFIN;}
         @Override public MobType getMobType(){return MobType.UNDEAD;}
@@ -368,13 +369,18 @@ abstract class LongNightBeast extends WildMonster {
             if(axe || fire) interrupt(44);
             else if(!recovering() && !preparing() && source.getSourcePosition()!=null){
                 Vec3 relative=source.getSourcePosition().subtract(position()).multiply(1,0,1).normalize();
-                if(Vec3.directionFromRotation(0,yBodyRot).dot(relative)>.45){CoffinPresence.guardKnock(this);return false;}
+                if(Vec3.directionFromRotation(0,yBodyRot).dot(relative)>.45){presence.guardKnock(this);return false;}
             }
             boolean hit=super.hurt(source,value);
-            if(axe||fire)CoffinPresence.breakCue(this,fire);
+            if(axe||fire)presence.breakCue(this,fire);
             return hit;
         }
-        @Override protected void customServerAiStep(){super.customServerAiStep();CoffinPresence.walk(this);}
+        @Override public void tick(){
+            super.tick();
+            // ServerLevel snapshots xo/zo before tick; native travel occurs after
+            // customServerAiStep. Only the completed move can leave a trail.
+            if(!level().isClientSide)presence.walk(this);
+        }
     }
     static final class Mimic extends LongNightBeast {
         static final int MASK=0, LURE=1, TURN=2, EXPOSED=3;
