@@ -154,6 +154,18 @@ def author(kind):
     house(b,9,10,8,8,wall,wood,12,kind!="lost_village")
     block(b,(15,6,14),"anvil",{"facing":"north"})
     cache(b,CAPS["blacksmith"],"blacksmith")
+    if kind=="lost_village":
+        # The old main road and crypt remain optional-safe; a second forge doorway
+        # prevents one coffin from occupying the only retreat.
+        b.box((15,6,10),(15,8,10),"air")
+        block(b,(13,6,15),"spawner",nbt={
+            "id":n.T("minecraft:mob_spawner"),
+            "Delay":n.I(60),"MinSpawnDelay":n.I(100),"MaxSpawnDelay":n.I(160),
+            "SpawnCount":n.I(1),"MaxNearbyEntities":n.I(1),
+            "RequiredPlayerRange":n.I(4),"SpawnRange":n.I(2),
+            "SpawnData":n.C({"entity":n.C({"id":n.T(NS+"coffin_revenant")})}),
+            "ForgeData":n.C({"RiftstrataLostForgeCage":n.B(1)}),
+        })
     house(b,17,10,8,8,wall,wood,21,kind=="declining_village")
     block(b,(18,6,14),"cartography_table")
     block(b,(22,6,14),"lectern",{"facing":"north","has_book":"false","powered":"false"})
