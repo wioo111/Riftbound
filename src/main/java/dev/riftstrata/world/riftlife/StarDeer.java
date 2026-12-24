@@ -32,6 +32,8 @@ public final class StarDeer extends PathfinderMob implements GeoEntity {
     private static final RawAnimation DRINK=RawAnimation.begin().thenPlayAndHold("drink");
     private static final RawAnimation LEAP=RawAnimation.begin().thenLoop("leap");
     private int flightDelay;
+    private long nextAntlerThreatCheck;
+    private boolean antlerThreatened;
     private final AnimatableInstanceCache animations = GeckoLibUtil.createInstanceCache(this);
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
@@ -84,11 +86,25 @@ public final class StarDeer extends PathfinderMob implements GeoEntity {
                 h->h.isAlive()&&hasLineOfSight(h)).isEmpty();
     }
 
+    // A deer already wary of a visible nearby threat should withdraw its calm-perch
+    // offer before attempting an escape, even if the native pathfinder cannot move.
+    // Lazily share one existing local threat query, at most every five world ticks
+    // per deer, across all current and prospective butterflies.
+    private boolean threatenedAntlerPerch() {
+        long now=level().getGameTime();
+        if (now>=nextAntlerThreatCheck) {
+            antlerThreatened=threatened();
+            nextAntlerThreatCheck=now+5;
+        }
+        return antlerThreatened;
+    }
+
     /** Authored perch at left lower antler fork, transformed by the drink pose and body yaw. */
     public Optional<Vec3> butterflyPerchSignal() {
         if (!isAlive() || hurtTime>0 || !onGround() || isInWaterOrBubble()
                 || getDeltaMovement().horizontalDistanceSqr()>.015 || entityData.get(GRAZING)
-                || flightDelay>0 || Math.abs(net.minecraft.util.Mth.wrapDegrees(getYHeadRot()-yBodyRot))>9) return Optional.empty();
+                || flightDelay>0 || Math.abs(net.minecraft.util.Mth.wrapDegrees(getYHeadRot()-yBodyRot))>9
+                || threatenedAntlerPerch()) return Optional.empty();
         long start=entityData.get(DRINK_START);
         double age=start<0?0:Math.max(0,level().getGameTime()-start);
         double dip=start<0?0:Math.min(1,Math.min(age/9,Math.max(0,(40-age)/9)));
