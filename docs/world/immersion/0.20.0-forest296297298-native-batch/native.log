@@ -1,0 +1,281 @@
+2026-12-23 21:52:29,231 main WARN Advanced terminal features are not available in this environment
+[21:52:29] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[21:52:29] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[21:52:29] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift-forest296297298/runtime-20261223-215226/config/fml.toml is not correct. Correcting
+[21:52:29] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[21:52:29] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[21:52:29] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[21:52:29] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[21:52:29] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift-forest296297298/runtime-20261223-215226/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[21:52:29] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-forest296297298/runtime-20261223-215226/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[21:52:29] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-forest296297298/runtime-20261223-215226/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[21:52:29] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-forest296297298/runtime-20261223-215226/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[21:52:29] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-forest296297298/runtime-20261223-215226/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[21:52:29] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[21:52:31] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[21:52:31] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[21:52:39] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[21:52:39] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[21:52:42] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[21:52:42] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[21:52:42] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[21:52:42] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[21:52:42] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftstrata (version 0.19.1 -> 0.20.0)
+Things may not work well.
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.iron_mask_prisoner.drag Expected: 1488 Got: 1669
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.acid_beetle.slither Expected: 1500 Got: 1670
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.acid_beetle.vent Expected: 1501 Got: 1671
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.pant Expected: 1529 Got: 1672
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.growl Expected: 1530 Got: 1673
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.gnaw Expected: 1531 Got: 1674
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corrosion_wing.membrane Expected: 1661 Got: 1675
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corrosion_wing.drip Expected: 1662 Got: 1676
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_pulse Expected: 1663 Got: 1677
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_feet Expected: 1664 Got: 1678
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_tense Expected: 1665 Got: 1679
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_forage Expected: 1666 Got: 1680
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_hurt Expected: 1667 Got: 1681
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_death Expected: 1668 Got: 1682
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.scrape Expected: 1669 Got: 1683
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.push Expected: 1670 Got: 1684
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.recover Expected: 1671 Got: 1685
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.hurt Expected: 1672 Got: 1686
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.death Expected: 1673 Got: 1687
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.step Expected: 1674 Got: 1688
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.pulse Expected: 1675 Got: 1689
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.hurt Expected: 1676 Got: 1690
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.death Expected: 1677 Got: 1691
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.rumble Expected: 1678 Got: 1692
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.rush Expected: 1679 Got: 1693
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.bite Expected: 1680 Got: 1694
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.turn Expected: 1681 Got: 1695
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.hurt Expected: 1682 Got: 1696
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.death Expected: 1683 Got: 1697
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_wood Expected: 1684 Got: 1698
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_feet Expected: 1685 Got: 1699
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_copper Expected: 1686 Got: 1700
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_coral Expected: 1687 Got: 1701
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_hurt Expected: 1688 Got: 1702
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_death Expected: 1689 Got: 1703
+[21:52:42] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_claw Expected: 1690 Got: 1704
+[21:52:43] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift-forest296297298/runtime-20261223-215226/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[21:52:43] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift-forest296297298/runtime-20261223-215226/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[21:52:43] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[21:52:43] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[21:52:46] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[21:52:46] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[21:52:46] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[21:52:46] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[21:52:46] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[21:52:46] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[21:52:47] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25991
+[21:52:47] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[21:52:47] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 85:2f:e3:62:de:48:64:a9
+[21:52:47] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[21:52:47] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[21:52:47] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[21:52:47] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[21:52:47] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[21:52:47] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Forest296297298Synthetic"
+[21:53:01] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:22] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:22] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:53:25] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 23599 ms
+[21:53:25] [Server thread/INFO] [minecraft/DedicatedServer]: Done (38.035s)! For help, type "help"
+[21:53:25] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[21:53:25] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[21:53:25] [Server thread/INFO] [minecraft/PlayerList]: ForestImmersionQA[embedded] logged in with entity id 148 at (7.5, 95.0, 4.5)
+[21:53:26] [Server thread/INFO] [minecraft/MinecraftServer]: ForestImmersionQA joined the game
+FOREST296297298_CONTROLLED_INITIAL_OBSERVER_POSITION stage=0 pos=(-1364.5, 81.0, 812.5)
+FOREST296297298_START actual natural sheep group, no artificial sound/animals, native controlled monsters disclosed
+[21:53:31] [Server thread/INFO] [minecraft/MinecraftServer]: ForestImmersionQA has made the advancement [Suit Up]
+FOREST296297298_ACTUAL_ORIGINAL_ANIMAL_DISK 4227b20b-8400-40e3-bf0a-bd1eb43f3e84 (-1361.448042837753, 80.0, 811.7282972418191)
+FOREST296297298_ACTUAL_ORIGINAL_ANIMAL_DISK 8cb897e1-560e-42ae-b353-875249114d69 (-1364.449999988079, 81.0, 814.5500000119209)
+FOREST296297298_CONTROLLED_NORMAL_COMMAND mimic uuid=0f4b5472-2934-4d4a-a195-19922607c23b pos=(-1365.5, 81.0, 811.5) no post-spawn movement or AI writes
+FOREST296297298_ACTUAL_ORIGINAL_SHEEP_CALL id=170 uuid=8cb897e1-560e-42ae-b353-875249114d69 pos=(-1364.449999988079, 81.0, 814.5500000119209) nativeSource=unique matched position
+FOREST296297298_ACTUAL_REAL_SHEEP_SAMPLE_ACCEPTED sameSourceId=170 actualOriginalSheep=8cb897e1-560e-42ae-b353-875249114d69 controlledMimic=0f4b5472-2934-4d4a-a195-19922607c23b
+FOREST296297298_CONTROLLED_INITIAL_OBSERVER_POSITION stage=1 pos=(-1368.5, 80.0, 809.5)
+FOREST296297298_ACTUAL_MIMIC_SHEEP_ECHO controlled mimic=0f4b5472-2934-4d4a-a195-19922607c23b soundCount=1 originalActualSource=8cb897e1-560e-42ae-b353-875249114d69
+FOREST296297298_ACTUAL_ORIGINAL_SHEEP_CALL id=169 uuid=4227b20b-8400-40e3-bf0a-bd1eb43f3e84 pos=(-1361.3912367443093, 80.0, 811.7282972418191) nativeSource=unique matched position
+FOREST296297298_MIMIC_HOLD bounded actual reply/turn
+FOREST296297298_MIMIC_SCOPE_END actualSheepSource=8cb897e1-560e-42ae-b353-875249114d69 heard=true echoCount=1 reply=false exposed=false
+FOREST296297298_CONTROLLED_INITIAL_OBSERVER_POSITION stage=4 pos=(-1364.5, 81.0, 812.5)
+FOREST296297298_CONTROLLED_NORMAL_COMMAND night_hag uuid=bcfc585f-d805-42da-84f7-40d7d22a4ca4 pos=(-1368.5, 81.0, 811.5) no post-spawn movement or AI writes
+FOREST296297298_ACTUAL_HAG_HUM same=bcfc585f-d805-42da-84f7-40d7d22a4ca4 soundCount=1
+FOREST296297298_ACTUAL_TREE_HAG_SEAT same=bcfc585f-d805-42da-84f7-40d7d22a4ca4 nativePos=(-1368.5, 81.0, 811.5) basket=Optional[BlockPos{x=-1368, y=81, z=811}] humCount=1
+FOREST296297298_ACTUAL_HAG_NATIVE_RISE same=bcfc585f-d805-42da-84f7-40d7d22a4ca4 observerDistance=4.1231055
+FOREST296297298_ACTUAL_ORIGINAL_SHEEP_CALL id=170 uuid=8cb897e1-560e-42ae-b353-875249114d69 pos=(-1364.449999988079, 81.0, 813.1422623307448) nativeSource=unique matched position
+FOREST296297298_ACTUAL_HAG_ACTIVE_AFTER_RISE
+FOREST296297298_HAG_SCOPE_END actualTreeRest=true nativeHum=1 rise=true activeAfter=true
+FOREST296297298_CONTROLLED_INITIAL_OBSERVER_POSITION stage=7 pos=(-1397.5, 69.0, 703.5)
+FOREST296297298_ACTUAL_ORIGINAL_ANIMAL_DISK 7b02d9ea-bea0-4089-a4ab-6a8131ed8761 (-1400.2138768681439, 69.0, 705.2509317286059)
+FOREST296297298_ACTUAL_ORIGINAL_ANIMAL_DISK 12b5df1c-a62e-4eac-8561-574b0f1ad7e4 (-1401.1589973732669, 69.0, 704.8733491078032)
+FOREST296297298_ACTUAL_ORIGINAL_ANIMAL_DISK 5f0e5887-0ae9-407f-b37e-8e3dd7c62d19 (-1398.6374661796085, 69.0, 705.0341322476195)
+FOREST296297298_ACTUAL_ORIGINAL_ANIMAL_DISK cf804f28-d57b-4b1c-b2ec-a6dc9144d79e (-1399.503583733144, 69.0, 704.1623189415064)
+FOREST296297298_CONTROLLED_NORMAL_COMMAND werewolf uuid=24c08b6e-f50b-4ebc-a14f-899ef873fd66 pos=(-1402.5, 69.0, 706.5) no post-spawn movement or AI writes
+FOREST296297298_ACTUAL_WOLF_SOUND riftstrata:night.werewolf.growl 24c08b6e-f50b-4ebc-a14f-899ef873fd66 nativePosition=(-1402.5, 69.0, 706.5)
+FOREST296297298_ACTUAL_WOLF_SOUND riftstrata:night.werewolf.alert 24c08b6e-f50b-4ebc-a14f-899ef873fd66 nativePosition=(-1402.5, 69.0, 706.5)
+FOREST296297298_ACTUAL_ORIGINAL_PIG_FEAR_PATH_CORRELATION 7b02d9ea-bea0-4089-a4ab-6a8131ed8761 target=BlockPos{x=-1397, y=69, z=700} idleBeforeHunterTick=true beforeOwnPigTick=true
+FOREST296297298_ACTUAL_PIG_MOVED_ON_CORRELATED_PATH 7b02d9ea-bea0-4089-a4ab-6a8131ed8761 actualPos=(-1399.993226801681, 69.0, 705.2488104425797)
+FOREST296297298_ACTUAL_WOLF_SOUND riftstrata:night.werewolf.action 24c08b6e-f50b-4ebc-a14f-899ef873fd66 nativePosition=(-1402.5, 69.0, 706.5)
+FOREST296297298_ACTUAL_WOLF_SOUND riftstrata:night.werewolf.scrape 24c08b6e-f50b-4ebc-a14f-899ef873fd66 nativePosition=(-1398.898529712007, 69.0, 704.3391178272044)
+FOREST296297298_ACTUAL_WOLF_GROUNDED_SCUFF native=24c08b6e-f50b-4ebc-a14f-899ef873fd66 actualContact=Optional[BlockPos{x=-1399, y=68, z=704}]
+FOREST296297298_ACTUAL_WOLF_AFTER_VISITOR_LEAVES_VALID_TARGET target=null
+FOREST296297298_RESULT BOUNDED_NATIVE_SCOPES complete; individual results separately recorded, controlled mobs not natural spawn ticks=349 actualOriginalSheepSample=true sheepEcho=1 reply=false mimicTurn=false hagRest=true hagRise=true hagActive=true wolfHunt=true wolfTrace=true animalFearCorrelation=true animalActualMove=true animalPathRelease=false
+FOREST296297298_COMPLETE_FOR_STOP
+[21:53:48] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[21:53:48] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[21:53:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[21:53:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[21:53:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[21:53:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[21:53:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[21:53:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[21:53:51] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Forest296297298Synthetic): All chunks are saved
+[21:53:51] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[21:53:51] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[21:53:51] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[21:53:51] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
