@@ -24,7 +24,10 @@ class AncientGeneratorTest(unittest.TestCase):
         shutil.copytree(REPO / DATA, self.data)
         script = self.root / "tools/generate_ancient.py"
         script.parent.mkdir()
-        shutil.copyfile(REPO / "tools/generate_ancient.py", script)
+        # The standalone generator now composes these reviewed helper modules.
+        for name in ("generate_ancient.py", "ancient_reading_nook.py",
+                     "generate_crafts_archaeology.py", "wild_dungeon_loot.py"):
+            shutil.copyfile(REPO / "tools" / name, script.parent / name)
         self.script = script
 
     def snapshot(self):
@@ -44,12 +47,14 @@ class AncientGeneratorTest(unittest.TestCase):
     def test_clean_and_idempotent(self):
         original = self.snapshot()
         for args in ((), ("--write",), ("--write",)):
-            self.assertIn("28 generator-owned assets; 0 updated", self.cli(*args))
+            self.assertIn("36 generator-owned assets; 0 updated", self.cli(*args))
             self.assertEqual(self.snapshot(), original)
         self.assertEqual(self.locations("start"), ["waystation_living_railway"])
         self.assertEqual(self.locations("works"),
                          ["rail_station", "mechanical_forge", "cells", "facility_warehouse_works"])
-        self.assertEqual(self.locations("city"), ["library", "tomb", "lower_court_cache"])
+        self.assertEqual(self.locations("city"), ["library", "tomb", "lower_court_cache", "library_reading_nook"])
+        city = json.loads((self.data / POOL / "city.json").read_text())["elements"]
+        self.assertEqual([row["weight"] for row in city], [2, 3, 3, 1])
         for name in ("power", "storage", "quarters"):
             self.assertEqual(self.locations(f"living_{name}"), [f"living_{name}"])
 
