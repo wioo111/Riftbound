@@ -1,0 +1,50 @@
+{
+  "activated": true,
+  "mode": "resume",
+  "package": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "base": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "byte_changes": [],
+  "observer": "008d443a42ad0cd3285f5cebb50a47f737560d224661899c2f101b031756dfbf",
+  "source_manifest": "9847f03ad05af75e608506de64a132bde3f6f35369b37a181f450c04508b9b26",
+  "source": "/tmp/rift60-ice-v1-92311-r4/run-resume/Ice60Synthetic",
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "startup": [
+    4191684,
+    4199656
+  ],
+  "raw": "b7c862b96638d3b7d664c07890c03e27869510227be6c128eb287025b822e170",
+  "proof": [
+    "NATIVE_ICE60 START private R5 cold same saved actor pos=(5435.5, 94.0, 3647.540000000002) digest=9a5a1515ecb8bdec7685089e3e6b4f7a410ef5e4152349df31d8b9619c57d426 no teleport, original barrel already spent",
+    "NATIVE_ICE60 COLD_LAMP_WAIT game=854 lit=true original R4 scheduled off tick retained",
+    "NATIVE_ICE60 COLD_LAMP_OFF actual original lever false and lamp false after 8 native ticks; three source waters intact, no duplicate click",
+    "NATIVE_ICE60 STEP ice goal=BlockPos{x=5435, y=94, z=3648} actual=(5435.5, 94.0, 3648.5) direction=1 hp=20.0 waypointTicks=8 onClimbable=false",
+    "NATIVE_ICE60 STEP ice goal=BlockPos{x=5436, y=94, z=3648} actual=(5436.480000000002, 94.0, 3648.5) direction=1 hp=20.0 waypointTicks=8 onClimbable=false",
+    "NATIVE_ICE60 COLD_REOPEN_EMPTY BlockPos{x=5437, y=94, z=3648}",
+    "NATIVE_ICE60 STEP ice goal=BlockPos{x=5435, y=94, z=3648} actual=(5435.5, 94.0, 3648.5) direction=-1 hp=20.0 waypointTicks=8 onClimbable=false",
+    "NATIVE_ICE60 STEP ice goal=BlockPos{x=5435, y=94, z=3647} actual=(5435.5, 94.0, 3647.520000000001) direction=-1 hp=20.0 waypointTicks=8 onClimbable=false",
+    "NATIVE_ICE60 STEP ice goal=BlockPos{x=5435, y=94, z=3648} actual=(5435.5, 94.0, 3648.5) direction=-1 hp=20.0 waypointTicks=8 onClimbable=false",
+    "NATIVE_ICE60 STEP ice goal=BlockPos{x=5435, y=94, z=3649} actual=(5435.5, 94.0, 3649.479999999999) direction=-1 hp=20.0 waypointTicks=8 onClimbable=false",
+    "NATIVE_ICE60 STEP ice goal=BlockPos{x=5436, y=94, z=3649} actual=(5436.479804058781, 94.0, 3649.4995960811757) direction=-1 hp=20.0 waypointTicks=8 onClimbable=true",
+    "NATIVE_ICE60 STEP ice goal=BlockPos{x=5436, y=95, z=3649} actual=(5436.479804058781, 95.00000000000001, 3649.4995960811757) direction=-1 hp=20.0 waypointTicks=6 onClimbable=true",
+    "NATIVE_ICE60 STEP ice goal=BlockPos{x=5436, y=96, z=3649} actual=(5436.479804058781, 96.00000000000003, 3649.4995960811757) direction=-1 hp=20.0 waypointTicks=6 onClimbable=true",
+    "NATIVE_ICE60 STEP ice goal=BlockPos{x=5436, y=97, z=3649} actual=(5436.479804058781, 97.00000000000004, 3649.4995960811757) direction=-1 hp=20.0 waypointTicks=6 onClimbable=true",
+    "NATIVE_ICE60 STEP ice goal=BlockPos{x=5436, y=98, z=3649} actual=(5436.479804058781, 98.00000000000006, 3649.4995960811757) direction=-1 hp=20.0 waypointTicks=6 onClimbable=true",
+    "NATIVE_ICE60 STEP ice goal=BlockPos{x=5436, y=99, z=3649} actual=(5436.479804058781, 98.84476799548347, 3649.4995960811757) direction=-1 hp=20.0 waypointTicks=6 onClimbable=true",
+    "NATIVE_ICE60 STEP ice goal=BlockPos{x=5435, y=99, z=3649} actual=(5435.5, 99.0, 3649.5) direction=-1 hp=20.0 waypointTicks=8 onClimbable=false",
+    "NATIVE_ICE60 RESUME_PASS original cold escape plus genuine empty-barrel revisit and return opened=[ice] collected=[] minHP=20.0 actualMoveTicks=81 ladderTicks=34 finalPos=(5435.5, 99.0, 3649.5) hp=20.0 digest=9a5a1515ecb8bdec7685089e3e6b4f7a410ef5e4152349df31d8b9619c57d426 inventoryNBT=[{Count:1b,Slot:0b,id:\"minecraft:iron_sword\",tag:{Damage:0}},{Count:16b,Slot:1b,id:\"minecraft:bread\"},{Count:1b,Slot:5b,id:\"minecraft:emerald\"},{Count:1b,Slot:6b,id:\"minecraft:golden_apple\"},{Count:1b,Slot:7b,id:\"minecraft:stone_axe\",tag:{Damage:0}},{Count:5b,Slot:8b,id:\"minecraft:gold_nugget\"},{Count:1b,Slot:100b,id:\"minecraft:iron_boots\",tag:{Damage:0}},{Count:1b,Slot:101b,id:\"minecraft:iron_leggings\",tag:{Damage:0}},{Count:1b,Slot:102b,id:\"minecraft:iron_chestplate\",tag:{Damage:0}},{Count:1b,Slot:103b,id:\"minecraft:iron_helmet\",tag:{Damage:0}},{Count:1b,Slot:-106b,id:\"minecraft:shield\",tag:{Damage:0}}]",
+    "NATIVE_ICE60 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": true,
+  "old_items_sha": "9a5a1515ecb8bdec7685089e3e6b4f7a410ef5e4152349df31d8b9619c57d426"
+}
