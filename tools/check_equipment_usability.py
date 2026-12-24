@@ -111,9 +111,42 @@ def verify():
     from check_survival_unlocks import growth_contract
     growth_contract()
     assert 'Component.translatable("riftstrata.progression.spell_cost",' in spell
-    for file in ("progression/MagicBrewing.java", "Rimeblade.java"):
-        p = SRC / file
-        assert p.read_bytes().replace(b"\r\n", b"\n") == base(p).replace(b"\r\n", b"\n"), file
+    # MagicBrewing retains the original exact archived source. Rimeblade has one
+    # independently native A/B-verified #65 presentation-only change; don't
+    # require the obsolete trace to pass through a physical wall.
+    p = SRC / "progression/MagicBrewing.java"
+    assert p.read_bytes().replace(b"\r\n", b"\n") == base(p).replace(b"\r\n", b"\n"), p
+    p = SRC / "Rimeblade.java"
+    rel = p.relative_to(ROOT).as_posix()
+    trace_pin = "73d108578fcd817bcb4f306a25ec2a45d9bebd0158dd51353a4a4cbc33e9b285"
+    normalized = lambda value: value.replace(b"\r\n", b"\n")
+    original = normalized(base(p))
+    prior = normalized(git("show", f"{trace_pin}^:{rel}"))
+    clipped = normalized(git("show", f"{trace_pin}:{rel}"))
+    assert original == prior, "Rimeblade #65 preimage must equal the original archived source"
+    assert normalized(p.read_bytes()) == clipped, "Rimeblade must equal the reviewed #65 source"
+
+    # Independently invert ONLY the approved presentation change. This keeps
+    # damage cone/LOS, damage values, mana, cooldowns, wear, sounds and all
+    # remaining source precisely pinned to the original contract.
+    old_trace = b"""            for (int i=1; i<=reach; i++) {
+                var pos = player.getEyePosition().add(aim.scale(i));
+"""
+    safe_trace = b"""            // Particles are a forward trace, not a second area-of-effect calculation.
+            // Stop its centers at the first physical obstruction; the existing damage cone and
+            // individual target visibility remain authoritative and are otherwise unchanged.
+            var traceStart = player.getEyePosition();
+            var traceEnd = traceStart.add(aim.scale(reach));
+            var traceHit = server.clip(new ClipContext(traceStart,traceEnd,
+                ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player));
+            double traceDistance = traceHit.getType() == net.minecraft.world.phys.HitResult.Type.MISS
+                ? reach : traceStart.distanceTo(traceHit.getLocation());
+            for (int i=1; i<=reach && i<traceDistance+1.0E-7; i++) {
+                var pos = traceStart.add(aim.scale(i));
+"""
+    clip_import = b"import net.minecraft.world.level.ClipContext;\n"
+    assert clipped.count(safe_trace) == 1 and clipped.count(clip_import) == 1
+    assert clipped.replace(safe_trace, old_trace).replace(clip_import, b"") == original
     print("PASS: 13 unchanged recipes and unlock paths, 10 unchanged loot tables, 23 hints in each locale, "
           "source mode/compatibility checks. Live Forge verification remains separate.")
 
