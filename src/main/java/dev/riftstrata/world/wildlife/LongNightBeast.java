@@ -303,11 +303,25 @@ abstract class LongNightBeast extends WildMonster {
     static final class Wraith extends LongNightBeast {
         private Vec3 fleeFrom;
         private int fleeTicks;
+        // The actual manifest sample lasts .43s (at the existing pitch range
+        // its longest playback fits inside 10t); avoid an overlapping alert.
+        private long lastManifest=Long.MIN_VALUE;
         Wraith(EntityType<? extends Monster> type,Level level){super(type,level);}
         @Override Profile profile(){return Profile.WRAITH;}
         @Override public MobType getMobType(){return MobType.UNDEAD;}
+        private void revealThreat(){
+            boolean wasInvisible=isInvisible();
+            setInvisible(false);
+            if(wasInvisible){
+                lastManifest=level().getGameTime();
+                WraithPresence.manifested(this);
+            }
+        }
         @Override protected void announce(LivingEntity t){
-            setInvisible(false); WraithPresence.manifested(this); super.announce(t);
+            revealThreat();
+            long now=level().getGameTime();
+            if(lastManifest==Long.MIN_VALUE || now-lastManifest>=12)super.announce(t);
+            else triggerAnim("body","listen"); // same real windup animation, no stacked audio
         }
         @Override public boolean hurt(DamageSource source,float value){
             if(source.getDirectEntity() instanceof dev.riftstrata.world.wildweapons.WildArrow arrow
@@ -332,7 +346,15 @@ abstract class LongNightBeast extends WildMonster {
             }
             if(tickCount%10==0){
                 var target=getTarget();
-                setInvisible(target!=null && !preparing() && !recovering() && distanceToSqr(target)>20);
+                boolean hide=target!=null && !preparing() && !recovering() && distanceToSqr(target)>20;
+                if(hide)setInvisible(true);
+                else if(isInvisible()){
+                    // A real near, visible threat may become apparent just
+                    // before the original attack range; a lost or hidden
+                    // target instead restores normal visibility silently.
+                    if(visible(target,Math.sqrt(20)))revealThreat();
+                    else setInvisible(false);
+                }
             }
         }
     }
