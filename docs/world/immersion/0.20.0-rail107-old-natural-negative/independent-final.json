@@ -1,0 +1,74 @@
+{
+  "native_old_button_PASS": true,
+  "actual_no_force": true,
+  "native_markers": {
+    "same fresh actor": 1,
+    "true native old root": 1,
+    "actual native press": 1,
+    "next tick zero": 1,
+    "native repeat/release": 1,
+    "native terminal": 1
+  },
+  "actual_four_dimensions": true,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "native_raw": "b363fd2f3ea5fbbbc9184f51cdda976108f0faabd31c6f703af8ab07795c5379",
+  "old_original_root_and_children_exact_typed": true,
+  "old_actor_file_unchanged_in_old_and_current": true,
+  "new_same_actor": {
+    "UUID": [
+      -1044683831,
+      1122715084,
+      -1975631513,
+      179216649
+    ],
+    "Pos": [
+      3.5,
+      99.0,
+      3065.5
+    ],
+    "Health": 20.0,
+    "Inventory": [],
+    "playerGameType": 0
+  },
+  "old_button_and_floor": {
+    "(2, 98, 3064)": {
+      "Name": "minecraft:deepslate_tiles"
+    },
+    "(2, 99, 3064)": {
+      "Name": "minecraft:stone"
+    },
+    "(2, 100, 3064)": {
+      "Properties": {
+        "face": "floor",
+        "powered": "false",
+        "facing": "south"
+      },
+      "Name": "minecraft:stone_button"
+    },
+    "(3, 98, 3065)": {
+      "Name": "minecraft:deepslate_tiles"
+    }
+  },
+  "registry": {
+    "old_count": 4238,
+    "missing": [],
+    "numeric_shifts": [],
+    "original_mod_block_positions": 99,
+    "lost_mod_block_positions": {
+      "riftstrata:life_crystal_block": [
+        [
+          17,
+          -34,
+          132
+        ]
+      ]
+    }
+  },
+  "all_legacy_compatibility_gates": false,
+  "source_old_R1_R2_R3_preserved": true
+}

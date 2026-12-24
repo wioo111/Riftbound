@@ -1,0 +1,577 @@
+2026-12-23 21:38:15,413 main WARN Advanced terminal features are not available in this environment
+[21:38:15] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[21:38:15] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[21:38:15] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift107-old-natural-r3/current/config/fml.toml is not correct. Correcting
+[21:38:15] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[21:38:15] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowControl] was corrected from null to true
+[21:38:15] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[21:38:15] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[21:38:15] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[21:38:15] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[21:38:15] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[21:38:15] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[21:38:15] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[21:38:15] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[21:38:15] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[21:38:15] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[21:38:15] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[21:38:15] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift107-old-natural-r3/current/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[21:38:16] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift107-old-natural-r3/current/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[21:38:16] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift107-old-natural-r3/current/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[21:38:16] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift107-old-natural-r3/current/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[21:38:16] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift107-old-natural-r3/current/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[21:38:16] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[21:38:18] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[21:38:18] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[21:38:27] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[21:38:27] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[21:38:29] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: Global Forge version check system disabled, no further processing.
+[21:38:30] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[21:38:31] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftstrata (version 0.12.0 -> 0.20.0)
+Things may not work well.
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:frost_rock Expected: 1003 Got: 1005
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:polished_frost_rock Expected: 1004 Got: 1006
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:frost_rock_bricks Expected: 1005 Got: 1007
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:frost_rock_brick_stairs Expected: 1006 Got: 1008
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:frost_rock_brick_slab Expected: 1007 Got: 1009
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:frost_rock_brick_wall Expected: 1008 Got: 1010
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:chiseled_frost_rock Expected: 1009 Got: 1011
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:corruption_rock Expected: 1010 Got: 1012
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:polished_corruption_rock Expected: 1011 Got: 1013
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:corruption_rock_bricks Expected: 1012 Got: 1014
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:corruption_rock_brick_stairs Expected: 1013 Got: 1015
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:corruption_rock_brick_slab Expected: 1014 Got: 1016
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:corruption_rock_brick_wall Expected: 1015 Got: 1017
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:chiseled_corruption_rock Expected: 1016 Got: 1018
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:crimson_rock Expected: 1017 Got: 1019
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:polished_crimson_rock Expected: 1018 Got: 1020
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:crimson_rock_bricks Expected: 1019 Got: 1021
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:crimson_rock_brick_stairs Expected: 1020 Got: 1022
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:crimson_rock_brick_slab Expected: 1021 Got: 1023
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:crimson_rock_brick_wall Expected: 1022 Got: 1024
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:chiseled_crimson_rock Expected: 1023 Got: 1025
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:abyss_rock Expected: 1024 Got: 1026
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:polished_abyss_rock Expected: 1025 Got: 1027
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:abyss_rock_bricks Expected: 1026 Got: 1028
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:abyss_rock_brick_stairs Expected: 1027 Got: 1029
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:abyss_rock_brick_slab Expected: 1028 Got: 1030
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:abyss_rock_brick_wall Expected: 1029 Got: 1031
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:chiseled_abyss_rock Expected: 1030 Got: 1032
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:blood_moon_sensor Expected: 1031 Got: 1033
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:anomaly_detector Expected: 1032 Got: 1034
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:starlight_lamp Expected: 1033 Got: 1035
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:spirit_bell Expected: 1034 Got: 1036
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:rift_sensor Expected: 1035 Got: 1037
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:miner_beacon_lamp Expected: 1036 Got: 1038
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:ward_candle Expected: 1037 Got: 1039
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:rooster_head Expected: 1255 Got: 1301
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:dead_copper Expected: 1256 Got: 1302
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:grave_key Expected: 1257 Got: 1303
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:home_bone_flute Expected: 1258 Got: 1304
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:star_apple Expected: 1259 Got: 1305
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:gel_pudding Expected: 1260 Got: 1306
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:hunter_stew Expected: 1261 Got: 1307
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:abyss_fish_soup Expected: 1262 Got: 1308
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:crab_chowder Expected: 1263 Got: 1309
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:honey_venison Expected: 1264 Got: 1310
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:glowberry_jam Expected: 1265 Got: 1311
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:eel_sushi Expected: 1266 Got: 1312
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:cooked_venison Expected: 1267 Got: 1313
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:cooked_shark Expected: 1268 Got: 1314
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:cooked_eel Expected: 1269 Got: 1315
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:cooked_crab Expected: 1270 Got: 1316
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:smoked_rabbit Expected: 1271 Got: 1317
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:smoked_cod Expected: 1272 Got: 1318
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:smoked_salmon Expected: 1273 Got: 1319
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:dried_mutton Expected: 1274 Got: 1320
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:baked_apple Expected: 1275 Got: 1321
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:baked_sweet_berries Expected: 1276 Got: 1322
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:baked_glow_berries Expected: 1277 Got: 1323
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:baked_carrot Expected: 1278 Got: 1324
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:pattern_crown Expected: 1279 Got: 1325
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:pattern_gaze Expected: 1280 Got: 1326
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:pattern_winter_horn Expected: 1281 Got: 1327
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:pattern_ring_serpent Expected: 1282 Got: 1328
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:pattern_veins Expected: 1283 Got: 1329
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:pattern_gear Expected: 1284 Got: 1330
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:pattern_deep_tide Expected: 1285 Got: 1331
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:pattern_moonwheel Expected: 1286 Got: 1332
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:record_snowline Expected: 1287 Got: 1333
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:record_last_bell Expected: 1288 Got: 1334
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:record_purple_earth Expected: 1289 Got: 1335
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:record_sunken_ship Expected: 1290 Got: 1336
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:record_stars_fall Expected: 1291 Got: 1337
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:raw_venison Expected: 1292 Got: 1338
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:raw_shark Expected: 1293 Got: 1339
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:raw_eel Expected: 1294 Got: 1340
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:raw_crab Expected: 1295 Got: 1341
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:rock_shell_fragment Expected: 1296 Got: 1342
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:rusted_iron_parts Expected: 1297 Got: 1343
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:scrap_copper_parts Expected: 1298 Got: 1344
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:frost_rock Expected: 1299 Got: 1345
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:polished_frost_rock Expected: 1300 Got: 1346
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:frost_rock_bricks Expected: 1301 Got: 1347
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:frost_rock_brick_stairs Expected: 1302 Got: 1348
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:frost_rock_brick_slab Expected: 1303 Got: 1349
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:frost_rock_brick_wall Expected: 1304 Got: 1350
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:chiseled_frost_rock Expected: 1305 Got: 1351
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:corruption_rock Expected: 1306 Got: 1352
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:polished_corruption_rock Expected: 1307 Got: 1353
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:corruption_rock_bricks Expected: 1308 Got: 1354
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:corruption_rock_brick_stairs Expected: 1309 Got: 1355
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:corruption_rock_brick_slab Expected: 1310 Got: 1356
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:corruption_rock_brick_wall Expected: 1311 Got: 1357
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:chiseled_corruption_rock Expected: 1312 Got: 1358
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:crimson_rock Expected: 1313 Got: 1359
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:polished_crimson_rock Expected: 1314 Got: 1360
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:crimson_rock_bricks Expected: 1315 Got: 1361
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:crimson_rock_brick_stairs Expected: 1316 Got: 1362
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:crimson_rock_brick_slab Expected: 1317 Got: 1363
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:crimson_rock_brick_wall Expected: 1318 Got: 1364
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:chiseled_crimson_rock Expected: 1319 Got: 1365
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:abyss_rock Expected: 1320 Got: 1366
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:polished_abyss_rock Expected: 1321 Got: 1367
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:abyss_rock_bricks Expected: 1322 Got: 1368
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:abyss_rock_brick_stairs Expected: 1323 Got: 1369
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:abyss_rock_brick_slab Expected: 1324 Got: 1370
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:abyss_rock_brick_wall Expected: 1325 Got: 1371
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:chiseled_abyss_rock Expected: 1326 Got: 1372
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:charged_prism Expected: 1327 Got: 1373
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:storm_compass Expected: 1328 Got: 1374
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:blood_moon_sensor Expected: 1329 Got: 1375
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:anomaly_detector Expected: 1330 Got: 1376
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:starlight_lamp Expected: 1331 Got: 1377
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:spirit_bell Expected: 1332 Got: 1378
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:rift_sensor Expected: 1333 Got: 1379
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:miner_beacon_lamp Expected: 1334 Got: 1380
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:ward_candle Expected: 1335 Got: 1381
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:frost_bottle Expected: 1336 Got: 1382
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:blind_eye Expected: 1337 Got: 1383
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:ash_pocket_watch Expected: 1338 Got: 1384
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:hunter_finger Expected: 1339 Got: 1385
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:silent_copper_bell Expected: 1340 Got: 1386
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:drowned_heart Expected: 1341 Got: 1387
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:rift_featherbone Expected: 1342 Got: 1388
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:blood_rosary Expected: 1343 Got: 1389
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:old_king_seal Expected: 1344 Got: 1390
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:miners_lamp Expected: 1345 Got: 1391
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:star_fragment Expected: 1346 Got: 1392
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:iron_coffin_nail Expected: 1347 Got: 1393
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:hollow_mask Expected: 1348 Got: 1394
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:nightwatch_crossbow Expected: 1349 Got: 1395
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:gravedigger_shovel Expected: 1350 Got: 1396
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:funeral_bell_axe Expected: 1351 Got: 1397
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:pale_hunter_bow Expected: 1352 Got: 1398
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:nameless_dagger Expected: 1353 Got: 1399
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:deep_well_staff Expected: 1354 Got: 1400
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:ash_oath_sword Expected: 1355 Got: 1401
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:silverlight_arrow Expected: 1356 Got: 1402
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:armor_piercing_arrow Expected: 1357 Got: 1403
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:ringing_arrow Expected: 1358 Got: 1404
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:holy_salt_bottle Expected: 1359 Got: 1405
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:corrosion_bottle Expected: 1360 Got: 1406
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect: Object did not get ID it asked for. Name: riftstrata:spirit_sight Expected: 0 Got: 37
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect: Object did not get ID it asked for. Name: riftstrata:warmth Expected: 34 Got: 38
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect: Object did not get ID it asked for. Name: riftstrata:steadfast Expected: 35 Got: 39
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect: Object did not get ID it asked for. Name: riftstrata:hunter_sight Expected: 36 Got: 40
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect: Object did not get ID it asked for. Name: riftstrata:purity Expected: 37 Got: 41
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect: Object did not get ID it asked for. Name: riftstrata:deep_dive Expected: 38 Got: 42
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect: Object did not get ID it asked for. Name: riftstrata:blood_fury Expected: 39 Got: 43
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect: Object did not get ID it asked for. Name: riftstrata:armor_corrosion Expected: 40 Got: 44
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.silent_miner.hurt Expected: 1474 Got: 1478
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.silent_miner.death Expected: 1475 Got: 1479
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.silent_miner.alert Expected: 1476 Got: 1480
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.silent_miner.action Expected: 1477 Got: 1481
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bell_keeper.hurt Expected: 1478 Got: 1482
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bell_keeper.death Expected: 1479 Got: 1483
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bell_keeper.alert Expected: 1480 Got: 1484
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bell_keeper.action Expected: 1481 Got: 1485
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bell_keeper.ring Expected: 1482 Got: 1486
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bell_keeper.step Expected: 1483 Got: 1487
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.iron_mask_prisoner.hurt Expected: 1484 Got: 1488
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.iron_mask_prisoner.death Expected: 1485 Got: 1489
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.iron_mask_prisoner.alert Expected: 1486 Got: 1490
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.iron_mask_prisoner.action Expected: 1487 Got: 1491
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.iron_mask_prisoner.drag Expected: 1488 Got: 1492
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.ash_feather_hunter.hurt Expected: 1489 Got: 1493
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.ash_feather_hunter.death Expected: 1490 Got: 1494
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.ash_feather_hunter.alert Expected: 1491 Got: 1495
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.ash_feather_hunter.action Expected: 1492 Got: 1496
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.ash_feather_hunter.feather Expected: 1493 Got: 1497
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.ash_feather_hunter.draw Expected: 1494 Got: 1498
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.ash_feather_hunter.release Expected: 1495 Got: 1499
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.acid_beetle.hurt Expected: 1496 Got: 1500
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.acid_beetle.death Expected: 1497 Got: 1501
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.acid_beetle.alert Expected: 1498 Got: 1502
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.acid_beetle.action Expected: 1499 Got: 1503
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.acid_beetle.slither Expected: 1500 Got: 1504
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.acid_beetle.vent Expected: 1501 Got: 1505
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.stele_bearer.hurt Expected: 1502 Got: 1506
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.stele_bearer.death Expected: 1503 Got: 1507
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.stele_bearer.alert Expected: 1504 Got: 1508
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.stele_bearer.action Expected: 1505 Got: 1509
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.stele_bearer.drag Expected: 1506 Got: 1510
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.stele_bearer.chain Expected: 1507 Got: 1511
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.stele_bearer.fall Expected: 1508 Got: 1512
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.lampless_watchman.hurt Expected: 1509 Got: 1513
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.lampless_watchman.death Expected: 1510 Got: 1514
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.lampless_watchman.alert Expected: 1511 Got: 1515
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.lampless_watchman.action Expected: 1512 Got: 1516
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.lampless_watchman.clink Expected: 1513 Got: 1517
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.lampless_watchman.failure Expected: 1514 Got: 1518
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bone_stitcher.hurt Expected: 1515 Got: 1519
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bone_stitcher.death Expected: 1516 Got: 1520
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bone_stitcher.alert Expected: 1517 Got: 1521
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bone_stitcher.action Expected: 1518 Got: 1522
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.red_clad_ghost.hurt Expected: 1519 Got: 1523
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.red_clad_ghost.death Expected: 1520 Got: 1524
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.red_clad_ghost.alert Expected: 1521 Got: 1525
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.red_clad_ghost.action Expected: 1522 Got: 1526
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.red_clad_ghost.cloth Expected: 1523 Got: 1527
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.red_clad_ghost.appear Expected: 1524 Got: 1528
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.hurt Expected: 1525 Got: 1529
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.death Expected: 1526 Got: 1530
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.alert Expected: 1527 Got: 1531
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.action Expected: 1528 Got: 1532
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.pant Expected: 1529 Got: 1533
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.growl Expected: 1530 Got: 1534
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.gnaw Expected: 1531 Got: 1535
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.hurt Expected: 1532 Got: 1536
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.death Expected: 1533 Got: 1537
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.alert Expected: 1534 Got: 1538
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.action Expected: 1535 Got: 1539
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.branch Expected: 1536 Got: 1540
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.breath Expected: 1537 Got: 1541
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.impact Expected: 1538 Got: 1542
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wraith.hurt Expected: 1539 Got: 1543
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wraith.death Expected: 1540 Got: 1544
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wraith.alert Expected: 1541 Got: 1545
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wraith.action Expected: 1542 Got: 1546
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wraith.drift Expected: 1543 Got: 1547
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wraith.manifest Expected: 1544 Got: 1548
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.coffin_revenant.hurt Expected: 1545 Got: 1549
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.coffin_revenant.death Expected: 1546 Got: 1550
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.coffin_revenant.alert Expected: 1547 Got: 1551
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.coffin_revenant.action Expected: 1548 Got: 1552
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.coffin_revenant.knock Expected: 1549 Got: 1553
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.coffin_revenant.creak Expected: 1550 Got: 1554
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.coffin_revenant.splinter Expected: 1551 Got: 1555
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.hurt Expected: 1552 Got: 1556
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.death Expected: 1553 Got: 1557
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.alert Expected: 1554 Got: 1558
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.action Expected: 1555 Got: 1559
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.howl Expected: 1556 Got: 1560
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.growl Expected: 1557 Got: 1561
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.scrape Expected: 1558 Got: 1562
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.hurt Expected: 1559 Got: 1563
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.death Expected: 1560 Got: 1564
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.alert Expected: 1561 Got: 1565
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.action Expected: 1562 Got: 1566
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_sheep Expected: 1563 Got: 1567
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_villager Expected: 1564 Got: 1568
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_animal_hurt Expected: 1565 Got: 1569
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_door Expected: 1566 Got: 1570
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_step Expected: 1567 Got: 1571
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.voice_crack Expected: 1568 Got: 1572
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.night_hag.hurt Expected: 1569 Got: 1573
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.night_hag.death Expected: 1570 Got: 1574
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.night_hag.alert Expected: 1571 Got: 1575
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.night_hag.action Expected: 1572 Got: 1576
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.night_hag.hum Expected: 1573 Got: 1577
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.night_hag.basket Expected: 1574 Got: 1578
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.night_hag.curse Expected: 1575 Got: 1579
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.hurt Expected: 1576 Got: 1580
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.death Expected: 1577 Got: 1581
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.alert Expected: 1578 Got: 1582
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.action Expected: 1579 Got: 1583
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.reverse Expected: 1580 Got: 1584
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.swim Expected: 1581 Got: 1585
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.shore Expected: 1582 Got: 1586
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.enter Expected: 1583 Got: 1587
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.leave Expected: 1584 Got: 1588
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.shriek_wraith.hurt Expected: 1585 Got: 1589
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.shriek_wraith.death Expected: 1586 Got: 1590
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.shriek_wraith.alert Expected: 1587 Got: 1591
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.shriek_wraith.action Expected: 1588 Got: 1592
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.shriek_wraith.inhale Expected: 1589 Got: 1593
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rooster_return Expected: 1590 Got: 1594
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:record_snowline Expected: 1591 Got: 1595
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:record_last_bell Expected: 1592 Got: 1596
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:record_purple_earth Expected: 1593 Got: 1597
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:record_sunken_ship Expected: 1594 Got: 1598
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:record_stars_fall Expected: 1595 Got: 1599
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:matriarch_warning Expected: 1596 Got: 1600
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:matriarch_release Expected: 1597 Got: 1601
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:matriarch_shatter Expected: 1598 Got: 1602
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_lord.chime Expected: 1599 Got: 1603
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wall.warning Expected: 1600 Got: 1604
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wall.strike Expected: 1601 Got: 1605
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wall.finish Expected: 1602 Got: 1606
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:sky_whale.call Expected: 1603 Got: 1607
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:floating_whale_call Expected: 1604 Got: 1608
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:floating_whale_hurt Expected: 1605 Got: 1609
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:floating_whale_death Expected: 1606 Got: 1610
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rock_shell_scrape Expected: 1607 Got: 1611
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rock_shell_pebbles Expected: 1608 Got: 1612
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rock_shell_hurt Expected: 1609 Got: 1613
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rock_shell_death Expected: 1610 Got: 1614
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.armor_rise Expected: 1611 Got: 1615
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.shield_set Expected: 1612 Got: 1616
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.step Expected: 1613 Got: 1617
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.strike Expected: 1614 Got: 1618
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.hurt Expected: 1615 Got: 1619
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.death Expected: 1616 Got: 1620
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_wings Expected: 1617 Got: 1621
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_perch Expected: 1618 Got: 1622
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_hurt Expected: 1619 Got: 1623
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_death Expected: 1620 Got: 1624
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.plate Expected: 1621 Got: 1625
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.cloth Expected: 1622 Got: 1626
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.alert Expected: 1623 Got: 1627
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.strike Expected: 1624 Got: 1628
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.hurt Expected: 1625 Got: 1629
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.death Expected: 1626 Got: 1630
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.glide Expected: 1627 Got: 1631
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.open Expected: 1628 Got: 1632
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.snap Expected: 1629 Got: 1633
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.rift Expected: 1630 Got: 1634
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.hurt Expected: 1631 Got: 1635
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.death Expected: 1632 Got: 1636
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.tear Expected: 1633 Got: 1637
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.close Expected: 1634 Got: 1638
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.claw Expected: 1635 Got: 1639
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.bite Expected: 1636 Got: 1640
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.hurt Expected: 1637 Got: 1641
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.death Expected: 1638 Got: 1642
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.hoof Expected: 1639 Got: 1643
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.drink Expected: 1640 Got: 1644
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.antler Expected: 1641 Got: 1645
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.hurt Expected: 1642 Got: 1646
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.death Expected: 1643 Got: 1647
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.sniff Expected: 1644 Got: 1648
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.rootle Expected: 1645 Got: 1649
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.rattle Expected: 1646 Got: 1650
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.grip Expected: 1647 Got: 1651
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.hurt Expected: 1648 Got: 1652
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.death Expected: 1649 Got: 1653
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.ratchet Expected: 1650 Got: 1654
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.lock Expected: 1651 Got: 1655
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.step Expected: 1652 Got: 1656
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.strike Expected: 1653 Got: 1657
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.hurt Expected: 1654 Got: 1658
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.death Expected: 1655 Got: 1659
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_dig Expected: 1656 Got: 1660
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_emerge Expected: 1657 Got: 1661
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_warn Expected: 1658 Got: 1662
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_hurt Expected: 1659 Got: 1663
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_death Expected: 1660 Got: 1664
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corrosion_wing.membrane Expected: 1661 Got: 1665
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corrosion_wing.drip Expected: 1662 Got: 1666
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_pulse Expected: 1663 Got: 1667
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_feet Expected: 1664 Got: 1668
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_tense Expected: 1665 Got: 1669
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_forage Expected: 1666 Got: 1670
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_hurt Expected: 1667 Got: 1671
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_death Expected: 1668 Got: 1672
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.scrape Expected: 1669 Got: 1673
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.push Expected: 1670 Got: 1674
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.recover Expected: 1671 Got: 1675
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.hurt Expected: 1672 Got: 1676
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.death Expected: 1673 Got: 1677
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.step Expected: 1674 Got: 1678
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.pulse Expected: 1675 Got: 1679
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.hurt Expected: 1676 Got: 1680
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.death Expected: 1677 Got: 1681
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.rumble Expected: 1678 Got: 1682
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.rush Expected: 1679 Got: 1683
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.bite Expected: 1680 Got: 1684
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.turn Expected: 1681 Got: 1685
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.hurt Expected: 1682 Got: 1686
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.death Expected: 1683 Got: 1687
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_wood Expected: 1684 Got: 1688
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_feet Expected: 1685 Got: 1689
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_copper Expected: 1686 Got: 1690
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_coral Expected: 1687 Got: 1691
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_hurt Expected: 1688 Got: 1692
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_death Expected: 1689 Got: 1693
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_claw Expected: 1690 Got: 1694
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:arrival_frost Expected: 1691 Got: 1695
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:arrival_ray Expected: 1692 Got: 1696
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:arrival_eye Expected: 1693 Got: 1697
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:arrival_deer Expected: 1694 Got: 1698
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:arrival_slime Expected: 1695 Got: 1699
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:arrival_eater Expected: 1696 Got: 1700
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:arrival_brain Expected: 1697 Got: 1701
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:arrival_machine Expected: 1698 Got: 1702
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:arrival_abyss Expected: 1699 Got: 1703
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:arrival_moon Expected: 1700 Got: 1704
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:spirit_sight Expected: 43 Got: 51
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:long_spirit_sight Expected: 44 Got: 52
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:warmth Expected: 45 Got: 53
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:long_warmth Expected: 46 Got: 54
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:steadfast Expected: 47 Got: 55
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:long_steadfast Expected: 48 Got: 56
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:strong_steadfast Expected: 49 Got: 57
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:hunter_sight Expected: 50 Got: 58
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:long_hunter_sight Expected: 51 Got: 59
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:purity Expected: 52 Got: 60
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:deep_dive Expected: 53 Got: 61
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:long_deep_dive Expected: 54 Got: 62
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:strong_deep_dive Expected: 55 Got: 63
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:blood_fury Expected: 56 Got: 64
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:long_blood_fury Expected: 57 Got: 65
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:strong_blood_fury Expected: 58 Got: 66
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:silent_miner Expected: 124 Got: 146
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:bell_keeper Expected: 125 Got: 147
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:iron_mask_prisoner Expected: 126 Got: 148
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:ash_feather_hunter Expected: 127 Got: 149
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:acid_beetle Expected: 128 Got: 150
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:stele_bearer Expected: 129 Got: 151
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:lampless_watchman Expected: 130 Got: 152
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:bone_stitcher Expected: 131 Got: 153
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:red_clad_ghost Expected: 132 Got: 154
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:corpse_dog Expected: 133 Got: 155
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:wendigo Expected: 134 Got: 156
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:wraith Expected: 135 Got: 157
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:coffin_revenant Expected: 136 Got: 158
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:werewolf Expected: 137 Got: 159
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:mimic Expected: 138 Got: 160
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:night_hag Expected: 139 Got: 161
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:drowner Expected: 140 Got: 162
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:shriek_wraith Expected: 141 Got: 163
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:wild_arrow Expected: 142 Got: 164
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:wild_bottle Expected: 143 Got: 165
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:crystal_matriarch Expected: 144 Got: 166
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:court_lord Expected: 145 Got: 167
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:wall_of_flesh Expected: 146 Got: 168
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:sky_whale Expected: 147 Got: 169
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:star_deer Expected: 148 Got: 170
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly Expected: 149 Got: 171
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:floating_whale Expected: 150 Got: 172
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:rock_shell Expected: 151 Got: 173
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:rift_hound Expected: 152 Got: 174
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:void_eel Expected: 153 Got: 175
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:lost_sentinel Expected: 154 Got: 176
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:court_guard Expected: 155 Got: 177
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:copper_sentinel Expected: 169 Got: 178
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger Expected: 170 Got: 179
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:crag_burrower Expected: 171 Got: 180
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:corrosion_wing Expected: 172 Got: 181
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler Expected: 173 Got: 182
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:crimson_hunter Expected: 174 Got: 183
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:lantern_jelly Expected: 175 Got: 184
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:abyss_stalker Expected: 176 Got: 185
+[21:38:31] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: riftstrata:wreck_hermit Expected: 177 Got: 186
+[21:38:31] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[21:38:31] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift107-old-natural-r3/current/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[21:38:31] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift107-old-natural-r3/current/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[21:38:31] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:farrift62coldqa
+[21:38:31] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:farrift62coldqa
+[21:38:34] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[21:38:34] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[21:38:35] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[21:38:35] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[21:38:35] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[21:38:35] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[21:38:35] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25999
+[21:38:35] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[21:38:35] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: ad:5a:31:29:9a:4a:2f:1e
+[21:38:35] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[21:38:35] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[21:38:35] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[21:38:35] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[21:38:36] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[21:38:36] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "RailOld107Synthetic"
+[21:38:46] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:38:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:39:00] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 13670 ms
+[21:39:00] [Server thread/INFO] [minecraft/DedicatedServer]: Done (24.083s)! For help, type "help"
+[21:39:00] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[21:39:00] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[21:39:00] [Server thread/INFO] [minecraft/PlayerList]: RailOld107FreshActor[embedded] logged in with entity id 84 at (3.5, 99.0, 3065.5)
+[21:39:00] [Server thread/INFO] [minecraft/MinecraftServer]: RailOld107FreshActor joined the game
+RAIL107_ADMISSION convertedOldSameActor pos=(3.5, 99.0, 3065.5) hp=20.0
+[21:39:02] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2540ms or 50 ticks behind
+RAIL107_READY native old start=BoundingBox{minX=0, minY=98, minZ=3056, maxX=24, maxY=122, maxZ=3070} namespace=riftstrata realEntityTick=true
+RAIL107_PRESS case=old_exact_marker_ordinary_button game=511 gap=Block{minecraft:air} button=Block{minecraft:stone_button}[face=floor,facing=south,powered=true]
+RAIL107_NEXT case=old_exact_marker_ordinary_button game=512 count=0 sparks=0
+RAIL107_CASE_PASS old_exact_marker_ordinary_button count=0 oppositeStopRailMayBeOff=true repeatNoDuplicate=true
+RAIL107_OLD_CURRENT_PASS sameActor=c1bb63c9-42eb-45cc-8a3e-41670aaea109 oldRoot=0,98,3056 actualButtonPressedReleased=true zeroCue=true nativeNoForce=true
+[21:39:14] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[21:39:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (RailOld107Synthetic): All chunks are saved
+[21:39:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[21:39:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[21:39:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[21:39:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[21:39:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[21:39:19] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[21:39:19] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[21:39:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[21:39:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[21:39:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[RailOld107Synthetic]'/minecraft:overworld
+[21:39:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[RailOld107Synthetic]'/riftstrata:far_rift
+[21:39:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[RailOld107Synthetic]'/minecraft:the_nether
+[21:39:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[RailOld107Synthetic]'/minecraft:the_end
+[21:39:22] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (RailOld107Synthetic): All chunks are saved
+[21:39:22] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[21:39:22] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[21:39:22] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[21:39:22] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

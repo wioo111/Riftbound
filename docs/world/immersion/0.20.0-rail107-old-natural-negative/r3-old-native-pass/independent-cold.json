@@ -1,0 +1,75 @@
+{
+  "pieces": [
+    {
+      "id": "riftstrata:ancient/waystation",
+      "bb": [
+        0,
+        98,
+        3056,
+        24,
+        122,
+        3070
+      ],
+      "rotation": "NONE"
+    },
+    {
+      "id": "riftstrata:ancient/lower_court",
+      "bb": [
+        17,
+        98,
+        3071,
+        25,
+        104,
+        3081
+      ],
+      "rotation": "NONE"
+    },
+    {
+      "id": "riftstrata:ancient/rail_station",
+      "bb": [
+        -1,
+        98,
+        3045,
+        7,
+        104,
+        3055
+      ],
+      "rotation": "NONE"
+    }
+  ],
+  "states": {
+    "(2, 98, 3064)": {
+      "Name": "minecraft:deepslate_tiles"
+    },
+    "(2, 99, 3064)": {
+      "Name": "minecraft:stone"
+    },
+    "(2, 100, 3064)": {
+      "Properties": {
+        "face": "floor",
+        "powered": "false",
+        "facing": "south"
+      },
+      "Name": "minecraft:stone_button"
+    },
+    "(3, 98, 3065)": {
+      "Name": "minecraft:deepslate_tiles"
+    }
+  },
+  "player": {
+    "UUID": [
+      -1044683831,
+      1122715084,
+      -1975631513,
+      179216649
+    ],
+    "Pos": [
+      3.5,
+      99.0,
+      3065.5
+    ],
+    "Inventory": [],
+    "Health": 20.0,
+    "playerGameType": 0
+  }
+}

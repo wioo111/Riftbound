@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift326-diag-0534/runtime-20261223-213459",
+  "exit": 0,
+  "rawSHA": "2ddb206b65e2d2e0970a23e8f1e8d4230dafc075f2d46813bf433dd239b6972d",
+  "productionSHA": "0149ad4e6d78305a181d59c6d4145fbda5470096298187151e6bb346ec7ed028",
+  "fixtureSHA": "7508053af6b830037c047907b94f7564fd6d6e01eb5ee850d2dec8f3ff4918e2",
+  "originalMotherTree": [
+    41,
+    "2742e392131842db6afa063385464851ca306b7be96bbf16d3756df5e5e7fc83"
+  ],
+  "originalMotherUnchanged": true
+}
