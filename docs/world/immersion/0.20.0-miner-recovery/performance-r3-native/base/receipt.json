@@ -1,0 +1,35 @@
+{
+  "metrics": [
+    "STEALTH254_PERF arm=base window=empty-before ticks=120 livePeak=0 cuesPeak=0 targetsPeak=0 lateTargetsPeak=0 navigationActorTicks=0 cpuP50=6.055 cpuP95=17.094 wallP50=6.116 wallP95=17.102 gc=1 heapPeakMiB=775.7",
+    "STEALTH254_PERF arm=base window=dense-fixed-event ticks=120 livePeak=24 cuesPeak=24 targetsPeak=0 lateTargetsPeak=0 navigationActorTicks=1657 cpuP50=6.486 cpuP95=24.439 wallP50=6.501 wallP95=24.658 gc=1 heapPeakMiB=812.2",
+    "STEALTH254_PERF arm=base window=dense-after-reset ticks=120 livePeak=24 cuesPeak=24 targetsPeak=0 lateTargetsPeak=0 navigationActorTicks=1657 cpuP50=6.082 cpuP95=13.392 wallP50=6.166 wallP95=13.854 gc=1 heapPeakMiB=812.6",
+    "STEALTH254_PERF arm=base window=empty-after ticks=120 livePeak=0 cuesPeak=0 targetsPeak=0 lateTargetsPeak=0 navigationActorTicks=0 cpuP50=4.969 cpuP95=10.647 wallP50=4.995 wallP95=10.653 gc=0 heapPeakMiB=678.4"
+  ],
+  "coverage": [
+    "STEALTH254_PERF_COVERAGE window=empty-before liveMin=0 uniqueMeasuredCue=0 uniqueAcousticNavigation=0 acousticPathTicks=0 rawPathTicks=0 targetsPeak=0 shots=3 actualImpacts=3 originalMinimum=true full24=true",
+    "STEALTH254_PERF_COVERAGE window=dense-fixed-event liveMin=24 uniqueMeasuredCue=24 uniqueAcousticNavigation=24 acousticPathTicks=1606 rawPathTicks=1657 targetsPeak=0 shots=3 actualImpacts=3 originalMinimum=true full24=true",
+    "STEALTH254_PERF_COVERAGE window=dense-after-reset liveMin=24 uniqueMeasuredCue=24 uniqueAcousticNavigation=24 acousticPathTicks=1606 rawPathTicks=1657 targetsPeak=0 shots=3 actualImpacts=3 originalMinimum=true full24=true",
+    "STEALTH254_PERF_COVERAGE window=empty-after liveMin=0 uniqueMeasuredCue=0 uniqueAcousticNavigation=0 acousticPathTicks=0 rawPathTicks=0 targetsPeak=0 shots=3 actualImpacts=3 originalMinimum=true full24=true"
+  ],
+  "full_metrics": true,
+  "original_minimum": true,
+  "strict_full24": true,
+  "aggregate": [
+    "STEALTH254_PERF_AGGREGATE originalMinimum=true full24=true"
+  ],
+  "production_sha": "d40db99aac15ea9b872ab80454bd47aabe22e07c0c79d9e4b42c18a3b9742294",
+  "observer_sha": "5367ff4b95601241d550f2c9a4090f6eb090a1b7db1bb7043b7138d8d704d89a",
+  "arm": "base",
+  "result": "STEALTH254_PASS arm=base checks=0 nearestLast=0.0 nearestHidden=0.0",
+  "exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "no_force": true,
+  "donor_unchanged": true,
+  "log_sha": "891fb8c9a9f65fe70f4ba2d2281d973b814b8caec65f22f35e9bcc8934e4c805",
+  "scope": "Controlled native performance A/B, not natural encounter statistics."
+}
