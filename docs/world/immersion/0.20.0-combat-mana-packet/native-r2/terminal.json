@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "clean": true,
+  "rc": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "native-result"
+  ],
+  "markers": [
+    "MANA65_SETUP controlled original unenchanted three items only; native survival primary and viewer; no mana reset, no cooldown reset, no forced chunks",
+    "MANA65_CASE MAIN_AMETHYST tick=0 uuid=65000000-0000-4000-8000-000000000001 result=CONSUME before=20.0 after=15.0 wear=0->1 cooldown=false newBolt=1 denial=0 shortage=0 chime=1 wrist=(5430.2, 105.53749562263488, 3655.880634137392) release=[Cue[pos=(5430.2, 105.53749562263488, 3655.880634137392), count=4, rod=false]]",
+    "MANA65_CASE MAIN_AMETHYST tick=0 uuid=65000000-0000-4000-8000-000000000002 result=CONSUME before=20.0 after=15.0 wear=0->1 cooldown=false newBolt=1 denial=0 shortage=0 chime=1 wrist=(5430.2, 105.53749562263488, 3655.880634137392) release=[Cue[pos=(5430.2, 105.53749562263488, 3655.880634137392), count=4, rod=false]]",
+    "MANA65_CASE COPY_OFFHAND_LOCKED tick=1 uuid=65000000-0000-4000-8000-000000000001 result=PASS before=15.0 after=15.0 wear=0->0 cooldown=true newBolt=0 denial=0 shortage=0 chime=0 wrist=(5430.8, 105.53749562263488, 3655.880634137392) release=[]",
+    "MANA65_CASE COPY_OFFHAND_LOCKED tick=1 uuid=65000000-0000-4000-8000-000000000002 result=PASS before=15.0 after=15.0 wear=0->0 cooldown=true newBolt=0 denial=0 shortage=0 chime=0 wrist=(5430.8, 105.53749562263488, 3655.880634137392) release=[]",
+    "MANA65_CASE OFFHAND_STARLIGHT tick=2 uuid=65000000-0000-4000-8000-000000000001 result=CONSUME before=15.0 after=3.0 wear=0->1 cooldown=false newBolt=1 denial=0 shortage=0 chime=1 wrist=(5430.8, 105.53749562263488, 3655.880634137392) release=[Cue[pos=(5430.8, 105.53749562263488, 3655.880634137392), count=4, rod=false], Cue[pos=(5430.8, 105.53749562263488, 3655.880634137392), count=1, rod=true]]",
+    "MANA65_CASE OFFHAND_STARLIGHT tick=2 uuid=65000000-0000-4000-8000-000000000002 result=CONSUME before=15.0 after=3.0 wear=0->1 cooldown=false newBolt=1 denial=0 shortage=0 chime=1 wrist=(5430.8, 105.53749562263488, 3655.880634137392) release=[Cue[pos=(5430.8, 105.53749562263488, 3655.880634137392), count=4, rod=false], Cue[pos=(5430.8, 105.53749562263488, 3655.880634137392), count=1, rod=true]]",
+    "MANA65_CASE DENY_FIRST tick=14 uuid=65000000-0000-4000-8000-000000000001 result=FAIL before=3.0 after=3.0 wear=1->1 cooldown=false newBolt=0 denial=1 shortage=1 chime=0 wrist=(5430.2, 105.53749562263488, 3655.880634137392) release=[]",
+    "MANA65_CASE DENY_FIRST tick=14 uuid=65000000-0000-4000-8000-000000000002 result=FAIL before=3.0 after=3.0 wear=1->1 cooldown=false newBolt=0 denial=0 shortage=0 chime=0 wrist=(5430.2, 105.53749562263488, 3655.880634137392) release=[]",
+    "MANA65_CASE DENY_SPAM tick=15 uuid=65000000-0000-4000-8000-000000000001 result=FAIL before=3.0 after=3.0 wear=1->1 cooldown=false newBolt=0 denial=0 shortage=1 chime=0 wrist=(5430.2, 105.53749562263488, 3655.880634137392) release=[]",
+    "MANA65_CASE DENY_SPAM tick=15 uuid=65000000-0000-4000-8000-000000000002 result=FAIL before=3.0 after=3.0 wear=1->1 cooldown=false newBolt=0 denial=0 shortage=0 chime=0 wrist=(5430.2, 105.53749562263488, 3655.880634137392) release=[]",
+    "MANA65_CASE DENY_SWITCH_11 tick=25 uuid=65000000-0000-4000-8000-000000000001 result=FAIL before=3.0 after=3.0 wear=1->1 cooldown=false newBolt=0 denial=0 shortage=1 chime=0 wrist=(5430.8, 105.53749562263488, 3655.880634137392) release=[]",
+    "MANA65_CASE DENY_SWITCH_11 tick=25 uuid=65000000-0000-4000-8000-000000000002 result=FAIL before=3.0 after=3.0 wear=1->1 cooldown=false newBolt=0 denial=0 shortage=0 chime=0 wrist=(5430.8, 105.53749562263488, 3655.880634137392) release=[]",
+    "MANA65_CASE DENY_BOUNDARY_12 tick=26 uuid=65000000-0000-4000-8000-000000000001 result=FAIL before=3.0 after=3.0 wear=1->1 cooldown=false newBolt=0 denial=1 shortage=1 chime=0 wrist=(5430.2, 105.53749562263488, 3655.880634137392) release=[]",
+    "MANA65_CASE DENY_BOUNDARY_12 tick=26 uuid=65000000-0000-4000-8000-000000000002 result=FAIL before=3.0 after=3.0 wear=1->1 cooldown=false newBolt=0 denial=0 shortage=0 chime=0 wrist=(5430.2, 105.53749562263488, 3655.880634137392) release=[]",
+    "MANA65_TERMINAL PASS cases=7 recipients=14 actual native use"
+  ],
+  "old_donor_unchanged": true,
+  "forced": false,
+  "raw_sha": "7c6a188db46c7d96f350b9cad0f527179820676661cdbc1ae5ad70858b4bb1a5",
+  "production": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "observer": "b033eed853fa1ea276e8794fb5e20c292e7d54eb5065d6529eab865ba3c8383d",
+  "elapsed": 61.80276073499408
+}
