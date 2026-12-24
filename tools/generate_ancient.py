@@ -444,8 +444,23 @@ def watchtower():
     j('worldgen/structure/ancient_watchtower.json',{'type':'riftstrata:ancient_watchtower','biomes':'#riftstrata:has_structure/ancient_watchtower','step':'surface_structures','spawn_overrides':{},'terrain_adaptation':'none','start_pool':'riftstrata:ancient/watchtower'})
     j('worldgen/structure_set/ancient_watchtowers.json',{'structures':[{'structure':'riftstrata:ancient_watchtower','weight':1}],'placement':{'type':'minecraft:random_spread','spacing':30,'separation':12,'salt':23841027,'exclusion_zone':{'other_set':'minecraft:ancient_cities','chunk_count':8}}})
 
+def mechanical_yard():
+    a=Build((5,3,5))
+    a.box((0,0,0),(4,0,4),STONE)
+    a.box((0,1,0),(4,1,4),TILE)
+    a.box((0,2,0),(4,2,4),AIR)
+    for z in (0,1,3,4):a.put(2,1,z,TRIM)
+    a.put(2,1,2,'redstone_lamp',{'lit':'false'})
+    a.put(3,1,2,TRIM)
+    a.put(3,2,2,'lever',{'face':'floor','facing':'north','powered':'false'})
+    for p in ((0,1,0),(4,1,4)):a.put(*p,LIGHT)
+    prefix='riftstrata.wayfinding.sign.mechanical_yard_'
+    a.translated_sign(0,2,2,[prefix+x for x in ('switch','night','outward')])
+    a.write('mechanical_yard');pool('mechanical_yard',['mechanical_yard'])
+
 def generate():
     watchtower()
+    mechanical_yard()
     legacy = outpost()
     legacy.write("waystation") # Stable ID/bytes: old saved Jigsaw children still resolve here.
     railway(legacy).write("waystation_railway")
