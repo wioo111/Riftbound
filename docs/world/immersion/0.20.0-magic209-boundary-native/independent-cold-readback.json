@@ -1,0 +1,35 @@
+{
+  "production": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "rawSha": "459b2f4591e29d1e388c9267fa4e0e191b502165e9d6142bfef302ba597ac9bf",
+  "boltUUIDs": [
+    "06be2c98-861c-4635-8598-e53451110215",
+    "256c471b-6a0c-496b-8148-5c291b6f4b93"
+  ],
+  "absentSavedEntities": true,
+  "scannedExistingEntityChunks": 188,
+  "casterMana": {
+    "currentMana": 0.31999969482421875,
+    "lifeCrystals": 0,
+    "manaCrystals": 0
+  },
+  "casterItems": {
+    "riftstrata:prism_lance": {
+      "Slot": 0,
+      "id": "riftstrata:prism_lance",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    "riftstrata:starlight_staff": {
+      "Slot": 1,
+      "id": "riftstrata:starlight_staff",
+      "Count": 1,
+      "tag": {
+        "Damage": 2
+      }
+    }
+  },
+  "viewerHP": 20.0,
+  "noForced": true
+}
