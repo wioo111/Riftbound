@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "clean": true,
+  "rc": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "native-result"
+  ],
+  "markers": [
+    "PREY306_ADMIT tick=31 deer=afda2124-2d4a-458e-a09b-35ebec1ce2dd mutual=18.0 left{id=2 uuid=620cb739-c95c-40ee-8d10-6df59695f861 age=0 distance=9.0 los=true due=false targetDeer=false deadline=0} right{id=3 uuid=35d764b0-25f2-49c6-a156-747ecb3608e4 age=0 distance=9.0 los=true due=false targetDeer=false deadline=0}",
+    "PREY306_TICK tick=32 mutual=18.0 left{id=2 uuid=620cb739-c95c-40ee-8d10-6df59695f861 age=1 distance=9.0 los=true due=false targetDeer=false deadline=0} right{id=3 uuid=35d764b0-25f2-49c6-a156-747ecb3608e4 age=1 distance=9.0 los=true due=false targetDeer=false deadline=0}",
+    "PREY306_TICK tick=33 mutual=18.0 left{id=2 uuid=620cb739-c95c-40ee-8d10-6df59695f861 age=2 distance=9.0 los=true due=true targetDeer=true deadline=633} right{id=3 uuid=35d764b0-25f2-49c6-a156-747ecb3608e4 age=2 distance=9.0 los=true due=false targetDeer=false deadline=0}",
+    "PREY306_FIRST tick=33 hunter=620cb739-c95c-40ee-8d10-6df59695f861 deer=afda2124-2d4a-458e-a09b-35ebec1ce2dd",
+    "PREY306_TICK tick=34 mutual=18.0 left{id=2 uuid=620cb739-c95c-40ee-8d10-6df59695f861 age=3 distance=9.0 los=true due=false targetDeer=true deadline=634} right{id=3 uuid=35d764b0-25f2-49c6-a156-747ecb3608e4 age=3 distance=9.0 los=true due=true targetDeer=true deadline=634}",
+    "PREY306_SECOND tick=34 first=620cb739-c95c-40ee-8d10-6df59695f861 second=35d764b0-25f2-49c6-a156-747ecb3608e4 deer=afda2124-2d4a-458e-a09b-35ebec1ce2dd actualCount=2 eligible=true mutual=18.0 oldLocal=false newPrey=true",
+    "PREY306_TERMINAL PASS actual same-deer native due-scan competition; controlled pen, no target writes"
+  ],
+  "forced": false,
+  "raw_sha": "94ac5402b62555152a1cc38352c85eb0991a1a01bec67a32e44487ae6f844031",
+  "production": "1b515b7b33f6fe33d17ea6baa291554ced75692db42eadc7e3c56f4ad19f5ee3",
+  "observer": "1c279151e4241aac8b45e2d9434d550e393e24da03ed26a0652dede19f8b27b2",
+  "elapsed": 43.02001563900558,
+  "saved_tree": [
+    23,
+    "a4b30e740864470a5e70a77ec5b529ece5195a185b75fe97dc66c545acd79786"
+  ]
+}

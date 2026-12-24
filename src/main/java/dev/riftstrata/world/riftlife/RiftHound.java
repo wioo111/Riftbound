@@ -217,8 +217,10 @@ public final class RiftHound extends Monster implements GeoEntity {
         if(target==null && posture()<2 && now>=nextHunt && tickCount%40==Math.floorMod(getId(),40)){
             // Local, staggered and optional: native player target selection remains higher priority.
             for(StarDeer deer:server.getEntitiesOfClass(StarDeer.class,getBoundingBox().inflate(10,3,10),this::isolatedPrey)){
-                boolean shared=!server.getEntitiesOfClass(RiftHound.class,getBoundingBox().inflate(10,3,10),
-                        other->other!=this && other.getTarget()==deer).isEmpty();
+                // Every eligible hunter lies within ten blocks of this prey, even
+                // when contenders approach from opposite sides of the deer.
+                boolean shared=!server.getEntitiesOfClass(RiftHound.class,deer.getBoundingBox().inflate(10),
+                        other->other!=this && other.isAlive() && other.getTarget()==deer).isEmpty();
                 if(!shared){setTarget(deer);target=deer;huntOrigin=position();huntStarted=now;nextHunt=now+600;break;}
             }
         }

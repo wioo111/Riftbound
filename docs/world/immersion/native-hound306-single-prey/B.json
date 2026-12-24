@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "clean": true,
+  "rc": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "native-result"
+  ],
+  "markers": [
+    "PREY306_ADMIT tick=31 deer=ef7691a2-dc12-4093-a2c1-f3c9564ddfaa mutual=18.0 left{id=2 uuid=60f8723a-daeb-49c1-ba93-af3ce25bdfe4 age=0 distance=9.0 los=true due=false targetDeer=false deadline=0} right{id=3 uuid=8dbf5778-fe4b-4f4c-8613-288a67041d02 age=0 distance=9.0 los=true due=false targetDeer=false deadline=0}",
+    "PREY306_TICK tick=32 mutual=18.0 left{id=2 uuid=60f8723a-daeb-49c1-ba93-af3ce25bdfe4 age=1 distance=9.0 los=true due=false targetDeer=false deadline=0} right{id=3 uuid=8dbf5778-fe4b-4f4c-8613-288a67041d02 age=1 distance=9.0 los=true due=false targetDeer=false deadline=0}",
+    "PREY306_TICK tick=33 mutual=18.0 left{id=2 uuid=60f8723a-daeb-49c1-ba93-af3ce25bdfe4 age=2 distance=9.0 los=true due=true targetDeer=true deadline=633} right{id=3 uuid=8dbf5778-fe4b-4f4c-8613-288a67041d02 age=2 distance=9.0 los=true due=false targetDeer=false deadline=0}",
+    "PREY306_FIRST tick=33 hunter=60f8723a-daeb-49c1-ba93-af3ce25bdfe4 deer=ef7691a2-dc12-4093-a2c1-f3c9564ddfaa",
+    "PREY306_TICK tick=34 mutual=18.0 left{id=2 uuid=60f8723a-daeb-49c1-ba93-af3ce25bdfe4 age=3 distance=9.0 los=true due=false targetDeer=true deadline=634} right{id=3 uuid=8dbf5778-fe4b-4f4c-8613-288a67041d02 age=3 distance=9.0 los=true due=true targetDeer=false deadline=0}",
+    "PREY306_SECOND tick=34 first=60f8723a-daeb-49c1-ba93-af3ce25bdfe4 second=8dbf5778-fe4b-4f4c-8613-288a67041d02 deer=ef7691a2-dc12-4093-a2c1-f3c9564ddfaa actualCount=1 eligible=true mutual=18.0 oldLocal=false newPrey=true",
+    "PREY306_TERMINAL PASS actual same-deer native due-scan competition; controlled pen, no target writes"
+  ],
+  "forced": false,
+  "raw_sha": "9a6841dce666be9374224b03f76afc970dba4deebadb3ef8618ea1a9be27f412",
+  "production": "2dbdc14dc2994b8a0374943178633ea133ad73ca3a830a61ccee2f74756c5c41",
+  "observer": "1c279151e4241aac8b45e2d9434d550e393e24da03ed26a0652dede19f8b27b2",
+  "elapsed": 42.67813558100897,
+  "saved_tree": [
+    23,
+    "447cce7f9eaf3527b36d9252c15d4aa86a6c86e00651489c0328aec216a5dc1f"
+  ]
+}
