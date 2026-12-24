@@ -49,6 +49,7 @@ public final class Wayfinding {
     private static final int REGION_SHIFT = 7, LOCAL_RADIUS = 5;
     private static final int MAX_JOBS = 6, MAX_CACHE = 64, WORK_PER_TICK = 4;
     private static final int MAX_RANGE = 3072;
+    private static final int STORED_OUTER_RING_TICKS = 2400;
     private static final long MAX_WORK_NANOS = 750_000L, AREA_RECHECK = Long.MIN_VALUE;
     private static final int POSITIVE_TICKS = 600, AREA_TICKS = 1600, MISS_TICKS = 120, FOLLOW_TICKS = 24_000;
     private static final Map<ServerLevel, State> LEVELS = new WeakHashMap<>();
@@ -86,6 +87,7 @@ public final class Wayfinding {
         final BlockPos origin;
         final WayfindingTargets.Target target;
         int step;
+        long storedOuterRingStarted = -1;
         Result best;
         @Nullable WayfindingTargets.AbyssScan abyssScan;
         void detachAbyssScan(){
@@ -518,6 +520,10 @@ public final class Wayfinding {
         // Look at nearby loaded chunks only. Never touch absent chunks, including referenced roots.
         int localSide = LOCAL_RADIUS * 2 + 1, localCount = localSide * localSide;
         if (job.target.structure() == null) localCount = 0;
+        if(job.storedOuterRingStarted>=0 && level.getGameTime()-job.storedOuterRingStarted>=STORED_OUTER_RING_TICKS){
+            job.detachAbyssScan();
+            return true;
+        }
         if(job.abyssScan!=null){
             var scan=job.abyssScan;
             // The deadline spans both preflight and native phases. A timed-out
@@ -551,7 +557,15 @@ public final class Wayfinding {
             return true;
         }
         if (distant == 0 && job.best != null) return true; // genuine generated area outranks a prediction
-        if (distant >= 25) return true;
+        if (distant >= 25) {
+            // Extend only an unresolved stored-only search. The original near-ring
+            // positive, detached planning and telescope behavior remain unchanged.
+            if (!WayfindingTargets.storedOnlySurvey(job.target) || distant >= 49) return true;
+            if (distant == 25) {
+                if (job.best != null) return true;
+                job.storedOuterRingStarted = level.getGameTime();
+            }
+        }
         int[] offset = ringOffset(distant);
         if(WayfindingTargets.storedOnlySurvey(job.target) && state.abyssInFlight.size()>=MAX_JOBS)
             return true; // ordinary bounded result/miss; never dispatch a seventh native read
@@ -569,6 +583,7 @@ public final class Wayfinding {
     }
 
     private static boolean distantComplete(Job job, int distant) {
+        if (distant == 48 && WayfindingTargets.storedOnlySurvey(job.target)) return true;
         return job.best != null && (job.best.status() == Status.ENTRANCE || distant == 24
                 || distant == 8 && (!isTelescopeLandmark(job) || confirmedStructure(job.best)));
     }
@@ -582,6 +597,10 @@ public final class Wayfinding {
         if (k < 2 * side) return new int[]{ring, -ring + k - side};
         if (k < 3 * side) return new int[]{ring - k + 2 * side, ring};
         return new int[]{-ring, ring - k + 3 * side};
+    }
+
+    static boolean withinRange(BlockPos a, BlockPos b) {
+        return horizontalDistance(a,b)<=(long)MAX_RANGE*MAX_RANGE;
     }
 
     static long horizontalDistance(BlockPos a, BlockPos b) {

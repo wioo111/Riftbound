@@ -945,6 +945,9 @@ final class WayfindingTargets {
             var survey=surveyId(t);
             if (survey!=null) {
                 if(storedOnlySurvey(t)){
+                    // A live start can have an entrance inside range even when its
+                    // midpoint is outside; only reject unloaded midpoint scans.
+                    if(!Wayfinding.withinRange(origin,new BlockPos(x,64,z)))return null;
                     boolean correct=abyssSurvey(t)
                             ? structure instanceof AbyssTrench && set.structures().size()==1 && set.structures().get(0).structure().value()==structure
                             : lostSurveyType(level,t,structure);
