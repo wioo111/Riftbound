@@ -1,0 +1,25 @@
+{
+  "result": "PASS_GROUND_RETURN_AND_NEGATIVE_SPYGLASS_ONLY",
+  "product": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "observer": "5199b243e310efdf734da2b8e7f89da4838012f11464355ba8587e57fa7ec8cd",
+  "raw_sha256": "08c34ad893a47b37327669803db7854a27ab433aa852cf89da982936b48c8987",
+  "actor": "29553319-af1c-3b7e-bdd8-36de7bfa00a1",
+  "actual_ground_steps": 33,
+  "actual_ground_m": 32.81556015576065,
+  "actual_root_found": false,
+  "return": [
+    961.5,
+    75,
+    -1855.4800000000007
+  ],
+  "hp": 15.799999,
+  "food": 16,
+  "clue": "riftstrata.far_rift_wayfinding.no_landmark",
+  "java_exit": 0,
+  "four_dim_saved": true,
+  "original_count": 57,
+  "original_tree": "5e7bfe29b1640c96dc413545b68c2107c24f5f3ded0ac3bc1a6eb32725e339ce",
+  "original_unchanged": true,
+  "derived_files": 58,
+  "derived_bytes": 24363328
+}

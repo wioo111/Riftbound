@@ -1,0 +1,3 @@
+# #271 N4 R4 — actual cold ground return and negative spyglass
+
+Same R3 actual actor after 550.022 m native flight, no new goods, no teleport, no forcing. Original paused center-support admission was safely recovered by less than one actual block toward supporting moss; 33 genuine ground stations (32.8156 m) to the original native tower, actual HP15.8 and retained original flight equipment. The actual spyglass looking toward the now independently confirmed full chunk without the predicted structure returned `riftstrata.far_rift_wayfinding.no_landmark`. Ground return and negative cue PASS; positive landmark within range remains unproven. Actual four-dimensional saved, Java0, source57-file normalized tree unchanged. Raw, hashes and observer sources retained.
