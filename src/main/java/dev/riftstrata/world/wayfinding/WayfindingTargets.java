@@ -190,7 +190,7 @@ final class WayfindingTargets {
             if (!(raw instanceof PoolElementStructurePiece piece)) continue;
             var entry = switch (t.recipe()) {
                 case "corruption" -> bestLadder(level, piece, origin, new BlockPos(10,25,7), new BlockPos(20,25,16));
-                case "crimson" -> crimson(level,piece,origin);
+                case "crimson" -> nearest(origin,crimson(level,piece,origin),crimsonMouth(level,start,piece));
                 case "buoy" -> buoy(level, piece);
                 case "badlands" -> badlands(level, piece, origin);
                 case "ring" -> ring(level, piece, origin);
@@ -303,6 +303,132 @@ final class WayfindingTargets {
         int y = switch (box.getYSpan()) { case 25 -> 22; case 113 -> 110; default -> -1; };
         if (y < 0) return null;
         return bestLadder(level,p,origin,new BlockPos(14,y,4),new BlockPos(20,y,25));
+    }
+
+    /** Only the actual authored new outer mouth belonging to this deep parent.
+     * The hood intentionally covers the top rung; access is the side aperture. */
+    private static int crimsonMouthRise(ServerLevel level,StructureStart start,PoolElementStructurePiece mouth){
+        var box=mouth.getBoundingBox();
+        if(start.getPieces().size()>3||box.getXSpan()!=3||box.getZSpan()!=3)return 0;
+        int rise=box.getYSpan()-3;
+        if(rise<1||rise>8||!crimsonElement(level,mouth,"mouth_"+rise))return 0;
+        for(var raw:start.getPieces()){
+            if(!(raw instanceof PoolElementStructurePiece root)||root==mouth)continue;
+            var b=root.getBoundingBox();
+            if(b.getXSpan()!=31||b.getZSpan()!=31||b.getYSpan()!=113
+                    || !(crimsonElement(level,root,"nest_deep_0")||crimsonElement(level,root,"nest_deep_1")))continue;
+            for(int[] shaft:new int[][]{{14,4,1},{20,25,-1}}){
+                int dir=shaft[2];
+                var expected=rotate(root,new BlockPos(shaft[0]-dir,111,shaft[1]-dir));
+                var turn=dir==1?root.getRotation():root.getRotation().getRotated(net.minecraft.world.level.block.Rotation.CLOCKWISE_180);
+                if(mouth.getPosition().equals(expected)&&mouth.getRotation()==turn)return rise;
+            }
+        }
+        return 0;
+    }
+
+    private static boolean crimsonElement(ServerLevel level,PoolElementStructurePiece piece,String name){
+        var ops=net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE,level.registryAccess());
+        var e=net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement.CODEC.encodeStart(ops,piece.getElement()).result();
+        return e.isPresent() && e.get() instanceof CompoundTag row
+            && "minecraft:single_pool_element".equals(row.getString("element_type"))
+            && ("riftstrata:world/corruption/"+name).equals(row.getString("location"))
+            && "riftstrata:world/corruption/preserve".equals(row.getString("processors"))
+            && "rigid".equals(row.getString("projection"));
+    }
+
+    private static BlockPos crimsonMouthStand(PoolElementStructurePiece p,int rise){
+        return rotate(p,new BlockPos(1,rise,2));
+    }
+
+    @Nullable private static BlockPos crimsonMouth(ServerLevel level,StructureStart start,PoolElementStructurePiece p){
+        int rise=crimsonMouthRise(level,start,p);
+        if(rise==0)return null;
+        var at=crimsonMouthStand(p,rise);
+        if(!air(level,at)||!air(level,at.above())||!is(level,at.below(),Blocks.RED_SANDSTONE)
+                || !footing(level,at.below()))return null;
+        var facing=p.getRotation().rotate(net.minecraft.core.Direction.SOUTH);
+        // Native dry ladder connects continuously through the new mouth and
+        // two existing rungs in the original nest, never a decorative false opening.
+        for(int y=-2;y<=rise+1;y++){
+            var rung=existing(level,rotate(p,new BlockPos(1,y,1)));
+            if(rung==null||!rung.is(Blocks.LADDER)||!rung.getFluidState().isEmpty()
+                    ||rung.getValue(net.minecraft.world.level.block.LadderBlock.FACING)!=facing)return null;
+        }
+        // Two actual usable dry exterior steps, allowing only the already
+        // supported noncolliding grass/fern vegetation. Check step head clearance.
+        for(int dy:new int[]{0,1,-1}){
+            var next=rotate(p,new BlockPos(1,rise+dy,3));
+            if(!crimsonMouthStep(level,at,next))continue;
+            for(int dz:new int[]{0,1,-1}){
+                var outside=rotate(p,new BlockPos(1,rise+dy+dz,4));
+                if(crimsonMouthStep(level,next,outside))return at;
+            }
+        }
+        return null;
+    }
+
+    private static boolean crimsonMouthStep(ServerLevel level,BlockPos from,BlockPos to){
+        return villageWalkable(level,to)
+                && (to.getY()<=from.getY()||villageClear(level,from.above(2)))
+                && (from.getY()<=to.getY()||villageClear(level,to.above(2)));
+    }
+
+    /** Exact metadata witness for permanent demolition only; an unloaded parent
+     * is uncertainty. Do not interpret a temporary blocked lateral aperture
+     * as the original vertical ladder-above anchor. */
+    private static boolean crimsonMissingFabric(ServerLevel level,Target target,BlockPos at){
+        var chunks=level.getChunkSource();
+        var local=chunks.getChunkNow(at.getX()>>4,at.getZ()>>4);
+        var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(target.structure());
+        if(type==null||local==null)return false;
+        var starts=new ArrayList<StructureStart>(MAX_REFERENCES+1);
+        var own=local.getStartForStructure(type);
+        if(own!=null)starts.add(own);
+        var refs=local.getReferencesForStructure(type);
+        if(refs.size()>MAX_REFERENCES)return false;
+        for(var it=refs.iterator();it.hasNext();){
+            long ref=it.nextLong();
+            if(ref==local.getPos().toLong())continue;
+            var chunk=chunks.getChunkNow(ChunkPos.getX(ref),ChunkPos.getZ(ref));
+            if(chunk==null)continue;
+            var start=chunk.getStartForStructure(type);
+            if(start!=null)starts.add(start);
+        }
+        for(var start:starts){
+            if(!start.isValid()||start.getPieces().size()>8)continue;
+            for(var raw:start.getPieces()){
+                if(!(raw instanceof PoolElementStructurePiece p))continue;
+                int rise=crimsonMouthRise(level,start,p);
+                if(rise>0&&at.equals(crimsonMouthStand(p,rise))){
+                    var floor=existing(level,at.below());
+                    if(floor==null)return false;
+                    boolean missing=floor.isAir()||floor.is(Blocks.WATER);
+                    for(int y=-2;y<=rise+1;y++){
+                        var rung=existing(level,rotate(p,new BlockPos(1,y,1)));
+                        if(rung==null)return false;
+                        missing|=rung.isAir()||rung.is(Blocks.WATER);
+                    }
+                    return missing;
+                }
+                var box=p.getBoundingBox();
+                int y=box.getYSpan()==25?22:box.getYSpan()==113?110:-1;
+                if(y>=0&&box.getXSpan()==31&&box.getZSpan()==31
+                        && (at.equals(rotate(p,new BlockPos(14,y+1,4)))||at.equals(rotate(p,new BlockPos(20,y+1,25)))))
+                    return missingVerticalFabric(level,at);
+            }
+        }
+        return false;
+    }
+
+    private static boolean missingVerticalFabric(ServerLevel level,BlockPos at){
+        boolean missing=false;
+        for(int step=1;step<=3;step++){
+            var rung=existing(level,at.below(step));
+            if(rung==null)return false;
+            missing|=rung.isAir()||rung.is(Blocks.WATER);
+        }
+        return missing;
     }
 
     @Nullable private static BlockPos ice(ServerLevel level,PoolElementStructurePiece p,BlockPos origin) {
@@ -497,15 +623,8 @@ final class WayfindingTargets {
     /** The original entrance guaranteed these pieces. Closed doors and obstructed headroom are not demolition. */
     static boolean missingEntranceFabric(ServerLevel level, Target target, BlockPos at) {
         return switch (target.recipe()) {
-            case "corruption", "crimson", "ice" -> {
-                boolean missing=false;
-                for (int step=1;step<=3;step++) {
-                    var rung=existing(level,at.below(step));
-                    if (rung==null) yield false;
-                    missing|=rung.isAir() || rung.is(Blocks.WATER);
-                }
-                yield missing;
-            }
+            case "corruption", "ice" -> missingVerticalFabric(level,at);
+            case "crimson" -> crimsonMissingFabric(level,target,at);
             case "buoy", "badlands", "ring", "ancient", "mine", "lost_village" -> {
                 var floor=existing(level,at.below());
                 yield floor!=null && (floor.isAir() || floor.is(Blocks.WATER));
