@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "classes": 721,
+  "fresh_jar": "e5f39784f109e2052fab28ad4b4dad6e84d1b673cd41553fbf34e9e30359151c",
+  "tested_reconciled_jar": "fddfcefdb3ed5c495650eab7f8ac90b3c6787bfad944b6d2c0841e97cd6878a7",
+  "comparisons": {
+    "mapped": {
+      "exact_count": 720,
+      "debug_only": {
+        "dev/riftstrata/world/riftlife/RiftHound$RiftPounceGoal.class": {
+          "fresh": "08ec2fad0fe705a2f3f6851bfaf23bfd7ad30b46eabcbfefb6e7cbd981d0afad",
+          "tested": "9a37685cc93af33107e6b50908ab54869edc7641f30ee7870fa80fa1970b7709",
+          "without_debug": "7fd0f6d49765b733081dc2e038219daf26899a9e6a98e995550dceb00cc94d5e"
+        }
+      }
+    },
+    "remapped": {
+      "exact_count": 720,
+      "debug_only": {
+        "dev/riftstrata/world/riftlife/RiftHound$RiftPounceGoal.class": {
+          "fresh": "9bd079324a73f8da3a58a5ab9ac4b72131c41e49cef744f1e91e2aff60cfe7d4",
+          "tested": "2bdffcce23814780e2e9fe2b26b45318e17faae7d2c184051e450d1d91622e3a",
+          "without_debug": "3b4c59c2f240553d9cbb10999e8ac527c0769f47bff0e13294b6c5f72086e2c6"
+        }
+      }
+    }
+  }
+}

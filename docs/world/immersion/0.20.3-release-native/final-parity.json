@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "version": "0.20.3",
+  "stock": "5f763319de1bfa7fe1ac3113ab4494e859346f93aa35d132ec89a3fa4e17b8d9",
+  "crater_clean": "b542ccfe7608409bba9ad270aaa845f3e49a41ef834f8e6867a52750e0f753c1",
+  "prey_coffin": "2dbdc14dc2994b8a0374943178633ea133ad73ca3a830a61ccee2f74756c5c41",
+  "final_sha": "b0cf07bd642e8babb062be4f8161cf6e81685a21a2a9331e71563528be12b51e",
+  "classes": 721,
+  "resources": 1817,
+  "members": 2543,
+  "changed": {
+    "dev/riftstrata/encounter/crater/NaturalCrater.class": "6bb2cb2c0c414ce69f046e0102f4205886c170f940fad5155f307d1f0e5b8a6e",
+    "dev/riftstrata/world/riftlife/RiftHound.class": "2196b693a1d2b6632c18da4d02034aa286f4e92f62e82612e41e53958b541c33",
+    "dev/riftstrata/world/wildlife/WildCreatureRenderers$Model.class": "5e762222c9bbf07d6a84592f4c8ae62e2dcaca4e9b034b9bddcd9836a0fc4702"
+  },
+  "added": {
+    "assets/riftstrata/textures/entity/coffin_revenant_variant_2.png": "39d8583a419ea3241d3a115d56ae16580ba8c147af8af66f1456613967b52599",
+    "assets/riftstrata/textures/entity/coffin_revenant_variant_3.png": "59be63402212f87d6920985a01bd6d4312048c1bb2e7ba2da46ceb8252ad31ce",
+    "assets/riftstrata/textures/entity/coffin_revenant_variant_4.png": "f6978b285884d5dd600b420382df83e042e90ddc481f69f44d53c5ff4c6a902e",
+    "assets/riftstrata/textures/entity/coffin_revenant_variant_5.png": "415131642abf2494ea9d5711fe0520aa0b94fbaf54c3e6459a268e0a8103e616",
+    "assets/riftstrata/textures/entity/coffin_revenant_variant_6.png": "c1b4fb860cc2b037acb238ea4228cf5315199519f66e40a8796bd9915b640c5e",
+    "assets/riftstrata/textures/entity/coffin_revenant_variant_7.png": "1a18d631014db944f51a4dffb708f40b2f40581a3eff563ad862ddb40b3f08a8"
+  },
+  "version_only": [
+    "META-INF/MANIFEST.MF",
+    "META-INF/mods.toml"
+  ],
+  "controlled_observer_excluded": true
+}
