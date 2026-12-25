@@ -1,0 +1,15 @@
+{
+  "scope": "Authored structure NBT and production Java route definition only. Not a Forge placement, player survival or GUI run.",
+  "producer": "0d719749e1e5bf1cf3174e81f7e4cb52c43042f48dec54cc24a9fc55defaa109",
+  "fixture": "297c3001",
+  "runtimeConsumer": "18c6af00",
+  "command": "python tools/check_wayfinding_purple_complex.py",
+  "sourceAssets": {
+    "rift_complex_0.nbt": "67e3409e6a67b7feb0ab77ffdbae645d84294f86d9922e48ce9ae9d6b4065859",
+    "rift_complex_1.nbt": "5f71aa6426cae1d85960dc30527e123d5fd387b2e26cad52b4a61ae0d6577b2c"
+  },
+  "before": "Both real variants omitted y34 and y35 at both original shaft heads (x55,z55 and x65,z64); a topographic obstruction could remain. The consumer refused to promise an open entrance.",
+  "after": "The fixed producer explicitly writes these four air states in each variant; original reference templates untouched. Identical independent fixture passes both.",
+  "checks": {"variants": 2, "completeRoutes": 6, "northFloorPositions": 117, "westFloorPositions": 87, "eastFloorPositions": 78, "floorVisitsTotal": 564, "uniquePhysicalLadderStatesAcrossBothVariants": 68, "rejectedObstructionsAndMissingRungs": 12},
+  "notYetProvedByThisCheck": ["native transformed per-chunk completion", "cartographer purchase", "resident player traversal", "natural discovery or return"]
+}
