@@ -3,11 +3,16 @@ import ctypes as c,hashlib,json,re,subprocess,time
 from pathlib import Path
 class Checkpoint:
     def __init__(self,out,display,env,capture):
-        self.out=out;self.display=display;self.env=env;self.capture=capture;self.req=out/'gui-requests';self.req.mkdir();self.n=0;self.last=0.;self.record=None;self.processed=set();self.seq=0
+        self.out=out;self.display=display;self.env=env;self.capture=capture;self.req=out/'gui-requests';self.req.mkdir();self.n=0;self.last=0.;self.record=None;self.processed=set();self.seq=0;self.confirmedExperimental=False
     def step(self,now):
         if now-self.last>=18 and self.n<64:
             self.n+=1;self.record=self.capture('progress-%03d.png'%self.n);self.last=now
             (self.out/'latest-frame.json').write_text(json.dumps(self.record,indent=2)+'\n')
+            # Pixel-identical real screenshot reviewed on the private native Forge client.
+            # This click only enters the synthetic world. Unknown prompts require manual visual review.
+            if not self.confirmedExperimental and self.record['sha256']=='45b3d9b20eff547605d8fb46df34455849bc6d07050048202473338d2e271709':
+                self.confirmedExperimental=True
+                (self.req/'known-experimental.json').write_text(json.dumps(dict(frameSHA=self.record['sha256'],frame=self.record['name'],x=320,y=346,action='click')))
         for f in sorted(self.req.glob('*.json')):
             if f.name in self.processed:continue
             self.processed.add(f.name);v=json.loads(f.read_bytes());assert not f.is_symlink()and self.record and v['frameSHA']==self.record['sha256'] and v['frame']==self.record['name'],'only current observed frame accepted'
