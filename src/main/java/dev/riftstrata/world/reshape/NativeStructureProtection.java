@@ -133,6 +133,10 @@ public final class NativeStructureProtection {
             plan=((dev.riftstrata.world.dungeon.FullIceTempleStructure)member).nativePlan(context,state);
         }else if(id.equals("riftstrata:shallow_ice_temple")&&member.getClass()==dev.riftstrata.world.dungeon.MicroIceTempleStructure.class){
             plan=((dev.riftstrata.world.dungeon.MicroIceTempleStructure)member).nativePlan(context,state);
+        }else if(id.equals("riftstrata:corruption_rift")&&member.getClass()==NativeCorruptionRifts.class){
+            plan=((NativeCorruptionRifts)member).nativePlan(context,state);
+        }else if(id.equals("riftstrata:crimson_nest")&&member.getClass()==dev.riftstrata.world.CrimsonNestStructure.class){
+            plan=((dev.riftstrata.world.CrimsonNestStructure)member).nativePlan(context,state);
         }else return DirectedStart.unknown();
         return switch(plan.status()){
             case ABSENT -> DirectedStart.absent();
@@ -141,6 +145,26 @@ public final class NativeStructureProtection {
         };
     }
     private static boolean otherworld(String set){return set.startsWith("riftstrata:far_rift_")&&!set.equals("riftstrata:far_rift_gate");}
+    private record NativeStateEntry(long seed,java.lang.ref.WeakReference<Object> registry,
+            java.lang.ref.WeakReference<Object> random,java.lang.ref.WeakReference<Object> biome,
+            java.lang.ref.SoftReference<ChunkGeneratorStructureState> state){}
+    private static final ArrayDeque<NativeStateEntry> DETACHED_STATES=new ArrayDeque<>(2);
+    private static synchronized ChunkGeneratorStructureState detachedState(Structure.GenerationContext c){
+        var registry=c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET);
+        var iter=DETACHED_STATES.iterator();
+        while(iter.hasNext()){
+            var entry=iter.next();var state=entry.state().get();
+            if(state==null||entry.registry().get()==null||entry.random().get()==null||entry.biome().get()==null){iter.remove();continue;}
+            if(entry.seed()==c.seed()&&entry.registry().get()==registry&&entry.random().get()==c.randomState()
+                    &&entry.biome().get()==c.biomeSource())return state;
+        }
+        var fresh=ChunkGeneratorStructureState.createForNormal(c.randomState(),c.seed(),c.biomeSource(),registry.asLookup());
+        while(DETACHED_STATES.size()>=2)DETACHED_STATES.removeFirst();
+        DETACHED_STATES.addLast(new NativeStateEntry(c.seed(),new java.lang.ref.WeakReference<>(registry),
+                new java.lang.ref.WeakReference<>(c.randomState()),new java.lang.ref.WeakReference<>(c.biomeSource()),
+                new java.lang.ref.SoftReference<>(fresh)));
+        return fresh;
+    }
     public static Survey begin(Structure.GenerationContext context){return new Survey(context);}
     public static Survey begin(Structure.GenerationContext context,ChunkGeneratorStructureState confined){return new Survey(context,confined);}
     public static final class Survey {
@@ -151,8 +175,7 @@ public final class NativeStructureProtection {
         private record Key(ResourceLocation set,long root){}
         private int nativeAttempts;
         private Survey(Structure.GenerationContext c){
-            this(c,ChunkGeneratorStructureState.createForNormal(c.randomState(),c.seed(),c.biomeSource(),
-                    c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).asLookup()));
+            this(c,detachedState(c));
         }
         private Survey(Structure.GenerationContext c,ChunkGeneratorStructureState state){this.c=c;this.state=state;}
         public ChunkGeneratorStructureState state(){return state;}
