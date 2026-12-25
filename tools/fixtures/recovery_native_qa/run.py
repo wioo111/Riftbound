@@ -80,7 +80,7 @@ def main():
     def pump():
         for line in proc.stdout:q.put(line)
         q.put(None)
-    threading.Thread(target=pump,daemon=True).start();samples=[];next_sample=started;identity=None;lines=[];force=set();dims=set();stop=None;eof=False
+    threading.Thread(target=pump,daemon=True).start();samples=[];next_sample=started;identity=None;lines=[];force=set();dims=set();stop=None;stopAt=None;eof=False
     def sample():
         nonlocal next_sample,identity
         now=time.monotonic()
@@ -100,15 +100,20 @@ def main():
     raw=run/'native.log'
     with raw.open('x')as out:
         def normal_stop(reason):
-            nonlocal stop
+            nonlocal stop,stopAt
             if stop is not None:return
-            stop=reason;out.write('QA> normal save/stop '+reason+'\n');out.flush()
+            stop=reason;stopAt=time.monotonic();out.write('QA> normal save/stop '+reason+'\n');out.flush()
             if proc.poll()is None:
                 try:proc.stdin.write(''.join(f'execute in {d} run forceload query\n'for d in sorted(DIMS))+'save-all flush\nstop\n');proc.stdin.flush()
                 except BrokenPipeError:pass
         while True:
             sample()
-            if stop is None and (mem()<1536*1024 or shutil.disk_usage(W).free<256*1024**2 or time.monotonic()-started>2400 or (run/'abort.flag').exists()):normal_stop('safety')
+            if stop is None and (mem()<1536*1024 or shutil.disk_usage(W).free<5*1024**3 or time.monotonic()-started>2400 or (run/'abort.flag').exists()):normal_stop('safety')
+            if stopAt is not None and proc.poll() is None and time.monotonic()-stopAt>120:
+                out.write('QA> graceful stop deadline exceeded; terminating only this owned server\n');out.flush()
+                stop='unsuccessful-stop';proc.terminate()
+                try:proc.wait(timeout=15)
+                except subprocess.TimeoutExpired:proc.kill();proc.wait(timeout=15)
             try:l=q.get(timeout=.5)
             except queue.Empty:continue
             if l is None:eof=True;break

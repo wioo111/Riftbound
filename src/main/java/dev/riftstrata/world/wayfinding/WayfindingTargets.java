@@ -234,7 +234,9 @@ final class WayfindingTargets {
         // Unsupported or invalid modern subtype must never pass the historical
         // stock template's entrance checks on its logical route envelope.
         if(start.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance))return null;
-        var center = start.getBoundingBox().getCenter();
+        var legacyRail="ancient".equals(t.recipe())?LegacyWaystation.live(level,start):null;
+        if("ancient".equals(t.recipe())&&legacyRail==null)return null;
+        var center = legacyRail!=null?legacyRail:start.getBoundingBox().getCenter();
         if (!level.getWorldBorder().isWithinBounds(center)) return null;
         Long surveyRoot=surveyId(t)!=null && exactSurveyStart(level,t,start)
             ? start.getChunkPos().toLong():null;
@@ -247,7 +249,7 @@ final class WayfindingTargets {
                 case "buoy" -> buoy(level, piece);
                 case "badlands" -> surveyRoot==null?null:badlands(level,piece,origin);
                 case "ring" -> ring(level, piece, origin);
-                case "ancient" -> ancient(level,piece,origin);
+                case "ancient" -> raw==start.getPieces().get(0)?ancient(level,piece,origin):null;
                 case "mine" -> mine(level,piece,origin);
                 case "ice" -> ice(level,piece,origin);
                 case "lost_village" -> village(level,piece,origin);
@@ -747,6 +749,7 @@ final class WayfindingTargets {
         if(marinePieces(s))return exactMarine(level,t,s)?((MarineAdaptivePiece)s.getPieces().get(0)).authoredBox().getCenter():null;
         var surface=modernSurface(level,t,s);
         if(surface!=null)return surface.authoredBox().getCenter();
+        if("ancient".equals(t.recipe()))return LegacyWaystation.live(level,s);
         return exactSurveyStart(level,t,s)?s.getBoundingBox().getCenter():null;
     }
 
@@ -1014,6 +1017,7 @@ final class WayfindingTargets {
         if(marinePieces(start))return exactMarine(level,target,start);
         if(modernSurface(level,target,start)!=null)return true;
         if(start.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance))return false;
+        if("ancient".equals(target.recipe()))return LegacyWaystation.live(level,start)!=null;
         if(storedOnlySurvey(target))return actualStoredRoot(level,target,start);
         if(start.getPieces().size()!=1||!(start.getPieces().get(0) instanceof PoolElementStructurePiece piece))return false;
         var registry=level.registryAccess().registryOrThrow(Registries.STRUCTURE);
@@ -1399,6 +1403,11 @@ final class WayfindingTargets {
             if(level.isOutsideBuildHeight(site)||!level.getWorldBorder().isWithinBounds(site))return null;
             scan.unresolved=false;
             return new Wayfinding.Result(AREA,level.dimension(),town.entryFeet(),"stored_verified_site",candidate.toLong());
+        }
+        if("ancient".equals(t.recipe())&&children.size()>=6&&children.size()<=7){
+            var at=LegacyWaystation.stored(level,candidate,children);
+            if(at==null)return null;scan.unresolved=false;
+            return new Wayfinding.Result(AREA,level.dimension(),at,"stored_verified_site",candidate.toLong());
         }
         if(children.size()!=1)return null;
         var piece=children.getCompound(0);

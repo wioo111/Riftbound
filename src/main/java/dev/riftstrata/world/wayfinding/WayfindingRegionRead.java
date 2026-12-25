@@ -36,6 +36,8 @@ public final class WayfindingRegionRead {
         try{
             var dir=Files.readAttributes(folder,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);
             if(!dir.isDirectory())return;
+            // An external payload without a regional pointer is inconsistent, not virgin terrain.
+            if(!Files.notExists(folder.resolve("c."+actual.x+"."+actual.z+".mcc"),LinkOption.NOFOLLOW_LINKS))return;
             BasicFileAttributes a;
             try{a=Files.readAttributes(file,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);}
             catch(NoSuchFileException missing){

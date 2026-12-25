@@ -15,7 +15,7 @@ def main():
     assert all(digest(runtime/k)==v['sha256']for k,v in native['entries'].items())
     java=Path(json.loads((WORK/'jdk-receipt.json').read_text())['java_home'])/'bin/java';assert digest(java)==r['java']
     mem=lambda:int(re.search(r'^MemAvailable:\s+(\d+)',Path('/proc/meminfo').read_text(),re.M)[1])
-    assert mem()>3*1024**2 and shutil.disk_usage(WORK).free>2*1024**3
+    assert mem()>3*1024**2 and shutil.disk_usage(WORK).free>5*1024**3
     run=bundle/('native-onejar-firstboot'if not a.donor_sha else 'native-onejar-oldsave-'+a.donor_sha[:12]);run.mkdir()
     donorRecord=None;previous=None
     if a.donor_sha:
@@ -43,7 +43,7 @@ def main():
                     st=(Path('/proc')/str(proc.pid)/'status').read_text();m=re.search(r'^VmHWM:\s+(\d+) kB',st,re.M)
                     if m:high=max(high,int(m[1]))
                 except FileNotFoundError:pass
-                if stop is None and (now-begin>420 or mem()<1400*1024):
+                if stop is None and (now-begin>420 or mem()<1400*1024 or shutil.disk_usage(WORK).free<5*1024**3):
                     reason='timeout or memory guard';stop=now
                     if proc.poll()is None:proc.stdin.write('stop\n');proc.stdin.flush()
                 if stop is not None and now-stop>110 and proc.poll()is None:proc.terminate();reason='failed to stop cleanly';break
@@ -61,12 +61,12 @@ def main():
     finally:
         try:rc=proc.wait(timeout=25)
         except subprocess.TimeoutExpired:proc.kill();rc=proc.wait(timeout=10);reason='own child hung';clean=False
-    saved=(run/'OneJarSynthetic/level.dat').is_file();passed=ready and dps and rc==0 and clean and saved and any('far_rift' in d for d in dims) and reason=='ready'
+    saved=(run/'OneJarSynthetic/level.dat').is_file();passed=ready and dps and rc==0 and clean and saved and dims=={'minecraft:overworld','minecraft:the_nether','minecraft:the_end','riftstrata:far_rift'} and reason=='ready'
     rec={'sourceCommit':sha,'package':r['production'],'receipt':digest(bundle/'official-receipt.json'),'serverRuntimeReceipt':digest(WORK/'server-runtime-receipt.json'),'observerInstalled':False,'realDedicated':True,'ready':ready,'datapackEnabled':dps,'cleanSave':clean,'levelDat':saved,'dimensions':sorted(dims),'errorLines':errors,'exitCode':rc,'stopReason':reason,'elapsedSeconds':round(time.monotonic()-begin,3),'sampledVmHwmKiB':high,'log':digest(raw),'bootSaveOnly':passed,'noRuntimeErrorVerdict':passed and not errors,'note':'Native synthetic new world, startup/save only. No route/client/survival claim. Inspect every error separately.'}
     if a.donor_sha:
         assert digest(donor)==a.donor_sha
         after=records(run/'OneJarSynthetic') if passed else {}
         diff=[k for k,v in previous.items() if after.get(k)!=v]; rec['syntheticUpgrade']={'donorArchive':a.donor_sha,'donorPackage':donorRecord['package'],'donorSource':donorRecord['sourceCommit'],'originalPreserved':True,'oldFull':len(previous),'newFull':len(after),'oldGeometryOrStructureDifferences':diff,'fullyIdenticalOldSectionsAndStructureTags':passed and not diff}
         rec['note']='Native separately stored clone of older synthetic save, not new-world or user-world acceptance. Strict comparison of complete previous FULL block palettes, packed states, structure starts and references. No claim about inventories, survivors or omitted subsystems.'
-    (run/'boot-receipt.json').write_text(json.dumps(rec,indent=2)+'\n');print(json.dumps(rec,ensure_ascii=False));return 0 if passed else 2
+    (run/'boot-receipt.json').write_text(json.dumps(rec,indent=2)+'\n');print(json.dumps(rec,ensure_ascii=False));return 0 if passed and (not a.donor_sha or rec['syntheticUpgrade']['fullyIdenticalOldSectionsAndStructureTags']) else 2
 if __name__=='__main__':raise SystemExit(main())

@@ -46,32 +46,33 @@ def geometry(end,mode,x):
         for d in (-1,0,1):put(x+d,end+1,exit,'gate'if d==0 else 'fence')
     return rows,nodes,exit
 def rotate(x,z,k):return ((x,z),(223-z,x),(223-x,223-z),(z,223-x))[k]
-# Every end lane and all stair grades + adverse steep low/high/range edges.
-cases=0
-for end in [*range(24,45),-300,-160,-96,-16,0,8,20,48,64,128,256,300]:
- for mode in range(1,5):
-  for x in range(66,78):
-    rows,nodes,exit=geometry(end,mode,x)
-    assert nodes[0]==(78,35,224,'walk') and nodes[-1]==(x,end+1,exit,'walk')
-    for k,(a,y,z,kind) in enumerate(nodes):
-        if kind=='ladder':
-            assert rows[a,y,z][0]=='ladder' and rows[a+1,y,z][0]=='floor'
-        else:
-            assert rows[a,y-1,z][0]in ('floor','stairs_south','stairs_north')
-            assert rows.get((a,y,z),('air',))[0]in ('air','gate')
-            assert rows.get((a,y+1,z),('air',))[0]=='air'
-        if k:
-            u,h,v,previous=nodes[k-1]; assert abs(a-u)+abs(z-v)<=1
-            if kind!='ladder' and previous!='ladder':assert abs(y-h)<=1
-            if kind=='ladder'and previous=='ladder':assert abs(y-h)==1
-    for (a,y,z),(m,foundation) in rows.items():
-        assert 64<=a<=79 and 224<=z<=exit
-        if m=='fence'and not (mode in (3,4) and z==exit and y==end+1):
-            assert rows[a,y-1,z][0]=='floor' and rows[a,y-1,z][1]
-        if foundation:assert m in ('floor','stairs_south','stairs_north')
-    for rotation in range(4):
-        if mode==3 and rotation not in (0,3) or mode==4 and rotation not in (1,2):continue
-        for a,y,z in rows:
-            wx,wz=rotate(a,z,rotation);assert -8<=(wx-112)//16<=8 and -8<=(wz-112)//16<=8
-        cases+=1
-print('APPROACH_STATIC',cases,'rotation/grade/lane combinations; exact seam, supported guard/ladder geometry and owned +/-8; native motion/outside water not executed')
+if __name__=="__main__":
+    # Every end lane and all stair grades + adverse steep low/high/range edges.
+    cases=0
+    for end in [*range(24,45),-300,-160,-96,-16,0,8,20,48,64,128,256,300]:
+     for mode in range(1,5):
+      for x in range(66,78):
+        rows,nodes,exit=geometry(end,mode,x)
+        assert nodes[0]==(78,35,224,'walk') and nodes[-1]==(x,end+1,exit,'walk')
+        for k,(a,y,z,kind) in enumerate(nodes):
+            if kind=='ladder':
+                assert rows[a,y,z][0]=='ladder' and rows[a+1,y,z][0]=='floor'
+            else:
+                assert rows[a,y-1,z][0]in ('floor','stairs_south','stairs_north')
+                assert rows.get((a,y,z),('air',))[0]in ('air','gate')
+                assert rows.get((a,y+1,z),('air',))[0]=='air'
+            if k:
+                u,h,v,previous=nodes[k-1]; assert abs(a-u)+abs(z-v)<=1
+                if kind!='ladder' and previous!='ladder':assert abs(y-h)<=1
+                if kind=='ladder'and previous=='ladder':assert abs(y-h)==1
+        for (a,y,z),(m,foundation) in rows.items():
+            assert 64<=a<=79 and 224<=z<=exit
+            if m=='fence'and not (mode in (3,4) and z==exit and y==end+1):
+                assert rows[a,y-1,z][0]=='floor' and rows[a,y-1,z][1]
+            if foundation:assert m in ('floor','stairs_south','stairs_north')
+        for rotation in range(4):
+            if mode==3 and rotation not in (0,3) or mode==4 and rotation not in (1,2):continue
+            for a,y,z in rows:
+                wx,wz=rotate(a,z,rotation);assert -8<=(wx-112)//16<=8 and -8<=(wz-112)//16<=8
+            cases+=1
+    print('APPROACH_STATIC',cases,'rotation/grade/lane combinations; exact seam, supported guard/ladder geometry and owned +/-8; native motion/outside water not executed')

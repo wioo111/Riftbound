@@ -4,6 +4,7 @@ import hashlib, json, os, re, shutil, subprocess, sys, zipfile
 from restore_toolchain import ROOT,WORK,GECKO,digest
 
 if len(sys.argv)!=3 or sys.argv[1]!='--sole-build-slot' or not re.fullmatch('[a-f0-9]{64}|[a-f0-9]{40}',sys.argv[2]):sys.exit('usage: build_exact.py --sole-build-slot FULL_GIT_SHA')
+if shutil.disk_usage(WORK).free<6*1024**3:raise ValueError('reserved 5 GiB floor plus 1 GiB for this detached Gradle build')
 sha=sys.argv[2];spec=Path(__file__).resolve().parent
 src=WORK/('source-'+sha[:12]);out=WORK/('actual-'+sha[:12]);out.mkdir(exist_ok=False)
 if src.exists():raise ValueError('want new detached checkout')
