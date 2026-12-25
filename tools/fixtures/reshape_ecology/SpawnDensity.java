@@ -42,9 +42,9 @@ public final class SpawnDensity {
     private final int duration=Integer.getInteger("density.ticks",2400);
     private static final UUID ACTOR=UUID.fromString("20261225-2220-4000-8000-000000000329");
     private static final Set<String> FOUR=Set.of("minecraft:zombie","minecraft:skeleton","minecraft:spider","minecraft:creeper");
-    record Birth(String type,String layer,long at){}
+    record Birth(String type,String layer,boolean sky,long at){}
     private final Map<UUID,Birth> pending=new HashMap<>(),joined=new HashMap<>();
-    private final Map<String,Long> attempts=new TreeMap<>(),placementAllowed=new TreeMap<>(),successful=new TreeMap<>(),visible=new TreeMap<>(),stock=new TreeMap<>(),engaged=new TreeMap<>();
+    private final Map<String,Long> attempts=new TreeMap<>(),placementAllowed=new TreeMap<>(),skyExposureBirths=new TreeMap<>(),successful=new TreeMap<>(),visible=new TreeMap<>(),stock=new TreeMap<>(),engaged=new TreeMap<>();
     private ServerLevel w;private ServerPlayer actor;private EmbeddedChannel wire;private Connection connection;private BlockPos anchor;
     private int age,measure,drifts,samples,quiet,longestQuiet,unmatched,stable,readiness,pendingExpired;private boolean running,measuring,anchored;
     private long beginTick;
@@ -54,11 +54,17 @@ public final class SpawnDensity {
     static void count(Map<String,Long> m,String key){m.merge(key,1L,Long::sum);}
     static String id(EntityType<?> t){return BuiltInRegistries.ENTITY_TYPE.getKey(t).toString();}
     private boolean loaded(BlockPos p){return w.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4)!=null;}
-    private String layer(BlockPos p){return loaded(p)?(w.canSeeSky(p)?"surface":"underground"):"unknown";}
+    private String layer(BlockPos p){
+        if(!loaded(p))return "unknown";
+        // The native non-leaf surface height deliberately counts shaded
+        // forest floor as surface, rather than equating no sky with caves.
+        int top=w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p.getX(),p.getZ());
+        return p.getY()>=top-2?"surface":"underground";
+    }
     private boolean nearby(BlockPos p){return anchor!=null&&p.distSqr(anchor)<=128d*128d;}
     private boolean clear(BlockPos p,boolean cave){
         if(!loaded(p)||w.isOutsideBuildHeight(p)||w.isOutsideBuildHeight(p.above())||w.isOutsideBuildHeight(p.below()))return false;
-        return w.canSeeSky(p)!=cave&&w.getBlockState(p).isAir()&&w.getBlockState(p.above()).isAir()&&w.getFluidState(p).isEmpty()
+        return (cave?layer(p).equals("underground")&&!w.canSeeSky(p):layer(p).equals("surface"))&&w.getBlockState(p).isAir()&&w.getBlockState(p.above()).isAir()&&w.getFluidState(p).isEmpty()
                 &&w.getBlockState(p.below()).isFaceSturdy(w,p.below(),Direction.UP)&&(!cave||w.getMaxLocalRawBrightness(p)==0);
     }
     /** Predeclared x,z, then fixed lexicographic offsets. No seed changes or
@@ -112,7 +118,7 @@ public final class SpawnDensity {
         if(!measuring||e.getLevel()!=w||e.getSpawnType()!=MobSpawnType.NATURAL||e.isSpawnCancelled()
                 ||m.getType().getCategory()!=MobCategory.MONSTER||!nearby(m.blockPosition()))return;
         if(pending.size()>=2048){hold(new IllegalStateException("observer pending overflow"));return;}
-        pending.put(m.getUUID(),new Birth(id(m.getType()),layer(m.blockPosition()),w.getGameTime()));
+        pending.put(m.getUUID(),new Birth(id(m.getType()),layer(m.blockPosition()),loaded(m.blockPosition())&&w.canSeeSky(m.blockPosition()),w.getGameTime()));
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public void joined(EntityJoinLevelEvent e){
         if(!measuring||e.getLevel()!=w||e.loadedFromDisk())return;
@@ -164,14 +170,14 @@ public final class SpawnDensity {
                 drifts++;actor.teleportTo(w,anchor.getX()+.5,anchor.getY(),anchor.getZ()+.5,Set.of(),0,0);
             }
             Iterator<Map.Entry<UUID,Birth>> it=joined.entrySet().iterator();
-            while(it.hasNext()){var row=it.next();var live=w.getEntity(row.getKey());if(live!=null&&!live.isRemoved()){var b=row.getValue();count(successful,b.layer()+"/"+b.type());it.remove();}else if(w.getGameTime()-row.getValue().at()>10){unmatched++;it.remove();}}
+            while(it.hasNext()){var row=it.next();var live=w.getEntity(row.getKey());if(live!=null&&!live.isRemoved()){var b=row.getValue();count(successful,b.layer()+"/"+b.type());count(skyExposureBirths,b.layer()+"/"+(b.sky()?"openSky":"covered")+"/"+b.type());it.remove();}else if(w.getGameTime()-row.getValue().at()>10){unmatched++;it.remove();}}
             int before=pending.size();pending.entrySet().removeIf(row->w.getGameTime()-row.getValue().at()>10);pendingExpired+=before-pending.size();
             if(measure%100==0)sample();
             if(measure>=duration){
                 long elapsed=w.getGameTime()-beginTick;need(elapsed>=duration-1&&samples>0,"actual tick window");
                 for(var l:w.getServer().getAllLevels())need(l.getForcedChunks().isEmpty(),"no forced chunks");
                 log("WINDOW actualTicks="+elapsed+" samples="+samples+" driftResets="+drifts+" unmatchedJoin="+unmatched+" finalizedWithoutJoin="+pendingExpired+" longestNoVisibleSampleTicks="+longestQuiet);
-                log("PLACEMENT_ATTEMPTS "+attempts);log("PLACEMENT_ALLOWED "+placementAllowed);log("LIVE_NATURAL_BIRTHS "+successful);log("STOCK_SAMPLE_SUM "+stock);log("VISIBLE_32_SAMPLE_SUM "+visible);log("TARGETING_ACTOR_SAMPLE_SUM "+engaged);
+                log("PLACEMENT_ATTEMPTS "+attempts);log("PLACEMENT_ALLOWED "+placementAllowed);log("LIVE_NATURAL_BIRTHS "+successful);log("BIRTH_SKY_EXPOSURE "+skyExposureBirths);log("STOCK_SAMPLE_SUM "+stock);log("VISIBLE_32_SAMPLE_SUM "+visible);log("TARGETING_ACTOR_SAMPLE_SUM "+engaged);
                 log("DONE controlled stationary survival observer; no real human route; compare matched windows, not weights");
                 running=false;measuring=false;w.getServer().halt(false);
             }
