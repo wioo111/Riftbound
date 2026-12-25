@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+[[mods]]
+modId="private_craft_reeval"
+version="1"
+displayName="Private frozen craft reevaluation"
+[[dependencies.private_craft_reeval]]
+modId="riftstrata"
+mandatory=true
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
