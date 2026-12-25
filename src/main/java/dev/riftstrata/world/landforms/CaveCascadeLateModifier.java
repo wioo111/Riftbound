@@ -1,6 +1,9 @@
 package dev.riftstrata.world.landforms;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Optional;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -12,9 +15,11 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraftforge.common.world.BiomeModifier;
 import net.minecraftforge.common.world.ModifiableBiomeInfo;
 
-record CaveCascadeLateModifier(Holder<PlacedFeature> feature) implements BiomeModifier {
-    private static final Codec<CaveCascadeLateModifier> CODEC = PlacedFeature.CODEC
-        .fieldOf("feature").xmap(CaveCascadeLateModifier::new, CaveCascadeLateModifier::feature).codec();
+record CaveCascadeLateModifier(Holder<PlacedFeature> feature, Optional<Holder<PlacedFeature>> badlandsFeature) implements BiomeModifier {
+    private static final Codec<CaveCascadeLateModifier> CODEC = RecordCodecBuilder.create(i->i.group(
+        PlacedFeature.CODEC.fieldOf("feature").forGetter(CaveCascadeLateModifier::feature),
+        PlacedFeature.CODEC.optionalFieldOf("badlands_feature").forGetter(CaveCascadeLateModifier::badlandsFeature)
+    ).apply(i,CaveCascadeLateModifier::new));
     private static final ResourceKey<PlacedFeature> STARFALL = ResourceKey.create(
         Registries.PLACED_FEATURE, new ResourceLocation("riftstrata", "starfall_crater"));
     private static final GenerationStep.Decoration STEP = GenerationStep.Decoration.TOP_LAYER_MODIFICATION;
@@ -27,10 +32,13 @@ record CaveCascadeLateModifier(Holder<PlacedFeature> feature) implements BiomeMo
         // Starfall holder; the explicit graph edge prevents moving any old stage-10 slot.
         if (phase != Phase.AFTER_EVERYTHING) return;
         boolean cave = biome.is(Biomes.LUSH_CAVES) || biome.is(Biomes.DRIPSTONE_CAVES);
-        if (!cave && !biome.is(Biomes.PLAINS)) return;
         var settings = builder.getGenerationSettings();
-        if (!cave && settings.getFeatures(STEP).stream().noneMatch(f -> f.is(STARFALL))) return;
-        settings.addFeature(STEP, feature);
+        if(cave||biome.is(Biomes.PLAINS)&&settings.getFeatures(STEP).stream().anyMatch(f->f.is(STARFALL)))
+            settings.addFeature(STEP, feature);
+        // Late exact authored source repair follows the preserved cascade edge.
+        // No-op in all chunks without a fresh successful native source witness.
+        if(biome.is(BiomeTags.IS_OVERWORLD)||biome.is(new ResourceLocation("riftstrata","corruption"))||biome.is(new ResourceLocation("riftstrata","crimson")))
+            badlandsFeature.ifPresent(f->settings.addFeature(STEP,f));
     }
 
     @Override public Codec<? extends BiomeModifier> codec() { return CODEC; }

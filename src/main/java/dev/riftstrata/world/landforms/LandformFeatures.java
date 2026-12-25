@@ -22,6 +22,8 @@ public final class LandformFeatures {
         FEATURES.register("floating_rocks", FloatingRocks::new);
         FEATURES.register("hydrothermal_vents", HydrothermalSeep::new);
         FEATURES.register("cave_cascade", CaveCascade::new);
+        FEATURES.register("badlands_production_late", dev.riftstrata.world.badlands.BadlandsProductionLateFeature::new);
+        BIOME_MODIFIER_CODECS.register("ordinary_hostile_weights", OrdinaryHostileWeights::codecValue);
         FEATURES.register("starlit_pool", StarlitPool::new);
         BIOME_MODIFIER_CODECS.register("cave_cascade_late", CaveCascadeLateModifier::codecValue);
     }

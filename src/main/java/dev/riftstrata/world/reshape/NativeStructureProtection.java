@@ -131,6 +131,8 @@ public final class NativeStructureProtection {
             plan=((dev.riftstrata.world.dungeon.CaveMineStructure)member).nativePlan(context,state);
         }else if(id.equals("riftstrata:expansion_ice_temple")&&member.getClass()==dev.riftstrata.world.dungeon.FullIceTempleStructure.class){
             plan=((dev.riftstrata.world.dungeon.FullIceTempleStructure)member).nativePlan(context,state);
+        }else if(id.equals("riftstrata:shallow_ice_temple")&&member.getClass()==dev.riftstrata.world.dungeon.MicroIceTempleStructure.class){
+            plan=((dev.riftstrata.world.dungeon.MicroIceTempleStructure)member).nativePlan(context,state);
         }else return DirectedStart.unknown();
         return switch(plan.status()){
             case ABSENT -> DirectedStart.absent();

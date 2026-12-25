@@ -84,7 +84,11 @@ public final class LongNightCreatures {
         if (reason != MobSpawnType.NATURAL && reason != MobSpawnType.CHUNK_GENERATION) return true;
         var level = world.getLevel();
         if (!level.dimension().equals(Level.OVERWORLD) || level.getDifficulty() == Difficulty.PEACEFUL
-                || !level.isNight()) return false;
+                || !level.hasChunkAt(pos)) return false;
+        // An underground shriek or the original upper-cave wraith habitat
+        // cannot see sunlight. Their native Monster light check remains.
+        boolean subterranean=(id.equals("shriek_wraith")||id.equals("wraith"))&&!level.canSeeSky(pos);
+        if(!subterranean&&!level.isNight())return false;
         return (!id.equals("werewolf") || WerewolfPresence.fullMoon(level))
                 && LongNightHabitat.matches(id, level, pos);
     }

@@ -1,4 +1,5 @@
 {
   "type": "riftstrata:cave_cascade_late",
-  "feature": "riftstrata:cave_cascade"
+  "feature": "riftstrata:cave_cascade",
+  "badlands_feature": "riftstrata:badlands_production_late"
 }
