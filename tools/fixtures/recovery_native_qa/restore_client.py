@@ -55,7 +55,7 @@ def main():
     (D/'client-classpath.json').write_text(json.dumps(cp,indent=2)+'\n');write(D/'metadata/forge-version.json',json.dumps(forge).encode())
     obj=json.loads((D/'assets/indexes/5.json').read_text())['objects']
     # Visual-only input surface. Do not obtain recordings or music; all mod assets remain in the unmodified candidate.
-    subset={k:v for k,v in obj.items()if k.startswith('minecraft/font/') or k in('minecraft/lang/zh_cn.json','minecraft/lang/en_us.json','minecraft/sounds.json')or(k.startswith('icons/')and k.endswith('.png')and '/snapshot/'not in k)}
+    subset={k:v for k,v in obj.items()if (k.startswith('minecraft/textures/gui/title/background/panorama_') and k.endswith('.png')) or k.startswith('minecraft/font/') or k in('minecraft/lang/zh_cn.json','minecraft/lang/en_us.json','minecraft/sounds.json')or(k.startswith('icons/')and k.endswith('.png')and '/snapshot/'not in k)}
     def fetch(kv):
         k,a=kv.items()if isinstance(kv,dict)else kv;h=a['hash'];assert re.fullmatch('[0-9a-f]{40}',h)
         p=D/'assets/objects'/h[:2]/h;get('https://resources.download.minecraft.net/'+h[:2]+'/'+h,p,h,'sha1');assert p.stat().st_size==a['size'];return k,digest(p)

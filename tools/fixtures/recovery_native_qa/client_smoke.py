@@ -3,6 +3,7 @@ from pathlib import Path
 from PIL import ImageGrab,ImageStat
 import argparse,ctypes as ct,datetime,json,os,queue,re,shutil,socket,struct,subprocess,threading,time,uuid
 from restore_client import D,L,MC,F,WORK,eligible
+from client_checkpoint import Checkpoint
 from restore_toolchain import digest
 from saved_upgrade import checked_clone
 
@@ -54,11 +55,13 @@ def main():
                 for s in client.stdout:q.put(s)
                 q.put(None)
             threading.Thread(target=pump,daemon=True).start();begin=time.monotonic();closed=None
+            check=Checkpoint(out,display,env,capture)
             with clog.open('x')as raw:
                 while True:
                     now=time.monotonic()
                     if server.poll()is not None:reason='display stopped';break
                     if now-begin>420 or shutil.disk_usage(WORK).free<5*1024**3:reason='time/disk stop';break
+                    if guiSeen and not join:check.step(now)
                     if join and now-join>12 and not snaps:
                         snaps.append(capture('actual-integrated-client-frame.png'));(out/'window-tree.log').write_bytes(subprocess.check_output(['xwininfo','-root','-tree'],env=env))
                         # Use a native close event on the actual game window to save the synthetic world normally.
