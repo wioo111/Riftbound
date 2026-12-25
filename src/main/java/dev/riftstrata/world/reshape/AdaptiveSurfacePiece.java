@@ -1,6 +1,7 @@
 package dev.riftstrata.world.reshape;
 
 import java.util.*;
+import java.lang.ref.WeakReference;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.nbt.*;
@@ -116,9 +117,39 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
     private record Resident(BlockPos local,Vec3 pos,CompoundTag tag){}
     private record Geometry(Map<Long,List<Source>> columns,List<Resident> residents,Set<BlockPos> voids){}
     private static final Map<StructureTemplate,Geometry> CACHE=Collections.synchronizedMap(new WeakHashMap<>());
+    // Exact native source object identity + immutable canonical child roster.
+    // No world/chunk/context references; at most the 16 actual weighted
+    // combinations across current template instances, weak on every asset
+    // and value. A piece keeps its own shared immutable geometry only.
+    private static final int COMPOSITE_LIMIT=16;
+    private static final List<CompositeEntry> COMPOSITES=new ArrayList<>();
+    private record CompositeEntry(WeakReference<StructureTemplate> root,List<WaystationChild> roster,
+            List<WeakReference<StructureTemplate>> sources,WeakReference<Geometry> geometry){
+        boolean expired(){return root.get()==null||geometry.get()==null||sources.stream().anyMatch(r->r.get()==null);}
+        boolean matches(StructureTemplate nativeRoot,List<WaystationChild> exact,List<StructureTemplate> nativeChildren){
+            if(root.get()!=nativeRoot||!roster.equals(exact)||sources.size()!=nativeChildren.size())return false;
+            for(int i=0;i<sources.size();i++)if(sources.get(i).get()!=nativeChildren.get(i))return false;return true;
+        }
+    }
+    private static Geometry compositeLookup(StructureTemplate root,List<WaystationChild> roster,List<StructureTemplate> children){
+        synchronized(COMPOSITES){
+            COMPOSITES.removeIf(CompositeEntry::expired);
+            for(var entry:COMPOSITES)if(entry.matches(root,roster,children)){var hit=entry.geometry().get();if(hit!=null)return hit;}
+            return null;
+        }
+    }
+    private static Geometry compositeShare(StructureTemplate root,List<WaystationChild> roster,List<StructureTemplate> children,Geometry made){
+        synchronized(COMPOSITES){
+            var existing=compositeLookup(root,roster,children);if(existing!=null)return existing;
+            while(COMPOSITES.size()>=COMPOSITE_LIMIT)COMPOSITES.remove(0);
+            var refs=new ArrayList<WeakReference<StructureTemplate>>();for(var t:children)refs.add(new WeakReference<>(t));
+            COMPOSITES.add(new CompositeEntry(new WeakReference<>(root),List.copyOf(roster),List.copyOf(refs),new WeakReference<>(made)));
+            return made;
+        }
+    }
     private final StructureTemplateManager manager;
     private final ChunkPos root;private final Family family;private final List<SurfaceRoute> routes;private final boolean valid;
-    private final BoundingBox authored;private final List<WaystationChild> children;private Geometry composite;
+    private final BoundingBox authored;private final List<WaystationChild> children;private volatile Geometry composite;
     public AdaptiveSurfacePiece(StructureTemplateManager manager,PoolElementStructurePiece source,ChunkPos root,Family family,List<SurfaceRoute> routes){
         this(manager,source,root,family,routes,List.of());
     }
@@ -331,14 +362,19 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         if(source.isEmpty()||!source.get().getSize().equals(family.size))return Optional.empty();
         if(family.waystation()&&composite!=null)return Optional.of(composite);
         var cached=family.waystation()?null:CACHE.get(source.get());if(cached!=null)return Optional.of(cached);
+        var canonical=children.stream().sorted(Comparator.comparing(WaystationChild::asset)).toList();
+        var templates=new ArrayList<StructureTemplate>();
+        for(var child:canonical){var template=manager.get(new ResourceLocation(child.asset()));
+            if(template.isEmpty()||!template.get().getSize().equals(child.size()))return Optional.empty();templates.add(template.get());}
+        if(family.waystation()){var shared=compositeLookup(source.get(),canonical,templates);if(shared!=null){composite=shared;return Optional.of(shared);}}
         var cols=new HashMap<Long,List<Source>>();var seen=new HashSet<BlockPos>();var voids=new HashSet<BlockPos>();
         var residents=new ArrayList<Resident>();var anchors=new HashSet<BlockPos>();
         if(!appendGeometry(source.get(),family.size,BlockPos.ZERO,cols,seen,voids,residents,anchors))return Optional.empty();
-        for(var child:children){var template=manager.get(new ResourceLocation(child.asset()));
-            if(template.isEmpty()||!template.get().getSize().equals(child.size())||!appendGeometry(template.get(),child.size(),child.offset(),cols,seen,voids,residents,anchors))return Optional.empty();}
+        for(int i=0;i<canonical.size();i++){var child=canonical.get(i);
+            if(!appendGeometry(templates.get(i),child.size(),child.offset(),cols,seen,voids,residents,anchors))return Optional.empty();}
         cols.replaceAll((k,v)->{v.sort(Comparator.comparingInt(q->q.local().getY()));return List.copyOf(v);});
         if(family.floating()&&!residents.isEmpty()||family==Family.DECLINING&&residents.size()!=3||family==Family.CURSED&&residents.size()!=4||family==Family.LOST&&residents.size()!=1||family==Family.GATE&&!residents.isEmpty()||family.waystation()&&residents.size()!=2)return Optional.empty();
-        var g=new Geometry(Map.copyOf(cols),List.copyOf(residents),Set.copyOf(voids));if(family.waystation())composite=g;else CACHE.put(source.get(),g);return Optional.of(g);
+        var g=new Geometry(Map.copyOf(cols),List.copyOf(residents),Set.copyOf(voids));if(family.waystation()){composite=compositeShare(source.get(),canonical,templates,g);return Optional.of(composite);}CACHE.put(source.get(),g);return Optional.of(g);
     }
     private boolean appendGeometry(StructureTemplate template,Vec3i size,BlockPos offset,Map<Long,List<Source>> cols,Set<BlockPos> seen,Set<BlockPos> voids,List<Resident> residents,Set<BlockPos> anchors){
         var n=template.save(new CompoundTag());if(n.contains("palettes"))return false;var palette=n.getList("palette",Tag.TAG_COMPOUND);
