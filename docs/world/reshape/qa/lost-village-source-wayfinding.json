@@ -1,0 +1,16 @@
+{
+  "scope": "independent serialized production source; no native, client, or unassisted survival claim",
+  "tiles": 81,
+  "originalMarkerKeys": 15,
+  "physicalAnchorsWithBacking": 16,
+  "entranceFloor": {
+    "coarse_dirt": 24,
+    "packed_mud": 6
+  },
+  "entranceSteps": 30,
+  "blockedOrMissingStepNegatives": 90,
+  "forgeRoomClearColumns": 36,
+  "forgeNativeCage": "spawner",
+  "naturalResidents": 12,
+  "sourceGridSHA": "4fb345d18351f11e588d9d35ebbec484d2fd2a649e9f4df9c4d33a2df193e84f"
+}

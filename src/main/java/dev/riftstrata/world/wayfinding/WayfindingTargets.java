@@ -5,6 +5,8 @@ import dev.riftstrata.world.abyss.AbyssTrench;
 import dev.riftstrata.world.abyss.MarineAdaptivePiece;
 import dev.riftstrata.world.dungeon.SunkenPalaceStructure;
 import dev.riftstrata.world.badlands.BadlandsProductionTown;
+import dev.riftstrata.world.lostvillage.LostVillageProductionStructure;
+import dev.riftstrata.world.lostvillage.LostVillageProductionPiece;
 import dev.riftstrata.world.badlands.BadlandsProductionPiece;
 import dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure;
 import dev.riftstrata.world.reshape.AdaptiveSurfacePiece;
@@ -228,6 +230,15 @@ final class WayfindingTargets {
                 return townArea(level,town);
             }
         }
+        if(structure instanceof LostVillageProductionStructure&&lostSurvey(t)){
+            var v=LostVillageProductionStructure.loadedInstance(level,local).filter(i->lostInBounds(level,i)).orElse(null);
+            if(v!=null){
+                if((local.getPos().equals(new ChunkPos(origin))||local.getPos().equals(new ChunkPos(v.entryFeet())))
+                        &&Wayfinding.horizontalDistance(origin,v.entryFeet())<=80L*80L&&LostVillageMapRoute.open(level,v))
+                    return new Wayfinding.Result(ENTRANCE,level.dimension(),v.entryFeet(),"verified_lost_village");
+                return lostArea(level,v);
+            }
+        }
         var best = fromStart(level, t, local.getStartForStructure(structure), origin);
         var refs = local.getReferencesForStructure(structure);
         if (refs.size() > MAX_REFERENCES) return best;
@@ -245,6 +256,7 @@ final class WayfindingTargets {
         if (start == null || !start.isValid()) return null;
         // The 127 authored parts and 1–2 native apron pieces are a single town.
         // Keep the historical eight-piece bound for generic readers only.
+        if(fullVillagePieces(start)){var v=exactLost(level,t,start);return v==null?null:lostArea(level,v);}
         if(townPieces(start)){
             var town=exactTown(level,t,start);
             return town==null?null:townArea(level,town);
@@ -796,6 +808,7 @@ final class WayfindingTargets {
         var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure());
         var s=type==null?null:chunk.getStartForStructure(type);
         if(s==null||!s.isValid()||!s.getChunkPos().equals(chunk.getPos()))return null;
+        if(fullVillagePieces(s)){var v=exactLost(level,t,s);return v==null?null:v.entryFeet();}
         if(townPieces(s)){var town=exactTown(level,t,s);return town==null?null:town.entryFeet();}
         if(marinePieces(s))return exactMarine(level,t,s)?((MarineAdaptivePiece)s.getPieces().get(0)).authoredBox().getCenter():null;
         var surface=modernSurface(level,t,s);
@@ -834,6 +847,21 @@ final class WayfindingTargets {
                 &&level.getWorldBorder().isWithinBounds(box.getCenter());
     }
 
+    private static boolean fullVillagePieces(StructureStart s){
+        return !s.getPieces().isEmpty()&&s.getPieces().get(0) instanceof LostVillageProductionPiece;
+    }
+    private static boolean lostInBounds(ServerLevel l,LostVillageProductionStructure.Instance i){
+        return !l.isOutsideBuildHeight(i.origin())&&!l.isOutsideBuildHeight(i.origin().above(63))
+                &&l.getWorldBorder().isWithinBounds(i.entryFeet());
+    }
+    private static @Nullable LostVillageProductionStructure.Instance exactLost(ServerLevel l,Target t,StructureStart s){
+        if(!lostSurvey(t)||s.getStructure()!=l.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure()))return null;
+        return LostVillageProductionStructure.fromStart(s).filter(i->lostInBounds(l,i)).orElse(null);
+    }
+    private static Wayfinding.Result lostArea(ServerLevel l,LostVillageProductionStructure.Instance i){
+        return new Wayfinding.Result(AREA,l.dimension(),i.entryFeet(),"generated_structure_area",i.root().toLong());
+    }
+
     private static boolean currentTownType(ServerLevel level,Target t){
         return "badlands".equals(t.recipe())&&level.registryAccess().registryOrThrow(Registries.STRUCTURE)
                 .get(t.structure()) instanceof BadlandsProductionTown;
@@ -864,7 +892,7 @@ final class WayfindingTargets {
         if(family!=null&&type instanceof AdaptiveStockSurfaceStructure stock)return stock.matchesFamily(family);
         if(type==null||target.structure()==null)return false;
         String expected=switch(target.structure().getPath()){
-            case "ancient_waystation"->"ancient_waystation";case "corruption_rift"->"adaptive_corruption_rift";case "expansion_mine"->"cave_mine";case "shallow_ice_temple"->"micro_ice_temple";
+            case "long_night/lost_village"->"lost_village_production";case "ancient_waystation"->"ancient_waystation";case "corruption_rift"->"adaptive_corruption_rift";case "expansion_mine"->"cave_mine";case "shallow_ice_temple"->"micro_ice_temple";
             case "shallow_library"->"shallow_library";case "expansion_prison"->"shallow_prison";
             case "expansion_corrupt_altar"->"surface_corrupt_altar";case "crimson_nest"->"crimson_nest";
             case "facility/abandoned_farm"->"abandoned_farm";case "far_rift_relay"->"far_rift_relay";
@@ -894,7 +922,7 @@ final class WayfindingTargets {
         if(local==null)return true;
         var structure=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure());
         var direct=local.getStartForStructure(structure);
-        if(direct!=null&&direct.isValid())return marinePieces(direct)||townPieces(direct)||modernSurface(level,t,direct)!=null
+        if(direct!=null&&direct.isValid())return fullVillagePieces(direct)||marinePieces(direct)||townPieces(direct)||modernSurface(level,t,direct)!=null
                 ||direct.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance);
         var refs=local.getReferencesForStructure(structure);
         if(refs.isEmpty()||refs.size()>MAX_REFERENCES)return true;
@@ -905,7 +933,7 @@ final class WayfindingTargets {
             if(root==null)return true;
             var start=root.getStartForStructure(structure);
             if(start==null||!start.isValid()||start.getChunkPos().toLong()!=ref)return true;
-            if(marinePieces(start)||townPieces(start)||modernSurface(level,t,start)!=null||start.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance))return true;
+            if(fullVillagePieces(start)||marinePieces(start)||townPieces(start)||modernSurface(level,t,start)!=null||start.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance))return true;
             if(exactSurveyStart(level,t,start))old=true;else return true;
         }
         return !old;
@@ -1071,6 +1099,7 @@ final class WayfindingTargets {
     }
 
     private static boolean exactSurveyStart(ServerLevel level,Target target,StructureStart start){
+        if(fullVillagePieces(start))return exactLost(level,target,start)!=null;
         if(townPieces(start))return exactTown(level,target,start)!=null;
         if(marinePieces(start))return exactMarine(level,target,start);
         if(modernSurface(level,target,start)!=null)return true;
@@ -1156,7 +1185,8 @@ final class WayfindingTargets {
         for(var row:set.structures()){
             var member=row.structure().value();var key=types.getKey(member);
             if(key==null||row.weight()!=1||!found.add(key))return false;
-            if(member instanceof AdaptiveStockSurfaceStructure p){
+            if(member instanceof LostVillageProductionStructure){if(!key.equals(id("long_night/lost_village")))return false;}
+            else if(member instanceof AdaptiveStockSurfaceStructure p){
                 if(!key.equals(id("long_night/"+p.nativeFamily())))return false;
             }else if(member.getClass()!=net.minecraft.world.level.levelgen.structure.structures.JigsawStructure.class)return false;
         }
@@ -1450,7 +1480,8 @@ final class WayfindingTargets {
             // preserve UNKNOWN rather than extrapolating from an ungenerated root.
             if(start==null||!start.isValid()||!start.getChunkPos().equals(candidate)||!exactSurveyStart(level,t,start))return null;
             var surf=modernSurface(level,t,start);
-            var site=surf!=null?surfaceArea(surf):marinePieces(start)?((MarineAdaptivePiece)start.getPieces().get(0)).authoredBox().getCenter():start.getBoundingBox().getCenter();
+            var v=fullVillagePieces(start)?exactLost(level,t,start):null;
+            var site=v!=null?v.entryFeet():surf!=null?surfaceArea(surf):marinePieces(start)?((MarineAdaptivePiece)start.getPieces().get(0)).authoredBox().getCenter():start.getBoundingBox().getCenter();
             var center=start.getBoundingBox().getCenter();
             if(level.isOutsideBuildHeight(site)||level.isOutsideBuildHeight(center)
                     ||!level.getWorldBorder().isWithinBounds(site)||!level.getWorldBorder().isWithinBounds(center))return null;
@@ -1496,6 +1527,12 @@ final class WayfindingTargets {
             if(level.isOutsideBuildHeight(site)||!level.getWorldBorder().isWithinBounds(site))return null;
             scan.unresolved=false;
             return new Wayfinding.Result(AREA,level.dimension(),town.entryFeet(),"stored_verified_site",candidate.toLong());
+        }
+        if(!children.isEmpty()&&"riftstrata:lost_village_production_piece".equals(children.getCompound(0).getString("id"))){
+            if(!lostSurvey(t)||!(level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure()) instanceof LostVillageProductionStructure))return null;
+            var v=LostVillageProductionStructure.fromStored(candidate,start).filter(i->lostInBounds(level,i)).orElse(null);
+            if(v==null)return null;scan.unresolved=false;
+            return new Wayfinding.Result(AREA,level.dimension(),v.entryFeet(),"stored_verified_site",candidate.toLong());
         }
         if("ancient".equals(t.recipe())&&children.size()>=6&&children.size()<=7){
             var at=LegacyWaystation.stored(level,candidate,children);

@@ -3,6 +3,7 @@ package dev.riftstrata.world.longnight;
 import java.util.List;
 import dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure;
 import dev.riftstrata.world.reshape.AdaptiveSurfacePiece;
+import dev.riftstrata.world.lostvillage.LostVillageProductionStructure;
 
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -105,6 +106,17 @@ public final class LongNightVillages {
         for (var id:types) {
             var structure=registry.get(id);
             if (structure==null) continue;
+            if(LOST.equals(id)&&structure instanceof LostVillageProductionStructure){
+                var v=LostVillageProductionStructure.loadedInstance(level,chunk).orElse(null);
+                if(v!=null){
+                    var bounds=v.worldBox(0,0,0,144,64,144);
+                    if(bounds.isInside(pos))return Optional.of(new Site(LOST,v.rotation(),bounds,v::world,p->{
+                        if(!bounds.isInside(p))return false;
+                        var c=source.getChunkNow(p.getX()>>4,p.getZ()>>4);
+                        return c!=null&&LostVillageProductionStructure.loadedInstance(level,c).filter(v::equals).isPresent();
+                    },true,null));
+                }
+            }
             var direct=pieceAt(level,chunk,structure,chunk.getStartForStructure(structure),pos,chunk.getPos().toLong());
             if (direct!=null) return Optional.of(new Site(id,direct));
             var refs=chunk.getReferencesForStructure(structure);
@@ -150,10 +162,14 @@ public final class LongNightVillages {
         if (start==null || !start.isValid() || start.getStructure()!=structure || start.getChunkPos().toLong()!=ref
                 || start.getPieces().size()!=1 || !(start.getPieces().get(0) instanceof PoolElementStructurePiece part)) return null;
         if(part instanceof AdaptiveSurfacePiece adaptive){
-            if(!(structure instanceof AdaptiveStockSurfaceStructure stock)
-                    ||!List.of("declining_village","lost_village","cursed_village").contains(stock.nativeFamily())
-                    ||AdaptiveStockSurfaceStructure.completeStart(start).orElse(null)!=adaptive
-                    ||!adaptive.authoredBox().isInside(pos)||!adaptive.loadedWitness(level,local))return null;
+            boolean original=structure instanceof AdaptiveStockSurfaceStructure stock
+                    &&List.of("declining_village","lost_village","cursed_village").contains(stock.nativeFamily())
+                    &&AdaptiveStockSurfaceStructure.completeStart(start).orElse(null)==adaptive;
+            // A save may contain the exact former adaptive child even after this same registry ID switches writer.
+            boolean savedLost=structure instanceof LostVillageProductionStructure&&adaptive.validSurface()
+                    &&start.getChunkPos().equals(adaptive.rootChunk())&&adaptive.nativeFamily().equals("lost_village")
+                    &&LOST.toString().equals(adaptive.structureId())&&LOST.toString().equals(adaptive.templateId());
+            if(!(original||savedLost)||!adaptive.authoredBox().isInside(pos)||!adaptive.loadedWitness(level,local))return null;
             return adaptive;
         }
         return part.getBoundingBox().isInside(pos)?part:null;

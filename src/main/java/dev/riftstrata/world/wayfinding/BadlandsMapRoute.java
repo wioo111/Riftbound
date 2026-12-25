@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.StairBlock;
@@ -56,29 +57,35 @@ final class BadlandsMapRoute {
             if(step<ROAD.length())local=ROAD.charAt(step)=='S'?local.south():local.west();
         }
         // Only the typed centerline affects access; guard/facade decoration is irrelevant.
-        var plan=BadlandsAdaptiveApproach.plan(town);
+        return apron(level,BadlandsAdaptiveApproach.plan(town),mode,local,town::world,town::world,
+                p->witnessed(level,town,p,chunks),Blocks.RED_SANDSTONE,Blocks.RED_SANDSTONE_STAIRS);
+    }
+    /** Both authored towns use this exact native stair/ladder route profile with different masonry. */
+    static boolean apron(ServerLevel level,BadlandsAdaptiveApproach.Plan plan,int mode,BlockPos local,
+                         java.util.function.UnaryOperator<BlockPos> world,java.util.function.UnaryOperator<Direction> facingWorld,
+                         java.util.function.Predicate<BlockPos> witnesses,Block road,Block stairs){
         if(plan.outside().isEmpty())return false;
         var previous=local;
         for(var node:plan.nodes()){
-            var feet=node.feet();var p=town.world(feet);var delta=feet.subtract(previous);
+            var feet=node.feet();var p=world.apply(feet);var delta=feet.subtract(previous);
             if(Math.abs(delta.getX())+Math.abs(delta.getZ())>1||Math.abs(delta.getY())>1
-                    ||!witnessed(level,town,p,chunks))return false;
+                    ||!witnesses.test(p))return false;
             if(node.kind()==BadlandsAdaptiveApproach.Kind.LADDER){
                 var s=state(level,p);var head=state(level,p.above());
-                var facing=town.world(Direction.WEST);
+                var facing=facingWorld.apply(Direction.WEST);
                 if(!rung(s,facing)||!rung(head,facing)||!full(level,p.relative(facing.getOpposite())))return false;
             }else if(node.kind()==BadlandsAdaptiveApproach.Kind.WALK){
                 var floor=state(level,p.below());
                 if(floor==null||!floor.getFluidState().isEmpty()||!clear(level,p)||!clear(level,p.above()))return false;
                 if(delta.getY()!=0){
-                    var d=town.world(delta.getY()>0?Direction.SOUTH:Direction.NORTH);
-                    if(!floor.is(Blocks.RED_SANDSTONE_STAIRS)||floor.getValue(StairBlock.FACING)!=d
+                    var d=facingWorld.apply(delta.getY()>0?Direction.SOUTH:Direction.NORTH);
+                    if(!floor.is(stairs)||floor.getValue(StairBlock.FACING)!=d
                             ||floor.getValue(StairBlock.HALF)!=Half.BOTTOM)return false;
-                }else if(!floor.is(Blocks.RED_SANDSTONE))return false;
+                }else if(!floor.is(road))return false;
             }else return false;
             previous=feet;
         }
-        var out=plan.outside().get();var outside=town.world(out.feet());
+        var out=plan.outside().get();var outside=world.apply(out.feet());
         if(out.feet().getX()!=previous.getX()||out.feet().getZ()!=previous.getZ()+1)return false;
         if(mode==BadlandsAdaptiveApproach.DRY)
             return out.kind()==BadlandsAdaptiveApproach.Kind.WALK&&out.feet().getY()==previous.getY()&&walk(level,outside);

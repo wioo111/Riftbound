@@ -26,6 +26,8 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid=Riftstrata.ID)
 public final class LongNightRouteReaders {
     private static final String STOCK_LABEL="block.riftstrata.long_night.entrance";
+    private static final List<String> RURAL_BOARD=List.of("retreat","cellar","bell_tower","old_well").stream()
+            .map(k->"riftstrata.lost_village.board."+k).toList();
     private static final ResourceLocation OLD_RAILS=new ResourceLocation(Riftstrata.ID,"expansion_mine");
     private static final ResourceLocation ANCIENT=new ResourceLocation(Riftstrata.ID,"ancient_waystation");
     private static final List<String> COMPASS=List.of("n","ne","e","se","s","sw","w","nw");
@@ -47,7 +49,7 @@ public final class LongNightRouteReaders {
         if (found.isEmpty()) return;
         var site=found.get();
         if (existing instanceof SignBlockEntity sign && pos.equals(site.anchor(LongNightVillages.SIGN))) {
-            if (!stockBoard(sign)) return;
+            if (!stockBoard(sign,site.fullVillage())) return;
         } else if (!pos.equals(site.anchor(LongNightVillages.LECTERN)) || !state.is(Blocks.LECTERN)
                 || state.getValue(LecternBlock.HAS_BOOK)) return;
         var target=site.id().equals(LongNightVillages.LOST)?OLD_RAILS :
@@ -67,14 +69,18 @@ public final class LongNightRouteReaders {
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.CONSUME);
     }
-    private static boolean stockBoard(SignBlockEntity sign) {
+    private static boolean stockBoard(SignBlockEntity sign,boolean fullVillage) {
         if (sign.isWaxed()) return false;
         for (boolean filtered : new boolean[]{false,true}) {
-            var label=sign.getFrontText().getMessage(0,filtered);
-            if (!(label.getContents() instanceof TranslatableContents key) || !key.getKey().equals(STOCK_LABEL)
-                    || !label.getSiblings().isEmpty() || !label.getStyle().isEmpty()) return false;
-            for (int i=1;i<4;i++) if (!sign.getFrontText().getMessage(i,filtered).getString().isBlank()) return false;
-            for (int i=0;i<4;i++) if (!sign.getBackText().getMessage(i,filtered).getString().isBlank()) return false;
+            for (int i=0;i<4;i++){
+                var line=sign.getFrontText().getMessage(i,filtered);
+                if(fullVillage||i==0){
+                    var expected=fullVillage?RURAL_BOARD.get(i):STOCK_LABEL;
+                    if(!(line.getContents() instanceof TranslatableContents key)||!key.getKey().equals(expected)
+                            ||key.getArgs().length!=0||!line.getSiblings().isEmpty()||!line.getStyle().isEmpty())return false;
+                }else if(!line.getString().isBlank())return false;
+                if(!sign.getBackText().getMessage(i,filtered).getString().isBlank())return false;
+            }
         }
         return true;
     }
