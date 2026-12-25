@@ -2,6 +2,7 @@ package dev.riftstrata.world.lostvillage;
 
 import dev.riftstrata.world.badlands.BadlandsProductionPiece;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.level.block.entity.*;
@@ -198,6 +199,7 @@ public final class LostVillageProductionPiece extends StructurePiece {
                 .setMessage(2,Component.translatable("riftstrata.lost_village.board.bell_tower"))
                 .setMessage(3,Component.translatable("riftstrata.lost_village.board.old_well"));
             be.setText(text,true);be.setChanged();
+            if(!validBoardTag(be.saveWithFullMetadata()))return false;
         }
         BlockPos cage=instance.world(m.markers.get("forge_cage"));
         if(new ChunkPos(cage).equals(supplied.getPos())){
@@ -209,12 +211,13 @@ public final class LostVillageProductionPiece extends StructurePiece {
             data.put("entity",entity);tag.put("SpawnData",data);
             be.getSpawner().load(region.getLevel(),cage,tag);
             be.getPersistentData().putByte("RiftstrataLostForgeCage",(byte)1);be.setChanged();
+            if(!validForgeTag(be.saveWithFullMetadata()))return false;
         }
         BlockPos frame=instance.world(m.markers.get("frame"));
         if(new ChunkPos(frame).equals(supplied.getPos())){
             var actor=new ItemFrame(region.getLevel(),frame,instance.world(Direction.SOUTH));
             actor.setUUID(java.util.UUID.nameUUIDFromBytes(("riftstrata:lost_village:"+region.getSeed()+":"+instance.root()+":frame").getBytes(java.nio.charset.StandardCharsets.UTF_8)));
-            if(!region.addFreshEntity(actor))return false;
+            if(!region.addFreshEntity(actor)||!storedEntity(supplied,actor.getUUID(),"minecraft:item_frame",frame,instance.world(Direction.SOUTH)))return false;
         }
         for(var row:m.residents){
             var q=instance.world(row.local());if(!new ChunkPos(q).equals(supplied.getPos()))continue;
@@ -223,10 +226,59 @@ public final class LostVillageProductionPiece extends StructurePiece {
             mob.setUUID(java.util.UUID.nameUUIDFromBytes(("riftstrata:lost_village:"+region.getSeed()+":"+instance.root()+":"+row.key()).getBytes(java.nio.charset.StandardCharsets.UTF_8)));
             mob.moveTo(q.getX()+.5,q.getY(),q.getZ()+.5,instance.rotation().rotate(Direction.NORTH).toYRot(),0);
             mob.setPersistenceRequired();
-            if(!region.addFreshEntity(mob))return false;
+            if(!region.addFreshEntity(mob)||!storedEntity(supplied,mob.getUUID(),row.type().toString(),q,null))return false;
             com.mojang.logging.LogUtils.getLogger().info("RIFTSTRATA_LOST_VILLAGE_RESIDENT root={} key={} type={} uuid={} pos={}",instance.root(),row.key(),row.type(),mob.getUUID(),q);
         }
         return true;
+    }
+    static boolean validForgeTag(CompoundTag tag){
+        return tag.getString("id").equals("minecraft:mob_spawner")&&tag.getInt("Delay")==60
+            &&tag.getInt("MinSpawnDelay")==100&&tag.getInt("MaxSpawnDelay")==160&&tag.getInt("SpawnCount")==1
+            &&tag.getInt("MaxNearbyEntities")==1&&tag.getInt("RequiredPlayerRange")==4&&tag.getInt("SpawnRange")==2
+            &&tag.getCompound("SpawnData").getCompound("entity").getString("id").equals("riftstrata:coffin_revenant")
+            &&tag.getCompound("ForgeData").getByte("RiftstrataLostForgeCage")==1;
+    }
+    static boolean validBoardTag(CompoundTag tag){
+        if(!tag.getString("id").equals("minecraft:sign")||tag.getBoolean("is_waxed"))return false;
+        var keys=List.of("retreat","cellar","bell_tower","old_well");
+        try{
+            for(String face:List.of("front_text","back_text")){
+                var text=tag.getCompound(face);
+                if(!text.getString("color").equals("black")||text.getBoolean("has_glowing_text"))return false;
+                if(!text.contains("messages",Tag.TAG_LIST))return false;
+                for(String list:List.of("messages","filtered_messages")){
+                    if(!text.contains(list,Tag.TAG_LIST)){if(list.equals("filtered_messages"))continue;return false;}
+                    var rows=text.getList(list,Tag.TAG_STRING);if(rows.size()!=4)return false;
+                    for(int j=0;j<4;j++){
+                        var line=Component.Serializer.fromJson(rows.getString(j));if(line==null)return false;
+                        if(face.equals("front_text")){
+                            if(!(line.getContents() instanceof TranslatableContents contents)||!contents.getKey().equals("riftstrata.lost_village.board."+keys.get(j))
+                                ||contents.getArgs().length!=0||!line.getSiblings().isEmpty()||!line.getStyle().isEmpty())return false;
+                        }else if(!line.getString().isBlank())return false;
+                    }
+                }
+            }
+            return true;
+        }catch(RuntimeException invalid){return false;}
+    }
+    private static boolean storedEntity(ChunkAccess supplied,java.util.UUID uuid,String type,BlockPos q,Direction frameFacing){
+        if(!(supplied instanceof ProtoChunk proto))return false;
+        int n=0;
+        for(var tag:proto.getEntities()){
+            if(!tag.hasUUID("UUID")||!tag.getUUID("UUID").equals(uuid))continue;
+            if(!tag.getString("id").equals(type))return false;
+            if(frameFacing!=null){
+                if(tag.getInt("TileX")!=q.getX()||tag.getInt("TileY")!=q.getY()||tag.getInt("TileZ")!=q.getZ()
+                    ||tag.getByte("Facing")!=frameFacing.get3DDataValue()||tag.getBoolean("Fixed")||tag.getBoolean("Invisible")
+                    ||tag.getByte("ItemRotation")!=0||!tag.getCompound("Item").isEmpty())return false;
+            }else{
+                var pos=tag.getList("Pos",Tag.TAG_DOUBLE);
+                if(pos.size()!=3||Math.abs(pos.getDouble(0)-(q.getX()+.5))>1e-6||Math.abs(pos.getDouble(1)-q.getY())>1e-6
+                    ||Math.abs(pos.getDouble(2)-(q.getZ()+.5))>1e-6||!tag.getBoolean("PersistenceRequired"))return false;
+            }
+            n++;
+        }
+        return n==1;
     }
     private boolean approach(WorldGenRegion region,ChunkAccess supplied,BoundingBox writable,List<BoundingBox> foreign,Map<BlockPos,Integer> footings){
         var plan=LostVillageApproach.plan(instance);
