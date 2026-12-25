@@ -98,9 +98,10 @@ public final class SummonSensing {
         }
         var route = id(target);
         var origin = player.blockPosition();
-        var result = checkedLead(() -> seal?Wayfinding.requestMerchant(level,origin,route):Wayfinding.request(level, origin, route),
+        boolean surveyed=WayfindingTargets.isSurveyTarget(route);
+        var result = checkedLead(() -> surveyed?Wayfinding.requestMerchant(level,origin,route):Wayfinding.request(level, origin, route),
                 at -> Wayfinding.isInvalidated(level, route, at));
-        if(seal)result=Wayfinding.currentLead(level,origin,route,result);
+        if(surveyed)result=Wayfinding.currentLead(level,origin,route,result);
         if (result.position() == null || !level.dimension().equals(result.dimension())
             || result.status() == Wayfinding.Status.UNAVAILABLE) {
             tell(player, result.evidence().equals("pending") ? "pending" : "fallback." + target);

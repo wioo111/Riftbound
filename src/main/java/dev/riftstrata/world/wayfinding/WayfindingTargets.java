@@ -249,7 +249,7 @@ final class WayfindingTargets {
                 case "buoy" -> buoy(level, piece);
                 case "badlands" -> surveyRoot==null?null:badlands(level,piece,origin);
                 case "ring" -> ring(level, piece, origin);
-                case "ancient" -> raw==start.getPieces().get(0)?ancient(level,piece,origin):null;
+                case "ancient" -> raw==start.getPieces().get(0)?ancient(level,start,piece,origin):null;
                 case "mine" -> mine(level,piece,origin);
                 case "ice" -> ice(level,piece,origin);
                 case "lost_village" -> village(level,piece,origin);
@@ -302,13 +302,22 @@ final class WayfindingTargets {
         return at;
     }
 
-    @Nullable private static BlockPos ancient(ServerLevel level, PoolElementStructurePiece p, BlockPos origin) {
-        var ladder = rotate(p,new BlockPos(11,30,6));
-        if (!is(level,ladder,Blocks.LADDER) || !is(level,ladder.below(),Blocks.LADDER)
-                || !is(level,ladder.below(2),Blocks.LADDER)) return null;
-        var a = ancientApproach(level,p,new BlockPos(11,27,14),new BlockPos(11,27,15));
-        var b = ancientApproach(level,p,new BlockPos(11,32,0),new BlockPos(11,32,-1));
-        return nearest(origin,a,b);
+    @Nullable private static BlockPos ancient(ServerLevel l,StructureStart st,PoolElementStructurePiece p,BlockPos origin) {
+        var seen=new HashSet<ChunkPos>();
+        java.util.function.Predicate<BlockPos> proof=at->{var pos=new ChunkPos(at);if(seen.contains(pos))return true;
+            var c=l.getChunkSource().getChunkNow(pos.x,pos.z);
+            if(c==null||!(pos.equals(st.getChunkPos())&&c.getStartForStructure(st.getStructure())==st
+                    ||c.getReferencesForStructure(st.getStructure()).contains(st.getChunkPos().toLong())))return false;
+            seen.add(pos);return true;};
+        BlockPos best=null;for(boolean north:new boolean[]{false,true}){
+            var oldMouth=new BlockPos(11,north?32:27,north?0:14);
+            var next=oldMouth.offset(0,0,north?-1:1);
+            if(Wayfinding.horizontalDistance(origin,rotate(p,oldMouth))>80L*80L)continue;
+            var exterior=ancientApproach(l,p,oldMouth,next);
+            if(exterior!=null&&proof.test(exterior)&&railInterior(l,x->rotate(p,x),p.getRotation(),proof,north)!=null)
+                best=nearest(origin,best,exterior);
+        }
+        return best;
     }
 
     @Nullable private static BlockPos ancientApproach(ServerLevel l, PoolElementStructurePiece p, BlockPos mouth, BlockPos next) {
@@ -956,26 +965,32 @@ final class WayfindingTargets {
 
     private static @Nullable BlockPos waystationEntrance(ServerLevel l,AdaptiveSurfacePiece p,SurfaceRoute route){
         if(!"waystation".equals(p.nativeFamily())||!dev.riftstrata.world.reshape.WaystationChild.exact(p.waystationChildren()))return null;
+        boolean north=route.start().equals(p.world(new BlockPos(12,31,-1)));
+        if(!north&&!route.start().equals(p.world(new BlockPos(12,26,15))))return null;
+        var seen=new HashSet<ChunkPos>();
+        java.util.function.Predicate<BlockPos> proof=q->{var c=new ChunkPos(q);if(seen.contains(c))return true;
+            if(!surfaceWitness(l,p,q))return false;seen.add(c);return true;};
+        return railInterior(l,p::world,p.getRotation(),proof,north);
+    }
+    private static @Nullable BlockPos railInterior(ServerLevel l,java.util.function.Function<BlockPos,BlockPos> transform,
+            net.minecraft.world.level.block.Rotation rotation,java.util.function.Predicate<BlockPos> proof,boolean north){
         var path=new ArrayList<BlockPos>();
-        if(route.start().equals(p.world(new BlockPos(12,31,-1)))){
+        if(north){
             for(int z=0;z<=6;z++)path.add(new BlockPos(12,z<=3?32:31,z));
-        }else if(route.start().equals(p.world(new BlockPos(12,26,15)))){
+        }else{
             int[] grades={26,26,27,28,29,29};
             for(int i=0;i<grades.length;i++)path.add(new BlockPos(12,grades[i]+1,14-i));
             path.add(new BlockPos(13,30,9));path.add(new BlockPos(14,30,9));
             for(int z=8;z>=6;z--)path.add(new BlockPos(14,30,z));
             path.add(new BlockPos(13,31,6));path.add(new BlockPos(12,31,6));
-        }else return null;
-        var seen=new HashSet<ChunkPos>();
-        java.util.function.Predicate<BlockPos> proof=q->{var c=new ChunkPos(q);if(seen.contains(c))return true;
-            if(!surfaceWitness(l,p,q))return false;seen.add(c);return true;};
-        for(var floor:path){var at=p.world(floor);if(!proof.test(at)||!walkable(l,at))return null;}
-        var face=p.getRotation().rotate(net.minecraft.core.Direction.SOUTH);
-        for(int y=11;y<=30;y++){var at=p.world(new BlockPos(11,y,6));var s=existing(l,at);var back=at.relative(face.getOpposite());
+        }
+        for(var floor:path){var at=transform.apply(floor);if(!proof.test(at)||!walkable(l,at))return null;}
+        var face=rotation.rotate(net.minecraft.core.Direction.SOUTH);
+        for(int y=11;y<=30;y++){var at=transform.apply(new BlockPos(11,y,6));var s=existing(l,at);var back=at.relative(face.getOpposite());
             if(!proof.test(at)||!proof.test(back)||s==null||!s.is(Blocks.LADDER)
                 ||s.getValue(net.minecraft.world.level.block.LadderBlock.FACING)!=face||!footing(l,back))return null;}
-        var head=p.world(new BlockPos(11,30,6));var hall=p.world(new BlockPos(11,11,7));
-        return air(l,head.above())&&air(l,head.above(2))&&proof.test(hall)&&walkable(l,hall)?p.world(path.get(0)):null;
+        var head=transform.apply(new BlockPos(11,30,6));var hall=transform.apply(new BlockPos(11,11,7));
+        return air(l,head.above())&&air(l,head.above(2))&&proof.test(hall)&&walkable(l,hall)?transform.apply(path.get(0)):null;
     }
 
     private static @Nullable BlockPos adaptiveSurfaceEntrance(ServerLevel level,Target target,AdaptiveSurfacePiece piece,BlockPos origin){

@@ -37,7 +37,7 @@ assert 'adaptive.loadedWitness(level,local)' in village
 assert 'modernSurfaceUncertain(level,t,at)' in w
 
 # Ancient seal, printed clue and reserved sign must not prefer a historical entrance over a current area.
-assert 'if(seal)result=Wayfinding.currentLead(level,origin,route,result)' in src('wayfinding/SummonSensing.java')
+assert 'if(surveyed)result=Wayfinding.currentLead(level,origin,route,result)' in src('wayfinding/SummonSensing.java')
 assert v.count('Wayfinding.currentLead(')==2
 lead=w.split('static Result currentLead(',1)[1].split('private static Result enqueue(',1)[0]
 assert lead.index('saleEntrance(level,target,first.position())') < lead.index('cachedSaleArea(level,origin,target)') < lead.index('return r;')
