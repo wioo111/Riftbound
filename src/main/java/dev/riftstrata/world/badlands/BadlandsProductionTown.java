@@ -133,11 +133,11 @@ public final class BadlandsProductionTown extends Structure {
     /** Per-admission detached terrain memo. No persistent world reference or
      * raw column retention. Identical candidate geometry can query the same
      * column from many stock pieces and same-root approach alternatives. */
-    private static final class TerrainProbe {
+    private static final class TerrainMemo {
         private final GenerationContext c;
         private final Long2IntOpenHashMap heights=new Long2IntOpenHashMap();
         private final Long2IntOpenHashMap lowestBearing=new Long2IntOpenHashMap();
-        TerrainProbe(GenerationContext c){this.c=c;heights.defaultReturnValue(Integer.MIN_VALUE);lowestBearing.defaultReturnValue(Integer.MIN_VALUE);}
+        TerrainMemo(GenerationContext c){this.c=c;heights.defaultReturnValue(Integer.MIN_VALUE);lowestBearing.defaultReturnValue(Integer.MIN_VALUE);}
         int height(int x,int z){
             long key=ChunkPos.asLong(x,z);int h=heights.get(key);
             if(h==Integer.MIN_VALUE){h=c.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());heights.put(key,h);}
@@ -151,8 +151,8 @@ public final class BadlandsProductionTown extends Structure {
             lowestBearing.put(key,bottom);return bottom;
         }
     }
-    private static List<Candidate> candidates(GenerationContext c){return candidates(c,new TerrainProbe(c));}
-    private static List<Candidate> candidates(GenerationContext c,TerrainProbe terrain){
+    private static List<Candidate> candidates(GenerationContext c){return candidates(c,new TerrainMemo(c));}
+    private static List<Candidate> candidates(GenerationContext c,TerrainMemo terrain){
         final int lo=c.heightAccessor().getMinBuildHeight(),hi=c.heightAccessor().getMaxBuildHeight();
         if(hi-lo<120)return List.of();
         int bx=c.chunkPos().getMinBlockX()-112,bz=c.chunkPos().getMinBlockZ()-112;
@@ -200,7 +200,7 @@ public final class BadlandsProductionTown extends Structure {
                              java.util.function.Function<BoundingBox,Verdict> relation){}
     public static NativePlan nativePlan(GenerationContext c,ChunkGeneratorStructureState confined){
         if(!hostEligible(c))return new NativePlan(Verdict.CONFLICT,Optional.empty(),List.of(),q->Verdict.CLEAR);
-        var terrain=new TerrainProbe(c);var alternatives=candidates(c,terrain);
+        var terrain=new TerrainMemo(c);var alternatives=candidates(c,terrain);
         if(alternatives.isEmpty())return new NativePlan(Verdict.UNKNOWN,Optional.empty(),List.of(),q->Verdict.UNKNOWN);
         var survey=confined==null?NativeStructureProtection.begin(c):NativeStructureProtection.begin(c,confined);
         var excludedRotations=EnumSet.noneOf(Rotation.class);
@@ -234,10 +234,10 @@ public final class BadlandsProductionTown extends Structure {
     public static Optional<Instance> nativeAdmission(GenerationContext c,ChunkGeneratorStructureState confined){return nativePlan(c,confined).instance();}
     private static final class Relation {
         final GenerationContext c;final Instance i;
-        final TerrainProbe terrain;
+        final TerrainMemo terrain;
         final List<ApproachWitness> approach;boolean coreConflict;
         private record ApproachWitness(BlockPos world,boolean foundation){}
-        Relation(GenerationContext c,Instance i,TerrainProbe terrain){
+        Relation(GenerationContext c,Instance i,TerrainMemo terrain){
             this.c=c;this.i=i;this.terrain=terrain;
             approach=BadlandsAdaptiveApproach.plan(i).cells().stream().map(row->new ApproachWitness(i.world(row.local()),row.foundation())).toList();
         }

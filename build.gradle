@@ -98,4 +98,33 @@ if (project.hasProperty('probe') || project.hasProperty('rayTest') || aerialTest
         args '--quickPlaySingleplayer', (eyeTest ? 'EyeLab' : aerialTest ? 'AirLab' : project.hasProperty('rayTest') ? 'RayLab' : 'Riftstrata02'), '--width', '1120', '--height', '700'
     }
 }
-tasks.named('jar') { exclude '**/*Probe*.class' }
+// Exclude the exact development source classes, not substring matches in
+// real production names. A broad Probe glob once silently removed a required
+// internal production class from both mapped and reobfuscated archives.
+def devProbeClasses = ['dev/riftstrata/StructureProbe', 'dev/riftstrata/RitualProbe',
+    'dev/riftstrata/client/DuelProbe', 'dev/riftstrata/client/EncounterProbe',
+    'dev/riftstrata/client/EyeDuelProbe', 'dev/riftstrata/client/EyeProbe',
+    'dev/riftstrata/client/RayProbe', 'dev/riftstrata/aerial/AirProbe']
+tasks.named('jar') {
+    devProbeClasses.each { path ->
+        exclude path + '.class'
+        exclude path + '$*.class'
+    }
+    if (!(project.hasProperty('ritualTest') || project.hasProperty('probe') || project.hasProperty('rayTest') || aerialTest || eyeTest)) {
+        doLast {
+            Set<String> expectedClasses = [] as Set
+            sourceSets.main.output.classesDirs.files.each { root ->
+                fileTree(root).matching { include '**/*.class' }.visit { detail ->
+                    if (!detail.directory) expectedClasses.add(detail.relativePath.pathString)
+                }
+            }
+            Set<String> packagedClasses = [] as Set
+            zipTree(archiveFile.get().asFile).matching { include '**/*.class' }.visit { detail ->
+                if (!detail.directory) packagedClasses.add(detail.relativePath.pathString)
+            }
+            if (expectedClasses.isEmpty() || expectedClasses != packagedClasses) {
+                throw new GradleException("Production class inventory mismatch: missing=" + (expectedClasses - packagedClasses) + ", unexpected=" + (packagedClasses - expectedClasses))
+            }
+        }
+    }
+}
