@@ -30,7 +30,7 @@ final class MarineDonor {
     static final long SEED=7105814753089342048L;static final ChunkPos ROOT=new ChunkPos(-456,486);
     static final UUID ID=UUID.fromString("337d0000-0000-4000-8000-00000000d001");
     ServerLevel level;ServerPlayer actor;Connection conn;EmbeddedChannel wire;Structure target;
-    final List<ChunkPos> footprint=new ArrayList<>();int ticks,observed,stage=-1,stageSince; final Map<ChunkPos,Integer> quiet=new HashMap<>(); final Set<ChunkPos> completed=new HashSet<>(); final String layout=System.getProperty("districtcombat.layout","");Path result;
+    final List<ChunkPos> footprint=new ArrayList<>();int ticks,observed,stage=-1,stageSince,completionSince; final Map<ChunkPos,Integer> quiet=new HashMap<>(); final Set<ChunkPos> completed=new HashSet<>(); final String layout=System.getProperty("districtcombat.layout","");Path result;
     long clock;BlockPos first;boolean active,verified;
     MarineDonor(){var bus=MinecraftForge.EVENT_BUS;bus.addListener(this::start);bus.addListener(this::tick);}
     static void need(boolean n,String m){if(!n)throw new IllegalStateException(m);}
@@ -54,7 +54,7 @@ final class MarineDonor {
         conn=new Connection(PacketFlow.SERVERBOUND);wire=new EmbeddedChannel(conn);conn.setProtocol(ConnectionProtocol.PLAY);wire.runPendingTasks();srv.getPlayerList().placeNewPlayer(conn,actor);srv.getConnection().getConnections().add(conn);actor.setGameMode(GameType.CREATIVE);actor.getAbilities().flying=true;actor.onUpdateAbilities();
         clock=level.getGameTime();active=true;next();
     }catch(Throwable t){hold(t);}}
-    void next(){while(++stage<footprint.size()&&completed.contains(footprint.get(stage))){}if(stage>=footprint.size()){verified=true;return;}
+    void next(){while(++stage<footprint.size()&&completed.contains(footprint.get(stage))){}if(stage>=footprint.size()){verified=true;completionSince=ticks;return;}
         var q=footprint.get(stage);stageSince=ticks;log("ordinary creative observer ticket "+q.x+","+q.z);
         // Keep the spectator at least two chunk-widths off the inspected source so the production repair's player inhibition remains real.
         actor.teleportTo(level,q.getMiddleBlockX()+32.5,level.getMaxBuildHeight()-8,q.getMiddleBlockZ()+.5,Set.of(),0,0);level.getChunkSource().move(actor);
@@ -65,7 +65,8 @@ final class MarineDonor {
     }finally{ReferenceCountUtil.release(m);}}
     void tick(TickEvent.ServerTickEvent ev){if(!active||ev.phase!=TickEvent.Phase.END)return;try{
         ticks++;need(ticks<24000,"fixed native budget exhausted");for(var w:level.getServer().getAllLevels())need(w.getForcedChunks().isEmpty(),"forced native chunk in "+w.dimension().location());pump();
-        if(verified){if(ticks%20!=0||MarineFreshSettlement.pending(level)>0)return;var srv=level.getServer();srv.getConnection().getConnections().remove(conn);srv.getPlayerList().remove(actor);wire.finishAndReleaseAll();srv.saveEverything(true,true,true);
+        if(ticks%10==0)actor.connection.handleMovePlayer(new ServerboundMovePlayerPacket.Pos(actor.getX(),actor.getY(),actor.getZ(),false));
+        if(verified){need(ticks-completionSince<1400,"native fresh settlement did not drain");if(ticks%40==0)log("HEARTBEAT final_pending="+MarineFreshSettlement.pending(level)+" ticks="+ticks);if(ticks%20!=0||MarineFreshSettlement.pending(level)>0)return;var srv=level.getServer();srv.getConnection().getConnections().remove(conn);srv.getPlayerList().remove(actor);wire.finishAndReleaseAll();srv.saveEverything(true,true,true);
             var r=new JsonObject();r.addProperty("seed",SEED);r.addProperty("layout",layout);r.addProperty("startPieces",62);r.addProperty("ticks",ticks);r.addProperty("clockSpan",level.getGameTime()-clock);r.addProperty("checked",observed);
             var list=new JsonArray();for(var q:footprint){var p=new JsonArray();p.add(q.x);p.add(q.z);list.add(p);}r.add("footprint",list);
             var pos=new JsonArray();pos.add(first.getX());pos.add(first.getY());pos.add(first.getZ());r.add("origin",pos);Files.writeString(result,r.toString(),StandardOpenOption.CREATE_NEW);
