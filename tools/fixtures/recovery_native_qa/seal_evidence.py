@@ -54,6 +54,10 @@ def main():
     else:
         files={k:out/k for k in ('archival-media-checkout-manifest.json','compile-classpath.txt','mapped.jar','official-receipt.json','private-complete.jar','official-build.log','observer-compile.log','observer-built/observer-manifest.json','observer-built/observer-srg.jar')if(out/k).is_file()}
         for k in ('cache-receipt.json','jdk-receipt.json','gradle-receipt.json','gecko-receipt.json','forge-receipt.json','server-runtime-receipt.json','renamer-receipt.json'):files['provenance/'+k]=WORK/k
+        abi=out/'abi-combat'
+        if abi.is_dir():
+            for f in sorted(abi.rglob('*')):
+                if f.is_file():files[str(f.relative_to(out))]=f
         for d in sorted(out.glob('density-*')):
             for k in ('SpawnDensity.java','javac.log','fart.log','observer-manifest.json','observer-srg.jar','classes/META-INF/mods.toml'):
                 if (d/k).is_file():files[d.name+'/'+k]=d/k
