@@ -1,6 +1,6 @@
 """Static actual-source contract and bounded orbital geometry; no native dive claim."""
 from pathlib import Path
-import math,itertools
+import math,itertools,json
 p=Path(__file__).resolve().parents[2]/'src/main/java/dev/riftstrata/world/underground/CorrosionWing.java';s=p.read_text()
 for t in ('distanceToSqr(p) <= 81 && home.distanceToSqr(p.position()) <= 100','target!=null && hasLineOfSight(target)?target.position():null',
           'visiblePlayerFeet==null)return home.add(2.6*Math.cos(theta),rise,2.6*Math.sin(theta))','Mth.clamp(visiblePlayerFeet.y+2.35,home.y-4,home.y+rise)',
@@ -16,7 +16,8 @@ def orbit(home,rise,turn,target=None):
     if dx*dx+dz*dz>.04:theta=math.atan2(dz,dx)+(1 if turn%2==0 else -1)*math.pi/3
     return x+2.6*math.cos(theta),max(y-4,min(y+rise,ty+2.35)),z+2.6*math.sin(theta)
 
-H=(3.5,131.15,.5);P=(.5,130,.5);R=6.25
+observed=json.loads((Path(__file__).resolve().parents[2]/"docs/combat/corrosion-wing-native-approach/dc1-observed-old-zero.json").read_text())["actualNativeCase"]
+H=tuple(observed["actualCreatureStart"]);P=tuple(observed["actualPlayerStart"]);R=6.25
 # Observed old initial feet; orbit calculation at same input, not an invented old native turn trajectory.
 for flip in (1,2):
  old=orbit(H,R,flip);new=orbit(H,R,flip,P)
