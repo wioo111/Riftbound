@@ -237,9 +237,14 @@ def products():
             structure=gzip.compress(retarget_lost_crypt(raw),mtime=0)
         products["structures/"+key+".nbt"]=structure
         j("tags/worldgen/biome/has_structure/"+key+".json",{"replace":False,"values":["minecraft:"+v for v in biomes]})
-        j("worldgen/structure/"+key+".json",{
-            "type":"riftstrata:adaptive_stock_surface","biomes":"#"+NS+"has_structure/"+key,"step":"surface_structures",
-            "spawn_overrides":{},"terrain_adaptation":"none","start_pool":NS+key,"family":kind})
+        definition={"type":"riftstrata:adaptive_stock_surface","biomes":"#"+NS+"has_structure/"+key,
+                    "step":"surface_structures","spawn_overrides":{},"terrain_adaptation":"none","start_pool":NS+key,"family":kind}
+        if kind=="lost_village":
+            # Keep the old compact template/pool for existing saved pieces;
+            # the actual registered new start is the complete authored village.
+            definition["type"]="riftstrata:lost_village_production"
+            del definition["start_pool"],definition["family"]
+        j("worldgen/structure/"+key+".json",definition)
         j("worldgen/template_pool/"+key+".json",{"name":NS+key,"fallback":"minecraft:empty","elements":[{
             "weight":1,"element":{"element_type":"minecraft:single_pool_element","location":NS+key,
             "processors":NS+"long_night/frame_anchor","projection":"rigid"}}]})
