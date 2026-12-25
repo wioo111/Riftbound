@@ -6,7 +6,7 @@ from restore_toolchain import WORK,digest
 def seal(files,dest):
     assert files and not dest.exists()
     assert all(p.resolve(strict=True).is_relative_to(WORK.resolve()) and p.is_file() and not p.is_symlink() for p in files.values())
-    assert all(re.fullmatch(r'[\w./-]+',k) and '..' not in Path(k).parts and not Path(k).is_absolute() for k in files)
+    assert all(re.fullmatch(r'[\w./$-]+',k) and '..' not in Path(k).parts and not Path(k).is_absolute() for k in files)
     sha=lambda b:hashlib.sha256(b).hexdigest()
     m={}
     with zipfile.ZipFile(dest,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=5) as z:
