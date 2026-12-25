@@ -2,6 +2,10 @@
 
 Riftstrata 是 Minecraft Java 的单一生存模组。保留原版采集、战斗与配方书，增加大型首领、地下与深海探索、世界事件和裂隙彼岸。探索路线可跳过；没有新货币、技能树、职业、强制任务链或专用配置菜单。
 
+## 0.21.0 · 重塑诸界（开发验收候选，尚未发布）
+
+重构八类大型探索空间、自然生态、危险区战斗、装备奖励和直觉寻踪。继续保持同一个 Forge 1.20.1 模组与既有注册标识。当前原生测试和独立审核仍在继续，暂不将候选包作为已全部验收的正式发行。实际进展和未完成项见[本轮原生验收记录](docs/world/reshape/qa/2026-12-25-recovery-native.md)及[百工奇术连续性核查](docs/crafts/RESHAPE-CONTINUITY.zh-CN.md)。
+
 ## 0.20.4 · 万物有灵（缄默矿工原生动作与可见岩痕修复）
 
 [候选发行页](https://github.com/wioo111/Riftstrata/releases/tag/v0.20.4) · [矿工完整实机证据](docs/world/immersion/native-miner312-gui-0203-phase-hold/C-accepted/README.md) · [月亮领主法术及冷读补验](docs/bosses/moon_lord/native-magic-thorns-beam-0203/README.md)。保持唯一完整安装 JAR、已有存档和历史发行；其余专项继续独立验收。
