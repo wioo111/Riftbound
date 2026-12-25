@@ -221,6 +221,22 @@ public final class NativeRecovery {
             }
             n++;
         }
+        // Even real upward-facing barrels with these genuine tables must not dispense a regional clue at
+        // the sky fixture. Native positive cases require those same barrels in actual generated source clips.
+        for(String deep:List.of("reshape_mine_deep","reshape_court_relic")){
+            var table=new net.minecraft.resources.ResourceLocation("riftstrata","chests/wilderness/"+deep);
+            var original=w.getBlockState(at);
+            try{
+                w.setBlock(at,net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.BarrelBlock.FACING,net.minecraft.core.Direction.UP),2);
+                var barrel=(net.minecraft.world.level.block.entity.BarrelBlockEntity)chunk.getBlockEntity(at);check(barrel!=null,"deep negative barrel");
+                barrel.setLootTable(table,7748L);barrel.unpackLootTable(p);
+                check(contents(barrel).stream().noneMatch(i->VillageWayfinding.fieldTarget(i)!=null),"wrong deep barrel granted field note "+deep);
+            }finally{
+                var be=chunk.getBlockEntity(at);if(be instanceof net.minecraft.world.Container c)c.clearContent();
+                w.setBlock(at,original,2);
+            }
+        }
         check(n==14&&w.getForcedChunks().isEmpty(),"field inventory tests count or forced chunks");
         log("PASS_FIELD_RECORDS actualChestTables=13 actualMinecartTables=1 sourceLessLocations=14 openContainerPreviewsRejected=14 seededStockComparisons=14 saveReload=14 duplicateOwned=true fullChestUntouched=true naturalLootDiscovery=false");
     }

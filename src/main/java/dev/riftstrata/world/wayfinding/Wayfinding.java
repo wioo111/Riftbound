@@ -634,6 +634,11 @@ public final class Wayfinding {
         }
     }
 
+    /** Only the four authored, generated reward barrels can start the two deep adventure links. */
+    public static boolean nativeDeepRecordSource(ServerLevel level,BlockPos at,ResourceLocation table){
+        return WayfindingTargets.deepRecordSource(level,at,table);
+    }
+
     /** Read-only local state guard for optional passive first landmark cues. */
     public static boolean hasActiveFollow(ServerPlayer player) {
         var state=LEVELS.get(player.serverLevel());

@@ -70,9 +70,9 @@ assert set(terms)==set(source_pairs)|{'minecraft:chests/village/village_cartogra
 assert len(terms)==len(set(terms)) and glm['cartographer'] is True
 global_index=json.loads((data/'forge/loot_modifiers/global_loot_modifiers.json').read_text())['entries']
 assert global_index.count('riftstrata:long_night/cartographer_wayfinding')==1
-assert len(source_pairs)==14 and (routes-set(source_pairs.values()))=={'wild_badlands_settlement'}
+assert len(source_pairs)==16 and (routes-set(source_pairs.values()))=={'wild_badlands_settlement'}
 assert 'BiomeTags.IS_BADLANDS' in src('longnight/FieldRouteLoot.java')
-print('PASS 14 actual registered field-loot table filters, 10 existing navigable targets including the badlands minecart split')
+print('PASS 16 actual registered field-loot table filters, 10 existing navigable targets including the badlands minecart split')
 # An explicit directional reading may describe landmarks. It cannot manufacture world sounds, e.g.
 # ring the rural warning bell before the player actually touches it or imply a live creature in a cleared nest.
 trace=src('wayfinding/SummonSensing.java').split('public static boolean traceApproach(',1)[1].split('private static void accept(',1)[0]

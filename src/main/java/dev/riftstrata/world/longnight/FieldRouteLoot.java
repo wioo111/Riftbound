@@ -35,7 +35,9 @@ final class FieldRouteLoot {
         Map.entry("minecraft:chests/igloo_chest","ice_temple"),
         Map.entry("minecraft:chests/simple_dungeon","crystal_cavern"),
         Map.entry("riftstrata:chests/corruption_cache","crimson_nest"),
-        Map.entry("riftstrata:chests/wilderness/altar","corruption_ravine"));
+        Map.entry("riftstrata:chests/wilderness/altar","corruption_ravine"),
+        Map.entry("riftstrata:chests/wilderness/reshape_mine_deep","ancient_waystation"),
+        Map.entry("riftstrata:chests/wilderness/reshape_court_relic","far_rift_ring"));
     private FieldRouteLoot(){}
     private static final StackWalker FRAMES=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
     private static final java.lang.invoke.MethodType FILL=java.lang.invoke.MethodType.methodType(void.class,
@@ -99,6 +101,8 @@ final class FieldRouteLoot {
             if(!spare(loot,empty,cart.getMaxStackSize()))return true;
             if(level.getBiome(at).is(BiomeTags.IS_BADLANDS))name="wild_badlands_settlement";
         }else if(!(c.getBlockEntity(at) instanceof RandomizableContainerBlockEntity chest)||!net.minecraft.world.phys.Vec3.atCenterOf(at).equals(vec)||!nativeUnpack(false)||!hasRoom(chest,loot))return true;
+        if((table.getPath().equals("chests/wilderness/reshape_mine_deep")||table.getPath().equals("chests/wilderness/reshape_court_relic"))
+                &&!dev.riftstrata.world.wayfinding.Wayfinding.nativeDeepRecordSource(level,at,table))return true;
         var target=new ResourceLocation("riftstrata",name);
         // No permanent 'seen' flag or progress gate. A lost record can be found again at another place.
         if(loot.stream().anyMatch(stack->target.equals(VillageWayfinding.fieldTarget(stack))))return true;

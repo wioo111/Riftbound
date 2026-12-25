@@ -924,6 +924,34 @@ final class WayfindingTargets {
         };
         return expected!=null&&id(expected).equals(net.minecraft.core.registries.BuiltInRegistries.STRUCTURE_TYPE.getKey(type.type()));
     }
+    private static final List<BlockPos> MINE_RECORDS=List.of(new BlockPos(63,-23,66));
+    private static final List<BlockPos> COURT_RECORDS=List.of(new BlockPos(16,20,86),new BlockPos(-51,-5,84),new BlockPos(68,-5,84));
+    static boolean deepRecordSource(ServerLevel l,BlockPos at,ResourceLocation table){
+        if(!l.getServer().isSameThread()||!Level.OVERWORLD.equals(l.dimension())||!table.getNamespace().equals("riftstrata"))return false;
+        boolean mine=table.getPath().equals("chests/wilderness/reshape_mine_deep");
+        if(!mine&&!table.getPath().equals("chests/wilderness/reshape_court_relic"))return false;
+        var spec=get(id(mine?"expansion_mine":"ancient_waystation"));
+        var type=l.registryAccess().registryOrThrow(Registries.STRUCTURE).get(spec.structure());
+        var cs=l.getChunkSource();var local=cs.getChunkNow(at.getX()>>4,at.getZ()>>4);if(local==null||type==null)return false;
+        var s=local.getBlockState(at);if(!s.is(Blocks.BARREL)||s.getValue(net.minecraft.world.level.block.BarrelBlock.FACING)!=net.minecraft.core.Direction.UP
+                ||!(local.getBlockEntity(at) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity))return false;
+        var refs=local.getReferencesForStructure(type);if(refs.size()>MAX_REFERENCES)return false;
+        var roots=new java.util.LinkedHashSet<Long>();roots.add(local.getPos().toLong());for(long key:refs)roots.add(key);
+        for(long key:roots){
+            var rc=cs.getChunkNow(ChunkPos.getX(key),ChunkPos.getZ(key));if(rc==null)continue;
+            var start=rc.getStartForStructure(type);if(start==null||!start.isValid()||!start.getChunkPos().equals(rc.getPos()))continue;
+            var p=modernSurface(l,spec,start);if(p==null)continue;
+            if(mine){
+                if(!MineNetworkRoute.source(p.nativeFamily(),p.templateId())
+                        ||!dev.riftstrata.world.reshape.MineNetworkWing.exact(p.mineWings(),p.nativeFamily().equals("mine_complex_w")?0:1))continue;
+            }else if(!RoyalCourtRoute.source(p.nativeFamily(),p.templateId())
+                        ||!dev.riftstrata.world.reshape.RoyalCourtWing.exact(p.royalWings())
+                        ||!dev.riftstrata.world.reshape.WaystationChild.exact(p.waystationChildren()))continue;
+            if(!p.loadedWitness(l,local))continue;
+            for(var expected:mine?MINE_RECORDS:COURT_RECORDS)if(p.world(expected).equals(at))return true;
+        }
+        return false;
+    }
     /** An explicit nearby route reading only: read native references already resident at the real threshold. */
     record FieldInteraction(String key,BlockPos position){}
     static @Nullable FieldInteraction fieldDoorCue(ServerLevel l,String name,BlockPos door,BlockPos actor){
