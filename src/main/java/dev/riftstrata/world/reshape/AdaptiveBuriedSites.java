@@ -81,9 +81,9 @@ public final class AdaptiveBuriedSites {
     public static AdaptiveStockSurfaceStructure.Plan waystation(Structure.GenerationContext c,BlockPos host,
             PoolElementStructurePiece source,List<WaystationChild> children,ChunkGeneratorStructureState confined){
         try{
-            var family=AdaptiveSurfacePiece.Family.WAYSTATION;
+            var family=AdaptiveSurfacePiece.Family.WAYSTATION_COURT;var royalWings=RoyalCourtWing.canonical();
             if(!WaystationChild.exact(children)||!source.getPosition().atY(0).equals(family.rootOrigin(c.chunkPos(),source.getRotation())))return AdaptiveStockSurfaceStructure.Plan.unknown();
-            int low=c.heightAccessor().getMinBuildHeight()+2,high=Math.min(284,c.heightAccessor().getMaxBuildHeight()-family.size.getY()-1);
+            int low=c.heightAccessor().getMinBuildHeight()+10,high=Math.min(274,c.heightAccessor().getMaxBuildHeight()-45);
             if(low>high)return AdaptiveStockSurfaceStructure.Plan.unknown();
             int y=Math.max(source.getPosition().getY(),c.chunkGenerator().getSeaLevel()+1-26);
             for(var port:family.ports()){
@@ -95,7 +95,7 @@ public final class AdaptiveBuriedSites {
                 var p=source.getPosition().offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(port.local(),Mirror.NONE,source.getRotation(),BlockPos.ZERO));
                 routes.add(SurfaceRoute.adapt(c,p,source.getRotation().rotate(port.direction())));
             }
-            var piece=new AdaptiveSurfacePiece(c.structureTemplateManager(),source,c.chunkPos(),family,routes,children);
+            var piece=new AdaptiveSurfacePiece(c.structureTemplateManager(),source,c.chunkPos(),family,routes,children,List.of(),List.of(),royalWings);
             return reserve(c,AdaptiveStockSurfaceStructure.Plan.complete(c,host,piece),family,confined);
         }catch(RuntimeException unavailable){return AdaptiveStockSurfaceStructure.Plan.unknown();}
     }

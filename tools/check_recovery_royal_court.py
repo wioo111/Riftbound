@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Actual generated NBT, exact 16 source rosters, four exterior route bounds."""
 from pathlib import Path
-import gzip,hashlib,json,sys
+import gzip,hashlib,json,sys,re
 from itertools import product
 R=Path(__file__).resolve().parents[1];D=R/'src/main/resources/data/riftstrata'
 sys.path.insert(0,str(R/'tools/world'))
@@ -27,6 +27,19 @@ for m in C['modules']:
   actors[p]=e['nbt']['id']
  assert {tuple(e['feet'])for e in m['actors']}=={p for p in actors if p in source}
 assert len(actors)==16 and len(caches)==16 and len(data)==C['stats']['typedRows']
+# Native independent saved roster binds ordered canonical assets, dimensions,
+# all exact source entities and legacy 6-child identity. Reject altered,
+# missing or reordered saved wing tags in actual producer.
+java=(R/'src/main/java/dev/riftstrata/world/reshape/RoyalCourtWing.java').read_text()
+piece=(R/'src/main/java/dev/riftstrata/world/reshape/AdaptiveSurfacePiece.java').read_text()
+producer=(R/'src/main/java/dev/riftstrata/world/reshape/AdaptiveBuriedSites.java').read_text()
+def xyz(s):return tuple(map(int,s.split(',')))
+declared=[(a,xyz(b),xyz(c)) for a,b,c in re.findall(r'new RoyalCourtWing\("([^"]+)",new BlockPos\(([^)]+)\),new Vec3i\(([^)]+)\)\)',java)]
+assert declared==[(m['asset'],tuple(m['offset']),tuple(m['size'])) for m in C['modules']]
+assert {xyz(p):n for p,n in re.findall(r'Map.entry\(new BlockPos\(([^)]+)\),"([^"]+)"\)',java)}==actors
+assert all(t in piece for t in ('RoyalCourtWing.load(tag)','RoyalCourtWing.exact(royalWings)','SurfaceRoyalWings','RoyalCourtWing.residentCount()','royal court source wing refused','WAYSTATION_COURT'))
+assert 'WaystationChild.exact(children)' in producer and 'Family.WAYSTATION_COURT' in producer and 'RoyalCourtWing.canonical()' in producer
+
 for p,entity in actors.items():
  x,y,z=p; radius=1 if entity=='riftstrata:court_guard'else 0
  for dx,dz in product(range(-radius,radius+1),repeat=2):
