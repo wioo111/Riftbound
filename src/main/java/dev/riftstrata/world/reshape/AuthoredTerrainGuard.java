@@ -1,6 +1,7 @@
 package dev.riftstrata.world.reshape;
 
 import dev.riftstrata.world.badlands.BadlandsProductionLateFeature;
+import dev.riftstrata.world.lostvillage.LostVillageProductionLateFeature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.Level;
@@ -23,6 +24,7 @@ public final class AuthoredTerrainGuard {
         // in-memory chunk list; it never creates/loads a chunk or adds tickets.
         var target=region.getChunk(x,z,ChunkStatus.FEATURES,false);
         if(target==null)return false;
-        return BadlandsProductionLateFeature.protectsExternalWrite(region.getLevel(),target,pos,proposed);
+        return BadlandsProductionLateFeature.protectsExternalWrite(region.getLevel(),target,pos,proposed)
+                ||LostVillageProductionLateFeature.protectsExternalWrite(region.getLevel(),target,pos,proposed);
     }
 }

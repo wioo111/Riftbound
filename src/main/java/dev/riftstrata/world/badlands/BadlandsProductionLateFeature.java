@@ -38,9 +38,11 @@ public final class BadlandsProductionLateFeature extends Feature<NoneFeatureConf
     private static final Map<LevelChunkSection,Receipt> completed=Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<ServerLevel,ArrayDeque<Ready>> pending=Collections.synchronizedMap(new WeakHashMap<>());
     private record Change(BlockPos pos,BlockState before,BlockState target){}
-    private record Plan(List<Change> edits,Map<BlockPos,BlockState> snapshot,int checked){}
+    private record Bearing(int low,int high){}
+    private static long column(BlockPos p){return ChunkPos.asLong(p.getX(),p.getZ());}
+    private record Plan(List<Change> edits,Map<BlockPos,BlockState> snapshot,int checked,Map<Long,Bearing> bearings){}
     private record Receipt(BadlandsProductionWitness.Witness initial,List<BoundingBox> foreign,Map<Structure,Set<Long>> references,
-                           Set<BlockPos> approachCells,java.util.concurrent.atomic.AtomicInteger externalBlocked){}
+                           Set<BlockPos> approachCells,Map<Long,Bearing> bearings,java.util.concurrent.atomic.AtomicInteger externalBlocked){}
     private record Ready(WeakReference<LevelChunk> chunk,Receipt receipt,Plan plan,long tick){}
     public BadlandsProductionLateFeature(){super(NoneFeatureConfiguration.CODEC);}
     public BadlandsProductionLateFeature(Codec<NoneFeatureConfiguration> codec){super(codec);}
@@ -75,6 +77,7 @@ public final class BadlandsProductionLateFeature extends Feature<NoneFeatureConf
     private static final class Builder {
         final ChunkAccess chunk;final Receipt receipt;final boolean border;final int cap;
         final Map<BlockPos,Change> edits=new LinkedHashMap<>();final Map<BlockPos,BlockState> snapshot=new LinkedHashMap<>();
+        final Map<Long,Bearing> bearings=new HashMap<>();
         int checked;
         Builder(ChunkAccess chunk,Receipt receipt,boolean border,int cap){this.chunk=chunk;this.receipt=receipt;this.border=border;this.cap=cap;}
         boolean in(BlockPos p){return new ChunkPos(p).equals(chunk.getPos())&&(!border||boundary(p));}
@@ -114,21 +117,25 @@ public final class BadlandsProductionLateFeature extends Feature<NoneFeatureConf
             if(!in(bottom))return;
             need(oldFoot<bottom.getY()&&oldFoot>=chunk.getMinBuildHeight(),"invalid initial footing");
             int stableY=bottom.getY()-1;
-            var chain=new ArrayList<BlockPos>();
+            var chain=new ArrayList<BlockPos>();var guards=new ArrayList<BlockPos>();
             for(;stableY>=chunk.getMinBuildHeight();stableY--){
                 var q=bottom.atY(stableY);var old=chunk.getBlockState(q);checked++;
                 need(!BadlandsProductionPiece.protectedCell(chunk,q,receipt.foreign()),"protected footing "+q);
-                if(BadlandsProductionPiece.stable(old,q))break;
+                guards.add(q);
+                // A full authored fill above the pre-write natural contact is
+                // part of the support column, not a new native foundation.
+                if(BadlandsProductionPiece.stable(old,q)){if(stableY<=oldFoot)break;else continue;}
                 need(natural(old),"non-native footing change "+q+" "+old);
                 chain.add(q);
             }
             need(stableY>=chunk.getMinBuildHeight(),"no rooted final footing "+bottom);
+            bearings.put(column(bottom),new Bearing(stableY,bottom.getY()-1));
             // Exact grounded falling sediment is physically safe; do not replace stable natural land
             // or add arbitrary pillars if the earlier contact still supports the source.
             boolean gap=false;
             for(var q:chain)if(!(chunk.getBlockState(q).getBlock() instanceof FallingBlock))gap=true;
             if(!gap)return;
-            snapshot.put(bottom.atY(stableY),chunk.getBlockState(bottom.atY(stableY)));
+            for(var q:guards)snapshot.put(q,chunk.getBlockState(q));
             for(var q:chain){
                 var old=chunk.getBlockState(q);snapshot.put(q,old);
                 var l=receipt.initial().instance().local(q);BlockState target=BadlandsProductionPiece.STRATUM;
@@ -139,7 +146,7 @@ public final class BadlandsProductionLateFeature extends Feature<NoneFeatureConf
                 add(q,old,target);
             }
         }
-        Plan done(){return new Plan(List.copyOf(edits.values()),Map.copyOf(snapshot),checked);}
+        Plan done(){return new Plan(List.copyOf(edits.values()),Map.copyOf(snapshot),checked,Map.copyOf(bearings));}
     }
     private static Plan plan(ChunkAccess chunk,Receipt receipt,boolean border,int cap)throws Exception{
         var i=receipt.initial().instance();var b=new Builder(chunk,receipt,border,cap);
@@ -159,7 +166,10 @@ public final class BadlandsProductionLateFeature extends Feature<NoneFeatureConf
         }else{
             for(var row:BadlandsAdaptiveApproach.plan(i).cells()){var q=row.local();b.check(i.world(q),row.state().rotate(i.rotation()),q);}
         }
-        for(var e:receipt.initial().footings().entrySet())b.footing(e.getKey(),e.getValue(),tile,palette);
+        for(var e:receipt.initial().footings().entrySet()){
+            var previous=receipt.bearings().get(column(e.getKey()));
+            b.footing(e.getKey(),previous==null?e.getValue():Math.min(e.getValue(),previous.low()),tile,palette);
+        }
         return b.done();
     }
     private static boolean unchanged(ChunkAccess chunk,Plan p,Receipt r){
@@ -188,7 +198,7 @@ public final class BadlandsProductionLateFeature extends Feature<NoneFeatureConf
             }
             approachCells=Set.copyOf(route);
         }
-        var r=new Receipt(w,copy(foreign),refs(chunk),approachCells,new java.util.concurrent.atomic.AtomicInteger());var applied=new ArrayList<Change>();
+        var r=new Receipt(w,copy(foreign),refs(chunk),approachCells,Map.of(),new java.util.concurrent.atomic.AtomicInteger());var applied=new ArrayList<Change>();
         try{
             var p=plan(chunk,r,false,TOP_CAP);
             need(unchanged(chunk,p,r),"initial late snapshot changed");
@@ -202,8 +212,9 @@ public final class BadlandsProductionLateFeature extends Feature<NoneFeatureConf
             }
             for(var e:applied)need(chunk.getBlockState(e.pos()).equals(e.target()),"native late readback "+e.pos());
             if(!applied.isEmpty())need(plan(chunk,r,false,TOP_CAP).edits().isEmpty(),"late final source/footing still divergent");
+            var protection=new Receipt(w,r.foreign(),r.references(),r.approachCells(),p.bearings(),r.externalBlocked());
             BadlandsProductionWitness.noteLate(chunk,w);
-            var k=BadlandsProductionWitness.key(chunk);if(k!=null)completed.put(k,r);
+            var k=BadlandsProductionWitness.key(chunk);if(k!=null)completed.put(k,protection);
             LOG.info("RIFTSTRATA_BADLANDS_LATE_READBACK root={} chunk={} checked={} edits={}",w.instance().root(),center,p.checked(),applied.size());
             return !applied.isEmpty();
         }catch(Exception invalid){
@@ -224,18 +235,11 @@ public final class BadlandsProductionLateFeature extends Feature<NoneFeatureConf
             int high=BadlandsProductionSource.metadata().upper(local.getX(),local.getZ());
             if(high!=255){
                 owned=local.getY()>=low&&local.getY()<=high+3;
-                if(!owned&&local.getY()<low){
-                    var bottom=i.world(new BlockPos(local.getX(),low,local.getZ()));
-                    var bearing=r.initial().footings().get(bottom);
-                    owned=bearing!=null&&pos.getY()<bottom.getY()&&(pos.getY()>bearing||pos.getY()==bearing&&!BadlandsProductionPiece.stable(proposed,pos));
-                }
             }
-        }else{
-            owned=r.approachCells().contains(pos);
-            if(!owned)for(var e:r.initial().footings().entrySet()){
-                var bottom=e.getKey();if(bottom.getX()==pos.getX()&&bottom.getZ()==pos.getZ()&&pos.getY()<bottom.getY()&&(pos.getY()>e.getValue()||pos.getY()==e.getValue()&&!BadlandsProductionPiece.stable(proposed,pos))){owned=true;break;}
-            }
-        }
+        }else owned=r.approachCells().contains(pos);
+        var bearing=r.bearings().get(column(pos));
+        if(!owned&&bearing!=null&&pos.getY()<=bearing.high())
+            owned=pos.getY()>bearing.low()||pos.getY()==bearing.low()&&!BadlandsProductionPiece.stable(proposed,pos);
         if(!owned)return false;
         // Same ordinary state is harmless; never allow a repeated block-entity
         // placement to reset an existing source container's NBT.
