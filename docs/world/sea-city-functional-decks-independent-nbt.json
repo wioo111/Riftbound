@@ -1,0 +1,348 @@
+{
+  "scope": "Actual source-only all five district NBTs, finite resident bodies and actual reachable supported functional levels; no native survival or FULL chunk proof",
+  "districts": {
+    "archive": {
+      "rawSHA": "c4e731ceebc2731c433c9a03d0a0b21ab3d982f63dd8b5a718083544c0589831",
+      "typed": 15567,
+      "originalExactTypedAndBE": 7923,
+      "newUpperAirCells": 34,
+      "newRealCacheBEs": 2,
+      "decks": [
+        {
+          "y": 8,
+          "supportedFloor": 18,
+          "twoHighWet": 15,
+          "nearestEntryMoves": 26,
+          "farthestActualBreathMoves": 22,
+          "physicalRiser": 1,
+          "stations": [
+            "bookshelf",
+            "cartography_table"
+          ],
+          "actualReward": "wreck"
+        },
+        {
+          "y": 12,
+          "supportedFloor": 30,
+          "twoHighWet": 28,
+          "nearestEntryMoves": 26,
+          "farthestActualBreathMoves": 20,
+          "physicalRiser": 1,
+          "stations": [
+            "bookshelf",
+            "bookshelf"
+          ],
+          "actualReward": null
+        },
+        {
+          "y": 18,
+          "supportedFloor": 26,
+          "twoHighWet": 23,
+          "nearestEntryMoves": 40,
+          "farthestActualBreathMoves": 28,
+          "physicalRiser": 1,
+          "stations": [
+            "bookshelf",
+            "cartography_table"
+          ],
+          "actualReward": "city_v013"
+        },
+        {
+          "y": 23,
+          "supportedFloor": 42,
+          "twoHighWet": 40,
+          "nearestEntryMoves": 37,
+          "farthestActualBreathMoves": 23,
+          "physicalRiser": 1,
+          "stations": [
+            "bookshelf",
+            "crafting_table"
+          ],
+          "actualReward": null
+        }
+      ]
+    },
+    "market": {
+      "rawSHA": "777a6050f2de76ec1e56f1ee15e41d6094bb05f1a1eae4348a25c0a4801e066e",
+      "typed": 14737,
+      "originalExactTypedAndBE": 6806,
+      "newUpperAirCells": 34,
+      "newRealCacheBEs": 2,
+      "decks": [
+        {
+          "y": 8,
+          "supportedFloor": 32,
+          "twoHighWet": 29,
+          "nearestEntryMoves": 25,
+          "farthestActualBreathMoves": 24,
+          "physicalRiser": 2,
+          "stations": [
+            "dark_oak_planks",
+            "crafting_table"
+          ],
+          "actualReward": "supply"
+        },
+        {
+          "y": 13,
+          "supportedFloor": 34,
+          "twoHighWet": 32,
+          "nearestEntryMoves": 27,
+          "farthestActualBreathMoves": 25,
+          "physicalRiser": 1,
+          "stations": [
+            "cartography_table",
+            "loom"
+          ],
+          "actualReward": null
+        },
+        {
+          "y": 18,
+          "supportedFloor": 30,
+          "twoHighWet": 27,
+          "nearestEntryMoves": 32,
+          "farthestActualBreathMoves": 18,
+          "physicalRiser": 1,
+          "stations": [
+            "dark_oak_planks",
+            "crafting_table"
+          ],
+          "actualReward": "city_v013"
+        },
+        {
+          "y": 23,
+          "supportedFloor": 34,
+          "twoHighWet": 32,
+          "nearestEntryMoves": 45,
+          "farthestActualBreathMoves": 20,
+          "physicalRiser": 1,
+          "stations": [
+            "cartography_table",
+            "fletching_table"
+          ],
+          "actualReward": null
+        }
+      ]
+    },
+    "foundry": {
+      "rawSHA": "07f895c7d076074750e45d382fdd4a22e919cbbbfffb351cc67eb8b25d6142d0",
+      "typed": 17187,
+      "originalExactTypedAndBE": 9599,
+      "newUpperAirCells": 34,
+      "newRealCacheBEs": 2,
+      "decks": [
+        {
+          "y": 8,
+          "supportedFloor": 18,
+          "twoHighWet": 15,
+          "nearestEntryMoves": 26,
+          "farthestActualBreathMoves": 15,
+          "physicalRiser": 1,
+          "stations": [
+            "smithing_table",
+            "polished_basalt"
+          ],
+          "actualReward": "thermal"
+        },
+        {
+          "y": 13,
+          "supportedFloor": 30,
+          "twoHighWet": 28,
+          "nearestEntryMoves": 29,
+          "farthestActualBreathMoves": 25,
+          "physicalRiser": 1,
+          "stations": [
+            "smithing_table",
+            "stonecutter"
+          ],
+          "actualReward": null
+        },
+        {
+          "y": 18,
+          "supportedFloor": 38,
+          "twoHighWet": 35,
+          "nearestEntryMoves": 32,
+          "farthestActualBreathMoves": 34,
+          "physicalRiser": 1,
+          "stations": [
+            "smithing_table",
+            "polished_basalt"
+          ],
+          "actualReward": "thermal"
+        },
+        {
+          "y": 23,
+          "supportedFloor": 30,
+          "twoHighWet": 28,
+          "nearestEntryMoves": 36,
+          "farthestActualBreathMoves": 21,
+          "physicalRiser": 1,
+          "stations": [
+            "smithing_table",
+            "crafting_table"
+          ],
+          "actualReward": null
+        }
+      ]
+    },
+    "ossuary": {
+      "rawSHA": "ab48ab72009f6303c6d00d26da4be4baabfc16de78563205da685d672a542369",
+      "typed": 17574,
+      "originalExactTypedAndBE": 9170,
+      "newUpperAirCells": 34,
+      "newRealCacheBEs": 2,
+      "decks": [
+        {
+          "y": 8,
+          "supportedFloor": 26,
+          "twoHighWet": 23,
+          "nearestEntryMoves": 22,
+          "farthestActualBreathMoves": 20,
+          "physicalRiser": 1,
+          "stations": [
+            "bone_block",
+            "chiseled_stone_bricks"
+          ],
+          "actualReward": "wreck"
+        },
+        {
+          "y": 13,
+          "supportedFloor": 30,
+          "twoHighWet": 28,
+          "nearestEntryMoves": 26,
+          "farthestActualBreathMoves": 33,
+          "physicalRiser": 1,
+          "stations": [
+            "bone_block",
+            "chiseled_stone_bricks"
+          ],
+          "actualReward": null
+        },
+        {
+          "y": 18,
+          "supportedFloor": 34,
+          "twoHighWet": 31,
+          "nearestEntryMoves": 37,
+          "farthestActualBreathMoves": 33,
+          "physicalRiser": 1,
+          "stations": [
+            "bone_block",
+            "chiseled_stone_bricks"
+          ],
+          "actualReward": "city_v013"
+        },
+        {
+          "y": 23,
+          "supportedFloor": 30,
+          "twoHighWet": 28,
+          "nearestEntryMoves": 44,
+          "farthestActualBreathMoves": 29,
+          "physicalRiser": 1,
+          "stations": [
+            "bone_block",
+            "chiseled_stone_bricks"
+          ],
+          "actualReward": null
+        }
+      ]
+    },
+    "relay": {
+      "rawSHA": "a81bcaa1074eb88dd1b664e6f0e6c777a3627aca02f5766134709b5bf2e77cf1",
+      "typed": 16169,
+      "originalExactTypedAndBE": 7929,
+      "newUpperAirCells": 34,
+      "newRealCacheBEs": 2,
+      "decks": [
+        {
+          "y": 8,
+          "supportedFloor": 26,
+          "twoHighWet": 23,
+          "nearestEntryMoves": 24,
+          "farthestActualBreathMoves": 15,
+          "physicalRiser": 1,
+          "stations": [
+            "cartography_table",
+            "copper_block"
+          ],
+          "actualReward": "city_v013"
+        },
+        {
+          "y": 13,
+          "supportedFloor": 30,
+          "twoHighWet": 28,
+          "nearestEntryMoves": 27,
+          "farthestActualBreathMoves": 26,
+          "physicalRiser": 1,
+          "stations": [
+            "cut_copper",
+            "cartography_table"
+          ],
+          "actualReward": null
+        },
+        {
+          "y": 18,
+          "supportedFloor": 26,
+          "twoHighWet": 23,
+          "nearestEntryMoves": 39,
+          "farthestActualBreathMoves": 29,
+          "physicalRiser": 1,
+          "stations": [
+            "copper_block",
+            "redstone_block"
+          ],
+          "actualReward": "supply"
+        },
+        {
+          "y": 23,
+          "supportedFloor": 34,
+          "twoHighWet": 32,
+          "nearestEntryMoves": 39,
+          "farthestActualBreathMoves": 26,
+          "physicalRiser": 1,
+          "stations": [
+            "cartography_table",
+            "cut_copper"
+          ],
+          "actualReward": null
+        }
+      ]
+    }
+  },
+  "residentProof": {
+    "type": "static_shipped_nbt_geometry_only",
+    "districts": {
+      "archive": {
+        "sha256": "c4e731ceebc2731c433c9a03d0a0b21ab3d982f63dd8b5a718083544c0589831",
+        "rows": 15567,
+        "chunk_phases": 1024,
+        "centers": 9,
+        "min_viable_prey_directions": 4,
+        "max_viable_prey_directions": 4
+      },
+      "relay": {
+        "sha256": "a81bcaa1074eb88dd1b664e6f0e6c777a3627aca02f5766134709b5bf2e77cf1",
+        "rows": 16169,
+        "chunk_phases": 1024,
+        "centers": 9,
+        "min_viable_prey_directions": 4,
+        "max_viable_prey_directions": 4
+      },
+      "market": {
+        "sha256": "777a6050f2de76ec1e56f1ee15e41d6094bb05f1a1eae4348a25c0a4801e066e",
+        "rows": 14737
+      },
+      "foundry": {
+        "sha256": "07f895c7d076074750e45d382fdd4a22e919cbbbfffb351cc67eb8b25d6142d0",
+        "rows": 17187
+      },
+      "ossuary": {
+        "sha256": "ab48ab72009f6303c6d00d26da4be4baabfc16de78563205da685d672a542369",
+        "rows": 17574
+      }
+    },
+    "residents": {
+      "STALKER": 2,
+      "HERMIT": 11,
+      "JELLY": 2
+    }
+  }
+}
