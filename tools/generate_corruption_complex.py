@@ -7,7 +7,7 @@ This is a source-only authored layout, not a natural world/gameplay result.
 from collections import deque
 from itertools import product
 from pathlib import Path
-import argparse,gzip,json,math,struct,hashlib
+import argparse,gzip,json,math,struct,hashlib,re
 from crafts_stonework_veins import read_nbt,write_nbt,int_value
 from rework_dungeon_spaces import state,actor,decoded
 R=Path(__file__).resolve().parents[1]
@@ -18,7 +18,10 @@ LEVELS=(33,25,17,9)
 LOOT={'refuge':(56,34,15),'mineshaft':(15,26,64),'archive':(105,26,64),'nursery':(60,18,108),'abandoned_works':(33,26,25),'old_ward':(86,26,19),'root_gallery':(34,18,86),'cistern':(88,18,86)}
 BIRTHS=(('crag_burrower',(19,26,57)),('crag_burrower',(23,26,66)),('corrosion_wing',(100,27,53)),('crag_burrower',(56,18,102)),('corrosion_wing',(64,19,99)),('crag_burrower',(37,26,18)),('corrosion_wing',(80,27,28)),('crag_burrower',(33,18,79)),('corrosion_wing',(90,19,80)))
 def rawpos(p):return (9,(3,[struct.pack('>i',v) for v in p]))
-def kind(row,palette):return palette[int_value(row[b'state'][1])][b'Name'][1].decode().split(':')[-1]
+def kind(row,palette):
+    name=palette[int_value(row[b'state'][1])][b'Name'][1].decode()
+    if re.fullmatch(r'[a-z0-9_.-]+:[a-z0-9/._-]+',name) is None:raise ValueError(f'invalid native block ResourceLocation: {name!r}')
+    return name.split(':',1)[1]
 def boxmask(cx,cz,rx,rz,phase):
     # Broad asymmetric organic profile: each contour derives from a coherent
     # lobe radius and directional deformation, not randomized missing blocks.

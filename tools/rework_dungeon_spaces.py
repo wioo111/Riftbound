@@ -114,7 +114,10 @@ def actor(mob,p):
             b'nbt':group({b'id':(8,('riftstrata:'+mob).encode()),b'PersistenceRequired':(1,b'\x01')})}
 
 def state(name,props):
-    result={b'Name':(8,(name if ':' in name else 'minecraft:'+name).encode())}
+    import re
+    qualified=name if ':' in name else 'minecraft:'+name
+    if re.fullmatch(r'[a-z0-9_.-]+:[a-z0-9/._-]+',qualified) is None:raise ValueError(f'invalid native block ResourceLocation: {qualified!r}')
+    result={b'Name':(8,qualified.encode())}
     if props:result[b'Properties']=(10,{k.encode():(8,v.encode()) for k,v in sorted(props.items())})
     return result
 
@@ -150,6 +153,10 @@ def overlay(raw,name,variant):
 
 def decoded(raw):
     h,d=read_nbt(gzip.decompress(raw));pal=d[b'palette'][1][1]
+    import re
+    for row in pal:
+        name=row[b'Name'][1].decode()
+        if re.fullmatch(r'[a-z0-9_.-]+:[a-z0-9/._-]+',name) is None:raise ValueError(f'invalid native block ResourceLocation: {name!r}')
     def pos(b):return tuple(map(int_value,b[b'pos'][1][1]))
     rows={pos(row):row for row in d[b'blocks'][1][1]}
     c={p:pal[int_value(row[b'state'][1])] for p,row in rows.items()}
