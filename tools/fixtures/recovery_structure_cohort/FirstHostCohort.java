@@ -20,6 +20,7 @@ public final class FirstHostCohort {
     private FirstHostCohort(){}
     private static final long[] SEEDS={7105814753089342048L,5976480557733175271L,5189741696187694218L,8417549588219743953L,-8331096617781326846L,-3124860284662227210L};
     private static final int[][] CENTERS={{-10,11},{-12,2},{7,16},{-14,11},{-3,-4},{5,-11}};
+    public static boolean seedMatches(int index,long seed){return index>=0&&index<SEEDS.length&&seed==SEEDS[index];}
     public enum Family {
         BADLANDS("wild_badlands_settlement","wild_badlands_settlement"),
         LOST("long_night_villages","long_night/lost_village"),
@@ -52,7 +53,7 @@ public final class FirstHostCohort {
         return result;
     }
     public static Selection select(ServerLevel w,Family family,int index,Consumer<String> log){
-        if(index<0||index>=SEEDS.length||w.getSeed()!=SEEDS[index])throw new IllegalArgumentException("fixed cohort");
+        if(!seedMatches(index,w.getSeed()))throw new IllegalArgumentException("fixed cohort");
         String dim=w.dimension().location().toString();
         if(!dim.equals(family==Family.FAR_RIFT?"riftstrata:far_rift":"minecraft:overworld"))throw new IllegalArgumentException("native dimension");
         var chunks=w.getChunkSource();var g=chunks.getGenerator();
