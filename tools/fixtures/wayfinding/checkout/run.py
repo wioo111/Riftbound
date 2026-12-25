@@ -34,7 +34,7 @@ def main():
     def reader():
         for line in p.stdout:q.put(line)
         q.put(None)
-    threading.Thread(target=reader,daemon=True).start();begin=time.monotonic();passline=False;chartline=None;fieldline=None;optics=None;threshold=None;holds=[];clean=False;stop=None;log=run/'native.log'
+    threading.Thread(target=reader,daemon=True).start();begin=time.monotonic();passline=False;chartline=None;fieldline=None;optics=None;threshold=None;root_match=None;holds=[];clean=False;stop=None;log=run/'native.log'
     with log.open('x')as f:
         while True:
             now=time.monotonic()
@@ -51,12 +51,13 @@ def main():
             if 'WAYFINDING_NATIVE PASS_FIELD_RECORDS 'in s:fieldline=s.strip()
             if 'WAYFINDING_NATIVE PASS_OPTICS 'in s:optics=s.strip()
             if 'WAYFINDING_NATIVE PASS_THRESHOLD 'in s:threshold=s.strip()
+            if 'WAYFINDING_NATIVE PASS_ROOT_BINDING 'in s:root_match=s.strip()
             if 'WAYFINDING_NATIVE PASS_REGISTERED_CHART 'in s:chartline=s.strip()
             if 'WAYFINDING_NATIVE HOLD 'in s or re.search(r'failed to (transform|apply)|VerifyError|coremod.*error',s,re.I):holds.append(s.strip())
             if 'All dimensions are saved'in s:clean=True
     try:code=p.wait(timeout=20)
     except subprocess.TimeoutExpired:p.kill();code=p.wait();holds.append('own server did not exit')
-    good=passline and clean and code==0 and not holds and bool(receipt)==bool(chartline) and a.field_records==bool(fieldline) and a.field_records==bool(optics) and a.field_records==bool(threshold)
-    res=dict(passed=good,source=r['sourceCommit'],package=r['production'],mapped=r['mapped'],observer=sha(ob),observerSource=man['javaSource'],rawLog=sha(log),clean=clean,exitCode=code,holds=holds,naturalSurvival=False,client=False,issuedRegisteredPlannedChart=bool(chartline),targetPhysicallyVisited=False,naturalMerchant=False,chartProof=chartline,fieldRecordsProof=fieldline,opticalProof=optics,thresholdProof=threshold,priorRegistryReceipt=sha(a.registered_chart_receipt) if receipt else None)
+    good=passline and clean and code==0 and not holds and bool(receipt)==bool(chartline) and a.field_records==bool(fieldline) and a.field_records==bool(optics) and a.field_records==bool(threshold) and a.field_records==bool(root_match)
+    res=dict(passed=good,source=r['sourceCommit'],package=r['production'],mapped=r['mapped'],observer=sha(ob),observerSource=man['javaSource'],rawLog=sha(log),clean=clean,exitCode=code,holds=holds,naturalSurvival=False,client=False,issuedRegisteredPlannedChart=bool(chartline),targetPhysicallyVisited=False,naturalMerchant=False,chartProof=chartline,fieldRecordsProof=fieldline,opticalProof=optics,thresholdProof=threshold,rootAssociationProof=root_match,priorRegistryReceipt=sha(a.registered_chart_receipt) if receipt else None)
     (run/'receipt.json').write_text(json.dumps(res,indent=2)+'\n');print(json.dumps(res));return 0 if good else 2
 if __name__=='__main__':raise SystemExit(main())

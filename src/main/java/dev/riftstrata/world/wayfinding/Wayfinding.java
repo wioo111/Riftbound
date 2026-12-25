@@ -289,7 +289,7 @@ public final class Wayfinding {
     @Nullable public static Result observedOverworldSite(ServerLevel level,ResourceLocation target,BlockPos at){
         return observedOverworldSite(level,target,at,null);
     }
-    @Nullable private static Result observedOverworldSite(ServerLevel level,ResourceLocation target,BlockPos at,@Nullable Long root){
+    @Nullable public static Result observedOverworldSite(ServerLevel level,ResourceLocation target,BlockPos at,@Nullable Long root){
         if(!level.getServer().isSameThread()||!Level.OVERWORLD.equals(level.dimension())||level.isOutsideBuildHeight(at)
                 ||!level.getWorldBorder().isWithinBounds(at))return null;
         var type=WayfindingTargets.get(target);if(type==null||!type.dimension().equals(level.dimension()))return null;
