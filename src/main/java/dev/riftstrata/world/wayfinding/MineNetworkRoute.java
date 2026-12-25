@@ -41,7 +41,9 @@ final class MineNetworkRoute {
     private boolean air(BlockPos p){var s=read(p);return s!=null&&s.isAir();}
     private boolean step(int x,int y,int z){
         var p=piece.world(new BlockPos(x,y,z));var floor=read(p.below());
-        return floor!=null&&(floor.is(Blocks.DEEPSLATE_TILES)||floor.is(Blocks.DEEPSLATE_BRICKS))&&air(p)&&air(p.above());
+        return floor!=null&&(floor.is(Blocks.DEEPSLATE_TILES)||floor.is(Blocks.DEEPSLATE_BRICKS)
+                ||floor.is(Blocks.CRACKED_DEEPSLATE_BRICKS)||floor.is(Blocks.COBBLED_DEEPSLATE)
+                ||floor.is(Blocks.CHISELED_DEEPSLATE)||floor.is(Blocks.POLISHED_DEEPSLATE))&&air(p)&&air(p.above());
     }
     private boolean walk(int y,int[][] turns){
         int x=turns[0][0],z=turns[0][1];if(!step(x,y,z))return false;

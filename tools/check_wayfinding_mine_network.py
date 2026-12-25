@@ -19,6 +19,9 @@ def main():
     path=paths((here/'src/main/java/dev/riftstrata/world/wayfinding/MineNetworkRoute.java').read_text())
     assets=a.source/'src/main/resources/data/riftstrata/structures'
     manifest=json.loads((a.source/'docs/world/reshape/mine-network-contract.json').read_text());assert manifest['outerPorts']==[[-35,8,-57],[50,16,-57]]
+    java=(here/'src/main/java/dev/riftstrata/world/wayfinding/MineNetworkRoute.java').read_text()
+    floors={x.lower() for x in re.findall(r'floor.is\(Blocks.([A-Z_]+)\)',java)}
+    assert floors=={'deepslate_tiles','deepslate_bricks','cracked_deepslate_bricks','cobbled_deepslate','chiseled_deepslate','polished_deepslate'}
     counts=[];neg=0
     for arm,base in ((0,'BASE_W'),(1,'BASE_E')):
         m=actual(assets/f'ancient/expansion_mine_{arm}.nbt')
@@ -32,10 +35,10 @@ def main():
         for key,floor,through in [('SORT',8,10),('RAIL',16,16)]:
             allwalk=[(x,floor+1,z)for x,z in path[key]]+[(x,1,z)for x,z in path[base]]
             def verify():
-                return (all(get((x,y-1,z))in ('deepslate_bricks','deepslate_tiles')and get((x,y,z))=='air'and get((x,y+1,z))=='air' for x,y,z in allwalk)
+                return (all(get((x,y-1,z)) in floors and get((x,y,z))=='air'and get((x,y+1,z))=='air' for x,y,z in allwalk)
                         and all(m.get((10,y,-32))==('ladder',{'facing':'south','waterlogged':'false'})and get((10,y,-33))=='deepslate_bricks' for y in range(1,through+1))
                         and (through<16 or (get((10,17,-32))=='air' and get((10,18,-32))=='air')))
-            assert verify(),[(q,get(q),get((q[0],q[1]-1,q[2])),get((q[0],q[1]+1,q[2])))for q in allwalk if get(q)!='air' or get((q[0],q[1]-1,q[2]))not in ('deepslate_bricks','deepslate_tiles') or get((q[0],q[1]+1,q[2]))!='air']
+            assert verify(),[(q,get(q),get((q[0],q[1]-1,q[2])),get((q[0],q[1]+1,q[2])))for q in allwalk if get(q)!='air' or get((q[0],q[1]-1,q[2]))not in floors or get((q[0],q[1]+1,q[2]))!='air']
             for pt,bad in [(allwalk[7],('stone',{})),((10,5,-32),('air',{})),((10,7,-33),('air',{})),(allwalk[-1],('gravel',{}))]:
                 saved=m[pt];m[pt]=bad;assert not verify();m[pt]=saved;neg+=1
             counts.append(len(allwalk))
