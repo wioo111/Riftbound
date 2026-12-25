@@ -1,6 +1,7 @@
 package dev.riftstrata.world.abyss;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
@@ -46,6 +47,27 @@ public final class LanternJelly extends WaterAnimal implements GeoEntity {
     private static final EntityDataAccessor<Boolean> CONDENSED=SynchedEntityData.defineId(LanternJelly.class,EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> RESTING=SynchedEntityData.defineId(LanternJelly.class,EntityDataSerializers.BOOLEAN);
     private boolean resting;
+    // Optional provenance only for a finite native structure resident.
+    // Ordinary natural spawns and all old unmarked entities keep depth 6..30.
+    private int authoredDepth;
+    private static final String DISTRICT_DEPTH="RiftstrataAbyssDistrictDepth";
+    private boolean validDistrictDepth(int depth){
+        return isPersistenceRequired()&&depth>30&&depth<=level().getSeaLevel()-level().getMinBuildHeight();
+    }
+    void markDistrictDepth(int depth){authoredDepth=validDistrictDepth(depth)?depth:0;}
+    private int minDepth(){return authoredDepth>30?Math.max(6,authoredDepth-4):6;}
+    private int maxDepth(){return authoredDepth>30?Math.min(level().getSeaLevel()-level().getMinBuildHeight(),authoredDepth+4):30;}
+    @Override public void addAdditionalSaveData(CompoundTag tag){
+        super.addAdditionalSaveData(tag);
+        if(validDistrictDepth(authoredDepth))tag.putInt(DISTRICT_DEPTH,authoredDepth);
+        else tag.remove(DISTRICT_DEPTH);
+    }
+    @Override public void readAdditionalSaveData(CompoundTag tag){
+        super.readAdditionalSaveData(tag);
+        authoredDepth=0;
+        if(tag.contains(DISTRICT_DEPTH,3))markDistrictDepth(tag.getInt(DISTRICT_DEPTH));
+    }
+
     private long condenseUntil,lastPulseSound=Long.MIN_VALUE;
     private Vec3 groupDrift=Vec3.ZERO;
     private boolean pushedUp;
@@ -179,7 +201,7 @@ public final class LanternJelly extends WaterAnimal implements GeoEntity {
                 Vec3 p=super.getPosition();
                 if(p==null||!(level() instanceof ServerLevel world))return null;
                 double depth=world.getSeaLevel()-p.y;
-                return depth>=6&&depth<=30&&wetBox(world,getBoundingBox().move(p.subtract(position())))?p:null;
+                return depth>=minDepth()&&depth<=maxDepth()&&wetBox(world,getBoundingBox().move(p.subtract(position())))?p:null;
             }
         });
     }
@@ -274,13 +296,13 @@ public final class LanternJelly extends WaterAnimal implements GeoEntity {
                 double dy=phase<10?.013:phase<26?-.006:-.002;
                 if(condensed())dy*=.18;
                 double depth=world.getSeaLevel()-getY();
-                if(depth<6)dy=Math.min(dy,-.018);
-                else if(depth>30)dy=Math.max(dy,.018);
+                if(depth<minDepth())dy=Math.min(dy,-.018);
+                else if(depth>maxDepth())dy=Math.max(dy,.018);
                 Vec3 v=getDeltaMovement().add(groupDrift.scale(condensed()?.12:.3)).add(0,dy,0);
                 double y=v.y;
                 // In open water a normal contraction really rises and the relaxation
                 // really sinks; depth boundaries and hurt/rest remain explicit exceptions.
-                if(!condensed() && depth>=6 && depth<=30)
+                if(!condensed() && depth>=minDepth() && depth<=maxDepth())
                     y=phase<10?Math.max(.025,y):Math.min(-.012,y);
                 v=new Vec3(v.x,Math.max(-.10,Math.min(.10,y)),v.z);
                 AABB body=getBoundingBox();
