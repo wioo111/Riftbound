@@ -44,9 +44,9 @@ public final class SpawnDensity {
     private static final Set<String> FOUR=Set.of("minecraft:zombie","minecraft:skeleton","minecraft:spider","minecraft:creeper");
     record Birth(String type,String layer,long at){}
     private final Map<UUID,Birth> pending=new HashMap<>(),joined=new HashMap<>();
-    private final Map<String,Long> attempts=new TreeMap<>(),successful=new TreeMap<>(),visible=new TreeMap<>(),stock=new TreeMap<>(),engaged=new TreeMap<>();
+    private final Map<String,Long> attempts=new TreeMap<>(),placementAllowed=new TreeMap<>(),successful=new TreeMap<>(),visible=new TreeMap<>(),stock=new TreeMap<>(),engaged=new TreeMap<>();
     private ServerLevel w;private ServerPlayer actor;private EmbeddedChannel wire;private Connection connection;private BlockPos anchor;
-    private int age,measure,drifts,samples,quiet,longestQuiet,unmatched,stable;private boolean running,measuring;
+    private int age,measure,drifts,samples,quiet,longestQuiet,unmatched,stable,readiness,pendingExpired;private boolean running,measuring,anchored;
     private long beginTick;
     public SpawnDensity(){MinecraftForge.EVENT_BUS.register(this);}
     static void need(boolean b,String why){if(!b)throw new IllegalStateException(why);}
@@ -103,7 +103,9 @@ public final class SpawnDensity {
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public void attempt(MobSpawnEvent.SpawnPlacementCheck e){
         if(!measuring||e.getLevel()!=w||e.getSpawnType()!=MobSpawnType.NATURAL||e.getEntityType().getCategory()!=MobCategory.MONSTER||!nearby(e.getPos()))return;
-        count(attempts,layer(e.getPos())+"/"+id(e.getEntityType()));
+        var key=layer(e.getPos())+"/"+id(e.getEntityType());count(attempts,key);
+        if(e.getResult()==net.minecraftforge.eventbus.api.Event.Result.ALLOW||
+                e.getResult()==net.minecraftforge.eventbus.api.Event.Result.DEFAULT&&e.getDefaultResult())count(placementAllowed,key);
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public void finalizeMob(MobSpawnEvent.FinalizeSpawn e){
         Mob m=e.getEntity();
@@ -136,15 +138,26 @@ public final class SpawnDensity {
         if(e.phase!=TickEvent.Phase.END||!running)return;
         try{
             pump();age++;
+            if(age%20==0){
+                actor.connection.handleMovePlayer(new ServerboundMovePlayerPacket.Pos(actor.getX(),actor.getY(),actor.getZ(),actor.onGround()));
+                w.getChunkSource().move(actor);
+            }
             if(!measuring){
-                if(age>3600)throw new IllegalStateException("cold chunk readiness timed out");
-                boolean ready=true;for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)
-                    if(w.getChunkSource().getChunkNow((x>>4)+dx,(z>>4)+dz)==null)ready=false;
-                if(!ready){stable=0;return;}if(++stable<80)return;
-                anchor=select();need(anchor!=null,"NO_NATURAL_MATCH at predeclared column (no substitute seed)");
-                actor.teleportTo(w,anchor.getX()+.5,anchor.getY(),anchor.getZ()+.5,Set.of(),0,0);actor.setInvulnerable(true);actor.setGameMode(GameType.SURVIVAL);w.getChunkSource().move(actor);
+                if(age>3600)throw new IllegalStateException("cold chunk/player readiness timed out");
+                if(!anchored){
+                    boolean ready=true;for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)
+                        if(w.getChunkSource().getChunkNow((x>>4)+dx,(z>>4)+dz)==null)ready=false;
+                    if(!ready){stable=0;return;}if(++stable<80)return;
+                    anchor=select();need(anchor!=null,"NO_NATURAL_MATCH at predeclared column (no substitute seed)");
+                    actor.teleportTo(w,anchor.getX()+.5,anchor.getY(),anchor.getZ()+.5,Set.of(),0,0);actor.setInvulnerable(true);actor.setGameMode(GameType.SURVIVAL);w.getChunkSource().move(actor);
+                    anchored=true;log("ANCHOR pos="+anchor+" biome="+w.getBiome(anchor).unwrapKey()+" layer="+layer(anchor)+" time="+w.getDayTime());return;
+                }
+                var spawn=w.getChunkSource().getLastSpawnState();
+                boolean ready=w.isPositionEntityTicking(anchor)&&spawn!=null&&spawn.getSpawnableChunkCount()>0
+                        &&w.players().contains(actor)&&actor.blockPosition().distSqr(anchor)<=16&&!actor.isSpectator()&&!actor.isCreative();
+                if(!ready){readiness=0;return;}if(++readiness<100)return;
                 beginTick=w.getGameTime();measuring=true;
-                log("ANCHOR pos="+anchor+" biome="+w.getBiome(anchor).unwrapKey()+" layer="+layer(anchor)+" time="+w.getDayTime());return;
+                log("NATIVE_READY actualSpawnableChunks="+spawn.getSpawnableChunkCount()+" warmup=100");return;
             }
             measure++;
             if(actor.blockPosition().distSqr(anchor)>16){
@@ -152,13 +165,13 @@ public final class SpawnDensity {
             }
             Iterator<Map.Entry<UUID,Birth>> it=joined.entrySet().iterator();
             while(it.hasNext()){var row=it.next();var live=w.getEntity(row.getKey());if(live!=null&&!live.isRemoved()){var b=row.getValue();count(successful,b.layer()+"/"+b.type());it.remove();}else if(w.getGameTime()-row.getValue().at()>10){unmatched++;it.remove();}}
-            pending.entrySet().removeIf(row->w.getGameTime()-row.getValue().at()>10);
+            int before=pending.size();pending.entrySet().removeIf(row->w.getGameTime()-row.getValue().at()>10);pendingExpired+=before-pending.size();
             if(measure%100==0)sample();
             if(measure>=duration){
                 long elapsed=w.getGameTime()-beginTick;need(elapsed>=duration-1&&samples>0,"actual tick window");
                 for(var l:w.getServer().getAllLevels())need(l.getForcedChunks().isEmpty(),"no forced chunks");
-                log("WINDOW actualTicks="+elapsed+" samples="+samples+" driftResets="+drifts+" unmatchedJoin="+unmatched+" longestNoVisibleTicks="+longestQuiet);
-                log("PLACEMENT_ATTEMPTS "+attempts);log("LIVE_NATURAL_BIRTHS "+successful);log("STOCK_SAMPLE_SUM "+stock);log("VISIBLE_32_SAMPLE_SUM "+visible);log("TARGETING_ACTOR_SAMPLE_SUM "+engaged);
+                log("WINDOW actualTicks="+elapsed+" samples="+samples+" driftResets="+drifts+" unmatchedJoin="+unmatched+" finalizedWithoutJoin="+pendingExpired+" longestNoVisibleSampleTicks="+longestQuiet);
+                log("PLACEMENT_ATTEMPTS "+attempts);log("PLACEMENT_ALLOWED "+placementAllowed);log("LIVE_NATURAL_BIRTHS "+successful);log("STOCK_SAMPLE_SUM "+stock);log("VISIBLE_32_SAMPLE_SUM "+visible);log("TARGETING_ACTOR_SAMPLE_SUM "+engaged);
                 log("DONE controlled stationary survival observer; no real human route; compare matched windows, not weights");
                 running=false;measuring=false;w.getServer().halt(false);
             }
