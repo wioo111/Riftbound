@@ -74,7 +74,9 @@ def check():
     for c in s.caches:
         assert near(c['block'],opened if c['key']=='crypt_relic' else seen),c
         x,y,z=c['block']
-        assert s.g(x,y,z).startswith('chest:') and s.g(x,y+1,z)=='air',('native lid blocked',c,s.g(x,y+1,z))
+        assert s.g(x,y,z).startswith(('chest:','barrel:')),('native container missing',c)
+        if s.g(x,y,z).startswith('chest:'):
+            assert s.g(x,y+1,z)=='air',('native lid blocked',c,s.g(x,y+1,z))
         if c['key']=='road_supply':
             assert (81,26,132) in seen and s.g(x,y+2,z)=='air'
             assert all(full(s.g(83,h,132)) for h in range(25,30))
