@@ -18,15 +18,15 @@ class Checkpoint:
             self.processed.add(f.name);v=json.loads(f.read_bytes());assert not f.is_symlink()and self.record and v['frameSHA']==self.record['sha256'] and v['frame']==self.record['name'],'only current observed frame accepted'
             tree=subprocess.check_output(['xwininfo','-root','-tree'],env=self.env,text=True)
             assert re.search(r'0x[0-9a-f]+ "Minecraft[^"]*".*?: \("Minecraft" "Minecraft"\)',tree,re.I)or re.search(r'0x[0-9a-f]+ "Minecraft[^"]*"[^\n]*\d+x\d+',tree,re.I),'no local game window'
-            assert set(v)=={'frameSHA','frame','x','y','action'} and v['action']=='click' and type(v['x'])is int and type(v['y'])is int and 0<=v['x']<960 and 0<=v['y']<540
-            self.click(v['x'],v['y']);self.seq+=1
+            assert set(v)=={'frameSHA','frame','x','y','action'} and v['action']in ('click','hover') and type(v['x'])is int and type(v['y'])is int and 0<=v['x']<960 and 0<=v['y']<540
+            self.click(v['x'],v['y'],v['action']=='click');self.seq+=1
             with (self.out/'manual-test-inputs.jsonl').open('a')as w:w.write(json.dumps(v)+'\n')
             self.last=now-14
-    def click(self,x,y):
+    def click(self,x,y,button=True):
         P=c.c_void_p;X=c.CDLL('libX11.so.6');T=c.CDLL('libXtst.so.6');X.XOpenDisplay.argtypes=[c.c_char_p];X.XOpenDisplay.restype=P;d=X.XOpenDisplay(self.display.encode());assert d
         try:
             T.XTestFakeMotionEvent.argtypes=[P,c.c_int,c.c_int,c.c_int,c.c_ulong];T.XTestFakeButtonEvent.argtypes=[P,c.c_uint,c.c_int,c.c_ulong];X.XFlush.argtypes=[P];assert T.XTestFakeMotionEvent(d,0,x,y,0);X.XFlush(d);time.sleep(.15)
-            for state in (1,0):assert T.XTestFakeButtonEvent(d,1,state,0);X.XFlush(d);time.sleep(.10)
+            for state in ((1,0)if button else ()):assert T.XTestFakeButtonEvent(d,1,state,0);X.XFlush(d);time.sleep(.10)
         finally:X.XCloseDisplay.argtypes=[P];X.XCloseDisplay(d)
 
     def look(self,dx):

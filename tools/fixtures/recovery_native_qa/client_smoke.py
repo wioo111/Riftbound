@@ -8,7 +8,8 @@ from restore_toolchain import digest
 from saved_upgrade import checked_clone
 
 def main():
-    a=argparse.ArgumentParser();a.add_argument('--sole-java-slot',required=True);g=a.add_mutually_exclusive_group(required=True);g.add_argument('--old-synthetic-archive',type=Path);g.add_argument('--physical-receipt',type=Path);a.add_argument('--archive-sha',required=True);a.add_argument('--id',default='client-onejar');a.add_argument('--diagnose-failed-town',action='store_true');a.add_argument('--art-view',choices=('approach','market'),default='approach');a.add_argument('--open-advancements',action='store_true');a.add_argument('--language',choices=('zh_cn','en_us'),default='en_us');v=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument('--sole-java-slot',required=True);g=a.add_mutually_exclusive_group(required=True);g.add_argument('--old-synthetic-archive',type=Path);g.add_argument('--physical-receipt',type=Path);a.add_argument('--archive-sha',required=True);a.add_argument('--id',default='client-onejar');a.add_argument('--diagnose-failed-town',action='store_true');a.add_argument('--art-view',choices=('approach','market'),default='approach');a.add_argument('--open-advancements',action='store_true');a.add_argument('--journal-review-seconds',type=int,choices=(0,45,90),default=0);a.add_argument('--language',choices=('zh_cn','en_us'),default='en_us');v=a.parse_args()
+    assert not v.journal_review_seconds or v.open_advancements
     assert re.fullmatch('[0-9a-f]{64}|[0-9a-f]{40}',v.sole_java_slot)and re.fullmatch('[a-zA-Z0-9._-]+',v.id)
     assert subnet_ok()and shutil.disk_usage(WORK).free>5*1024**3 and subprocess.run(['pgrep','-x','java'],stdout=subprocess.DEVNULL).returncode==1
     O=WORK/('actual-'+v.sole_java_slot[:12]);r=json.loads((O/'official-receipt.json').read_text());jar=O/'private-complete.jar';assert digest(jar)==r['production'] and r['sourceCommit']==v.sole_java_slot and r['ship']is False
@@ -60,7 +61,7 @@ def main():
                 for s in client.stdout:q.put(s)
                 q.put(None)
             threading.Thread(target=pump,daemon=True).start();begin=time.monotonic();closed=None
-            check=Checkpoint(out,display,env,capture)
+            check=Checkpoint(out,display,env,capture);reviewUntil=None
             with clog.open('x')as raw:
                 while True:
                     now=time.monotonic()
@@ -77,7 +78,16 @@ def main():
                     if len(snaps)==worldTarget and v.open_advancements and not closed and now-join>12+(worldTarget-1)*6+3:
                         check.journal();time.sleep(3)
                         snaps.append(capture('actual-L-advancements.png'))
-                    if snaps and not closed and len(snaps)==worldTarget+int(v.open_advancements):
+                        if v.journal_review_seconds:
+                            reviewUntil=time.monotonic()+v.journal_review_seconds;check.record=snaps[-1];check.last=time.monotonic()
+                            (out/'latest-frame.json').write_text(json.dumps(check.record,indent=2)+'\n')
+                    if reviewUntil and now<reviewUntil:
+                        # Only input on the actual window following a programmatically SHA-bound, visually inspected frame.
+                        before=check.seq;check.step(now)
+                        if check.seq!=before:
+                            time.sleep(.8);shot=capture('actual-journal-input-%02d.png'%check.seq);snaps.append(shot)
+                            check.record=shot;check.last=time.monotonic();(out/'latest-frame.json').write_text(json.dumps(shot,indent=2)+'\n')
+                    if snaps and not closed and len(snaps)>=worldTarget+int(v.open_advancements) and (not reviewUntil or now>=reviewUntil):
                         # Use a native close event on the actual game window to save the synthetic world normally.
                         win=next((m.group(1)for l in (out/'window-tree.log').read_text().splitlines()if 'Minecraft' in l and (m:=re.search(r'(0x[0-9a-f]+)\s+"',l))),None)
                         assert win,'game window not found';close_window(display,int(win,16));closed=now
@@ -100,7 +110,7 @@ def main():
         if server is not None and server.poll()is None:server.terminate();server.wait(timeout=8)
         auth.unlink(missing_ok=True)
     ok=guiSeen and join and snaps and rc==0 and not reason and digest(archive)==v.archive_sha
-    report=dict(sourceCommit=v.sole_java_slot,production=r['production'],official=digest(O/'official-receipt.json'),actualForgeClient=True,onlyOneProductionJar=True,offlineSyntheticIdentity=True,stagedRoadSpawn=bool(v.physical_receipt and v.art_view=='approach'),stagedView=v.art_view if v.physical_receipt else None,attemptedNativeAdvancementKey=bool(v.open_advancements),requestedNativeLanguage=v.language,physicalAcceptance=donor.get('nativePhysicalPassed'),diagnosticFailedTown=bool(v.diagnose_failed_town),inputSHA=v.archive_sha,newestOriginalUntouched=digest(archive)==v.archive_sha,rendererInitialized=bool(guiSeen),joinedWorld=bool(join),cleanExit=rc==0,reason=reason,errorLines=errors,screenshots=snaps,passed=bool(ok),scope='Real graphical Forge cold start and closed prior synthetic save on private cloud Mesa display. File-level image verification still required. No unassisted route, sound, combat, FPS or full feature claim.')
+    report=dict(sourceCommit=v.sole_java_slot,production=r['production'],official=digest(O/'official-receipt.json'),actualForgeClient=True,onlyOneProductionJar=True,offlineSyntheticIdentity=True,stagedRoadSpawn=bool(v.physical_receipt and v.art_view=='approach'),stagedView=v.art_view if v.physical_receipt else None,attemptedNativeAdvancementKey=bool(v.open_advancements),journalInspectionSeconds=v.journal_review_seconds,requestedNativeLanguage=v.language,physicalAcceptance=donor.get('nativePhysicalPassed'),diagnosticFailedTown=bool(v.diagnose_failed_town),inputSHA=v.archive_sha,newestOriginalUntouched=digest(archive)==v.archive_sha,rendererInitialized=bool(guiSeen),joinedWorld=bool(join),cleanExit=rc==0,reason=reason,errorLines=errors,screenshots=snaps,passed=bool(ok),scope='Real graphical Forge cold start and closed prior synthetic save on private cloud Mesa display. File-level image verification still required. No unassisted route, sound, combat, FPS or full feature claim.')
     (out/'client-receipt.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report));return 0 if ok else 2
 
 def subnet_ok():return os.name=='posix'and Path('/proc/meminfo').is_file()
