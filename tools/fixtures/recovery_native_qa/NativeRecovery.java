@@ -131,7 +131,8 @@ public final class NativeRecovery {
         String digest=identity(actual);var footprint=footprint(actual);
         var descriptor=actual.getPieces().get(0).createTag(StructurePieceSerializationContext.fromLevel(w));
         need(descriptor.contains("TownOrigin",Tag.TAG_LONG)&&descriptor.contains("TownTurn",Tag.TAG_STRING),"missing actual native town layout descriptor");
-        log("LAYOUT origin="+xyz(BlockPos.of(descriptor.getLong("TownOrigin")))+" turn="+descriptor.getString("TownTurn")+" version="+descriptor.getInt("TownVersion"));
+        need(descriptor.contains("TownVersion",Tag.TAG_INT)&&descriptor.contains("TownApproachEnd",Tag.TAG_INT)&&descriptor.contains("TownApproachMode",Tag.TAG_INT)&&descriptor.contains("TownApproachEndX",Tag.TAG_INT),"missing native producer approach fields");
+        log("LAYOUT origin="+xyz(BlockPos.of(descriptor.getLong("TownOrigin")))+" turn="+descriptor.getString("TownTurn")+" version="+descriptor.getInt("TownVersion")+" approachEnd="+descriptor.getInt("TownApproachEnd")+" approachMode="+descriptor.getInt("TownApproachMode")+" approachEndX="+descriptor.getInt("TownApproachEndX"));
         need(footprint.stream().allMatch(c->chunks.getChunkNow(c.x,c.z)==null),"target footprint all unloaded");
         emitFootprint(footprint);log("DETACHED root="+root.x+","+root.z+" pieces="+actual.getPieces().size()+" bbox="+box(actual.getBoundingBox())+" digest="+digest);
         if(mode.equals("detached")){finish();return;}
