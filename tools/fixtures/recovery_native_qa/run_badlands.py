@@ -18,7 +18,9 @@ def main():
         bind=dict(source=rev,production=r['production'],mapped=r['mapped'],observer=m['observer'],index=a.index)
         if not R.exists():
             cmd=[D/'run.py','--confirmed-sole-java-slot','--workspace',WORK,'--runtime',run,'--forge',WORK/'forge-runtime','--source-sha',rev,'--mode',mode,'--index',a.index,'--port',a.port+idx,'--heap-mib',1280]
-            if a.profile_native:cmd+=['--profile-native']
+            # Keep the selected lineage, but profile only detached Structure.generate itself.
+            # Physical and cold preserve the original unprofiled workload for matched comparisons.
+            if a.profile_native and mode=='detached':cmd+=['--profile-native']
             for name,(path,h)in pins.items():cmd+=['--'+name,path,'--'+name+'-sha',h]
             if prior:cmd+=['--prior',prior,'--prior-sha',digest(prior),'--witnesses',W,'--witnesses-sha',digest(W)]
             try:call(cmd)
