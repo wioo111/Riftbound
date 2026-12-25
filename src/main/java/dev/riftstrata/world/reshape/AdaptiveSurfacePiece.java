@@ -263,6 +263,10 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
     private final StructureTemplateManager manager;
     private final ChunkPos root;private final Family family;private final List<SurfaceRoute> routes;private final boolean valid;
     private final BoundingBox authored;private final List<WaystationChild> children;private final List<FloatingDistrictWing> wings;private final List<MineNetworkWing> mineWings;private final List<RoyalCourtWing> royalWings;private volatile LocalComposite composite;
+    private record SignatureMemo(long origin,Rotation rotation,String digest){}
+    private volatile SignatureMemo signatureMemo;
+    private record RouteIndex(List<SurfaceRoute.Cell> ordered,Map<Long,List<SurfaceRoute.Cell>> byTile){}
+    private volatile WeakReference<RouteIndex> routeIndexMemo;
     public AdaptiveSurfacePiece(StructureTemplateManager manager,PoolElementStructurePiece source,ChunkPos root,Family family,List<SurfaceRoute> routes){
         this(manager,source,root,family,routes,List.of(),List.of(),List.of());
     }
@@ -344,13 +348,21 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
     public boolean ownsTemplateCell(BlockPos pos){return valid&&geometry().map(g->g.columns().getOrDefault(key(pos.getX(),pos.getZ()),List.of()).stream().anyMatch(c->c.local().equals(pos))).orElse(false);}
     public boolean loadedWitness(ServerLevel level,LevelChunk chunk){return valid&&AdaptiveSurfaceWitness.loaded(level,chunk,this);}
     String signature(){
-        var text=new StringBuilder(family.name).append('|').append(root.toLong()).append('|').append(getPosition().asLong()).append('|').append(getRotation().name());
+        long origin=getPosition().asLong();Rotation turn=getRotation();var hit=signatureMemo;
+        if(hit!=null&&hit.origin()==origin&&hit.rotation()==turn)return hit.digest();
+        // The persisted signature format does not change. Origin/turn are
+        // compared each call so a native move cannot reuse the former digest.
+        var text=new StringBuilder(family.name).append('|').append(root.toLong()).append('|').append(origin).append('|').append(turn.name());
         for(var child:children)text.append("|child:").append(child.asset());
         for(var wing:wings)text.append("|wing:").append(wing.asset());
         for(var wing:mineWings)text.append("|mine:").append(wing.asset());
         for(var wing:royalWings)text.append("|royal:").append(wing.asset());
         for(var r:routes)text.append('|').append(r.start().asLong()).append(':').append(r.forward().getName()).append(':').append(r.endGrade()).append(':').append(r.length()).append(':').append(r.sea()).append(':').append(r.mode().name());
-        try{return HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(text.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)));}catch(java.security.NoSuchAlgorithmException ex){throw new IllegalStateException(ex);}
+        try{
+            String digest=HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(text.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+            if(getPosition().asLong()==origin&&getRotation()==turn)signatureMemo=new SignatureMemo(origin,turn,digest);
+            return digest;
+        }catch(java.security.NoSuchAlgorithmException ex){throw new IllegalStateException(ex);}
     }
     public String structureId(){return family==null?"":"riftstrata:"+family.id;}
     static int[] array(BoundingBox b){return new int[]{b.minX(),b.minY(),b.minZ(),b.maxX(),b.maxY(),b.maxZ()};}
@@ -366,6 +378,21 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
             for(int y=low+1;y<high;y++)shell.accept(route.at(6,side,y));
         }
         return List.copyOf(result.values());
+    }
+    private RouteIndex routeIndex(){
+        var memo=routeIndexMemo;var hit=memo==null?null:memo.get();if(hit!=null)return hit;
+        // Exactly this piece's finite, immutable native route descriptors.
+        // Keep the pre-existing ordered rows, including duplicate positions
+        // across routes (the tile writer must still reject those). A weak
+        // instance-only value can be collected under memory pressure and
+        // contains no world/chunk reference.
+        var ordered=new ArrayList<SurfaceRoute.Cell>();var byTile=new HashMap<Long,List<SurfaceRoute.Cell>>();
+        for(var route:routes)for(var row:routeCells(route,family)){
+            ordered.add(row);long tile=new ChunkPos(row.pos()).toLong();
+            byTile.computeIfAbsent(tile,k->new ArrayList<>()).add(row);
+        }
+        byTile.replaceAll((k,v)->List.copyOf(v));
+        var made=new RouteIndex(List.copyOf(ordered),Map.copyOf(byTile));routeIndexMemo=new WeakReference<>(made);return made;
     }
     private Map<BlockPos,BlockState> corruptionPad(){
         if(!family.corruption()||family.complexPurple())return Map.of();var out=new LinkedHashMap<BlockPos,BlockState>();
@@ -433,7 +460,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         Protection(Structure.GenerationContext context){
             this.context=context;min=context.heightAccessor().getMinBuildHeight();max=context.heightAccessor().getMaxBuildHeight()-1;
             source=geometry().orElse(null);if(source==null){unavailable=true;return;}
-            for(var r:routes)for(var row:routeCells(r,family)){var p=row.pos();routeColumns.computeIfAbsent(key(p.getX(),p.getZ()),k->new ArrayList<>()).add(row);}
+            for(var row:routeIndex().ordered()){var p=row.pos();routeColumns.computeIfAbsent(key(p.getX(),p.getZ()),k->new ArrayList<>()).add(row);}
             if(family.micro()||family.corruption())for(var p:(family.micro()?microPad():corruptionPad()).keySet())microColumns.computeIfAbsent(key(p.getX(),p.getZ()),k->new ArrayList<>()).add(p);
             if(family.floating())for(var p:floatingPad())floatingFloors.put(key(p.getX(),p.getZ()),p);
         }
@@ -725,7 +752,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
             if(!family.floating()&&(family.mineComplex()||family.royalCourt()||first.local().getY()<=family.deck)&&full(first.state(),EmptyBlockGetter.INSTANCE,first.local())&&!support(region,p.below(),min,allowed,foreign,terrain,expected,stone,contacts)){
                 hold(chunk,"no native source footing",p);return;}
         }
-        var special=new LinkedHashMap<BlockPos,SurfaceRoute.Cell>();for(var route:routes)for(var row:routeCells(route,family))if(new ChunkPos(row.pos()).equals(chunk)){
+        var special=new LinkedHashMap<BlockPos,SurfaceRoute.Cell>();for(var row:routeIndex().byTile().getOrDefault(chunk.toLong(),List.of())){
             if(special.putIfAbsent(row.pos(),row)!=null||expected.containsKey(row.pos())||!allowed.test(row.pos())||!add(terrain,row.pos(),row.state())){hold(chunk,"typed route protected or overlap",row.pos());return;}
         }
         for(var row:special.values())if(row.foundation()){
