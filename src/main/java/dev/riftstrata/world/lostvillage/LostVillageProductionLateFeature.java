@@ -39,7 +39,10 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
     private static final Map<ServerLevel,ArrayDeque<Ready>> pending=Collections.synchronizedMap(new WeakHashMap<>());
     private record Change(BlockPos pos,BlockState before,BlockState target){}
     private record Plan(List<Change> edits,Map<BlockPos,BlockState> snapshot,int checked){}
-    private record Receipt(LostVillageProductionWitness.Witness initial,List<BoundingBox> foreign,Map<Structure,Set<Long>> references){}
+    private record Bearing(int low,int high){}
+    private record Receipt(LostVillageProductionWitness.Witness initial,List<BoundingBox> foreign,Map<Structure,Set<Long>> references,
+                           Map<Long,Bearing> bearings,Set<BlockPos> routeCells){}
+    private static long column(BlockPos p){return BlockPos.asLong(p.getX(),0,p.getZ());}
     private record Ready(WeakReference<LevelChunk> chunk,Receipt receipt,Plan plan,long tick){}
     public LostVillageProductionLateFeature(){super(NoneFeatureConfiguration.CODEC);}
     public LostVillageProductionLateFeature(Codec<NoneFeatureConfiguration> codec){super(codec);}
@@ -48,6 +51,61 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
         var out=new HashMap<Structure,Set<Long>>();
         for(var e:c.getAllReferences().entrySet()){var rows=new HashSet<Long>();for(long v:e.getValue())rows.add(v);out.put(e.getKey(),Set.copyOf(rows));}
         return Map.copyOf(out);
+    }
+    /** Exact direct refs equality, no temporary maps for the native write hot path. */
+    private static boolean sameRefs(ChunkAccess target,Map<Structure,Set<Long>> expected){
+        var actual=target.getAllReferences();
+        if(actual.size()!=expected.size())return false;
+        for(var e:actual.entrySet()){
+            var match=expected.get(e.getKey());if(match==null||match.size()!=e.getValue().size())return false;
+            for(long ref:e.getValue())if(!match.contains(ref))return false;
+        }return true;
+    }
+    private static boolean authoredColumn(LostVillageProductionStructure.Instance i,BlockPos local){
+        return local.getX()>=0&&local.getX()<144&&local.getZ()>=0&&local.getZ()<144;
+    }
+    private static Receipt withActualProtection(ChunkAccess target,Receipt receipt){
+        var bearings=new HashMap<Long,Bearing>();
+        for(var row:receipt.initial().footings().entrySet()){
+            var bottom=row.getKey();int y=bottom.getY()-1;
+            for(;y>=target.getMinBuildHeight();y--)if(LostVillageProductionPiece.stable(target.getBlockState(bottom.atY(y)),bottom.atY(y)))break;
+            need(y>=target.getMinBuildHeight(),"missing actual protected bearing "+bottom);
+            bearings.put(column(bottom),new Bearing(y,bottom.getY()-1));
+        }
+        var i=receipt.initial().instance();var at=i.local(new BlockPos(target.getPos().getMiddleBlockX(),i.origin().getY(),target.getPos().getMiddleBlockZ()));
+        var route=new HashSet<BlockPos>();
+        if(!authoredColumn(i,at))for(var c:LostVillageApproach.plan(i).cells()){
+            var q=i.world(c.local());if(new ChunkPos(q).equals(target.getPos()))route.add(q);
+        }
+        return new Receipt(receipt.initial(),receipt.foreign(),receipt.references(),Map.copyOf(bearings),Set.copyOf(route));
+    }
+    /** Called only for external-center WorldGenRegion.setBlock, with that exact
+     * already-supplied target. Do not acquire any world or neighbor chunk.
+     * Completed receipts are weak section keys, removed on first FULL load. */
+    public static boolean protectsExternalWrite(ServerLevel level,ChunkAccess target,BlockPos pos,BlockState proposed){
+        if(target==null||target.getClass()!=ProtoChunk.class||target.isUpgrading()||target.isOldNoiseGeneration()||
+            target.getStatus().isOrAfter(ChunkStatus.FULL)||!new ChunkPos(pos).equals(target.getPos())||
+            pos.getY()<target.getMinBuildHeight()||pos.getY()>=target.getMaxBuildHeight())return false;
+        var key=LostVillageProductionWitness.key(target);var receipt=key==null?null:completed.get(key);
+        if(receipt==null||!receipt.initial().chunk().equals(target.getPos()))return false;
+        var instance=receipt.initial().instance();var q=instance.local(pos);
+        boolean owned=false;
+        if(authoredColumn(instance,q)){
+            int low=LostVillageProductionSource.metadata().lower(q.getX(),q.getZ());
+            int high=LostVillageProductionSource.metadata().upper(q.getX(),q.getZ());
+            owned=high!=255&&q.getY()>=low&&q.getY()<=high+3;
+        }else owned=receipt.routeCells().contains(pos);
+        var bearing=receipt.bearings().get(column(pos));
+        if(!owned&&bearing!=null)owned=pos.getY()>=bearing.low()&&pos.getY()<=bearing.high();
+        if(!owned)return false;
+        var witness=LostVillageProductionWitness.localWitness(level,target);
+        if(witness.isEmpty()||!witness.get().fresh()||!witness.get().lateVerified()||!witness.get().instance().equals(instance)
+            ||!sameRefs(target,receipt.references()))return false;
+        // No prospective foreign write can be suppressed solely by our source
+        // reservation. Actual previously protected foreign boxes still win.
+        for(var box:receipt.foreign())if(box.isInside(pos))return false;
+        var before=target.getBlockState(pos);
+        return !before.equals(proposed)&&!connectedEquivalent(before,proposed);
     }
     private static List<BoundingBox> copy(List<BoundingBox> rows){
         return rows.stream().map(b->new BoundingBox(b.minX(),b.minY(),b.minZ(),b.maxX(),b.maxY(),b.maxZ())).toList();
@@ -170,7 +228,7 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
         if(found.isEmpty()||!found.get().fresh())return false;
         var w=found.get();var foreign=new ArrayList<BoundingBox>();
         if(!LostVillageProductionPiece.clearForeign(region,chunk,w.instance(),foreign))return false;
-        var r=new Receipt(w,copy(foreign),refs(chunk));var applied=new ArrayList<Change>();
+        var r=new Receipt(w,copy(foreign),refs(chunk),Map.of(),Set.of());var applied=new ArrayList<Change>();
         try{
             var p=plan(chunk,r,false,TOP_CAP);
             need(unchanged(chunk,p,r),"initial late snapshot changed");
@@ -185,7 +243,7 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
             for(var e:applied)need(chunk.getBlockState(e.pos()).equals(e.target()),"native late readback "+e.pos());
             if(!applied.isEmpty())need(plan(chunk,r,false,TOP_CAP).edits().isEmpty(),"late final source/footing still divergent");
             LostVillageProductionWitness.noteLate(chunk,w);
-            var k=LostVillageProductionWitness.key(chunk);if(k!=null)completed.put(k,r);
+            var k=LostVillageProductionWitness.key(chunk);if(k!=null)completed.put(k,withActualProtection(chunk,r));
             LOG.info("RIFTSTRATA_LOST_VILLAGE_LATE_READBACK root={} chunk={} checked={} edits={}",w.instance().root(),center,p.checked(),applied.size());
             return !applied.isEmpty();
         }catch(Exception invalid){
