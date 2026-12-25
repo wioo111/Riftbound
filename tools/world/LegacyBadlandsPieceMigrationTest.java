@@ -31,7 +31,9 @@ public final class LegacyBadlandsPieceMigrationTest {
             var malformed=paused.copy();var box=malformed.getIntArray("BB");box[5]++;malformed.putIntArray("BB",box);
             need(LegacyBadlandsPieceMigration.normalize(malformed)==malformed);
             malformed=paused.copy();malformed.getCompound("pool_element").putString("processors","minecraft:arbitrary");
-            need(LegacyBadlandsPieceMigration.normalize(malformed)==malformed);cases+=5;
+            need(LegacyBadlandsPieceMigration.normalize(malformed)==malformed);
+            malformed=paused.copy();var corruptJunctions=new ListTag();corruptJunctions.add(IntTag.valueOf(1));malformed.put("junctions",corruptJunctions);
+            need(LegacyBadlandsPieceMigration.normalize(malformed)==malformed);cases+=6;
         }
         System.out.println("LEGACY_BADLANDS_NATIVE_NBT "+cases+" exact positive/negative cases");
     }

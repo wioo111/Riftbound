@@ -1,0 +1,9 @@
+{
+  "catalogSHA": "eb807d92d0db99146ded5f37e463cd8e4dd6a3de7c71e0ac9fb34a03e07f1d31",
+  "lootMapped": 34,
+  "recipesMapped": 23,
+  "rows": 48,
+  "scope": "source audit, runtime registry difference and native metrics pending",
+  "sourceCommit": "0a8f22fbf9b845fab66d7f0ef60194bd2f076c9401e94c3ed6f238279e7f23a6",
+  "unresolvedSource": []
+}

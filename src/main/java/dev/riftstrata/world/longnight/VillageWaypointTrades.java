@@ -114,8 +114,7 @@ public final class VillageWaypointTrades {
     }
 
     private static void noteActiveVisit(ServerLevel level, BlockPos origin, net.minecraft.server.level.ServerPlayer visitor) {
-        var state = Wayfinding.resolve(level, origin, VillageWayfinding.CORRUPTION);
-        if (state.status() == Wayfinding.Status.ENTRANCE) return;
+        if(VillageWayfinding.merchantChart(level,origin,VillageWayfinding.CORRUPTION).isPresent())return;
         var queue = WARM.computeIfAbsent(level, ignored -> new WarmQueue());
         if (queue.visits.size() < MAX_WATCHES)
             queue.visits.putIfAbsent(regionOf(origin), new PurchaseWatch(origin, visitor.getUUID(), level.getGameTime()));
@@ -135,14 +134,17 @@ public final class VillageWaypointTrades {
                 continue;
             }
             var state = Wayfinding.resolve(level, visit.origin, VillageWayfinding.CORRUPTION);
-            if (state.status() == Wayfinding.Status.ENTRANCE) { it.remove(); continue; }
+            if(now<visit.next)continue;
+            boolean staleEntrance=state.status()==Wayfinding.Status.ENTRANCE;
+            if((staleEntrance||state.status()==Wayfinding.Status.AREA)
+                    &&VillageWayfinding.merchantChart(level,visit.origin,VillageWayfinding.CORRUPTION).isPresent()){it.remove();continue;}
             if ("area_recheck".equals(state.evidence())) visit.awaitingLoadedRetry = true;
             boolean marked = visit.awaitingLoadedRetry
                 && ("area_recheck".equals(state.evidence()) || "not_requested".equals(state.evidence()));
             // A FULL event may precede writing the first bounded placement hint. One delayed
             // request lets N1 read that already-loaded candidate, without starting another far search.
-            boolean race = !visit.placementChecked && now >= visit.delayedCheck && state.status() == Wayfinding.Status.AREA
-                && "placement_candidate".equals(state.evidence());
+            boolean race = !visit.placementChecked && now >= visit.delayedCheck && (staleEntrance || state.status() == Wayfinding.Status.AREA
+                && "placement_candidate".equals(state.evidence()));
             if ((!marked && !race) || now < visit.next) continue;
             var queued = Wayfinding.requestMerchant(level, visit.origin, VillageWayfinding.CORRUPTION);
             visit.next = now + RETRY_INTERVAL;

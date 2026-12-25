@@ -98,17 +98,14 @@ public final class SummonSensing {
         }
         var route = id(target);
         var origin = player.blockPosition();
-        var result = checkedLead(() -> Wayfinding.request(level, origin, route),
+        boolean surveyed=WayfindingTargets.isSurveyTarget(route);
+        var result = checkedLead(() -> surveyed?Wayfinding.requestMerchant(level,origin,route):Wayfinding.request(level, origin, route),
                 at -> Wayfinding.isInvalidated(level, route, at));
+        if(surveyed)result=Wayfinding.currentLead(level,origin,route,result);
         if (result.position() == null || !level.dimension().equals(result.dimension())
             || result.status() == Wayfinding.Status.UNAVAILABLE) {
             tell(player, result.evidence().equals("pending") ? "pending" : "fallback." + target);
             return;
-        }
-        if(seal&&(result.status()==Wayfinding.Status.AREA
-                &&(result.surveyRoot()==null||!Wayfinding.saleAnchor(level,route,result.surveyRoot(),result.position()))
-                ||result.status()==Wayfinding.Status.ENTRANCE&&!Wayfinding.saleEntrance(level,route,result.position()))){
-            Wayfinding.requestMerchant(level,origin,route);tell(player,"fallback."+target);return;
         }
         if (result.status() == Wayfinding.Status.ENTRANCE
                 && player.blockPosition().distSqr(result.position()) <= 72 * 72

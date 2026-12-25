@@ -58,6 +58,21 @@ def all_rows():
         n,source,cat,values,speed,charge,wait,range_,ammo,wear,ability,ref=row.strip().split('|');out.append((n,source,cat,values,speed,charge,wait,range_,ammo,wear,ability,ref))
     return out
 
+BOSS_MATS={"glacier_heart":"Froststone Guardian","deerclops_eyeball":"Deerclops","destroyer_prism":"Destroyer","eidolon_scale":"Eidolon Wyrm","luminite_shard":"Moon Lord","neural_tissue":"Brain of Cthulhu","rift_fin":"Rift Ray","night_iris":"Eye of Cthulhu"}
+def phase_for(name,refs):
+    if name=="frost_bottle":return "Cauldron powder snow + glass bottle, or actual cold ruins chest; no boss gate"
+    if name=="charged_prism":return "Destroyer defeated or verified local thunder production path; durability maintenance"
+    if name=="life_crystal":return "natural cave stone/actual treasure; growth, no boss gate"
+    recipes=refs['recipe'];found=sorted({boss for k,boss in BOSS_MATS.items() if 'riftstrata:'+k+'"' in json.dumps(recipes)})
+    if found:return "requires materials from "+', '.join(found)+"; may also obtain via other listed routes"
+    entities=[p.split('/')[-1].removesuffix('.json')for p in refs['loot']if '/entities/'in p]
+    if entities:return "native entity loot "+', '.join(sorted(set(entities)))+"; alternative routes in 02"
+    chest=[p for p in refs['loot']if '/chests/'in p]
+    if chest and recipes:return "production or exploration; exact ingredient and loot routes in 02"
+    if chest:return "exploration chest; no enforced boss milestone; actual reachability must be proven"
+    if recipes:return "normal crafting/food or existing progression; no mandatory boss material found"
+    return "special source trace needed; not closed"
+
 def generate(root,dest):
     java=root/'src/main/java/dev/riftstrata';data=root/'src/main/resources/data/riftstrata';lang=json.loads((root/'src/main/resources/assets/riftstrata/lang/en_us.json').read_text());zh=json.loads((root/'src/main/resources/assets/riftstrata/lang/zh_cn.json').read_text()); rows=all_rows();ids={r[0]for r in rows};assert len(ids)==len(rows)
     refs={k:{'recipe':[],'loot':[]}for k in ids}
@@ -80,10 +95,12 @@ def generate(root,dest):
     result=[]
     for n,path,cat,val,speed,charge,cool,rr,ammo,wear,ability,bench in rows:
         assert (java/path).is_file(),path; key='item.riftstrata.'+n;assert key in lang and key in zh or 'block.riftstrata.'+n in lang,'untranslated '+n
-        ob=refs[n]; obtain=json.dumps(ob,ensure_ascii=False,sort_keys=True,separators=(',',':')); stage='validate actual acquisition stage; no enforced milestone'
+        ob=refs[n]; obtain=json.dumps(ob,ensure_ascii=False,sort_keys=True,separators=(',',':')); stage=phase_for(n,ob)
         cost='recipe ingredients in 02; loot pool and encounter travel in 02; actual cost untimed' if ob['loot']or ob['recipe'] else 'source special interaction/conditional drop: separate trace required'
         result.append([f'riftstrata:{n}',obtain,stage,cost,val,'UNMEASURED',speed,charge,cool,rr,'UNMEASURED','UNMEASURED','UNMEASURED',ammo,wear,ability,bench,'UNMEASURED',path,cat])
     with dest.open('x',newline='')as f:w=csv.writer(f,lineterminator="\n");w.writerow(FIELDS);w.writerows(result)
-    print(json.dumps({'rows':len(rows),'recipesMapped':sum(bool(v['recipe'])for v in refs.values()),'lootMapped':sum(bool(v['loot'])for v in refs.values()),'unresolvedSource':sorted(k for k,v in refs.items()if not(v['recipe']or v['loot'])),'sourceCommit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),'catalogSHA':hashlib.sha256(dest.read_bytes()).hexdigest(),'scope':'source audit, runtime registry difference and native metrics pending'},ensure_ascii=False))
+    facts={'rows':len(rows),'recipesMapped':sum(bool(v['recipe'])for v in refs.values()),'lootMapped':sum(bool(v['loot'])for v in refs.values()),'unresolvedSource':sorted(k for k,v in refs.items()if not(v['recipe']or v['loot'])),'sourceCommit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),'catalogSHA':hashlib.sha256(dest.read_bytes()).hexdigest(),'scope':'source audit, runtime registry difference and native metrics pending'}
+    with dest.with_suffix('.origin.json').open('x')as f:json.dump(facts,f,ensure_ascii=False,indent=2,sort_keys=True)
+    print(json.dumps(facts,ensure_ascii=False))
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();generate(a.source,a.out)

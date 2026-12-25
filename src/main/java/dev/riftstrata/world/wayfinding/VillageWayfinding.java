@@ -62,14 +62,14 @@ public final class VillageWayfinding {
         var match = Wayfinding.resolve(level, origin, target);
         if (match.status() != Wayfinding.Status.ENTRANCE || !level.dimension().equals(match.dimension())
             || match.position() == null || !level.getWorldBorder().isWithinBounds(match.position())
-            || level.isOutsideBuildHeight(match.position())) return Optional.empty();
+            || level.isOutsideBuildHeight(match.position()) || !Wayfinding.saleEntrance(level,target,match.position())) return Optional.empty();
         return Optional.of(new Chart(route, match.position().immutable()));
     }
 
     /** A vanilla explorer chart can identify an authentic planned or stored structure root.
      * This does not claim that its ground-level entrance has already been witnessed. */
     public static Optional<MerchantChart> merchantChart(ServerLevel level, BlockPos origin, ResourceLocation target) {
-        var real=chart(level,origin,target).filter(c->Wayfinding.saleEntrance(level,target,c.anchor()));
+        var real=chart(level,origin,target);
         if(real.isPresent()){var c=real.get();return Optional.of(new MerchantChart(c.route(),c.anchor(),null));}
         if(!WayfindingTargets.isSurveyTarget(target))return Optional.empty();
         var r=Wayfinding.cachedSaleArea(level,origin,target);
@@ -108,7 +108,7 @@ public final class VillageWayfinding {
         Route route = ROUTES.get(id);
         if (route == null || proof.status() != Wayfinding.Status.ENTRANCE || proof.position() == null
                 || !level.dimension().equals(proof.dimension()) || !level.getWorldBorder().isWithinBounds(proof.position())
-                || level.isOutsideBuildHeight(proof.position()) || Wayfinding.isInvalidated(level,id,proof.position()))
+                || level.isOutsideBuildHeight(proof.position()) || !Wayfinding.saleEntrance(level,id,proof.position()))
             return Optional.empty();
         return Optional.of(createMap(level,new Chart(route,proof.position())));
     }
@@ -187,7 +187,7 @@ public final class VillageWayfinding {
     /** A free lead, never a sale: nominal area hints are explicitly distinguished from an actual entrance. */
     public static net.minecraft.network.chat.MutableComponent areaLead(ServerLevel level, BlockPos origin, ResourceLocation target) {
         if (!ROUTES.containsKey(target)) return Component.translatable("riftstrata.wayfinding.missing");
-        var result = Wayfinding.resolve(level, origin, target);
+        var result = Wayfinding.currentLead(level,origin,target,Wayfinding.resolve(level,origin,target));
         // A known entrance remains useful even if this visit has no chart for sale.
         if (result.status() == Wayfinding.Status.ENTRANCE && level.dimension().equals(result.dimension())
             && result.position() != null && level.getWorldBorder().isWithinBounds(result.position())
@@ -211,7 +211,7 @@ public final class VillageWayfinding {
     }
 
     private static Component boardDirection(ServerLevel level, BlockPos sign, ResourceLocation target) {
-        var found = Wayfinding.resolve(level, sign, target);
+        var found = Wayfinding.currentLead(level,sign,target,Wayfinding.resolve(level,sign,target));
         if (found.status() == Wayfinding.Status.AREA && !"feature_cave_range".equals(found.evidence())
             && level.dimension().equals(found.dimension())
             && found.position() != null && level.getWorldBorder().isWithinBounds(found.position()))
