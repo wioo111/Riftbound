@@ -30,7 +30,7 @@ def main():
         assert not a.closed_run and not a.failed_build
         d=a.client_run.resolve(strict=True);assert d.is_relative_to(out)
         rr=json.loads((d/'client-receipt.json').read_bytes());assert rr['sourceCommit']==a.build and rr['production']==r['production'] and rr['onlyOneProductionJar'] and not (d/'private-xauth').exists()
-        files={k:d/k for k in ('client-receipt.json','client-console.log','window-tree.log','xvfb.log','actual-town-staged-view.json','manual-test-inputs.jsonl','latest-frame.json')if(d/k).is_file()}
+        files={k:d/k for k in ('client-receipt.json','client-console.log','window-tree.log','xvfb.log','actual-town-staged-view.json','actual-authored-tour.json','manual-test-inputs.jsonl','latest-frame.json')if(d/k).is_file()}
         files.update({f.name:f for f in d.glob('*.png')})
         for directory in (d/'instance/logs',d/'instance/saves/NativeQA',d/'instance/config'):
             for f in directory.rglob('*'):
