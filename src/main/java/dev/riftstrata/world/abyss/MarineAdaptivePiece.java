@@ -43,6 +43,7 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
     private final long rootKey;
     private final int upperTop;
     private final int accessA,accessB;
+    private final int[] wreckAccess;
     private final BoundingBox authored;
     private final boolean valid;
     private record Rows(int[] packed,BlockState[] palette,Map<Integer,CompoundTag> blockEntities){}
@@ -79,7 +80,7 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
         var boxes=pieces.stream().map(MarineAdaptivePiece::getBoundingBox).toList();var search=BoundingBox.encapsulatingBoxes(boxes).orElseThrow();
         return survey.checkDirected(caller,target,search,reach,boxes,box->relation(c,pieces,box),NativeStructureProtection::knownDirected);
     }
-    public record Stored(Role role,ResourceLocation asset,BlockPos pos,Rotation rotation,long root,int upper,BoundingBox authored,int accessA,int accessB){}
+    public record Stored(Role role,ResourceLocation asset,BlockPos pos,Rotation rotation,long root,int upper,BoundingBox authored,int accessA,int accessB,List<Integer> wreckTops){}
     public static Optional<Stored> decodeStored(ChunkPos root,CompoundTag tag){
         try{
             if(!"riftstrata:marine_adaptive".equals(tag.getString("id"))||!tag.contains("MarineFormat",Tag.TAG_INT)||tag.getInt("MarineFormat")!=FORMAT||!tag.contains("MarineRole",Tag.TAG_STRING)||!tag.contains("MarineAsset",Tag.TAG_STRING)||!tag.contains("MarineRoot",Tag.TAG_LONG)||tag.getLong("MarineRoot")!=root.toLong()||!tag.contains("MarineUpper",Tag.TAG_INT)||!tag.contains("PosX",Tag.TAG_INT)||!tag.contains("PosY",Tag.TAG_INT)||!tag.contains("PosZ",Tag.TAG_INT)||!tag.contains("rotation",Tag.TAG_STRING)||!tag.contains("pool_element",Tag.TAG_COMPOUND))return Optional.empty();
@@ -89,9 +90,11 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
             var end=pos.offset(StructureTemplate.transform(new BlockPos(d[0]-1,d[1]-1,d[2]-1),Mirror.NONE,rotation,BlockPos.ZERO));
             var authored=BoundingBox.fromCorners(pos,end);int top=tag.getInt("MarineUpper"),a=tag.getInt("MarineAccessA"),b=tag.getInt("MarineAccessB");
             boolean facility=FacilityAccessPlan.facility(role);if(facility?(!tag.contains("MarineAccessA",Tag.TAG_INT)||!tag.contains("MarineAccessB",Tag.TAG_INT)):(tag.contains("MarineAccessA")||tag.contains("MarineAccessB")))return Optional.empty();
+            int[] wreck=tag.getIntArray("MarineWreckTops");
+            if(role==Role.WRECK?(!tag.contains("MarineWreckTops",Tag.TAG_INT_ARRAY)||!wreckProfile(authored,top,wreck)):tag.contains("MarineWreckTops"))return Optional.empty();
             var full=facility?facilityExtent(role,pos,rotation,authored,a,b):extent(authored,top);
             if((facility?top!=full.maxY():!upperValid(role,authored,top))||!within(root,full)||!Arrays.equals(tag.getIntArray("BB"),new int[]{full.minX(),full.minY(),full.minZ(),full.maxX(),full.maxY(),full.maxZ()}))return Optional.empty();
-            return Optional.of(new Stored(role,asset,pos,rotation,root.toLong(),top,authored,a,b));
+            return Optional.of(new Stored(role,asset,pos,rotation,root.toLong(),top,authored,a,b,wreck.length==4?List.of(wreck[0],wreck[1],wreck[2],wreck[3]):List.of()));
         }catch(RuntimeException malformed){return Optional.empty();}
     }
     public static boolean completeStoredAbyss(ChunkPos root,CompoundTag start){return OceanDistrictLayout.completeStored(root,start);}
@@ -145,6 +148,7 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
     public int upperTop(){return upperTop;}
     public int accessA(){return accessA;}
     public int accessB(){return accessB;}
+    public List<Integer> wreckTops(){return wreckAccess.length==4?List.of(wreckAccess[0],wreckAccess[1],wreckAccess[2],wreckAccess[3]):List.of();}
     public BoundingBox authoredBox(){return authored;}
     public boolean validMarine(){return valid;}
 
@@ -175,6 +179,10 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
     private static BoundingBox extent(BoundingBox b,int top){return new BoundingBox(b.minX(),b.minY(),b.minZ(),b.maxX(),Math.max(b.maxY(),top),b.maxZ());}
     private static boolean within(ChunkPos root,BoundingBox b){return Math.abs((long)(b.minX()>>4)-root.x)<=8&&Math.abs((long)(b.maxX()>>4)-root.x)<=8&&Math.abs((long)(b.minZ()>>4)-root.z)<=8&&Math.abs((long)(b.maxZ()>>4)-root.z)<=8;}
     private static boolean upperValid(Role role,BoundingBox b,int top){return role==Role.ROOT?top>=b.minY()+48&&top<=b.minY()+383:role==Role.WRECK?top>=b.minY()+27&&top<=b.minY()+383:role==Role.RETURN?top>=b.maxY()&&top<=b.minY()+383:top==b.maxY();}
+    private static boolean wreckProfile(BoundingBox authored,int top,int[] levels){
+        if(levels.length!=4)return false;int max=Integer.MIN_VALUE;
+        for(int y:levels){if(y<authored.minY()+27||y>authored.minY()+383)return false;max=Math.max(max,y);}return max==top;
+    }
     private static BoundingBox facilityExtent(Role role,BlockPos pos,Rotation rotation,BoundingBox source,int a,int b){
         int minX=source.minX(),minY=source.minY(),minZ=source.minZ(),maxX=source.maxX(),maxY=source.maxY(),maxZ=source.maxZ();
         for(var local:FacilityAccessPlan.cells(role,a,b).keySet()){
@@ -189,33 +197,41 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
         return StructurePoolElement.CODEC.parse(RegistryOps.create(JsonOps.INSTANCE,c.registryAccess()),j).result();
     }
     public static Optional<MarineAdaptivePiece> create(Structure.GenerationContext c,Role role,ResourceLocation id,BlockPos pos,Rotation rot,int top){
-        if(!assetMatches(role,id)||FacilityAccessPlan.facility(role))return Optional.empty();
+        if(!assetMatches(role,id)||FacilityAccessPlan.facility(role)||role==Role.WRECK)return Optional.empty();
         var template=c.structureTemplateManager().get(id);var elem=element(c,id);
         if(template.isEmpty()||elem.isEmpty()||!sourceMatches(template.get(),role,id))return Optional.empty();
         var b=elem.get().getBoundingBox(c.structureTemplateManager(),pos,rot);
         if(role!=Role.ROOT&&role!=Role.RETURN&&role!=Role.WRECK)top=b.maxY();
         top=Math.max(top,role==Role.ROOT?b.minY()+48:role==Role.WRECK?b.minY()+27:b.maxY());var full=extent(b,top);
         if(!upperValid(role,b,top)||full.minY()<c.heightAccessor().getMinBuildHeight()+1||full.maxY()>=c.heightAccessor().getMaxBuildHeight()||!within(c.chunkPos(),full)||rows(template.get())==null)return Optional.empty();
-        return Optional.of(new MarineAdaptivePiece(c.structureTemplateManager(),elem.get(),pos,rot,b,full,role,id,c.chunkPos().toLong(),top,0,0));
+        return Optional.of(new MarineAdaptivePiece(c.structureTemplateManager(),elem.get(),pos,rot,b,full,role,id,c.chunkPos().toLong(),top,0,0,new int[0]));
     }
     public static Optional<MarineAdaptivePiece> createFacility(Structure.GenerationContext c,Role role,ResourceLocation id,BlockPos pos,Rotation rot,int a,int b){
         if(!FacilityAccessPlan.facility(role)||!assetMatches(role,id))return Optional.empty();
         var t=c.structureTemplateManager().get(id);var e=element(c,id);if(t.isEmpty()||e.isEmpty()||!sourceMatches(t.get(),role,id)||rows(t.get())==null)return Optional.empty();
         var source=e.get().getBoundingBox(c.structureTemplateManager(),pos,rot);var full=facilityExtent(role,pos,rot,source,a,b);
         if(full.minY()<c.heightAccessor().getMinBuildHeight()+1||full.maxY()>=c.heightAccessor().getMaxBuildHeight()||!within(c.chunkPos(),full))return Optional.empty();
-        return Optional.of(new MarineAdaptivePiece(c.structureTemplateManager(),e.get(),pos,rot,source,full,role,id,c.chunkPos().toLong(),full.maxY(),a,b));
+        return Optional.of(new MarineAdaptivePiece(c.structureTemplateManager(),e.get(),pos,rot,source,full,role,id,c.chunkPos().toLong(),full.maxY(),a,b,new int[0]));
     }
-    private MarineAdaptivePiece(StructureTemplateManager m,StructurePoolElement elem,BlockPos p,Rotation rot,BoundingBox b,BoundingBox full,Role r,ResourceLocation id,long root,int top,int a,int z){
-        super(m,elem,p,elem.getGroundLevelDelta(),rot,b);role=r;asset=id;rootKey=root;upperTop=top;accessA=a;accessB=z;authored=b;boundingBox=full;valid=true;
+    public static Optional<MarineAdaptivePiece> createWreck(Structure.GenerationContext c,ResourceLocation id,BlockPos pos,Rotation rot,int[] levels){
+        if(!assetMatches(Role.WRECK,id)||levels.length!=4)return Optional.empty();
+        var t=c.structureTemplateManager().get(id);var e=element(c,id);if(t.isEmpty()||e.isEmpty()||!sourceMatches(t.get(),Role.WRECK,id)||rows(t.get())==null)return Optional.empty();
+        var source=e.get().getBoundingBox(c.structureTemplateManager(),pos,rot);int top=Arrays.stream(levels).max().orElseThrow();var full=extent(source,top);
+        if(!wreckProfile(source,top,levels)||full.minY()<c.heightAccessor().getMinBuildHeight()+1||full.maxY()>=c.heightAccessor().getMaxBuildHeight()||!within(c.chunkPos(),full))return Optional.empty();
+        return Optional.of(new MarineAdaptivePiece(c.structureTemplateManager(),e.get(),pos,rot,source,full,Role.WRECK,id,c.chunkPos().toLong(),top,0,0,levels));
+    }
+    private MarineAdaptivePiece(StructureTemplateManager m,StructurePoolElement elem,BlockPos p,Rotation rot,BoundingBox b,BoundingBox full,Role r,ResourceLocation id,long root,int top,int a,int z,int[] wreck){
+        super(m,elem,p,elem.getGroundLevelDelta(),rot,b);role=r;asset=id;rootKey=root;upperTop=top;accessA=a;accessB=z;wreckAccess=wreck.clone();authored=b;boundingBox=full;valid=true;
     }
     private MarineAdaptivePiece(StructurePieceSerializationContext context,CompoundTag tag){
         super(context,tag);
         Role r=null;ResourceLocation id=null;try{r=Role.valueOf(tag.getString("MarineRole"));id=ResourceLocation.tryParse(tag.getString("MarineAsset"));}catch(RuntimeException ignored){}
-        role=r;asset=id;rootKey=tag.getLong("MarineRoot");upperTop=tag.getInt("MarineUpper");accessA=tag.getInt("MarineAccessA");accessB=tag.getInt("MarineAccessB");
+        role=r;asset=id;rootKey=tag.getLong("MarineRoot");upperTop=tag.getInt("MarineUpper");accessA=tag.getInt("MarineAccessA");accessB=tag.getInt("MarineAccessB");wreckAccess=tag.getIntArray("MarineWreckTops");
         authored=getElement().getBoundingBox(context.structureTemplateManager(),getPosition(),getRotation());
         BoundingBox b=extent(authored,upperTop);boolean profile=true;
         if(FacilityAccessPlan.facility(role)){profile=tag.contains("MarineAccessA",Tag.TAG_INT)&&tag.contains("MarineAccessB",Tag.TAG_INT);try{b=facilityExtent(role,getPosition(),getRotation(),authored,accessA,accessB);profile&=upperTop==b.maxY();}catch(RuntimeException malformed){profile=false;}}
         else profile=!tag.contains("MarineAccessA")&&!tag.contains("MarineAccessB");
+        profile&=role==Role.WRECK?tag.contains("MarineWreckTops",Tag.TAG_INT_ARRAY)&&wreckProfile(authored,upperTop,wreckAccess):!tag.contains("MarineWreckTops");
         int[] stored=tag.getIntArray("BB");
         boolean shape=stored.length==6&&Arrays.equals(stored,new int[]{b.minX(),b.minY(),b.minZ(),b.maxX(),b.maxY(),b.maxZ()});
         boolean canonical=false;
@@ -228,7 +244,7 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
         if(valid)boundingBox=b;
     }
     private static String text(JsonObject j,String k){var v=j.get(k);return v!=null&&v.isJsonPrimitive()&&v.getAsJsonPrimitive().isString()?v.getAsString():"";}
-    @Override protected void addAdditionalSaveData(StructurePieceSerializationContext c,CompoundTag tag){super.addAdditionalSaveData(c,tag);if(!valid)return;tag.putInt("MarineFormat",FORMAT);tag.putString("MarineRole",role.name());tag.putString("MarineAsset",asset.toString());tag.putLong("MarineRoot",rootKey);tag.putInt("MarineUpper",upperTop);if(FacilityAccessPlan.facility(role)){tag.putInt("MarineAccessA",accessA);tag.putInt("MarineAccessB",accessB);}}
+    @Override protected void addAdditionalSaveData(StructurePieceSerializationContext c,CompoundTag tag){super.addAdditionalSaveData(c,tag);if(!valid)return;tag.putInt("MarineFormat",FORMAT);tag.putString("MarineRole",role.name());tag.putString("MarineAsset",asset.toString());tag.putLong("MarineRoot",rootKey);tag.putInt("MarineUpper",upperTop);if(role==Role.WRECK)tag.putIntArray("MarineWreckTops",wreckAccess);if(FacilityAccessPlan.facility(role)){tag.putInt("MarineAccessA",accessA);tag.putInt("MarineAccessB",accessB);}}
 
     private static Rows rows(StructureTemplate t){
         synchronized(ROWS){
@@ -285,9 +301,14 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
                 out.put(local(x,y,z),s);
             }
         }else if(role==Role.WRECK){
-            for(int cx:new int[]{36,69})for(int y=28;y<=upperTop-getPosition().getY();y++)for(int x=cx-1;x<=cx+3;x++)for(int z=14;z<=18;z++){
-                boolean rim=x==cx-1||x==cx+3||z==14||z==18;out.put(local(x,y,z),rim&&y<upperTop-getPosition().getY()-1?Blocks.GLASS.defaultBlockState():water);
+            for(int i=0;i<2;i++){
+                int cx=i==0?36:69,top=wreckAccess[i]-getPosition().getY();
+                for(int y=28;y<=top;y++)for(int x=cx-1;x<=cx+3;x++)for(int z=14;z<=18;z++){
+                    boolean rim=x==cx-1||x==cx+3||z==14||z==18;out.put(local(x,y,z),rim&&y<top-1?Blocks.GLASS.defaultBlockState():water);
+                }
             }
+            for(int y=28;y<=wreckAccess[2]-getPosition().getY();y++)for(int x=37;x<=39;x++)for(int z=31;z<=32;z++)out.put(local(x,y,z),water);
+            for(int y=28;y<=wreckAccess[3]-getPosition().getY();y++)for(int x=76;x<=77;x++)for(int z=3;z<=5;z++)out.put(local(x,y,z),water);
         }else if(FacilityAccessPlan.facility(role)){
             for(var e:FacilityAccessPlan.cells(role,accessA,accessB).entrySet()){
                 var p=e.getKey();out.put(local(p.getX(),p.getY(),p.getZ()),e.getValue().rotate(getRotation()));
@@ -344,7 +365,7 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
         var sourceRoot=region.getChunk(rootX,rootZ,ChunkStatus.STRUCTURE_STARTS,false);if(sourceRoot==null)return null;
         var ownStart=sourceRoot.getStartForStructure(own);
         if(role==Role.WRECK?!completeWreck(ownStart):FacilityAccessPlan.facility(role)?!completeFacility(ownStart):role==Role.PALACE||role==Role.RETURN?!completePalace(ownStart):!completeAbyss(ownStart))return null;
-        if(ownStart.getPieces().stream().noneMatch(part->part instanceof MarineAdaptivePiece p&&p.validMarine()&&p.role()==role&&p.asset().equals(asset)&&p.getPosition().equals(getPosition())&&p.getRotation()==getRotation()&&p.upperTop()==upperTop&&p.accessA()==accessA&&p.accessB()==accessB))return null;
+        if(ownStart.getPieces().stream().noneMatch(part->part instanceof MarineAdaptivePiece p&&p.validMarine()&&p.role()==role&&p.asset().equals(asset)&&p.getPosition().equals(getPosition())&&p.getRotation()==getRotation()&&p.upperTop()==upperTop&&p.accessA()==accessA&&p.accessB()==accessB&&Arrays.equals(p.wreckAccess,wreckAccess)))return null;
         var all=new ArrayList<BoundingBox>();int visited=0;
         for(var e:proto.getAllReferences().entrySet())for(long key:e.getValue()){
             if(e.getKey()==own&&key==rootKey)continue;if(++visited>96)return null;

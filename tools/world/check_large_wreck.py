@@ -38,6 +38,9 @@ if __name__=='__main__':
     assert all(len({p for p,s in cells.items() if p[1]==y and s in ('spruce_planks','dark_oak_planks')})>100 for y in g.DECKS)
     start=(38,14,31);assert cells[start]=='water';seen=flood(cells,[start]);assert len(seen)>20000
     stern=(76,9,g.Z-g.half(76,9));assert cells[stern]=='water' and stern in seen
+    exterior={(38,27,32),(76,27,4)};assert all(cells[p]=='water' and p in seen for p in exterior)
+    assert all(cells[38,y,32]=='water' and (38,y,32) in seen for y in range(14,28))
+    assert all(cells[76,y,4]=='water' and (76,y,4) in seen for y in range(9,28))
     for x,y,z,name in g.REWARDS:
       p=(x,y,z);assert bes[p]['LootTable'][1]=='riftstrata:chests/abyss/'+name
       assert any(add(p,d) in seen for d in D),(p,'unreachable')
@@ -63,8 +66,21 @@ if __name__=='__main__':
        for y in range(4,27):assert cells[lane,y,16]=='bubble_column' and props[lane,y,16]['drag']==drag and (lane,y,16) in seen
        assert cells[x+1,4,16]=='water' and cells[lane,27,16]=='water' and (lane,27,16) in seen
     # Exact breath graph. Distances count source moves, not in-game seconds. Native first play remains required.
-    exits={(x,27,16) for a in g.RETURN_X for x in (a,a+2)};dist=flood(cells,air|exits)
+    exits={(x,27,16) for a in g.RETURN_X for x in (a,a+2)}|exterior;dist=flood(cells,air|exits)
     key_dist={tuple(p[:3]):min(dist.get(add(p[:3],d),10**6) for d in D) for p in g.REWARDS};assert max(key_dist.values())<=32 and dist[start]<=32 and dist[stern]<=35
+    # Four independent signed world-height continuations: never overwrite the original hull.
+    groups=[(range(35,40),range(14,19)),(range(68,73),range(14,19)),(range(37,40),range(31,33)),(range(76,78),range(3,6))]
+    profiles=[(27,27,27,27),(27,41,59,29),(192,28,27,35),(383,383,383,383)]
+    for levels in profiles:
+      extension=set()
+      for (xs,zs),top in zip(groups,levels):
+       lane={(x,y,z) for x in xs for z in zs for y in range(28,top+1)}
+       assert not (lane&cells.keys()) and not (lane&extension)
+       assert len(lane)==len(xs)*len(zs)*(top-27)
+       extension|=lane
+      assert all(28<=p[1]<=max(levels) for p in extension)
+      assert len(extension)==sum(len(xs)*len(zs)*(top-27) for (xs,zs),top in zip(groups,levels))
+    assert not any((x,y,z) in cells for xs,zs in groups for x in xs for z in zs for y in range(28,34))
     # Native logical whole-hull reference safety, all signed rotations and allowed local translation profiles.
     count=0
     for root in ((0,0),(-456,486),(93,-112)):

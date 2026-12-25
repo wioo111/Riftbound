@@ -211,6 +211,16 @@ def returns(b):
       wet_sign(b,cx-5,19,16,['下潜井 ↓','SINK','侧口可离开','Side exit'],'8')
       wet_sign(b,cx+4,19,16,['上浮井 ↑','RISE','沿气泡上浮','Bubble ascent'],'8')
 
+def exterior(b):
+    # The genuine hull tear is not a guarantee that natural sediment outside is open.
+    # Own exactly these wet lanes, still within original 88×33 horizontal envelope.
+    main={(x,y,z) for x in range(37,40) for y in range(14,28) for z in (31,32)}
+    aft={(x,y,z) for x in range(75,79) for y in (9,10) for z in range(4,10)}
+    aft|={(x,y,z) for x in (76,77) for y in range(9,28) for z in (3,4,5)}
+    for p in sorted(main|aft):
+      old=b.blocks.get(p);assert old is None or old[0][0] in ('minecraft:water','minecraft:bubble_column'),(p,old)
+      if old is None:b.put(*p,W)
+
 def loot(b):
     for x,y,z,table in REWARDS:
       state=b.blocks.get((x,y,z));assert state is not None,(x,y,z,'missing source')
@@ -229,7 +239,7 @@ def loot(b):
 
 def generate():
     abyss.SIZE=SIZE;b=abyss.Build(localized_signs=True)
-    hull(b);hold_and_crew(b);captain(b);masts(b);returns(b);loot(b);return b
+    hull(b);hold_and_crew(b);captain(b);masts(b);returns(b);exterior(b);loot(b);return b
 
 def item(name,lo=1,hi=None):
     hi=lo if hi is None else hi
