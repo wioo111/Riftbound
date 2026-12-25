@@ -354,11 +354,27 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
     }
     public Protection protection(Structure.GenerationContext c){return new Protection(c);}
     private Set<BlockPos> floatingPad(){
+        var g=geometry().orElse(null);return floatingPad(g==null?List.of():g.columns().values());
+    }
+    private Set<BlockPos> floatingPad(Collection<List<Source>> columns){
         if(family==null||!family.floating())return Set.of();var out=new HashSet<BlockPos>();
         if(family.floorless())for(int x=4;x<=11;x++)for(int z=6;z<=12;z++)out.add(world(new BlockPos(x,0,z)));
-        var g=geometry().orElse(null);if(g!=null)for(var col:g.columns().values())for(var row:col)
+        for(var col:columns)for(var row:col)
             if(row.local().getY()==0&&full(row.state(),EmptyBlockGetter.INSTANCE,row.local()))out.add(world(row.local()));
         return Set.copyOf(out);
+    }
+    /** Exactly the owning 16x16 native tile, inverse-transformed into the
+     * immutable local source column map. Never scan every unrelated island
+     * or sibling source row for each FEATURES clip. */
+    private List<List<Source>> localColumns(Geometry geometry,ChunkPos tile){
+        Rotation inverse=switch(getRotation()){case NONE->Rotation.NONE;case CLOCKWISE_90->Rotation.COUNTERCLOCKWISE_90;
+            case CLOCKWISE_180->Rotation.CLOCKWISE_180;case COUNTERCLOCKWISE_90->Rotation.CLOCKWISE_90;};
+        var rows=new ArrayList<List<Source>>(256);var origin=getPosition();
+        for(int x=tile.getMinBlockX();x<=tile.getMaxBlockX();x++)for(int z=tile.getMinBlockZ();z<=tile.getMaxBlockZ();z++){
+            var q=StructureTemplate.transform(new BlockPos(x-origin.getX(),0,z-origin.getZ()),Mirror.NONE,inverse,BlockPos.ZERO);
+            var column=geometry.columns().get(key(q.getX(),q.getZ()));if(column!=null)rows.add(column);
+        }
+        return rows;
     }
     private static long key(int x,int z){return BlockPos.asLong(x,0,z);}
     private Optional<Geometry> geometry(){
@@ -463,11 +479,12 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         if(!own){hold(chunk,"no exact native reference",getPosition());return;}
         int min=region.getMinBuildHeight()+1,max=region.getMaxBuildHeight()-2;
         var shape=getBoundingBox();var geom=geometry().orElse(null);if(geom==null){hold(chunk,"source absent",getPosition());return;}
+        var tileColumns=localColumns(geom,chunk);
         java.util.function.Predicate<BlockPos> inside=p->new ChunkPos(p).equals(chunk)&&p.getY()>=min&&p.getY()<=max&&writable.isInside(p)
             &&p.getX()>=shape.minX()&&p.getX()<=shape.maxX()&&p.getZ()>=shape.minZ()&&p.getZ()<=shape.maxZ()&&region.getBlockEntity(p)==null&&foreign.stream().noneMatch(b->b.isInside(p));
         var expected=new LinkedHashMap<BlockPos,Source>();var terrain=new LinkedHashMap<BlockPos,BlockState>();var contacts=new HashSet<BlockPos>();var forbidden=new HashSet<BlockPos>();
         for(var p:geom.voids())forbidden.add(world(p));
-        for(var col:geom.columns().values())for(var cell:col){var q=world(cell.local());if(new ChunkPos(q).equals(chunk))expected.put(q,new Source(cell.local(),cell.state().rotate(getRotation()),cell.tag()));}
+        for(var col:tileColumns)for(var cell:col){var q=world(cell.local());if(!new ChunkPos(q).equals(chunk)){hold(chunk,"inverse source clip mismatch",q);return;}expected.put(q,new Source(cell.local(),cell.state().rotate(getRotation()),cell.tag()));}
         var allowed=(java.util.function.Predicate<BlockPos>)(p->inside.test(p)&&!forbidden.contains(p)&&replaceable(region.getBlockState(p)));
         var stone=Blocks.COBBLESTONE.defaultBlockState();
         for(var row:expected.entrySet()){
@@ -485,14 +502,14 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
             if(original!=null){if(original.tag()!=null||!original.state().isAir()){hold(chunk,"micro ice source backing unexpectedly occupied",q);return;}sourceLanding.put(q,row.getValue());}
             else if(!allowed.test(q)||!add(terrain,q,row.getValue())){hold(chunk,"micro ice shaft landing",q);return;}
         }
-        if(family.floating())for(var p:floatingPad())if(new ChunkPos(p).equals(chunk)){
+        if(family.floating())for(var p:floatingPad(tileColumns))if(new ChunkPos(p).equals(chunk)){
             if(!expected.containsKey(p)&&(!allowed.test(p)||!add(terrain,p,Blocks.END_STONE.defaultBlockState()))){hold(chunk,"floating pad protected",p);return;}
             for(int h=1;h<=(family.floorless()?6:4);h++){var q=p.above(h);if(expected.containsKey(q)||region.getBlockState(q).isAir())continue;
                 if(!allowed.test(q)||!add(terrain,q,Blocks.AIR.defaultBlockState())){hold(chunk,"floating deck headroom",q);return;}}
             if(!keel(p,3,allowed,terrain,expected)){hold(chunk,"floating finite keel protected",p);return;}
         }
-        for(var col:geom.columns().values()){
-            var first=col.get(0);var p=world(first.local());if(!new ChunkPos(p).equals(chunk))continue;
+        for(var col:tileColumns){
+            var first=col.get(0);var p=world(first.local());if(!new ChunkPos(p).equals(chunk)){hold(chunk,"inverse source clip mismatch",p);return;}
             int lo=p.getY(),hi=world(col.get(col.size()-1).local()).getY(),deck=getPosition().getY()+family.deck;
             int bottom=Math.min(hi,Math.max(lo,deck+1));int top=family.floating()?Math.min(max,hi+2):Math.min(max,Math.max(hi,supplied.getHeight(Heightmap.Types.WORLD_SURFACE_WG,p.getX()&15,p.getZ()&15)));
             if(family.buried()&&mouthColumn(first.local()))for(int y=deck+1;y<=deck+3;y++){var q=p.atY(y);if(expected.containsKey(q)||region.getBlockState(q).isAir())continue;if(!allowed.test(q)||!add(terrain,q,Blocks.AIR.defaultBlockState())){hold(chunk,"buried stair mouth headroom",q);return;}}
