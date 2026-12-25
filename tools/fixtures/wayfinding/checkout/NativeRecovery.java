@@ -299,10 +299,17 @@ public final class NativeRecovery {
     }
     // Opt-in only in a disposable save. Check equal seeded stock with and without an authentic container,
     // then use vanilla's normal initial unpack. No authored structure or naturally found village is claimed.
-    static Map<CompoundTag,Integer> stock(List<ItemStack> items){
+    Map<CompoundTag,Integer> stock(List<ItemStack> items){
         var totals=new HashMap<CompoundTag,Integer>();
         for(var stack:items)if(!stack.isEmpty()&&VillageWayfinding.fieldTarget(stack)==null){
-            var key=stack.save(new CompoundTag());key.putByte("Count",(byte)1);totals.merge(key,stack.getCount(),Integer::sum);
+            var key=stack.save(new CompoundTag());key.putByte("Count",(byte)1);
+            // Vanilla shipwreck loot allocates a fresh map ID for each evaluation even with identical RNG.
+            // Compare the entire physical SavedData and item tags, changing only the allocated numeric ID.
+            if(stack.is(Items.FILLED_MAP)){
+                var saved=MapItem.getSavedData(stack,w);check(saved!=null,"vanilla map lacks actual SavedData");
+                key.getCompound("tag").remove("map");key.put("QAActualVanillaMapData",saved.save(new CompoundTag()));
+            }
+            totals.merge(key,stack.getCount(),Integer::sum);
         }
         return totals;
     }
@@ -447,8 +454,14 @@ public final class NativeRecovery {
                 }
                 // Exact origin/table and an already-open real container, but no real unpack caller.
                 var preview=lt.getRandomItems(params,seed);
-                check(preview.stream().noneMatch(item->VillageWayfinding.fieldTarget(item)!=null)&&stock(ordinary).equals(stock(preview)),
-                    "standalone preview against a real container produced a field chart "+table);
+                check(preview.stream().noneMatch(item->VillageWayfinding.fieldTarget(item)!=null),
+                    "standalone preview against a real container produced a field chart/book "+table);
+                check(stock(ordinary).equals(stock(preview)),"standalone stock differs even after verifying actual vanilla SavedData "+table);
+                if(rec.getKey().equals("minecraft:chests/shipwreck_map")){
+                    log("OBSERVED_VANILLA_SHIPWRECK_MAP_IDS ordinary="+ordinary.stream().filter(i->i.is(Items.FILLED_MAP)).map(MapItem::getMapId).toList()
+                        +" native="+after.stream().filter(i->i.is(Items.FILLED_MAP)&&VillageWayfinding.fieldTarget(i)==null).map(MapItem::getMapId).toList()
+                        +" preview="+preview.stream().filter(i->i.is(Items.FILLED_MAP)).map(MapItem::getMapId).toList());
+                }
                 check(stock(ordinary).equals(stock(after)),"native field record displaced seeded stock "+table);
                 var added=after.stream().filter(item->target.equals(VillageWayfinding.fieldTarget(item))).toList();
                 check(added.size()==1&&added.get(0).getCount()==1,"field clue absence/duplication "+table);
