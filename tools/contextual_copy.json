@@ -1562,5 +1562,9 @@
   "riftstrata.summon_sensing.sea.bank": [
     "井边这处平岸可以上下水。",
     "Use this low bank to enter or leave the shaft."
+  ],
+  "riftstrata.summon_sensing.sea.breathe": [
+    "在气室换足气，再走回流。",
+    "Catch your breath in the air pocket before taking the return current."
   ]
 }

@@ -1588,5 +1588,6 @@
   "riftstrata.summon_sensing.sea.surface_swim": "Swim up the shaft to open air.",
   "riftstrata.summon_sensing.sea.high_surface": "Enter through the surface opening; keep the return current beside you.",
   "riftstrata.summon_sensing.lost.road_supply": "Go round the broken cart for the supplies on its bed.",
-  "riftstrata.summon_sensing.sea.bank": "Use this low bank to enter or leave the shaft."
+  "riftstrata.summon_sensing.sea.bank": "Use this low bank to enter or leave the shaft.",
+  "riftstrata.summon_sensing.sea.breathe": "Catch your breath in the air pocket before taking the return current."
 }
