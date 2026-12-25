@@ -62,7 +62,14 @@ def main():
         else:assert prior['witnessSHA']==a.witnesses_sha and wcount>0
     with socket.socket()as s:s.bind(('127.0.0.1',a.port))
     run.mkdir();world=run/'RecoveryBadlandsSynthetic'
-    if a.mode=='cold':shutil.copytree(donor,world,ignore=shutil.ignore_patterns('session.lock'))
+    if a.mode in ('physical','cold'):
+        # Reuse only the closed predecessor's spawn preparation. The actual
+        # footprint/POI/entity slots must still be entirely virgin for physical.
+        # Never copy or force a prebuilt target, and never open the donor itself.
+        shutil.copytree(donor,world,ignore=shutil.ignore_patterns('session.lock'))
+        assert tree(world)==donorBefore
+        if a.mode=='physical':assert absent(world,prior['footprint'])['allAbsent']
+
     (run/'mods').mkdir();(run/'mods/Production.jar').symlink_to(a.production);(run/'mods/Observer.jar').symlink_to(a.observer);(run/'libraries').symlink_to(forge/'libraries')
     (run/'config').mkdir();(run/'config/fml.toml').write_text('versionCheck=false\n')
     (run/'eula.txt').write_text('eula=true\n');(run/'recovery-native-private').write_text('private recovery native QA\n')
@@ -72,7 +79,7 @@ def main():
     cmd=[str(a.java),'-Xms256m',f'-Xmx{a.heap_mib}m','-XX:ActiveProcessorCount=2',f'-Drecovery.index={a.index}',f'-Drecovery.mode={a.mode}',f'-Drecovery.digest={digest}']
     if a.mode=='cold':cmd += [f'-Drecovery.cx={prior["root"][0]}',f'-Drecovery.cz={prior["root"][1]}']
     cmd+=['@libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt','nogui']
-    (run/'input.json').write_text(json.dumps(dict(bind=bind,mode=a.mode,prior=a.prior_sha,witnessSHA=a.witnesses_sha,heap=a.heap_mib,forgeArgsSHA=sha(args),javaSHA=a.java_sha),indent=2)+'\n')
+    (run/'input.json').write_text(json.dumps(dict(bind=bind,mode=a.mode,closedSpawnPreparationReused=a.mode!='detached',freshTargetSlotCount=prior['virginSlots']['checked'] if a.mode=='physical' and 'virginSlots' in prior else (len(prior['footprint'])*3 if a.mode=='physical' else None),prior=a.prior_sha,witnessSHA=a.witnesses_sha,heap=a.heap_mib,forgeArgsSHA=sha(args),javaSHA=a.java_sha),indent=2)+'\n')
     started=time.monotonic();proc=subprocess.Popen(cmd,cwd=run,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,start_new_session=True)
     (run/'owned-java-child.json').write_text(json.dumps(dict(pid=proc.pid,bind=bind)))
     q=queue.Queue(maxsize=4096)
