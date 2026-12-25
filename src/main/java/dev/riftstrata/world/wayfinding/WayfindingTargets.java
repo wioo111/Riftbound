@@ -171,6 +171,18 @@ final class WayfindingTargets {
         var chunks = level.getChunkSource();
         var structure = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(id);
         if (structure == null) return null;
+        if(structure instanceof BadlandsProductionTown && "badlands".equals(t.recipe())){
+            // The gate can be seen from its own source chunk before the parent is resident.
+            // Never request the root chunk just to read this clue.
+            var town=BadlandsProductionTown.loadedInstance(level,local).filter(i->townInBounds(level,i)).orElse(null);
+            if(town!=null){
+                if((local.getPos().equals(new ChunkPos(origin))||local.getPos().equals(new ChunkPos(town.entryFeet())))
+                        &&Wayfinding.horizontalDistance(origin,town.entryFeet())<=80L*80L
+                        &&BadlandsMapRoute.open(level,town))
+                    return new Wayfinding.Result(ENTRANCE,level.dimension(),town.entryFeet(),"verified_badlands");
+                return townArea(level,town);
+            }
+        }
         var best = fromStart(level, t, local.getStartForStructure(structure), origin);
         var refs = local.getReferencesForStructure(structure);
         if (refs.size() > MAX_REFERENCES) return best;
