@@ -125,6 +125,9 @@ final class WayfindingTargets {
         // This is a LevelChunk Load's actual stored root, never a reference or a candidate.
         if (start == null || !start.isValid() || !start.getChunkPos().equals(chunk.getPos())
                 || start.getPieces().size() > 8) return null;
+        var authored=modernSurface(level,spec,start);
+        if(authored!=null)return authored.authoredBox().getCenter();
+        if(start.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance))return null;
         return start.getBoundingBox().getCenter();
     }
 
@@ -222,7 +225,8 @@ final class WayfindingTargets {
             if(!level.getWorldBorder().isWithinBounds(center))return null;
             var entry=adaptiveSurfaceEntrance(level,t,modern,origin);
             return entry!=null?new Wayfinding.Result(ENTRANCE,level.dimension(),entry,"verified_"+t.recipe())
-                    :new Wayfinding.Result(AREA,level.dimension(),center,"generated_structure_area",start.getChunkPos().toLong());
+                    :new Wayfinding.Result(AREA,level.dimension(),center,"generated_structure_area",
+                            surveyId(t)==null?null:Long.valueOf(start.getChunkPos().toLong()));
         }
         // Unsupported or invalid modern subtype must never pass the historical
         // stock template's entrance checks on its logical route envelope.
@@ -798,11 +802,30 @@ final class WayfindingTargets {
     private static boolean currentSurfaceType(ServerLevel level,Target target){
         var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(target.structure());
         var family=modernFamily(target);
-        return family!=null&&type instanceof AdaptiveStockSurfaceStructure stock&&stock.matchesFamily(family);
+        if(family!=null&&type instanceof AdaptiveStockSurfaceStructure stock)return stock.matchesFamily(family);
+        if(type==null||target.structure()==null)return false;
+        String expected=switch(target.structure().getPath()){
+            case "expansion_mine"->"cave_mine";case "shallow_ice_temple"->"micro_ice_temple";
+            case "shallow_library"->"shallow_library";case "expansion_prison"->"shallow_prison";
+            case "expansion_corrupt_altar"->"surface_corrupt_altar";case "crimson_nest"->"crimson_nest";
+            case "facility/abandoned_farm"->"abandoned_farm";case "far_rift_relay"->"far_rift_relay";
+            case "far_rift/sites/collapsed_palace"->"collapsed_palace";case "far_rift/sites/lost_shipyard"->"lost_shipyard";
+            case "far_rift/sites/starlit_observatory"->"starlit_observatory";case "far_rift/sites/whale_skeleton"->"whale_skeleton";
+            case "far_rift/sites/suspended_village"->"suspended_village";default->null;
+        };
+        return expected!=null&&id(expected).equals(net.minecraft.core.registries.BuiltInRegistries.STRUCTURE_TYPE.getKey(type.type()));
     }
     private static @Nullable AdaptiveSurfacePiece modernSurface(ServerLevel level,Target target,StructureStart start){
         if(!currentSurfaceType(level,target)||start.getStructure()!=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(target.structure()))return null;
-        return AdaptiveStockSurfaceStructure.completeStart(start).filter(p->p.nativeFamily().equals(modernFamily(target))).orElse(null);
+        if(start.getStructure() instanceof AdaptiveStockSurfaceStructure)
+            return AdaptiveStockSurfaceStructure.completeStart(start).filter(p->p.nativeFamily().equals(modernFamily(target))).orElse(null);
+        if(start.getPieces().size()!=1||!(start.getPieces().get(0) instanceof AdaptiveSurfacePiece p)
+                ||!p.validSurface()||!start.getChunkPos().equals(p.rootChunk())
+                ||!target.structure().toString().equals(p.structureId()))return null;
+        for(var f:AdaptiveSurfacePiece.Family.values())
+            if(f.name.equals(p.nativeFamily())&&f.templateId().equals(p.templateId())
+                    &&id(f.id).equals(target.structure()))return p;
+        return null;
     }
     /** No missing-route guess: a loaded modern source which may have distant
      * unloaded dependencies cannot inherit the old local three-cell demotion. */

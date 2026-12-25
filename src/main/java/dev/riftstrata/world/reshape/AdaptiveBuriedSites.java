@@ -58,6 +58,25 @@ public final class AdaptiveBuriedSites {
             return reserve(c,AdaptiveStockSurfaceStructure.Plan.complete(c,host,piece),family,confined);
         }catch(RuntimeException unavailable){return AdaptiveStockSurfaceStructure.Plan.unknown();}
     }
+    public static AdaptiveStockSurfaceStructure.Plan corruption(Structure.GenerationContext c,Structure.GenerationStub stub,
+            PoolElementStructurePiece original,AdaptiveSurfacePiece.Family family,ChunkGeneratorStructureState confined){
+        try{
+            var host=stub.position();if(!c.validBiome().test(c.biomeSource().getNoiseBiome(QuartPos.fromBlock(host.getX()),QuartPos.fromBlock(host.getY()),QuartPos.fromBlock(host.getZ()),c.randomState().sampler())))return AdaptiveStockSurfaceStructure.Plan.absent();
+            if(!family.corruption()||!original.getPosition().atY(0).equals(family.rootOrigin(c.chunkPos(),original.getRotation())))return AdaptiveStockSurfaceStructure.Plan.unknown();
+            var box=original.getBoundingBox();if(box.getYSpan()!=family.size.getY()||!((box.getXSpan()==family.size.getX()&&box.getZSpan()==family.size.getZ())||(box.getXSpan()==family.size.getZ()&&box.getZSpan()==family.size.getX())))return AdaptiveStockSurfaceStructure.Plan.unknown();
+            int grade=Math.max(c.chunkGenerator().getSeaLevel()+1,original.getPosition().getY()+family.deck);
+            for(var port:family.ports()){var p=original.getPosition().offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(port.local(),Mirror.NONE,original.getRotation(),BlockPos.ZERO));grade=Math.max(grade,SurfaceRoute.exposedWaterTop(c,p)+1);}
+            int low=c.heightAccessor().getMinBuildHeight()+family.deck+2,high=Math.min(315,c.heightAccessor().getMaxBuildHeight()-family.size.getY()+family.deck-1);
+            if(low>high)return AdaptiveStockSurfaceStructure.Plan.unknown();grade=Math.max(low,Math.min(high,grade));
+            original.move(0,grade-family.deck-original.getPosition().getY(),0);
+            var routes=new ArrayList<SurfaceRoute>();for(var port:family.ports()){
+                var p=original.getPosition().offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(port.local(),Mirror.NONE,original.getRotation(),BlockPos.ZERO));
+                routes.add(SurfaceRoute.adapt(c,p,original.getRotation().rotate(port.direction())));
+            }
+            var piece=new AdaptiveSurfacePiece(c.structureTemplateManager(),original,c.chunkPos(),family,routes);
+            return reserve(c,AdaptiveStockSurfaceStructure.Plan.complete(c,host,piece),family,confined);
+        }catch(RuntimeException unavailable){return AdaptiveStockSurfaceStructure.Plan.unknown();}
+    }
     private static AdaptiveStockSurfaceStructure.Plan reserve(Structure.GenerationContext c,AdaptiveStockSurfaceStructure.Plan plan,
             AdaptiveSurfacePiece.Family family,ChunkGeneratorStructureState confined){
         try{
@@ -69,7 +88,11 @@ public final class AdaptiveBuriedSites {
             }
             String own=family.ice()?"riftstrata:full_ice_temple":"riftstrata:"+family.id;
             var higher=new TreeMap<String,Integer>(Map.of("riftstrata:far_rift_gate",6,"riftstrata:wild_badlands_settlement",15,"riftstrata:abyss_trench",8,"riftstrata:ancient_waystations",8,"riftstrata:corruption_rift",8,"riftstrata:crimson_nest",8,"riftstrata:expansion_mine",8,"riftstrata:long_night_villages",8,"riftstrata:ancient_watchtowers",3));
-            if(family.mine()){higher.remove("riftstrata:expansion_mine");higher.remove("riftstrata:long_night_villages");higher.remove("riftstrata:ancient_watchtowers");}
+            if(family.corruption()){
+                higher.remove("riftstrata:expansion_mine");higher.remove("riftstrata:long_night_villages");higher.remove("riftstrata:ancient_watchtowers");
+                higher.remove("riftstrata:crimson_nest");if(family.purple())higher.remove("riftstrata:corruption_rift");
+            }
+            else if(family.mine()){higher.remove("riftstrata:expansion_mine");higher.remove("riftstrata:long_night_villages");higher.remove("riftstrata:ancient_watchtowers");}
             else if(!family.library())higher.put("riftstrata:shallow_library",8);
             if(family.ice()||family.micro())higher.put("riftstrata:expansion_prison",8);
             if(family.micro())higher.put("riftstrata:full_ice_temple",8);

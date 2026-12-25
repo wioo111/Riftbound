@@ -90,7 +90,11 @@ public final class BadlandsProductionPiece extends StructurePiece {
             ||s.is(Blocks.HANGING_ROOTS)||s.is(Blocks.ROOTED_DIRT)||s.is(Blocks.AZALEA)||s.is(Blocks.FLOWERING_AZALEA)
             ||s.is(Blocks.BROWN_MUSHROOM)||s.is(Blocks.RED_MUSHROOM)||s.is(Blocks.BROWN_MUSHROOM_BLOCK)
             ||s.is(Blocks.RED_MUSHROOM_BLOCK)||s.is(Blocks.MUSHROOM_STEM)||s.is(Blocks.MANGROVE_ROOTS)||s.is(Blocks.MUDDY_MANGROVE_ROOTS)
-            ||s.is(Blocks.SHROOMLIGHT);
+            ||s.is(Blocks.SHROOMLIGHT)||s.is(BlockTags.FLOWERS)||s.is(Blocks.FERN)||s.is(Blocks.LARGE_FERN)
+            ||s.is(Blocks.SUGAR_CANE)||s.is(Blocks.BAMBOO)||s.is(Blocks.BAMBOO_SAPLING)||s.is(Blocks.LILY_PAD)||s.is(Blocks.SWEET_BERRY_BUSH)
+            ||s.is(Blocks.CAVE_VINES)||s.is(Blocks.CAVE_VINES_PLANT)||s.is(Blocks.SPORE_BLOSSOM)||s.is(Blocks.SMALL_DRIPLEAF)
+            ||s.is(Blocks.BIG_DRIPLEAF)||s.is(Blocks.BIG_DRIPLEAF_STEM)||s.is(Blocks.POWDER_SNOW)||s.is(Blocks.BLUE_ICE)
+            ||s.is(Blocks.INFESTED_STONE)||s.is(Blocks.INFESTED_DEEPSLATE);
     }
     private static void hold(ChunkPos chunk,BadlandsProductionTown.Instance i,String reason){
         com.mojang.logging.LogUtils.getLogger().warn("RIFTSTRATA_BADLANDS_PRODUCTION_HOLD root={} chunk={} reason={}",i.root(),chunk,reason);

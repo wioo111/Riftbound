@@ -1,5 +1,7 @@
 package dev.riftstrata.world;
 
+import dev.riftstrata.world.reshape.*;
+import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -48,47 +50,9 @@ public final class CrimsonNestStructure extends Structure {
     public static void register(IEventBus bus){TYPES.register(bus);}
     @Override public StructureType<?> type(){return TYPE.get();}
 
-    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
-        // Match stock JigsawStructure's minimum-corner datum, height, RNG and pool.
-        var layout=JigsawPlacement.addPieces(c,pool,Optional.empty(),1,
-            new BlockPos(c.chunkPos().getMinBlockX(),startY,c.chunkPos().getMinBlockZ()),false,
-            Optional.of(Heightmap.Types.WORLD_SURFACE_WG),48);
-        if(layout.isEmpty() || !(c.chunkGenerator() instanceof NoiseBasedChunkGenerator gen))return layout;
-        var stub=layout.get();
-        var builder=stub.getPiecesBuilder();
-        var pieces=builder.build().pieces();
-        var result=new GenerationStub(stub.position(),Either.right(builder));
-        if(pieces.size()!=1 || !(pieces.get(0) instanceof PoolElementStructurePiece root)
-            ||root.getElement().getClass()!=SinglePoolElement.class)return Optional.of(result);
-        var ops=RegistryOps.create(NbtOps.INSTANCE,c.registryAccess());
-        var encoding=SinglePoolElement.CODEC.encodeStart(ops,(SinglePoolElement)root.getElement()).result();
-        if(encoding.isEmpty()||!(encoding.get() instanceof CompoundTag row)
-            || !PRESERVE.equals(row.getString("processors"))
-            || !"rigid".equals(row.getString("projection")))return Optional.of(result);
-        String id=row.getString("location");
-        if(!id.equals("riftstrata:"+PATH+"nest_deep_0")&&!id.equals("riftstrata:"+PATH+"nest_deep_1"))
-            return Optional.of(result);
-        for(int[] shaft:new int[][]{{14,4,1},{20,25,-1}}){
-            int x=shaft[0],z=shaft[1],dir=shaft[2];
-            int rise=plan(c,gen,root,x,z,dir);
-            if(rise==0)continue;
-            var location=new ResourceLocation(Riftstrata.ID,PATH+"mouth_"+rise);
-            if(c.structureTemplateManager().get(location).isEmpty())continue;
-            var tag=new CompoundTag();
-            tag.putString("location",location.toString());
-            tag.putString("processors",PRESERVE);
-            tag.putString("projection","rigid");
-            var element=SinglePoolElement.CODEC.parse(ops,tag).result();
-            if(element.isEmpty())continue;
-            var origin=at(root,x-dir,FIRST_JOIN,z-dir);
-            var rotation=dir==1?root.getRotation():root.getRotation().getRotated(Rotation.CLOCKWISE_180);
-            var box=element.get().getBoundingBox(c.structureTemplateManager(),origin,rotation);
-            if(box.getXSpan()!=3||box.getZSpan()!=3||box.getYSpan()!=rise+3
-                || (box.minX()>>4)!=(box.maxX()>>4) || (box.minZ()>>4)!=(box.maxZ()>>4))continue;
-            builder.addPiece(new PoolElementStructurePiece(c.structureTemplateManager(),element.get(),
-                origin,element.get().getGroundLevelDelta(),rotation,box));
-        }
-        return Optional.of(result);
+    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){return AdaptiveStockSurfaceStructure.stub(nativePlan(c,null));}
+    public AdaptiveStockSurfaceStructure.Plan nativePlan(GenerationContext c,ChunkGeneratorStructureState confined){
+        return NativeCorruptionRifts.plan(c,pool,startY,false,confined);
     }
     private static int plan(GenerationContext c,NoiseBasedChunkGenerator gen,
                             PoolElementStructurePiece root,int x,int z,int dir){
