@@ -2,7 +2,7 @@
   "scope": "actual source-only modular realm, no native acceptance",
   "stats": {
     "deck_district": {
-      "rows": 187004,
+      "rows": 188514,
       "solidBounds": [
         [
           -60,
@@ -17,14 +17,14 @@
           124
         ]
       ],
-      "reachableExplicitStandingCells": 15377,
+      "reachableExplicitStandingCells": 15313,
       "satelliteIslands": 8,
       "bridges": 10,
       "sourceCaches": 22,
       "nativeResidents": 20
     },
     "deck_courtyard_district": {
-      "rows": 186985,
+      "rows": 188495,
       "solidBounds": [
         [
           -60,
@@ -39,7 +39,7 @@
           124
         ]
       ],
-      "reachableExplicitStandingCells": 15377,
+      "reachableExplicitStandingCells": 15313,
       "satelliteIslands": 8,
       "bridges": 10,
       "sourceCaches": 22,
@@ -59,7 +59,7 @@
         21,
         40
       ],
-      "rows": 16473,
+      "rows": 16967,
       "residents": [
         {
           "id": "riftstrata:rift_hound",
@@ -111,6 +111,11 @@
           13,
           -60
         ],
+        "moored cargo deck": [
+          32,
+          16,
+          -47
+        ],
         "lower cargo walk": [
           45,
           10,
@@ -122,7 +127,8 @@
           -35
         ]
       },
-      "sha256": "453999d1801cf7314cdca81941fbb91100d7b7e06462e7b7a004177d7d29eeb9"
+      "sha256": "7bed081e764b1627912404fa35f58cc5da44ce3dc44256312e76fdf9a12e81a5",
+      "rawSha256": "c08fb10eb576bffb7d5a7937f6c7cf7f0809d3746040eb15d6881a0de6b9eea5"
     },
     {
       "asset": "riftstrata:far_rift/realm/northeast_observatory",
@@ -136,7 +142,7 @@
         32,
         51
       ],
-      "rows": 28168,
+      "rows": 28614,
       "residents": [
         {
           "id": "riftstrata:lost_sentinel",
@@ -178,6 +184,11 @@
           18,
           -10
         ],
+        "meridian sightline": [
+          104,
+          30,
+          -28
+        ],
         "roof observation": [
           101,
           30,
@@ -189,7 +200,8 @@
           -33
         ]
       },
-      "sha256": "397bc1643ca8286def4858262fba41baebcc824ce76159f57c898773a91c57b0"
+      "sha256": "3ebe99f726312c59720483d3bd0cc7b17b9e0437f76978e6561ade0fb1a1f3d2",
+      "rawSha256": "f69f910b64a8e173f998aec1c5e30987fa6e1f95128ede7173dc3e1485ac2015"
     },
     {
       "asset": "riftstrata:far_rift/realm/east_broken_court",
@@ -256,7 +268,8 @@
           48
         ]
       },
-      "sha256": "1d87e79acd55a8d3dff66b8607bce4a9fa4b1d16fef61a15092954260011ffdd"
+      "sha256": "6b89e5fb8bb1c7f3c6ddf228ee2657fd66cba33ec314fc31f30000a9fda97751",
+      "rawSha256": "d784378f0d5a429d65ed295516cbded57d60f4ba96140f099876e07b2ad2865f"
     },
     {
       "asset": "riftstrata:far_rift/realm/southeast_foundry",
@@ -323,7 +336,8 @@
           100
         ]
       },
-      "sha256": "0080df52c1e9dd2acbf632b1948a05a9aefe2e41981e0895af8b32af926f928d"
+      "sha256": "57f0d336a544b286a6c1e0157d182508b99392d8865d92c8c6f8074f82b99151",
+      "rawSha256": "776eb55b987f89d030478612f532bed6b81348159bbb6faa94126db17c45e450"
     },
     {
       "asset": "riftstrata:far_rift/realm/south_waypoint",
@@ -392,7 +406,8 @@
           107
         ]
       },
-      "sha256": "3171032ad9e3a05c6c08712e5eef8427c98e1d87d833bba3a1934d45b8369568"
+      "sha256": "01b85935ed60f273700612c702a042737923017ebd10ec53fc793e075a5c7f77",
+      "rawSha256": "851eb8980be9883e6ac672c7a860b875c883ccb1870159afeea7ca78dbda4b20"
     },
     {
       "asset": "riftstrata:far_rift/realm/southwest_refuge",
@@ -471,7 +486,8 @@
           99
         ]
       },
-      "sha256": "d3ab2cfbdefca9a487f0db21e6ca27f774201eccb46e7fb9d057ab66a685f800"
+      "sha256": "4f33d607bb72ba6bb6eaf233c6ff5f111f65efcfb412c5c230f3407e70b20d68",
+      "rawSha256": "e4f67370778a4d4ca304a44fc41b58741b0100520be97b7a36e536da8c3d6797"
     },
     {
       "asset": "riftstrata:far_rift/realm/west_crystal_garden",
@@ -554,7 +570,8 @@
           35
         ]
       },
-      "sha256": "1f2192555dab18eb10bbb8cf1e6e0efa890d1d1e82e614e0566cfc5d2baef8b6"
+      "sha256": "8dd0121bbea80171a19d4f9e1046b6f1ee0760740599c179a2e06678f81bdf0c",
+      "rawSha256": "01fcaecbea19463eb366be7fb53334af074f3c859a621918dc0fd21ca8c9e9b1"
     },
     {
       "asset": "riftstrata:far_rift/realm/northwest_watch",
@@ -565,10 +582,10 @@
       ],
       "size": [
         48,
-        28,
+        32,
         48
       ],
-      "rows": 21826,
+      "rows": 22396,
       "residents": [
         {
           "id": "riftstrata:lost_sentinel",
@@ -610,6 +627,16 @@
           17,
           -40
         ],
+        "covered west lookout": [
+          -38,
+          30,
+          -26
+        ],
+        "covered east lookout": [
+          -28,
+          30,
+          -26
+        ],
         "upper lookout": [
           -33,
           30,
@@ -621,7 +648,8 @@
           -35
         ]
       },
-      "sha256": "97cbc36035064f5f80f4043bf50e486abda0a4eda88a3a14f0a7af69f37b6667"
+      "sha256": "328de885302a8b0d2df848a5aa27afa0b27564c9d6f282d64e12b464e41f89d0",
+      "rawSha256": "fff2b97ac8ba9b0d9e0116a8524245cb6cc981eb0c526166cebe0872ef6a914d"
     },
     {
       "asset": "riftstrata:far_rift/realm/central_north",
@@ -650,7 +678,8 @@
           -20
         ]
       },
-      "sha256": "539aa613703f5cd19813ba075210ceafa4398d4f43b117c609ed818c3917a6f9"
+      "sha256": "539aa613703f5cd19813ba075210ceafa4398d4f43b117c609ed818c3917a6f9",
+      "rawSha256": "b9825f6ebee4d6111c7030ef1a5598e5036b9d264e996a15b653999a31282d4e"
     },
     {
       "asset": "riftstrata:far_rift/realm/harbor_observatory",
@@ -679,7 +708,8 @@
           -35
         ]
       },
-      "sha256": "cd8f67e8d4d7fbebb9aad628daf41d3daeb53a993a9cd119dcf462d8aae88580"
+      "sha256": "cd8f67e8d4d7fbebb9aad628daf41d3daeb53a993a9cd119dcf462d8aae88580",
+      "rawSha256": "5ce00c06c7734f5e821921ba28c9e6b0a0dc53b6d2007ccddce1c7ad29f6bc6d"
     },
     {
       "asset": "riftstrata:far_rift/realm/observatory_court",
@@ -708,7 +738,8 @@
           17
         ]
       },
-      "sha256": "d399bdaf198a53ef83e1cdd7c6f5554be76160e41e7ffae1ed9a1d369ad4cae4"
+      "sha256": "d399bdaf198a53ef83e1cdd7c6f5554be76160e41e7ffae1ed9a1d369ad4cae4",
+      "rawSha256": "edb626a781d7ac4fcfbd659748f003136bcaed74ad3ab3c071b1e4ec7ea53c65"
     },
     {
       "asset": "riftstrata:far_rift/realm/court_foundry",
@@ -737,7 +768,8 @@
           82
         ]
       },
-      "sha256": "96f178d84b4f82bcdf30c370ead81911b03177995350ca5df9b6006fc7cd156f"
+      "sha256": "96f178d84b4f82bcdf30c370ead81911b03177995350ca5df9b6006fc7cd156f",
+      "rawSha256": "d98673674275bc84ef087148f0d67bf67ae98274ddbcb86e5b603f1121f0a212"
     },
     {
       "asset": "riftstrata:far_rift/realm/foundry_waypoint",
@@ -766,7 +798,8 @@
           102
         ]
       },
-      "sha256": "e5534a65a5f9f2be63f511eb6c8ddee3c6245ba9bc7a52203a5cb2dc27257077"
+      "sha256": "e5534a65a5f9f2be63f511eb6c8ddee3c6245ba9bc7a52203a5cb2dc27257077",
+      "rawSha256": "9b754e324c4d400cd911a040972387dd1718293a9cd5c526c595afd61dc6e67e"
     },
     {
       "asset": "riftstrata:far_rift/realm/central_south",
@@ -795,7 +828,8 @@
           84
         ]
       },
-      "sha256": "ef1a453d7cb30a0528cdc1e15c00f0ae1b0372ce5e2e00c49922f37e4faf01d2"
+      "sha256": "ef1a453d7cb30a0528cdc1e15c00f0ae1b0372ce5e2e00c49922f37e4faf01d2",
+      "rawSha256": "3daf54815d783d31fbd1d2bf9b5d5a2ae1fb2a4e8f8aa2673726800b4c5be696"
     },
     {
       "asset": "riftstrata:far_rift/realm/waypoint_refuge",
@@ -824,7 +858,8 @@
           102
         ]
       },
-      "sha256": "084707bbeefc718834bb39358c34841fd3352c381d3deaa9ffe6d81954c96f95"
+      "sha256": "084707bbeefc718834bb39358c34841fd3352c381d3deaa9ffe6d81954c96f95",
+      "rawSha256": "0d6f5a28914447db45fddaccfe64c19dcfffd59e276fe184a09f48e17e5cdef8"
     },
     {
       "asset": "riftstrata:far_rift/realm/refuge_garden",
@@ -853,7 +888,8 @@
           66
         ]
       },
-      "sha256": "684315ad14051c3cea591eb866b13b769ee80369e10f010d28b19daead75a921"
+      "sha256": "684315ad14051c3cea591eb866b13b769ee80369e10f010d28b19daead75a921",
+      "rawSha256": "6110ea3d21026e905be7fde03030e19b1e8b55b8730bc2cc6e4a83d130f15017"
     },
     {
       "asset": "riftstrata:far_rift/realm/garden_watch",
@@ -882,7 +918,8 @@
           -11
         ]
       },
-      "sha256": "6f864869a9e995c01a66ff8a0eaa9f729c3cd78efb5255b6ae22735ea0555ba4"
+      "sha256": "6f864869a9e995c01a66ff8a0eaa9f729c3cd78efb5255b6ae22735ea0555ba4",
+      "rawSha256": "e13eb6ebb3299fb625c8e95a6d1033be31d37a135c38311800149beb53a0f3dd"
     },
     {
       "asset": "riftstrata:far_rift/realm/watch_harbor",
@@ -911,7 +948,8 @@
           -40
         ]
       },
-      "sha256": "1c5f964749e68e63e440545114850a61c4b82784e897473f11053c2dfd2281bb"
+      "sha256": "1c5f964749e68e63e440545114850a61c4b82784e897473f11053c2dfd2281bb",
+      "rawSha256": "9388929a45d6eb00685e4332aefc7cbd45373e8a2fef4ba8b885b735772ec96a"
     }
   ],
   "outerPorts": [

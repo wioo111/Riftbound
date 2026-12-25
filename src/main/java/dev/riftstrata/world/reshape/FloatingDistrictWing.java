@@ -19,7 +19,7 @@ public record FloatingDistrictWing(String asset,BlockPos offset,Vec3i size){
         new FloatingDistrictWing("riftstrata:far_rift/realm/south_waypoint",new BlockPos(3,3,85),new Vec3i(54,18,40)),
         new FloatingDistrictWing("riftstrata:far_rift/realm/southwest_refuge",new BlockPos(-60,1,83),new Vec3i(48,16,41)),
         new FloatingDistrictWing("riftstrata:far_rift/realm/west_crystal_garden",new BlockPos(-60,4,18),new Vec3i(48,22,48)),
-        new FloatingDistrictWing("riftstrata:far_rift/realm/northwest_watch",new BlockPos(-60,5,-59),new Vec3i(48,28,48)),
+        new FloatingDistrictWing("riftstrata:far_rift/realm/northwest_watch",new BlockPos(-60,5,-59),new Vec3i(48,32,48)),
         new FloatingDistrictWing("riftstrata:far_rift/realm/central_north",new BlockPos(28,11,-20),new Vec3i(7,5,20)),
         new FloatingDistrictWing("riftstrata:far_rift/realm/harbor_observatory",new BlockPos(56,11,-37),new Vec3i(16,10,5)),
         new FloatingDistrictWing("riftstrata:far_rift/realm/observatory_court",new BlockPos(93,13,-9),new Vec3i(7,8,27)),

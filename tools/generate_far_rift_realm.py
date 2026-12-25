@@ -36,7 +36,7 @@ class Canvas:
   for mob,pos in self.residents:
    q=tuple(a-k for a,k in zip(pos,lo));b.entity('riftstrata:'+mob,(q[0]+.5,q[1],q[2]+.5),q)
   raw=gzip.compress(b'\x0a\x00\x00'+value(10,b.to_data()),compresslevel=9,mtime=0)
-  return raw,{'asset':'riftstrata:far_rift/realm/'+self.name,'offset':lo,'size':size,'rows':len(self.cells),'residents':[{'id':'riftstrata:'+m,'feet':q}for m,q in self.residents],'caches':self.caches,'nodes':self.nodes,'sha256':sha256(raw).hexdigest()}
+  return raw,{'asset':'riftstrata:far_rift/realm/'+self.name,'offset':lo,'size':size,'rows':len(self.cells),'residents':[{'id':'riftstrata:'+m,'feet':q}for m,q in self.residents],'caches':self.caches,'nodes':self.nodes,'sha256':sha256(raw).hexdigest(),'rawSha256':sha256(gzip.decompress(raw)).hexdigest()}
 def polygon(vertices):
  # Integer source raster of a hand-authored outline; no building shell reuse.
  def inside(x,z):
@@ -108,6 +108,28 @@ def harbor():
  for x,z in product(range(37,49),range(-54,-49)):c.path(x,9,z,'dark_oak_planks')
  for i,z in enumerate(range(-48,-51,-1)):
   for x in (42,43,44):c.path(x,11-i,z,'deepslate_brick_stairs','south')
+ # Actual articulated moored cargo vessel: pointed ends, curved full
+ # timber hull, open raised deck, gangplank, central mast and backed rail.
+ # It occupies the harbor's existing north working footprint, no new island.
+ hull={(x,z)for x in range(19,43)for z in range(-50,-43)
+       if min(x-19,42-x)>=abs(z+47)//2}
+ for x,z in hull:
+  if abs(z+47)<=1:c.put(x,13,z,'stripped_dark_oak_log',{'axis':'x'})
+  c.put(x,14,z,'dark_oak_planks')
+  c.path(x,15,z,'spruce_planks')
+  if any((x+a,z+b)not in hull for a,b in DIRS):
+   c.put(x,16,z,'dark_oak_planks')
+   if x not in (29,30,31,32,33):c.rail(x,17,z)
+ for i,z in enumerate(range(-42,-46,-1)):
+  for x in (30,31,32):c.path(x,12+i,z,'dark_oak_stairs','north')
+ for x in (30,31,32):c.path(x,15,-45,'spruce_planks')
+ # Bowsprit and compact standing mast above the native elevated deck.
+ for x in range(19,23):c.put(x,16,-47,'stripped_dark_oak_log',{'axis':'x'})
+ for y in range(16,23):c.put(35,y,-47,'stripped_dark_oak_log',{'axis':'y'})
+ for x in range(31,40):c.put(x,22,-47,'stripped_dark_oak_log',{'axis':'x'})
+ for x,y in ((33,21),(34,21),(36,21),(37,21),(34,20),(36,20),(34,19),(36,19)):
+  c.put(x,y,-47,'white_wool')
+ c.node('moored cargo deck',32,16,-47)
  c.cache('dock stores',24,13,-32,'harbor');c.cache('lower cargo',47,10,-52,'salvage')
  c.actor('rift_hound',27,13,-35);c.actor('lost_sentinel',38,13,-43)
  c.node('lower cargo walk',45,10,-52);c.node('dock hall',31,13,-35)
@@ -142,6 +164,29 @@ def observatory():
  for x,z in product(range(96,106),range(-25,-21)):c.path(x,29,z,'polished_blackstone_bricks')
  for x in range(96,106):c.rail(x,30,-22)
  for z in range(-25,-21):c.rail(105,30,z)
+ # The existing high stair now reaches a real annular platform and
+ # unmistakable copper meridian instrument, not an isolated bar frame.
+ for x,z in product(range(95,109),range(-32,-21)):
+  if not(12<=((x-101)**2+(z+27)**2)<=65):continue
+  if 97<=x<=101 and -32<=z<=-26:continue # original climbing aperture
+  c.path(x,29,z,'polished_blackstone_bricks')
+ for x,z in product(range(102,108),range(-30,-24)):c.path(x,29,z,'polished_blackstone_bricks')
+ for x,z in product(range(96,106),range(-25,-22)):c.path(x,29,z,'polished_blackstone_bricks')
+ for x,z in ((96,-22),(106,-22)):
+  for y in range(30,34):c.put(x,y,z,'cut_copper')
+  c.put(x,34,z,'chiseled_deepslate')
+ for x,y in ((97,34),(98,35),(99,36),(100,36),(101,36),(102,36),(103,35),(104,34),(105,34)):
+  c.put(x,y,-22,'cut_copper')
+ for x in (98,104):c.put(x,34,-22,'cut_copper')
+ for x,y in ((99,35),(103,36),(104,35)):c.put(x,y,-22,'cut_copper')
+ c.put(101,35,-22,'amethyst_block')
+ # Real observation floor and rail flank around the original cache; no
+ # solid central object blocks the optical sightline or stair.
+ for z in range(-30,-23):c.rail(108,30,z)
+ for x in range(96,106):c.path(x,29,-21,'polished_blackstone_bricks');c.rail(x,30,-21)
+ for z in range(-25,-21):
+  if z!=-24:c.path(95,29,z,'polished_blackstone_bricks');c.rail(95,30,z)
+ c.node('meridian sightline',104,30,-28)
  c.cache('upper chart stand',103,30,-24,'observatory');c.cache('repair chest',93,18,-44,'salvage')
  c.actor('lost_sentinel',84,18,-31);c.actor('rift_hound',113,18,-35)
  c.node('roof observation',101,30,-24);c.node('middle stair landing',97,25,-33)
@@ -346,6 +391,37 @@ def watch():
   for x in (-34,-33,-32):c.path(x,25+i,z,'deepslate_brick_stairs','south')
  for x,z in product(range(-37,-28),range(-27,-23)):c.path(x,29,z,'polished_blackstone_bricks')
  for x in range(-37,-28):c.rail(x,30,-24)
+ # Lower guardroom real enclosure with a single actual inner doorway
+ # and arrow slit faces. Existing patrol chest stays reachable.
+ for x,z in product(range(-45,-38),range(-43,-37)):
+  if x not in (-45,-39)and z not in (-43,-38):continue
+  if x==-39 and z in (-41,-40):continue
+  for y in range(17,24):
+   if y in (20,21)and (x==-45 or z==-43)and (x+z)%3==0:continue
+   c.put(x,y,z,'polished_blackstone_bricks')
+ for x,z in product(range(-45,-38),range(-43,-37)):c.put(x,24,z,'chiseled_deepslate')
+ # Real upper covered defensive lookout volume, offset stairwell open;
+ # four narrow sight openings and stone crenellations.
+ for x,z in product(range(-40,-25),range(-31,-23)):
+  if -35<=x<=-31 and z<=-28:continue
+  c.path(x,29,z,'polished_blackstone_bricks')
+ for x,z in product(range(-40,-25),range(-31,-23)):
+  if x not in (-40,-26)and z not in (-31,-24):continue
+  if z==-31 and -35<=x<=-31:continue
+  for y in range(30,35):
+   if y in (32,33)and ((x in (-40,-26)and z in (-29,-26))or(z==-24 and x in (-37,-33,-29))):
+    continue
+   c.put(x,y,z,'chiseled_deepslate'if y in (30,34)else'polished_blackstone_bricks')
+ for x,z in product(range(-40,-25),range(-31,-23)):
+  if -35<=x<=-31 and z<=-28:continue
+  c.put(x,35,z,'polished_blackstone_bricks')
+ for x in range(-40,-25,3):
+  for z in (-31,-24):
+   if c.cells.get((x,35,z),('air',))[0]=='polished_blackstone_bricks':c.put(x,36,z,'chiseled_deepslate')
+ for z in range(-30,-23,3):
+  for x in (-40,-26):c.put(x,36,z,'chiseled_deepslate')
+ # Accessible east and west lookout ends behind the protected slit.
+ c.node('covered west lookout',-38,30,-26);c.node('covered east lookout',-28,30,-26)
  c.cache('upper sentinel cache',-30,30,-26,'watch');c.cache('patrol stores',-43,17,-41,'salvage')
  c.actor('lost_sentinel',-41,17,-32);c.actor('rift_hound',-26,17,-39)
  c.node('upper lookout',-33,30,-26);c.node('turning balcony',-33,25,-35)
@@ -371,8 +447,25 @@ def bridge(name,a,b,ya,yb):
  c.node('bridge_a',ax,ya+1,az);c.node('bridge_b',bx,yb+1,bz)
  return c
 
+def guard_arrivals(c):
+ gate_dir={
+  'north_harbor':[(31,-21,0,1),(55,-35,1,0),(7,-40,-1,0),(31,-60,0,-1)],
+  'northeast_observatory':[(72,-35,-1,0),(96,-10,0,1)],
+  'east_broken_court':[(96,18,0,-1),(96,68,0,1)],
+  'southeast_foundry':[(96,83,0,-1),(71,102,-1,0)],
+  'south_waypoint':[(31,85,0,-1),(56,102,1,0),(3,102,-1,0),(31,124,0,1)],
+  'southwest_refuge':[(-14,102,1,0),(-35,83,0,-1)],
+  'west_crystal_garden':[(-35,18,0,-1),(-35,65,0,1)],
+  'northwest_watch':[(-35,-12,0,1),(-13,-40,1,0)]}
+ for x,z,dx,dz in gate_dir[c.name]:
+  y=c.nodes[f'gate_{x}_{z}'][1]-1
+  for step,lane in product(range(3),(-2,2)):
+   u=x-dx*step-dz*lane;v=z-dz*step+dx*lane
+   assert c.cells[(u,y,v)][0]in FLOORS,(c.name,'gate flank support',u,y,v)
+   c.rail(u,y+1,v)
+ return c
 def all_modules():
- return [harbor(),observatory(),court(),foundry(),waypoint(),refuge(),garden(),watch(),
+ return [*(guard_arrivals(c)for c in (harbor(),observatory(),court(),foundry(),waypoint(),refuge(),garden(),watch())),
   bridge('central_north',(31,-1),(31,-20),12,12),
   bridge('harbor_observatory',(56,-35),(71,-35),12,17),
   bridge('observatory_court',(96,-9),(96,17),17,14),
