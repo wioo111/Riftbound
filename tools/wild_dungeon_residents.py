@@ -18,8 +18,8 @@ VILLAGES = (
 DUNGEONS = {
     "ancient/expansion_mine_0": (("silent_miner",(7,1,9)),),
     "ancient/expansion_mine_1": (("acid_beetle",(13,1,10)),),
-    "ancient/expansion_prison_0": (("iron_mask_prisoner",(14,1,13)),),
-    "ancient/expansion_prison_1": (("iron_mask_prisoner",(14,1,13)),),
+    "ancient/expansion_prison_0": (("iron_mask_prisoner",(14,1,13)),("lampless_watchman",(6,1,8)),("iron_mask_prisoner",(9,1,18))),
+    "ancient/expansion_prison_1": (("iron_mask_prisoner",(14,1,13)),("lampless_watchman",(6,1,8)),("iron_mask_prisoner",(9,1,18))),
     "ancient/library_courtyard_0": (("lampless_watchman",(14,1,6)),),
     "ancient/library_courtyard_1": (("stele_bearer",(16,1,8)),),
 }

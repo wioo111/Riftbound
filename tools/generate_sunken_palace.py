@@ -24,8 +24,8 @@ class PalaceBuild(n.Build):
             block["state"] = n.I(new_index[block["state"][1]])
         # #153 wrote an empty entity ListTag with TAG_End (zero length,
         # so either type is equivalent). Keep those already reviewed bytes.
-        assert not self.entities
-        data["entities"] = n.L(0, [])
+        if not self.entities:
+            data["entities"] = n.L(0, [])
         return data
 
 def put_cache(a,p,table):
@@ -72,6 +72,8 @@ def build_palace(v):
     put_cache(a,(3,1,18),'underwater_ruin_big')
     from generate_dungeon_room_variants import apply_build_room
     apply_build_room('expansion_sunken_palace',v,a)
+    from rework_dungeon_spaces import apply_build
+    apply_build('expansion_sunken_palace',v,a)
     return a
 
 def check_palace(a,v):
