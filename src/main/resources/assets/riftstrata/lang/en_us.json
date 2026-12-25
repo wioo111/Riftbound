@@ -1551,5 +1551,8 @@
   "riftstrata.lost_village.board.retreat": "Evacuation route",
   "riftstrata.lost_village.board.cellar": "Shelter cellar",
   "riftstrata.lost_village.board.bell_tower": "Bell tower",
-  "riftstrata.lost_village.board.old_well": "Old well"
+  "riftstrata.lost_village.board.old_well": "Old well",
+  "riftstrata.wayfinding.field.tip": "Sneak and use in open air to check the route.",
+  "riftstrata.wayfinding.field.alternate_area": "Original mark kept. Nearby lead: %s",
+  "riftstrata.wayfinding.field.alternate_entrance": "Original mark kept. Verified entrance: %s"
 }

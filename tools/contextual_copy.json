@@ -1426,5 +1426,17 @@
   "item.riftstrata.nightwatch_crossbow.limit": [
     "伏击加成仅对未锁敌的普通敌人生效。",
     "The opener bonus applies only to ordinary foes without a target."
+  ],
+  "riftstrata.wayfinding.field.tip": [
+    "潜行对空使用：核对这条路",
+    "Sneak and use in open air to check the route."
+  ],
+  "riftstrata.wayfinding.field.alternate_area": [
+    "原图标记保留；附近线索：%s",
+    "Original mark kept. Nearby lead: %s"
+  ],
+  "riftstrata.wayfinding.field.alternate_entrance": [
+    "原图标记保留；已确认入口：%s",
+    "Original mark kept. Verified entrance: %s"
   ]
 }

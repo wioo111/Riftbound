@@ -1551,5 +1551,8 @@
   "riftstrata.lost_village.board.retreat": "撤离路线",
   "riftstrata.lost_village.board.cellar": "避难地窖",
   "riftstrata.lost_village.board.bell_tower": "钟楼",
-  "riftstrata.lost_village.board.old_well": "旧井"
+  "riftstrata.lost_village.board.old_well": "旧井",
+  "riftstrata.wayfinding.field.tip": "潜行对空使用：核对这条路",
+  "riftstrata.wayfinding.field.alternate_area": "原图标记保留；附近线索：%s",
+  "riftstrata.wayfinding.field.alternate_entrance": "原图标记保留；已确认入口：%s"
 }
