@@ -77,7 +77,7 @@ final class FieldRouteReading {
         }else if(r.status()==Wayfinding.Status.AREA){
             DirectionCue.pointArea(player,r.position(),Component.translatable("riftstrata.summon_sensing.area",name),ParticleTypes.END_ROD);
             Wayfinding.followArea(player,id,r.surveyRoot());
-        }else if(player.blockPosition().distSqr(r.position())>72*72||!SummonSensing.traceApproach(player,id.getPath(),r.position()))
+        }else if(!SummonSensing.traceApproach(player,id.getPath(),r.position()))
             DirectionCue.point(player,r.position(),Component.translatable("riftstrata.summon_sensing.entrance",name),ParticleTypes.END_ROD);
     }
 }

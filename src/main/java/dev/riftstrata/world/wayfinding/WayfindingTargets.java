@@ -927,7 +927,7 @@ final class WayfindingTargets {
     /** An explicit nearby route reading only: read native references already resident at the real threshold. */
     record FieldInteraction(String key,BlockPos position){}
     static @Nullable FieldInteraction fieldDoorCue(ServerLevel l,String name,BlockPos door,BlockPos actor){
-        if(!l.dimension().equals(Level.OVERWORLD)||actor.distSqr(door)>72*72)return null;
+        if(!l.dimension().equals(Level.OVERWORLD)||!MarineEntranceRoute.readingRange(name,door,actor))return null;
         boolean mine="expansion_mine".equals(name),sea="deep_sea_trench".equals(name);
         if(!mine&&!sea&&!"ancient_waystation".equals(name))return null;
         var target=get(id(name));var type=l.registryAccess().registryOrThrow(Registries.STRUCTURE).get(target.structure());

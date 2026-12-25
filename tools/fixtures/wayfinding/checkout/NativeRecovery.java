@@ -131,6 +131,16 @@ public final class NativeRecovery {
                 check(expected==((Boolean)test.invoke(null,door.offset(dx,dy,dz),door,dry,swim,climb)),"false physical threshold "+dx+","+dy+","+dz+" motion="+motion);
                 count++;
             }
+        var range=Class.forName("dev.riftstrata.world.wayfinding.MarineEntranceRoute").getDeclaredMethod("readingRange",String.class,BlockPos.class,BlockPos.class);range.setAccessible(true);
+        int oceanRange=0;
+        for(String t:List.of("deep_sea_trench","ancient_waystation"))
+            for(int x:new int[]{0,4,6,7,72,73})for(int z:new int[]{0,3,5,7})for(int delta:new int[]{-73,-72,0,71,72,73,340,347,348}){
+                boolean bedside=(long)x*x+(long)z*z+(long)delta*delta<=5184;
+                boolean tube=t.equals("deep_sea_trench")&&delta>0&&delta<=347&&x*x+z*z<=36;
+                check((bedside||tube)==(Boolean)range.invoke(null,t,door,door.offset(x,-delta,z)),"underwater route range "+t+" "+x+" "+z+" "+delta);
+                oceanRange++;
+            }
+        log("PASS_FIELD_RANGE actualReadingRangeCases="+oceanRange+" fullHeightNarrowOnly=true physicalWaterAndSourceNotCertifiedByRange=true");
         var match=Class.forName("dev.riftstrata.world.wayfinding.WayfindingTargets").getDeclaredMethod("rootMatches",Long.class,ChunkPos.class);
         match.setAccessible(true);int roots=0;
         for(var source:List.of(new ChunkPos(0,0),new ChunkPos(-1,0),new ChunkPos(0,-1),new ChunkPos(-558,436),

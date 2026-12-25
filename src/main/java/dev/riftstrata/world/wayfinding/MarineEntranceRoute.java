@@ -40,6 +40,13 @@ final class MarineEntranceRoute {
         if(!r.swim(4,38,13)||!r.swim(4,39,13)||!r.air(4,40,13)||!r.air(4,41,13))return null;
         return mark; // same tested route reverses through the neighboring upward current
     }
+    /** A marker at the surface can be more than 72 blocks above the actual shaft bottom. A distant
+     * player qualifies only in this bounded vertical column and still needs the actual native route. */
+    static boolean readingRange(String target,BlockPos door,BlockPos actor){
+        if(actor.distSqr(door)<=72*72)return true;
+        long drop=(long)door.getY()-actor.getY();
+        return target.equals("deep_sea_trench")&&drop>0&&drop<=347&&Wayfinding.horizontalDistance(actor,door)<=36;
+    }
     /** Explicit re-reading at the genuine surface, descent, air bell or returning current. The global
      * chart keeps its original surface marker throughout; these are short, reversible local instructions. */
     @Nullable static WayfindingTargets.FieldInteraction cue(ServerLevel level,StructureStart st,MarineAdaptivePiece p,BlockPos door,BlockPos actor){
@@ -52,10 +59,16 @@ final class MarineEntranceRoute {
             return new WayfindingTargets.FieldInteraction("sea.first_air",r.at(4,40,13));
         if(x==4&&z==8&&y>=37&&y<top-1)
             return new WayfindingTargets.FieldInteraction(r.rising(4,y,8)?"sea.rise":"sea.surface_swim",mark);
-        if(Math.abs(x-4)<=1&&z>=8&&z<=10&&y>=top-2&&y<=top+1){
-            var approach=r.approach(top);if(approach!=null&&approach.dry())return new WayfindingTargets.FieldInteraction("sea.bank",approach.outside());
-            var down=r.down(4,top,9)?r.at(4,top,9):r.at(4,top-1,9);
-            return new WayfindingTargets.FieldInteraction("sea.descent",down);
+        if(y>=top-2&&y<=top+1&&Math.abs(x-4)<=3&&Math.abs(z-8)<=3){
+            var approach=r.approach(top);
+            // Returning through the current and approaching from the shore mean opposite directions.
+            // A dry-footed reader should not be pointed back to the bank they are already standing on.
+            if(approach!=null&&approach.dry()&&x==4&&z==8&&r.rising(4,y,8))
+                return new WayfindingTargets.FieldInteraction("sea.bank",approach.outside());
+            if((Math.abs(x-4)<=1&&z>=8&&z<=10)||(approach!=null&&approach.outside().equals(actor))){
+                var down=r.down(4,top,9)?r.at(4,top,9):r.at(4,top-1,9);
+                return new WayfindingTargets.FieldInteraction("sea.descent",down);
+            }
         }
         if(x==4&&z==9&&y>39&&y<top)
             return new WayfindingTargets.FieldInteraction("sea.bottom_turn",r.at(4,37,13));

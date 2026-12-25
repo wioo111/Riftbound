@@ -153,9 +153,11 @@ public final class SummonSensing {
     }
 
     private static void point(ServerPlayer player,String target,Wayfinding.Result result,boolean seal){
-        if (result.status() == Wayfinding.Status.ENTRANCE
-                && player.blockPosition().distSqr(result.position()) <= 72 * 72
-                && traceApproach(player, target, result.position())) return;
+        if(result.status()==Wayfinding.Status.ENTRANCE){
+            var dest=id(target);
+            if(VillageWayfinding.routeFor(dest)!=null)Wayfinding.followEntrance(player,dest,result.position());
+            if(traceApproach(player,target,result.position()))return;
+        }
         var format = result.status() == Wayfinding.Status.ENTRANCE ? "entrance" : "area";
         var cue = Component.translatable(TEXT + format, Component.translatable(TEXT + "target." + target));
         if (!seal&&target.equals("ancient_waystation"))
@@ -181,6 +183,7 @@ public final class SummonSensing {
 
     /** Route cues name existing physical traces from the selected templates. No old-world block is edited. */
     public static boolean traceApproach(ServerPlayer player, String target, BlockPos at) {
+        if(!MarineEntranceRoute.readingRange(target,at,player.blockPosition()))return false;
         switch(target){
             case "corruption_ravine","crimson_nest","ancient_waystation","expansion_mine","deep_sea_trench","lost_village" -> {}
             default -> { return false; }
@@ -199,7 +202,7 @@ public final class SummonSensing {
         if(target.equals("ancient_waystation")||target.equals("expansion_mine")||target.equals("deep_sea_trench")){
             var cue=WayfindingTargets.fieldDoorCue(player.serverLevel(),target,at,player.blockPosition());
             if(cue!=null){DirectionCue.visibleTrace(player,cue.position(),Component.translatable(TEXT+cue.key()),particle);return true;}
-            if(target.equals("expansion_mine"))return false; // old layouts did not promise either new workshop
+            if(target.equals("expansion_mine")||player.blockPosition().distSqr(at)>72*72)return false; // old layouts did not promise either new workshop
         }
         DirectionCue.visibleTrace(player,at,Component.translatable(TEXT+"near."+target),particle);
         return true;
