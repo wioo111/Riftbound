@@ -84,7 +84,12 @@ public final class AdaptiveStockSurfaceStructure extends Structure {
         if(plan.status()!=Status.COMPLETE)return plan;
         var survey=confined==null?NativeStructureProtection.begin(c):NativeStructureProtection.begin(c,confined);
         var protection=plan.protection();
-        for(var e:new TreeMap<>(Map.of("minecraft:villages",9,"minecraft:ruined_portals",5,"minecraft:pillager_outposts",8)).entrySet()){
+        var stock=new TreeMap<>(Map.of("minecraft:villages",9,"minecraft:ruined_portals",5,"minecraft:pillager_outposts",8));
+        if(plan.piece().nativeFamily().equals("forest_hunting_camp")){
+            stock.put("minecraft:woodland_mansions",8);stock.put("minecraft:trail_ruins",8);
+            stock.put("minecraft:mineshafts",8);stock.put("minecraft:strongholds",8);
+        }
+        for(var e:stock.entrySet()){
             var verdict=survey.checkStock(e.getKey(),protection.searchBounds(),e.getValue(),protection::relation);
             if(verdict!=NativeStructureProtection.Verdict.CLEAR)return verdict==NativeStructureProtection.Verdict.CONFLICT?Plan.absent():Plan.unknown();
         }
