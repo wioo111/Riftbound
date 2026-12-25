@@ -181,14 +181,35 @@ public final class NativeStructureProtection {
     public static final class Survey {
         private final Structure.GenerationContext c;
         private final ChunkGeneratorStructureState state;
-        private final Map<Key,Start> starts=new HashMap<>();
-        private final Map<Key,DirectedStart> directedStarts=new HashMap<>();
         private record Key(ResourceLocation set,long root){}
+        /**
+         * One detached native admission tree, on its existing generation thread.
+         * Nested lower-rank inspections have identical immutable seed/generator/
+         * registry/height inputs and should not recompute the same stock starts.
+         * No memo survives the admission, no live chunks or cross-thread access.
+         */
+        private static final ThreadLocal<Memo> ACTIVE=new ThreadLocal<>();
+        private static final class Memo {
+            final Structure.GenerationContext context;
+            final ChunkGeneratorStructureState state;
+            final Map<Key,Start> starts=new HashMap<>();
+            final Map<Key,DirectedStart> directedStarts=new HashMap<>();
+            Memo(Structure.GenerationContext c,ChunkGeneratorStructureState s){context=c;state=s;}
+            boolean same(Structure.GenerationContext c,ChunkGeneratorStructureState s){
+                return state==s&&context.seed()==c.seed()&&context.registryAccess()==c.registryAccess()
+                    &&context.chunkGenerator()==c.chunkGenerator()&&context.biomeSource()==c.biomeSource()
+                    &&context.randomState()==c.randomState()&&context.structureTemplateManager()==c.structureTemplateManager()
+                    &&context.heightAccessor()==c.heightAccessor();
+            }
+        }
+        private final Memo memo;
         private int nativeAttempts;
         private Survey(Structure.GenerationContext c){
             this(c,detachedState(c));
         }
-        private Survey(Structure.GenerationContext c,ChunkGeneratorStructureState state){this.c=c;this.state=state;}
+        private Survey(Structure.GenerationContext c,ChunkGeneratorStructureState state){
+            this.c=c;this.state=state;var active=ACTIVE.get();memo=active!=null&&active.same(c,state)?active:new Memo(c,state);
+        }
         public ChunkGeneratorStructureState state(){return state;}
         /** Explicit stock only. A mod or an altered unknown type cannot
          * recursively be guessed into absence by this helper. */
@@ -241,7 +262,8 @@ public final class NativeStructureProtection {
                     return Verdict.CLEAR;
                 var roots=roots(set,search,reach);if(roots==null)return Verdict.UNKNOWN;
                 for(var root:roots){
-                    var start=starts.computeIfAbsent(new Key(key,root.toLong()),ignored->stock(set,root));
+                    var k=new Key(key,root.toLong());var start=memo.starts.get(k);
+                    if(start==null){start=stock(set,root);memo.starts.put(k,start);}
                     if(start.verdict()!=Verdict.CLEAR)return start.verdict();
                     for(var box:start.boxes()){
                         var result=Objects.requireNonNull(relation.apply(box));
@@ -286,8 +308,17 @@ public final class NativeStructureProtection {
                     return Verdict.CLEAR;
                 var candidates=roots(set,search,reach);if(candidates==null)return Verdict.UNKNOWN;
                 for(var root:candidates){
-                    var plan=directedStarts.computeIfAbsent(new Key(new ResourceLocation(target),root.toLong()),
-                            ignored->directed(set,root,provider));
+                    var key=new Key(new ResourceLocation(target),root.toLong());var plan=memo.directedStarts.get(key);
+                    if(plan==null){
+                        var previous=ACTIVE.get();ACTIVE.set(memo);
+                        try{
+                            // Do not computeIfAbsent: lower-ranked providers
+                            // may insert other exact keys into the same memo.
+                            plan=directed(set,root,provider);memo.directedStarts.put(key,plan);
+                        }finally{
+                            if(previous==null)ACTIVE.remove();else ACTIVE.set(previous);
+                        }
+                    }
                     if(plan.verdict()!=Verdict.CLEAR)return plan.verdict();
                     if(plan.logical().isEmpty())continue;
                     for(var box:plan.logical()){var hit=forward.apply(box);if(hit!=Verdict.CLEAR)return hit;}
