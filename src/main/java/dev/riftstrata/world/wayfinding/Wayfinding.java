@@ -213,6 +213,24 @@ public final class Wayfinding {
         return state.directory.invalid(target,position);
     }
 
+    /** Payment rechecks the specific offered entrance, never the nearest replacement.
+     * The saved chart in a player's inventory is never modified by this operation. */
+    static boolean saleEntrance(ServerLevel level,ResourceLocation target,BlockPos at){
+        var state=LEVELS.get(level);
+        if(state==null||!surveyReady||!level.getServer().isSameThread()||state.surveyEpoch!=SURVEY_EPOCH.get()
+                ||!state.directory.positiveEntrance(target,at)||isInvalidated(level,target,at))return false;
+        var spec=WayfindingTargets.get(target);
+        if(spec==null||!spec.dimension().equals(level.dimension()))return false;
+        if(level.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4)!=null
+                &&WayfindingTargets.modernSurfaceUncertain(level,spec,at)){
+            // Partial, obstructed or unsupported modern proof may not charge a player.
+            // Leave the old saved chart intact so a missing route can become readable again.
+            var now=WayfindingTargets.loaded(level,spec,at.getX()>>4,at.getZ()>>4,at);
+            return now!=null&&now.status()==Status.ENTRANCE&&at.equals(now.position());
+        }
+        return true;
+    }
+
     /** Cartography requires a positive demolition observation, not a general inability to reach the chart. */
     public static boolean isDemolished(ServerLevel level,ResourceLocation target,BlockPos position) {
         if (!isInvalidated(level,target,position)) return false;

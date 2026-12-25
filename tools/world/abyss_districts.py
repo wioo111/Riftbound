@@ -149,6 +149,18 @@ def turn(faces):
         b.put(x,y,z,D if y==0 else L if y==4 and (x,z)==(2,2) else P if y==4 or edge and not mouth else W)
     return b
 
+def palace_return():
+    b=build((5,5,9))
+    for z in range(9):
+      for x in range(5):
+       for y in range(5):
+        if y==0:m=('magma_block' if x==1 else 'soul_sand') if z==1 and x in (1,3) else D
+        elif x in (0,4) or y==4 and z>2:m=P if y!=4 or x not in (0,4) else L
+        elif z==1 and x in (1,3):m='bubble_column'
+        else:m=W
+        b.put(x,y,z,m,**({'drag':'true' if x==1 else 'false'} if m=='bubble_column' else {}))
+    return b
+
 def marker():
     b=build((1,4,1));b.put(0,0,0,D);b.put(0,1,0,P);b.put(0,2,0,'chiseled_stone_bricks');b.put(0,3,0,S);return b
 
@@ -181,6 +193,6 @@ if __name__=='__main__':
     for up in (True,False):write(shaft(up),'shaft_up' if up else 'shaft_down')
     write(gallery(),'gallery')
     for f in ('ws','wn','sw','se','es','en','ne','nw'):write(turn(f),'turn_'+f)
-    write(marker(),'marker')
+    write(marker(),'marker');write(palace_return(),'palace_return')
     for k in ('trench_living','thermal_living','trench_living_wreck_pocket'):root_alias(k)
     abyss.SIZE=(31,53,29)

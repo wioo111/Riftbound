@@ -67,7 +67,7 @@ public final class BadlandsAdaptiveApproach {
             for(var d:Direction.Plane.HORIZONTAL){
                 var adjacent=f.relative(d);
                 if(adjacent.getX()<64||adjacent.getX()>79||adjacent.getZ()<224||adjacent.getZ()>exitZ)continue;
-                if(floors.stream().anyMatch(s->s.getX()==adjacent.getX()&&s.getZ()==adjacent.getZ()&&Math.abs(s.getY()-adjacent.getY())<=1))continue;
+                if(floors.contains(adjacent)||floors.contains(adjacent.above())||floors.contains(adjacent.below()))continue;
                 if(cells.containsKey(adjacent)||cells.containsKey(adjacent.above())||cells.containsKey(adjacent.above(2)))continue;
                 put(cells,adjacent.getX(),adjacent.getY(),adjacent.getZ(),FLOOR,true);
                 put(cells,adjacent.getX(),adjacent.getY()+1,adjacent.getZ(),FENCE,false);
