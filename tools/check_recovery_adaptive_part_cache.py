@@ -12,6 +12,7 @@ from check_abyss import nbt_lite
 J=(R/'src/main/java/dev/riftstrata/world/reshape/AdaptiveSurfacePiece.java').read_text()
 assert all(x in J for x in ('PART_LIMIT=128','WeakReference<StructureTemplate> template','WeakReference<Geometry> geometry','template.get()==nativeTemplate','offset.equals(origin)&&size.equals(dimensions)&&family==sourceFamily','PARTS.removeIf(PartEntry::expired)','PARTS.size()>=PART_LIMIT','new Geometry(Map.copyOf(columns),List.copyOf(residents),Set.copyOf(voids),List.copyOf(parts))','columns.put(entry.getKey(),entry.getValue())','if(u==v)return null','voids.contains(row.local())','!voids.add(p)||containsY','!anchors.add(resident.local())','parsed==null?null:partShare'))
 assert 'local.identity().matches(source.get(),canonical,templates,family)' in J and 'family!=sourceFamily' in J and 'composite=null; // stale current-root/child identity' in J
+assert 'currentSourceSnapshot(source.get(),canonical,templates)' in J and 'manager.get(new ResourceLocation(roster.get(i).asset())).orElse(null)!=nativeParts.get(i)' in J
 assert 'partShare(source,offset,size,family,parsed)' in J and 'appendGeometry(source,size,offset,cols,seen,voids,residents,anchors)' in J
 # Independent exact merge controls using same required semantics; not native execution.
 def merge(parts):

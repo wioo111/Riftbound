@@ -512,6 +512,14 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         return rows;
     }
     private static long key(int x,int z){return BlockPos.asLong(x,0,z);}
+    private boolean currentSourceSnapshot(StructureTemplate root,List<GeometryPart> roster,List<StructureTemplate> nativeParts){
+        var rootId=new ResourceLocation(family.templateId());
+        if(manager.get(rootId).orElse(null)!=root||roster.size()!=nativeParts.size())return false;
+        for(int i=0;i<roster.size();i++)if(manager.get(new ResourceLocation(roster.get(i).asset())).orElse(null)!=nativeParts.get(i))return false;
+        // A native reload during the recheck must not leave an aggregate
+        // containing sources from different resource generations.
+        return manager.get(rootId).orElse(null)==root;
+    }
     private Optional<Geometry> geometry(){
         if(family==null)return Optional.empty();var source=manager.get(new ResourceLocation(family.templateId()));
         if(source.isEmpty()||!source.get().getSize().equals(family.size)){composite=null;return Optional.empty();}
@@ -548,6 +556,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         if(g==null)return Optional.empty();var residents=g.residents();
         if(family.complexCrimson()&&residents.size()!=10||family.mineComplex()&&residents.size()!=1+MineNetworkWing.residentCount()||family.floating()&&!family.district()&&!family.realm()&&!residents.isEmpty()||family.district()&&residents.size()!=4||family.realm()&&residents.size()!=4+FloatingDistrictWing.residentCount()||family==Family.DECLINING&&residents.size()!=3||family==Family.CURSED&&residents.size()!=4||family==Family.LOST&&residents.size()!=1||family==Family.GATE&&!residents.isEmpty()||family.waystation()&&residents.size()!=(family.royalCourt()?2+RoyalCourtWing.residentCount():2))return Optional.empty();
         if(family.composite()){
+            if(!currentSourceSnapshot(source.get(),canonical,templates))return Optional.empty();
             var shared=compositeShare(source.get(),canonical,templates,family,g);
             composite=new LocalComposite(compositeIdentity(source.get(),canonical,templates,family,shared),shared);return Optional.of(shared);
         }
