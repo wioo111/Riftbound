@@ -13,6 +13,7 @@ assert 'survey.checkStock' in helper and 'survey.checkDirected' in helper and 'S
 assets=[('expansion_prison_extended_0',9,7,33,10,5255,6),('expansion_prison_extended_1',14,7,33,10,5255,6),('expansion_corrupt_altar_0',5,13,19,17,5263,0),('expansion_corrupt_altar_1',13,13,19,17,5263,0),('library_courtyard_0',9,7,19,8,3496,1),('library_courtyard_1',14,7,19,8,3496,1)]
 def rot(x,z,r):return [(x,z),(-z,x),(-x,-z),(z,-x)][r]
 report=[];cases=0
+assert 'if(!family.mine()&&highest' in piece and 'routeCells(route,family)' in piece and 'exact former mine side opening' in piece
 for name,front,deck,w,h,n,residents in assets:
  a=nbt_lite(gzip.decompress((D/'structures/ancient'/f'{name}.nbt').read_bytes()))
  assert a['size']==[w,h,23] and len(a['blocks'])==n and len(a['entities'])==residents
@@ -34,4 +35,25 @@ for name,front,deck,w,h,n,residents in assets:
    assert max(max(abs(x//16-rx),abs(z//16-rz))for x,z in source|exterior)<=4
    cases+=1
  report.append({'asset':name,'rows':n,'resident':residents,'front':front,'deck':deck,'loot':sum('LootTable'in b.get('nbt',{}) for b in a['blocks'])})
+for arm,front in [(0,8),(1,12)]:
+ name=f'expansion_mine_{arm}';a=nbt_lite(gzip.decompress((D/'structures/ancient'/f'{name}.nbt').read_bytes()))
+ assert a['size']==[19,12,23] and len(a['blocks'])==5244 and len(a['entities'])==1
+ rows={tuple(b['pos']):a['palette'][b['state']]['Name']for b in a['blocks']}
+ for x in range(front-1,front+2):
+  for y in (1,2):assert rows[(x,y,0)]=='minecraft:air'
+ for x in (7,8,9):
+  for y in (1,2):assert rows[(x,y,22)]=='minecraft:air'
+ if arm==0:
+  for z in (14,15):
+   for y in range(4):assert rows[(18,y,z)]=='minecraft:deepslate_bricks'
+   for y in (1,2):assert rows[(17,y,z)]=='minecraft:air'
+ for r in range(4):
+  source={rot(x,z,r)for x,y,z in rows}
+  zones=[{rot(x,z,r)for x in range(front-2,front+3)for z in range(-25,0)}, {rot(x,z,r)for x in range(6,11)for z in range(23,48)}]
+  if arm==0:zones.append({rot(x,z,r)for x in range(19,44)for z in range(13,18)})
+  for zone in zones:assert not source&zone
+  for i in range(len(zones)):
+   for k in range(i):assert not zones[i]&zones[k]
+  cases+=3
+ report.append({'asset':name,'rows':len(rows),'resident':1,'routes':len(zones),'loot':sum('LootTable'in b.get('nbt',{})for b in a['blocks'])})
 print(json.dumps({'scope':'static exact source and rotated exterior only','cases':cases,'assets':report},indent=2))

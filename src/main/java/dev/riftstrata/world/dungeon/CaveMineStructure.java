@@ -1,6 +1,7 @@
 package dev.riftstrata.world.dungeon;
 
 import com.mojang.serialization.JsonOps;
+import dev.riftstrata.world.reshape.*;
 import com.google.gson.JsonParser;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
@@ -71,74 +72,25 @@ public final class CaveMineStructure extends Structure {
     @Override public StructureType<?> type() { return TYPE.get(); }
 
     @Override
-    protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
+    protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){return AdaptiveStockSurfaceStructure.stub(nativePlan(c,null));}
+    public AdaptiveStockSurfaceStructure.Plan nativePlan(GenerationContext c,ChunkGeneratorStructureState confined){
         int y=startHeight.sample(c.random(),new WorldGenerationContext(c.chunkGenerator(),c.heightAccessor()));
-        if(y<-29 || y>-12) return Optional.empty();
-        BlockPos anchor=new BlockPos(c.chunkPos().getMinBlockX(),y,c.chunkPos().getMinBlockZ());
-        if(!startPool.unwrapKey().map(k->k.location().equals(
-            new ResourceLocation("riftstrata","ancient/expansion_mine"))).orElse(false)) return Optional.empty();
-        var optional=JigsawPlacement.addPieces(c,startPool,Optional.empty(),1,anchor,false,Optional.empty(),28);
-        if(optional.isEmpty()) return Optional.empty();
-        var stub=optional.get();
-        var builder=stub.getPiecesBuilder();
-        var pieces=builder.build().pieces();
-        if(pieces.size()!=1 || !(pieces.get(0) instanceof PoolElementStructurePiece root)
-                || !(root.getElement() instanceof SinglePoolElement element)) return Optional.empty();
-        var ops=RegistryOps.create(JsonOps.INSTANCE,c.registryAccess());
-        var serialized=SinglePoolElement.CODEC.encodeStart(ops,element).result();
-        if(serialized.isEmpty() || !serialized.get().isJsonObject()) return Optional.empty();
-        var object=serialized.get().getAsJsonObject();
-        var id=object.get("location");
-        if(id==null || !id.isJsonPrimitive() || !id.getAsJsonPrimitive().isString()) return Optional.empty();
-        int front=switch(id.getAsString()) {
-            case "riftstrata:ancient/expansion_mine_0" -> 7;
-            case "riftstrata:ancient/expansion_mine_1" -> 11;
-            default -> -1;
+        if(y<-29||y>-12||!startPool.unwrapKey().map(k->k.location().equals(new ResourceLocation("riftstrata","ancient/expansion_mine"))).orElse(false)
+                ||startPool.value().size()!=2)return AdaptiveStockSurfaceStructure.Plan.unknown();
+        var optional=JigsawPlacement.addPieces(c,startPool,Optional.empty(),1,new BlockPos(c.chunkPos().getMinBlockX(),y,c.chunkPos().getMinBlockZ()),false,Optional.empty(),28);
+        if(optional.isEmpty())return AdaptiveStockSurfaceStructure.Plan.unknown();
+        var stub=optional.get();var pieces=stub.getPiecesBuilder().build().pieces();
+        if(pieces.size()!=1||!(pieces.get(0) instanceof PoolElementStructurePiece root)||!root.getJunctions().isEmpty()
+                ||!(root.getElement() instanceof SinglePoolElement element)||!exactDimensions(root))return AdaptiveStockSurfaceStructure.Plan.unknown();
+        var raw=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(JsonOps.INSTANCE,c.registryAccess()),element).result();
+        if(raw.isEmpty()||!raw.get().isJsonObject())return AdaptiveStockSurfaceStructure.Plan.unknown();
+        var data=raw.get().getAsJsonObject();if(!"minecraft:empty".equals(stringValue(data.get("processors")))||!"rigid".equals(stringValue(data.get("projection"))))return AdaptiveStockSurfaceStructure.Plan.unknown();
+        var family=switch(stringValue(data.get("location"))){
+            case "riftstrata:ancient/expansion_mine_0"->AdaptiveSurfacePiece.Family.MINE_W;
+            case "riftstrata:ancient/expansion_mine_1"->AdaptiveSurfacePiece.Family.MINE_E;
+            default->null;
         };
-        if(front<0 || !exactDimensions(root) || !root.getJunctions().isEmpty()
-                || !"minecraft:empty".equals(stringValue(object.get("processors")))
-                || !"rigid".equals(stringValue(object.get("projection")))) return Optional.empty();
-        // Keep the original orientation when it is viable. Otherwise try just the
-        // three other orientations of that same template at the same anchor and Y.
-        Rotation original=root.getRotation();
-        // A locate request checks many candidates. Do not build terrain columns for
-        // a center that fails the original cave-biome rule.
-        boolean stockMineChecked=false;
-        Map<Long,NoiseColumn> sampledColumns=new HashMap<>();
-        for(Rotation offset:new Rotation[]{Rotation.NONE,Rotation.CLOCKWISE_90,
-                Rotation.CLOCKWISE_180,Rotation.COUNTERCLOCKWISE_90}) {
-            Rotation facing=original.getRotated(offset);
-            var alt=facing==original ? root : new PoolElementStructurePiece(c.structureTemplateManager(),
-                element,root.getPosition(),root.getGroundLevelDelta(),facing,
-                element.getBoundingBox(c.structureTemplateManager(),root.getPosition(),facing));
-            var box=alt.getBoundingBox();
-            if(!exactDimensions(alt)) continue;
-            var center=new BlockPos((box.minX()+box.maxX())/2,stub.position().getY(),(box.minZ()+box.maxZ())/2);
-            if(!c.validBiome().test(c.biomeSource().getNoiseBiome(center.getX()>>2,
-                center.getY()>>2,center.getZ()>>2,c.randomState().sampler()))) continue;
-            if(!stockMineChecked) {
-                stockMineChecked=true;
-                if(!avoidsVanillaMineCandidates(c,ops)) return Optional.empty();
-            }
-            var apron=usableApron(c,alt,front,0,-1,sampledColumns)
-                .or(()->usableApron(c,alt,7,22,1,sampledColumns));
-            if(apron.isEmpty() || !dryThreshold(c,alt,front,-1,sampledColumns)
-                    || !dryThreshold(c,alt,7,23,sampledColumns)) continue;
-            // Proof candidate only: attach a side door to a start already admitted by the unchanged original gate.
-            // No fallback admission, extra candidate rotation, or terrain write is introduced here.
-            var side = sideDoor(c, alt, id.getAsString());
-            if(facing==original) {
-                builder.addPiece(new MineCaveApronPiece(apron.get()));
-                side.ifPresent(builder::addPiece);
-                return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
-            }
-            return Optional.of(new GenerationStub(center,piecesBuilder -> {
-                piecesBuilder.addPiece(alt);
-                piecesBuilder.addPiece(new MineCaveApronPiece(apron.get()));
-                side.ifPresent(piecesBuilder::addPiece);
-            }));
-        }
-        return Optional.empty();
+        return family==null?AdaptiveStockSurfaceStructure.Plan.unknown():AdaptiveBuriedSites.deepMine(c,stub,root,family,confined);
     }
 
     private static Optional<MineCaveApronPiece> sideDoor(GenerationContext c, PoolElementStructurePiece root, String id) {
