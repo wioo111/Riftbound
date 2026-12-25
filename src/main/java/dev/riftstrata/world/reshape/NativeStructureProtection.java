@@ -159,6 +159,9 @@ public final class NativeStructureProtection {
                     &&entry.biome().get()==c.biomeSource())return state;
         }
         var fresh=ChunkGeneratorStructureState.createForNormal(c.randomState(),c.seed(),c.biomeSource(),registry.asLookup());
+        // Native lazy placement maps are mutable during initial setup. Publish
+        // only after the single locked initialization; ring futures are native.
+        fresh.ensureStructuresGenerated();
         while(DETACHED_STATES.size()>=2)DETACHED_STATES.removeFirst();
         DETACHED_STATES.addLast(new NativeStateEntry(c.seed(),new java.lang.ref.WeakReference<>(registry),
                 new java.lang.ref.WeakReference<>(c.randomState()),new java.lang.ref.WeakReference<>(c.biomeSource()),
