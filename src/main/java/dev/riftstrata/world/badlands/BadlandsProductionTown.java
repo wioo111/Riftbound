@@ -239,6 +239,9 @@ public final class BadlandsProductionTown extends Structure {
         int y=c.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
         return Optional.of(new GenerationStub(new BlockPos(x,y,z),Either.right(builder)));
     }
+    public static Optional<Instance> loadedInstance(net.minecraft.server.level.ServerLevel level,net.minecraft.world.level.chunk.LevelChunk chunk){
+        return BadlandsProductionWitness.loadedInstance(level,chunk);
+    }
     public static Optional<Instance> fromStart(StructureStart start){
         if(start==null||!start.isValid()||!(start.getStructure() instanceof BadlandsProductionTown))return Optional.empty();
         var children=start.getPieces();if(children.isEmpty()||!(children.get(0) instanceof BadlandsProductionPiece first))return Optional.empty();
