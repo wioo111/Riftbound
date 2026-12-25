@@ -2,6 +2,8 @@ package dev.riftstrata.world.wayfinding;
 
 import java.util.ArrayDeque;
 import dev.riftstrata.world.abyss.AbyssTrench;
+import dev.riftstrata.world.badlands.BadlandsProductionTown;
+import dev.riftstrata.world.badlands.BadlandsProductionPiece;
 import dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure;
 import dev.riftstrata.world.reshape.AdaptiveSurfacePiece;
 import dev.riftstrata.world.reshape.SurfaceRoute;
@@ -183,7 +185,14 @@ final class WayfindingTargets {
 
     @Nullable private static Wayfinding.Result fromStart(ServerLevel level, Target t,
                                                          @Nullable StructureStart start, BlockPos origin) {
-        if (start == null || !start.isValid() || start.getPieces().size() > 8) return null;
+        if (start == null || !start.isValid()) return null;
+        // The 127 authored parts and 1–2 native apron pieces are a single town.
+        // Keep the historical eight-piece bound for generic readers only.
+        if(townPieces(start)){
+            var town=exactTown(level,t,start);
+            return town==null?null:townArea(level,town);
+        }
+        if(start.getPieces().size()>8)return null;
         var modern=modernSurface(level,t,start);
         if(modern!=null){
             var center=modern.authoredBox().getCenter();
@@ -722,6 +731,26 @@ final class WayfindingTargets {
         return hasSurveyRoot(level,target,chunk)?Boolean.TRUE:null;
     }
 
+    private static boolean currentTownType(ServerLevel level,Target t){
+        return "badlands".equals(t.recipe())&&level.registryAccess().registryOrThrow(Registries.STRUCTURE)
+                .get(t.structure()) instanceof BadlandsProductionTown;
+    }
+    private static boolean townPieces(StructureStart s){
+        return !s.getPieces().isEmpty()&&s.getPieces().get(0) instanceof BadlandsProductionPiece;
+    }
+    private static @Nullable BadlandsProductionTown.Instance exactTown(ServerLevel level,Target t,StructureStart s){
+        if(!currentTownType(level,t)||s.getStructure()!=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure()))
+            return null;
+        return BadlandsProductionTown.fromStart(s).filter(i->townInBounds(level,i)).orElse(null);
+    }
+    private static boolean townInBounds(ServerLevel level,BadlandsProductionTown.Instance town){
+        return !level.isOutsideBuildHeight(town.origin())&&!level.isOutsideBuildHeight(town.origin().above(111))
+                &&level.getWorldBorder().isWithinBounds(town.entryFeet());
+    }
+    private static Wayfinding.Result townArea(ServerLevel level,BadlandsProductionTown.Instance town){
+        return new Wayfinding.Result(AREA,level.dimension(),town.entryFeet(),"generated_structure_area",town.root().toLong());
+    }
+
     private static @Nullable String modernFamily(Target target){
         return switch(target.recipe()){case "ring"->"far_rift_gate";case "lost_village"->"lost_village";default->null;};
     }
@@ -737,12 +766,12 @@ final class WayfindingTargets {
     /** No missing-route guess: a loaded modern source which may have distant
      * unloaded dependencies cannot inherit the old local three-cell demotion. */
     static boolean modernSurfaceUncertain(ServerLevel level,Target t,BlockPos at){
-        if(!currentSurfaceType(level,t))return false;
+        if(!currentSurfaceType(level,t)&&!currentTownType(level,t))return false;
         var local=level.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);
         if(local==null)return true;
         var structure=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure());
         var direct=local.getStartForStructure(structure);
-        if(direct!=null&&direct.isValid())return modernSurface(level,t,direct)!=null
+        if(direct!=null&&direct.isValid())return townPieces(direct)||modernSurface(level,t,direct)!=null
                 ||direct.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance);
         var refs=local.getReferencesForStructure(structure);
         if(refs.isEmpty()||refs.size()>MAX_REFERENCES)return true;
@@ -753,7 +782,7 @@ final class WayfindingTargets {
             if(root==null)return true;
             var start=root.getStartForStructure(structure);
             if(start==null||!start.isValid()||start.getChunkPos().toLong()!=ref)return true;
-            if(modernSurface(level,t,start)!=null||start.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance))return true;
+            if(townPieces(start)||modernSurface(level,t,start)!=null||start.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance))return true;
             if(exactSurveyStart(level,t,start))old=true;else return true;
         }
         return !old;
@@ -820,13 +849,14 @@ final class WayfindingTargets {
     }
 
     private static boolean exactSurveyStart(ServerLevel level,Target target,StructureStart start){
+        if(townPieces(start))return exactTown(level,target,start)!=null;
         if(modernSurface(level,target,start)!=null)return true;
         if(start.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance))return false;
         if(storedOnlySurvey(target))return actualStoredRoot(level,target,start);
         if(start.getPieces().size()!=1||!(start.getPieces().get(0) instanceof PoolElementStructurePiece piece))return false;
         var registry=level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         if(!(registry.get(target.structure()) instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure)
-                &&!currentSurfaceType(level,target))return false;
+                &&!currentSurfaceType(level,target)&&!currentTownType(level,target))return false;
         var ops=net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE,level.registryAccess());
         var encoded=net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement.CODEC.encodeStart(ops,piece.getElement()).result();
         if(encoded.isEmpty()||!(encoded.get() instanceof CompoundTag element))return false;
@@ -909,7 +939,7 @@ final class WayfindingTargets {
         var registry=level.registryAccess();
         var structure=registry.registryOrThrow(Registries.STRUCTURE).get(t.structure());
         var set=registry.registryOrThrow(Registries.STRUCTURE_SET).get(t.set());
-        return (structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure||currentSurfaceType(level,t))
+        return (structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure||currentSurfaceType(level,t)||currentTownType(level,t))
                 &&set!=null&&set.structures().size()==1&&set.structures().get(0).structure().value()==structure
                 &&set.placement() instanceof RandomSpreadStructurePlacement;
     }
@@ -1177,6 +1207,15 @@ final class WayfindingTargets {
                 || !start.contains("ChunkX",Tag.TAG_INT) || !start.contains("ChunkZ",Tag.TAG_INT)
                 || start.getInt("ChunkX")!=candidate.x || start.getInt("ChunkZ")!=candidate.z)return null;
         var children=start.getList("Children",Tag.TAG_COMPOUND);
+        if(!children.isEmpty()&&"riftstrata:badlands_production_piece".equals(children.getCompound(0).getString("id"))){
+            if(!currentTownType(level,t))return null;
+            var town=BadlandsProductionTown.fromStored(candidate,start).filter(i->townInBounds(level,i)).orElse(null);
+            if(town==null)return null;
+            var site=new BlockPos(candidate.getMiddleBlockX(),64,candidate.getMiddleBlockZ());
+            if(level.isOutsideBuildHeight(site)||!level.getWorldBorder().isWithinBounds(site))return null;
+            scan.unresolved=false;
+            return new Wayfinding.Result(AREA,level.dimension(),town.entryFeet(),"stored_verified_site",candidate.toLong());
+        }
         if(children.size()!=1)return null;
         var piece=children.getCompound(0);
         if("riftstrata:adaptive_surface_piece".equals(piece.getString("id"))){
@@ -1248,7 +1287,7 @@ final class WayfindingTargets {
         if(!genericSurvey(t)||!((first==1&&last==8)||(first==9&&last==24)))return null;
         var set=level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).get(t.set());
         var structure=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure());
-        if(!(structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure)&&!currentSurfaceType(level,t)
+        if(!(structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure)&&!currentSurfaceType(level,t)&&!currentTownType(level,t)
                 ||set==null||set.structures().size()!=1||set.structures().get(0).structure().value()!=structure
                 ||!(set.placement() instanceof RandomSpreadStructurePlacement placement))return null;
         var chunks=level.getChunkSource();
