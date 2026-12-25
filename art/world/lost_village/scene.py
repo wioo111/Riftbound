@@ -219,7 +219,7 @@ for z in range(118,112,-1):
         cell(x,y,z,stair('spruce','north'));box(x,y+1,z,x,y+3,z,None)
 box(47,29,106,53,29,112,'spruce_planks');box(47,30,106,53,30,107,'spruce_fence')
 bed(51,30,108,'north','red');bed(54,30,108,'north','white')
-cell(55,30,108,'barrel');cell(50,30,109,'bookshelf');light(52,31,108)
+cell(55,30,108,'barrel');cell(50,30,109,'bookshelf');cell(52,30,108,'spruce_planks');light(52,31,108)
 box(52,25,108,54,25,109,'spruce_planks');bench(51,54,25,107)
 cell(56,25,119,'furnace:facing=west');cell(56,26,119,'smoker:facing=west');cell(55,25,120,'crafting_table')
 post(57,120,25,36,'cobblestone');post(58,120,25,36,'cobblestone')
@@ -349,7 +349,7 @@ window(53,29,100,board=True);window(62,29,88,axis='z');window(57,29,86)
 cell(58,29,86,'spruce_planks');actors.append(dict(type='minecraft:item_frame',block=[58,29,87],facing='south',item=None,role='old cartographer neutral display frame'))
 stash('cartographer_cache',58,28,89)
 gable_z(48,62,86,100,33,'spruce')
-light(57,29,92);cell(61,30,94,'spruce_wall_sign:facing=west')
+cell(57,28,92,'spruce_planks');light(57,29,92);cell(61,30,94,'spruce_wall_sign:facing=west')
 markers.update(entry=[72,25,142],sign=[61,30,94],lectern=[55,28,89],frame=[58,29,87],cartographer_cache=[58,28,89],west_pier=[65,24,128],east_pier=[78,24,136])
 role('cartographer',[43,27,85,63,42,101],'实地图桌、公用书架和独立居住寝位','书桌迁移方向指向村北，生活床铺仍留，门板打开',[62,28,94],[70,27,94])
 
@@ -395,8 +395,9 @@ for x in(106,107,108):cell(x,33,53,'barrel')
 stash('grain_supplies',118,33,51,'barrel:facing=up')
 beam_x(104,120,37,47)
 gable_x(104,120,40,54,38,'dark_oak')
-for x in(102,103):
+for x in(104,105):
  for z in (46,53):post(x,z,32,35)
+for z in (46,53):beam_x(102,105,35,z)
 beam_z(102,35,46,53);box(102,36,45,104,36,54,'spruce_slab')
 role('grain_store',[102,31,39,121,48,55],'抬升干燥粮仓、装货台和分仓货物','散落麦秸与未搬粮垛沿装货门，仓背板封堵',[103,32,50],[97,32,50])
 site('grain_mimic','mimic',111,33,49,'grain_store','站在粮箱背后，宽卸货口提供后退空间')
@@ -453,7 +454,7 @@ for x,z in [(84,68),(84,74),(84,79),(94,68),(102,67),(102,79),(94,59)]:
 for z in(70,76):
     post(85,z,15,18);post(100,z,15,18);beam_x(85,100,18,z)
 for x,z in [(87,69),(96,65),(87,77),(100,76)]:
-    light(x,17,z,True,soul=(z==77))
+    cell(x,18,z,'spruce_log');light(x,17,z,True,soul=(z==77))
 bed(85,15,69,'north','red');bed(87,15,69,'north','white');bed(86,15,75,'north','brown')
 cell(84,15,71,'spruce_planks');cell(84,16,71,'flower_pot')
 box(100,15,70,101,15,73,'spruce_planks');cell(101,16,71,'flower_pot')
@@ -493,7 +494,7 @@ box(86,13,35,101,19,45,'stone_bricks');box(87,15,36,100,18,44,None);box(91,15,45
 box(81,13,36,86,19,42,'mossy_stone_bricks');box(82,15,37,85,18,41,None)
 box(86,15,39,86,16,39,None);door(86,15,39,'east','iron',False)
 markers['grave_gate']=[86,15,39]
-stash('crypt_relic',83,15,38);light(84,17,40,True,True)
+stash('crypt_relic',83,15,38);cell(84,18,40,'spruce_log');light(84,17,40,True,True)
 for x,z in[(88,37),(90,37),(94,37),(96,37)]:
     box(x,15,z,x,15,z+2,'stone_bricks');cell(x,16,z,'stone_brick_slab')
 way('crypt_main',[(92,14,44),(99,14,44),(99,14,43)],'stone_bricks',1,terrain=False)
@@ -566,8 +567,8 @@ cell(67,43,37,'stone_bricks')
 for q in ((68,42,38),(69,42,38),(70,42,38)):cell(*q,'spruce_planks')
 box(68,43,38,70,45,38,None)
 # Bell hangs directly below beam; source accessible on the platform.
-beam_x(66,73,46,39);cell(70,45,39,'chain');cell(70,44,39,'bell:attachment=ceiling,facing=south')
-markers['bell']=[70,44,39]
+beam_x(66,73,46,39);cell(70,45,39,'bell:attachment=ceiling,facing=south')
+markers['bell']=[70,45,39]
 # Narrow roof cap stepped upward with offset eastern ridge.
 for r in range(4):
     x0=66+r;x1=73-r;z0=33+r;z1=42-r;y=48+r
