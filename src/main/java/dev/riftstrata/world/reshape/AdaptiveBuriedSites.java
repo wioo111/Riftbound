@@ -77,6 +77,27 @@ public final class AdaptiveBuriedSites {
             return reserve(c,AdaptiveStockSurfaceStructure.Plan.complete(c,host,piece),family,confined);
         }catch(RuntimeException unavailable){return AdaptiveStockSurfaceStructure.Plan.unknown();}
     }
+    public static AdaptiveStockSurfaceStructure.Plan waystation(Structure.GenerationContext c,BlockPos host,
+            PoolElementStructurePiece source,List<WaystationChild> children,ChunkGeneratorStructureState confined){
+        try{
+            var family=AdaptiveSurfacePiece.Family.WAYSTATION;
+            if(!WaystationChild.exact(children)||!source.getPosition().atY(0).equals(family.rootOrigin(c.chunkPos(),source.getRotation())))return AdaptiveStockSurfaceStructure.Plan.unknown();
+            int low=c.heightAccessor().getMinBuildHeight()+2,high=Math.min(284,c.heightAccessor().getMaxBuildHeight()-family.size.getY()-1);
+            if(low>high)return AdaptiveStockSurfaceStructure.Plan.unknown();
+            int y=Math.max(source.getPosition().getY(),c.chunkGenerator().getSeaLevel()+1-26);
+            for(var port:family.ports()){
+                var p=source.getPosition().offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(port.local(),Mirror.NONE,source.getRotation(),BlockPos.ZERO));
+                y=Math.max(y,SurfaceRoute.exposedWaterTop(c,p)+1-port.local().getY());
+            }
+            y=Math.max(low,Math.min(high,y));source.move(0,y-source.getPosition().getY(),0);
+            var routes=new ArrayList<SurfaceRoute>();for(var port:family.ports()){
+                var p=source.getPosition().offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(port.local(),Mirror.NONE,source.getRotation(),BlockPos.ZERO));
+                routes.add(SurfaceRoute.adapt(c,p,source.getRotation().rotate(port.direction())));
+            }
+            var piece=new AdaptiveSurfacePiece(c.structureTemplateManager(),source,c.chunkPos(),family,routes,children);
+            return reserve(c,AdaptiveStockSurfaceStructure.Plan.complete(c,host,piece),family,confined);
+        }catch(RuntimeException unavailable){return AdaptiveStockSurfaceStructure.Plan.unknown();}
+    }
     private static AdaptiveStockSurfaceStructure.Plan reserve(Structure.GenerationContext c,AdaptiveStockSurfaceStructure.Plan plan,
             AdaptiveSurfacePiece.Family family,ChunkGeneratorStructureState confined){
         try{
@@ -86,9 +107,11 @@ public final class AdaptiveBuriedSites {
                 var result=survey.checkStock(e.getKey(),protection.searchBounds(),e.getValue(),protection::relation);
                 if(result!=NativeStructureProtection.Verdict.CLEAR)return result==NativeStructureProtection.Verdict.CONFLICT?AdaptiveStockSurfaceStructure.Plan.absent():AdaptiveStockSurfaceStructure.Plan.unknown();
             }
-            String own=family.ice()?"riftstrata:full_ice_temple":"riftstrata:"+family.id;
+            String own=family.waystation()?"riftstrata:ancient_waystations":family.ice()?"riftstrata:full_ice_temple":"riftstrata:"+family.id;
             var higher=new TreeMap<String,Integer>(Map.of("riftstrata:far_rift_gate",6,"riftstrata:wild_badlands_settlement",15,"riftstrata:abyss_trench",8,"riftstrata:ancient_waystations",8,"riftstrata:corruption_rift",8,"riftstrata:crimson_nest",8,"riftstrata:expansion_mine",8,"riftstrata:long_night_villages",8,"riftstrata:ancient_watchtowers",3));
-            if(family.corruption()){
+            if(family.waystation()){
+                higher.keySet().retainAll(Set.of("riftstrata:far_rift_gate","riftstrata:wild_badlands_settlement","riftstrata:abyss_trench"));
+            }else if(family.corruption()){
                 higher.remove("riftstrata:expansion_mine");higher.remove("riftstrata:long_night_villages");higher.remove("riftstrata:ancient_watchtowers");
                 higher.remove("riftstrata:crimson_nest");if(family.purple())higher.remove("riftstrata:corruption_rift");
             }

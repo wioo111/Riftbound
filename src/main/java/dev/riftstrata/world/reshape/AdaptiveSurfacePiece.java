@@ -50,6 +50,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         DECK("far_rift_village","far_rift/sites/suspended_village","far_rift/sites/village_split/deck",17,14,19,0,false),
         DECK_COURTYARD("far_rift_village_courtyard","far_rift/sites/suspended_village","far_rift/sites/village_split/deck_courtyard",17,14,19,0,false),
         DECK_FULL("far_rift_village_full","far_rift/sites/suspended_village","far_rift/sites/suspended_village",17,14,19,0,false),
+        WAYSTATION("waystation","ancient_waystation","ancient/waystation_living_railway",25,35,15,31,false),
         PURPLE_W("purple_w","corruption_rift","world/corruption/rift_0",31,28,25,25,false),
         PURPLE_E("purple_e","corruption_rift","world/corruption/rift_1",31,28,25,25,false),
         CRIMSON_W("crimson_w","crimson_nest","world/corruption/nest_deep_0",31,113,31,110,false),
@@ -76,7 +77,8 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         public static Optional<Family> floatingAsset(String structure,String asset){return Arrays.stream(values()).filter(f->f.floating()&&("riftstrata:"+f.id).equals(structure)&&f.templateId().equals(asset)).findFirst();}
         /** Only the originally certified natural-floor apron of floorless
          * shipyard/fossil needs newly supplied walking deck. */
-        boolean buried(){return corruption()||micro()||mine()||library()||this==PRISON_W||this==PRISON_E||this==ALTAR_W||this==ALTAR_E;}
+        boolean buried(){return waystation()||corruption()||micro()||mine()||library()||this==PRISON_W||this==PRISON_E||this==ALTAR_W||this==ALTAR_E;}
+        boolean waystation(){return this==WAYSTATION;}
         boolean purple(){return this==PURPLE_W||this==PURPLE_E;}
         boolean corruption(){return purple()||this==CRIMSON_W||this==CRIMSON_E;}
         boolean micro(){return this==MICRO_W||this==MICRO_E;}
@@ -85,7 +87,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         boolean mine(){return this==MINE_W||this==MINE_E;}
         boolean library(){return this==LIBRARY_W||this==LIBRARY_E;}
         int front(){return switch(this){case LIBRARY_W,PRISON_W->9;case LIBRARY_E,PRISON_E->14;case ALTAR_W->5;case ALTAR_E->13;default->throw new IllegalStateException();};}
-        BlockPos rootOrigin(ChunkPos r,Rotation turn){if(micro())return new BlockPos(r.getMinBlockX()-1,0,r.getMinBlockZ()+2).offset(StructureTemplate.transform(new BlockPos(6,0,0),Mirror.NONE,turn,BlockPos.ZERO));if(ice())return new BlockPos(r.getMinBlockX()+16,0,r.getMinBlockZ()+16).subtract(StructureTemplate.transform(new BlockPos(9,0,11),Mirror.NONE,turn,BlockPos.ZERO));if(mine()||corruption())return new BlockPos(r.getMinBlockX(),0,r.getMinBlockZ());if(library())return new BlockPos(r.getMinBlockX()-1,0,r.getMinBlockZ()+2);if(buried())return new BlockPos(r.getMiddleBlockX(),0,r.getMiddleBlockZ()).subtract(StructureTemplate.transform(new BlockPos(front(),0,-1),Mirror.NONE,turn,BlockPos.ZERO));return new BlockPos(village||this==GATE?r.getMinBlockX():r.getMiddleBlockX(),0,village||this==GATE?r.getMinBlockZ():r.getMiddleBlockZ());}
+        BlockPos rootOrigin(ChunkPos r,Rotation turn){if(micro())return new BlockPos(r.getMinBlockX()-1,0,r.getMinBlockZ()+2).offset(StructureTemplate.transform(new BlockPos(6,0,0),Mirror.NONE,turn,BlockPos.ZERO));if(ice())return new BlockPos(r.getMinBlockX()+16,0,r.getMinBlockZ()+16).subtract(StructureTemplate.transform(new BlockPos(9,0,11),Mirror.NONE,turn,BlockPos.ZERO));if(mine()||corruption()||waystation())return new BlockPos(r.getMinBlockX(),0,r.getMinBlockZ());if(library())return new BlockPos(r.getMinBlockX()-1,0,r.getMinBlockZ()+2);if(buried())return new BlockPos(r.getMiddleBlockX(),0,r.getMiddleBlockZ()).subtract(StructureTemplate.transform(new BlockPos(front(),0,-1),Mirror.NONE,turn,BlockPos.ZERO));return new BlockPos(village||this==GATE?r.getMinBlockX():r.getMiddleBlockX(),0,village||this==GATE?r.getMinBlockZ():r.getMiddleBlockZ());}
         boolean floorless(){return this==YARD||this==YARD_RUPTURED||this==WHALE||this==WHALE_FRACTURED;}
         boolean wideDeck(){return this==DECK||this==DECK_COURTYARD||this==DECK_FULL||this==YARD_FULL||this==WHALE_FULL||this==OBS_FULL;}
 
@@ -97,6 +99,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
             case PALACE,PALACE_GALLERY,OBS,OBS_SCREENED->List.of(new Port(new BlockPos(8,0,13),Direction.SOUTH));
             case YARD,YARD_RUPTURED,WHALE,WHALE_FRACTURED->List.of(new Port(new BlockPos(8,0,5),Direction.NORTH),new Port(new BlockPos(8,0,13),Direction.SOUTH));
             case YARD_FULL,OBS_FULL,WHALE_FULL,DECK,DECK_COURTYARD,DECK_FULL->List.of(new Port(new BlockPos(8,0,-1),Direction.NORTH),new Port(new BlockPos(8,0,19),Direction.SOUTH));
+            case WAYSTATION->List.of(new Port(new BlockPos(12,31,-1),Direction.NORTH),new Port(new BlockPos(12,26,15),Direction.SOUTH));
             case PURPLE_W,PURPLE_E->List.of(new Port(new BlockPos(31,25,7),Direction.EAST),new Port(new BlockPos(-1,25,16),Direction.WEST));
             case CRIMSON_W,CRIMSON_E->List.of(new Port(new BlockPos(14,110,31),Direction.SOUTH),new Port(new BlockPos(20,110,-1),Direction.NORTH));
             case MICRO_W,MICRO_E->List.of(new Port(new BlockPos(shaft(),5,-1),Direction.NORTH));
@@ -115,14 +118,17 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
     private static final Map<StructureTemplate,Geometry> CACHE=Collections.synchronizedMap(new WeakHashMap<>());
     private final StructureTemplateManager manager;
     private final ChunkPos root;private final Family family;private final List<SurfaceRoute> routes;private final boolean valid;
-    private final BoundingBox authored;
+    private final BoundingBox authored;private final List<WaystationChild> children;private Geometry composite;
     public AdaptiveSurfacePiece(StructureTemplateManager manager,PoolElementStructurePiece source,ChunkPos root,Family family,List<SurfaceRoute> routes){
-        super(manager,source.getElement(),source.getPosition(),source.getGroundLevelDelta(),source.getRotation(),whole(source.getBoundingBox(),routes,family));
-        this.manager=manager;this.root=root;this.family=family;this.routes=List.copyOf(routes);this.authored=source.getBoundingBox();
+        this(manager,source,root,family,routes,List.of());
+    }
+    public AdaptiveSurfacePiece(StructureTemplateManager manager,PoolElementStructurePiece source,ChunkPos root,Family family,List<SurfaceRoute> routes,List<WaystationChild> children){
+        super(manager,source.getElement(),source.getPosition(),source.getGroundLevelDelta(),source.getRotation(),whole(source.getBoundingBox(),routes,family,source.getPosition(),source.getRotation(),children));
+        this.manager=manager;this.root=root;this.family=family;this.routes=List.copyOf(routes);this.authored=source.getBoundingBox();this.children=List.copyOf(children);
         valid=identity()&&geometry().isPresent();if(!valid)throw new IllegalArgumentException("surface source contract");
     }
-    public record StoredIdentity(ChunkPos root,Family family,BlockPos origin,Rotation rotation,List<SurfaceRoute> approaches,BoundingBox authoredBox,BoundingBox bounds){
-        public StoredIdentity{origin=origin.immutable();approaches=List.copyOf(approaches);}
+    public record StoredIdentity(ChunkPos root,Family family,BlockPos origin,Rotation rotation,List<SurfaceRoute> approaches,BoundingBox authoredBox,BoundingBox bounds,List<WaystationChild> children){
+        public StoredIdentity{origin=origin.immutable();approaches=List.copyOf(approaches);children=List.copyOf(children);}
         public String nativeFamily(){return family.name;}public String templateId(){return family.templateId();}
         public BlockPos world(BlockPos local){return origin.offset(StructureTemplate.transform(local,Mirror.NONE,rotation,BlockPos.ZERO));}
     }
@@ -144,15 +150,16 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
                 var p=origin.offset(StructureTemplate.transform(port.local(),Mirror.NONE,turn,BlockPos.ZERO));
                 if(!route.start().equals(p)||route.forward()!=turn.rotate(port.direction()))return Optional.empty();routes.add(route);}
             var far=origin.offset(StructureTemplate.transform(new BlockPos(f.size.getX()-1,f.size.getY()-1,f.size.getZ()-1),Mirror.NONE,turn,BlockPos.ZERO));
-            var authored=BoundingBox.fromCorners(origin,far);var box=whole(authored,routes,f);
+            var children=f.waystation()?WaystationChild.load(tag).orElseThrow():List.<WaystationChild>of();if(!f.waystation()&&tag.contains("SurfaceChildren"))return Optional.empty();
+            var authored=BoundingBox.fromCorners(origin,far);var box=whole(authored,routes,f,origin,turn,children);
             if(!Arrays.equals(tag.getIntArray("BB"),array(box))||Math.max(Math.max(Math.abs((box.minX()>>4)-r.x),Math.abs((box.maxX()>>4)-r.x)),
                 Math.max(Math.abs((box.minZ()>>4)-r.z),Math.abs((box.maxZ()>>4)-r.z)))>8)return Optional.empty();
-            return Optional.of(new StoredIdentity(r,f,origin,turn,routes,authored,box));
+            return Optional.of(new StoredIdentity(r,f,origin,turn,routes,authored,box,children));
         }catch(RuntimeException invalid){return Optional.empty();}
     }
     private AdaptiveSurfacePiece(StructurePieceSerializationContext ctx,CompoundTag tag){
         super(ctx,tag);manager=ctx.structureTemplateManager();var decoded=storedIdentity(tag).orElse(null);
-        root=decoded==null?new ChunkPos(0,0):decoded.root();family=decoded==null?null:decoded.family();routes=decoded==null?List.of():decoded.approaches();
+        root=decoded==null?new ChunkPos(0,0):decoded.root();family=decoded==null?null:decoded.family();routes=decoded==null?List.of():decoded.approaches();children=decoded==null?List.of():decoded.children();
         authored=getElement().getBoundingBox(manager,getPosition(),getRotation());
         boolean good=decoded!=null&&Arrays.equals(array(authored),array(decoded.authoredBox()))&&identity()&&geometry().isPresent();
         if(good)this.boundingBox=decoded.bounds();valid=good;
@@ -167,10 +174,11 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
     @Override protected void addAdditionalSaveData(StructurePieceSerializationContext c,CompoundTag tag){
         super.addAdditionalSaveData(c,tag);if(!valid)return;
         tag.putInt("SurfaceFormat",FORMAT);tag.putLong("SurfaceRoot",root.toLong());tag.putString("SurfaceFamily",family.name);
-        var rows=new ListTag();for(var r:routes)rows.add(r.save());tag.put("SurfaceRoutes",rows);
+        var rows=new ListTag();for(var r:routes)rows.add(r.save());tag.put("SurfaceRoutes",rows);if(family.waystation())tag.put("SurfaceChildren",WaystationChild.save(children));
     }
     public boolean validSurface(){return valid;}public ChunkPos rootChunk(){return root;}
     public String nativeFamily(){return family==null?"":family.name;}public String templateId(){return family==null?"":family.templateId();}
+    public List<WaystationChild> waystationChildren(){return family!=null&&family.waystation()?children:List.of();}
     public BoundingBox authoredBox(){return authored;}
     public List<SurfaceRoute> approaches(){return valid?routes:List.of();}
     public BlockPos world(BlockPos local){return getPosition().offset(StructureTemplate.transform(local,Mirror.NONE,getRotation(),BlockPos.ZERO));}
@@ -178,6 +186,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
     public boolean loadedWitness(ServerLevel level,LevelChunk chunk){return valid&&AdaptiveSurfaceWitness.loaded(level,chunk,this);}
     String signature(){
         var text=new StringBuilder(family.name).append('|').append(root.toLong()).append('|').append(getPosition().asLong()).append('|').append(getRotation().name());
+        for(var child:children)text.append("|child:").append(child.asset());
         for(var r:routes)text.append('|').append(r.start().asLong()).append(':').append(r.forward().getName()).append(':').append(r.endGrade()).append(':').append(r.length()).append(':').append(r.sea()).append(':').append(r.mode().name());
         try{return HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(text.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)));}catch(java.security.NoSuchAlgorithmException ex){throw new IllegalStateException(ex);}
     }
@@ -216,22 +225,24 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         }
         var back=family==Family.MICRO_W?new BlockPos(x-1,4,3):new BlockPos(x,4,2);
         out.put(world(back),stone);
+        if(family==Family.MICRO_E){out.put(world(new BlockPos(x,1,2)),stone);out.put(world(new BlockPos(x,2,2)),stone);}
         return out;
     }
-    private boolean mouthColumn(BlockPos local){return !family.mine()&&!family.micro()&&!family.corruption()&&Math.abs(local.getX()-family.front())<=1&&local.getZ()>=0&&local.getZ()<=4;}
-    private static BoundingBox whole(BoundingBox b,List<SurfaceRoute> routes,Family family){
+    private boolean mouthColumn(BlockPos local){return !family.waystation()&&!family.mine()&&!family.micro()&&!family.corruption()&&Math.abs(local.getX()-family.front())<=1&&local.getZ()>=0&&local.getZ()<=4;}
+    private static BoundingBox whole(BoundingBox b,List<SurfaceRoute> routes,Family family,BlockPos origin,Rotation turn,List<WaystationChild> children){
         int x0=b.minX(),y0=b.minY(),z0=b.minZ(),x1=b.maxX(),y1=b.maxY(),z1=b.maxZ();
         for(var r:routes)for(var c:routeCells(r,family)){var p=c.pos();x0=Math.min(x0,p.getX());x1=Math.max(x1,p.getX());y0=Math.min(y0,p.getY());y1=Math.max(y1,p.getY());z0=Math.min(z0,p.getZ());z1=Math.max(z1,p.getZ());}
+        for(var child:children){var q=child.bounds(origin,turn);x0=Math.min(x0,q.minX());x1=Math.max(x1,q.maxX());y0=Math.min(y0,q.minY());y1=Math.max(y1,q.maxY());z0=Math.min(z0,q.minZ());z1=Math.max(z1,q.maxZ());}
         return new BoundingBox(x0,y0-(family.floating()?4:0),z0,x1,Math.max(y1+(family.floating()?2:0),family.buried()?b.minY()+family.deck+3:y1),z1);
     }
     private boolean identity(){
-        if(family==null||routes.size()!=family.ports().size()||!getJunctions().isEmpty())return false;
+        if(family==null||routes.size()!=family.ports().size()||!getJunctions().isEmpty()||(family.waystation()?!WaystationChild.exact(children):!children.isEmpty()))return false;
         if(!getPosition().atY(0).equals(family.rootOrigin(root,getRotation())))return false;
         var a=world(BlockPos.ZERO);var b=world(new BlockPos(family.size.getX()-1,family.size.getY()-1,family.size.getZ()-1));
         var expected=BoundingBox.fromCorners(a,b);if(!Arrays.equals(array(expected),array(authored)))return false;
         for(int i=0;i<routes.size();i++){var p=family.ports().get(i);var route=routes.get(i);
             if(!route.start().equals(world(p.local()))||route.forward()!=getRotation().rotate(p.direction()))return false;}
-        var bound=whole(authored,routes,family);
+        var bound=whole(authored,routes,family,getPosition(),getRotation(),children);
         return Math.max(Math.max(Math.abs((bound.minX()>>4)-root.x),Math.abs((bound.maxX()>>4)-root.x)),
                 Math.max(Math.abs((bound.minZ()>>4)-root.z),Math.abs((bound.maxZ()>>4)-root.z)))<=8;
     }
@@ -318,29 +329,39 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
     private Optional<Geometry> geometry(){
         if(family==null)return Optional.empty();var source=manager.get(new ResourceLocation(family.templateId()));
         if(source.isEmpty()||!source.get().getSize().equals(family.size))return Optional.empty();
-        var cached=CACHE.get(source.get());if(cached!=null)return Optional.of(cached);
-        var n=source.get().save(new CompoundTag());if(n.contains("palettes"))return Optional.empty();var palette=n.getList("palette",Tag.TAG_COMPOUND);
-        var states=new ArrayList<BlockState>();for(var row:palette)states.add(NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(),(CompoundTag)row));
+        if(family.waystation()&&composite!=null)return Optional.of(composite);
+        var cached=family.waystation()?null:CACHE.get(source.get());if(cached!=null)return Optional.of(cached);
         var cols=new HashMap<Long,List<Source>>();var seen=new HashSet<BlockPos>();var voids=new HashSet<BlockPos>();
+        var residents=new ArrayList<Resident>();var anchors=new HashSet<BlockPos>();
+        if(!appendGeometry(source.get(),family.size,BlockPos.ZERO,cols,seen,voids,residents,anchors))return Optional.empty();
+        for(var child:children){var template=manager.get(new ResourceLocation(child.asset()));
+            if(template.isEmpty()||!template.get().getSize().equals(child.size())||!appendGeometry(template.get(),child.size(),child.offset(),cols,seen,voids,residents,anchors))return Optional.empty();}
+        cols.replaceAll((k,v)->{v.sort(Comparator.comparingInt(q->q.local().getY()));return List.copyOf(v);});
+        if(family.floating()&&!residents.isEmpty()||family==Family.DECLINING&&residents.size()!=3||family==Family.CURSED&&residents.size()!=4||family==Family.LOST&&residents.size()!=1||family==Family.GATE&&!residents.isEmpty()||family.waystation()&&residents.size()!=2)return Optional.empty();
+        var g=new Geometry(Map.copyOf(cols),List.copyOf(residents),Set.copyOf(voids));if(family.waystation())composite=g;else CACHE.put(source.get(),g);return Optional.of(g);
+    }
+    private boolean appendGeometry(StructureTemplate template,Vec3i size,BlockPos offset,Map<Long,List<Source>> cols,Set<BlockPos> seen,Set<BlockPos> voids,List<Resident> residents,Set<BlockPos> anchors){
+        var n=template.save(new CompoundTag());if(n.contains("palettes"))return false;var palette=n.getList("palette",Tag.TAG_COMPOUND);
+        var states=new ArrayList<BlockState>();for(var row:palette)states.add(NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(),(CompoundTag)row));
         for(var raw:n.getList("blocks",Tag.TAG_COMPOUND)){
             var row=(CompoundTag)raw;var q=row.getList("pos",Tag.TAG_INT);int i=row.getInt("state");
-            if(q.size()!=3||i<0||i>=states.size())return Optional.empty();var p=new BlockPos(q.getInt(0),q.getInt(1),q.getInt(2));
-            if(p.getX()<0||p.getX()>=family.size.getX()||p.getY()<0||p.getY()>=family.size.getY()||p.getZ()<0||p.getZ()>=family.size.getZ()||!seen.add(p))return Optional.empty();
-            var s=states.get(i);if(s.is(Blocks.STRUCTURE_VOID)){voids.add(p);continue;}
-            if(s.is(Blocks.STRUCTURE_BLOCK)||s.is(Blocks.JIGSAW))return Optional.empty();
-            cols.computeIfAbsent(key(p.getX(),p.getZ()),k->new ArrayList<>()).add(new Source(p,s,row.contains("nbt",Tag.TAG_COMPOUND)?row.getCompound("nbt").copy():null));
+            if(q.size()!=3||i<0||i>=states.size())return false;var local=new BlockPos(q.getInt(0),q.getInt(1),q.getInt(2));
+            if(local.getX()<0||local.getX()>=size.getX()||local.getY()<0||local.getY()>=size.getY()||local.getZ()<0||local.getZ()>=size.getZ())return false;
+            var p=local.offset(offset);if(!seen.add(p))return false;
+            var state=states.get(i);var data=row.contains("nbt",Tag.TAG_COMPOUND)?row.getCompound("nbt").copy():null;
+            if(state.is(Blocks.STRUCTURE_VOID)){voids.add(p);continue;}
+            if(state.is(Blocks.STRUCTURE_BLOCK))return false;
+            if(state.is(Blocks.JIGSAW)){if(!family.waystation()||data==null||!data.getString("id").equals("minecraft:jigsaw")||!data.getString("final_state").equals("minecraft:air"))return false;state=Blocks.AIR.defaultBlockState();data=null;}
+            cols.computeIfAbsent(key(p.getX(),p.getZ()),k->new ArrayList<>()).add(new Source(p,state,data));
         }
-        cols.replaceAll((k,v)->{v.sort(Comparator.comparingInt(q->q.local().getY()));return List.copyOf(v);});
-        var residents=new ArrayList<Resident>();var anchors=new HashSet<BlockPos>();
         for(var raw:n.getList("entities",Tag.TAG_COMPOUND)){
             var row=(CompoundTag)raw;var q=row.getList("blockPos",Tag.TAG_INT);var p=row.getList("pos",Tag.TAG_DOUBLE);var data=row.getCompound("nbt");
-            if(q.size()!=3||p.size()!=3||!data.contains("id",Tag.TAG_STRING))return Optional.empty();
-            var at=new BlockPos(q.getInt(0),q.getInt(1),q.getInt(2));var vec=new Vec3(p.getDouble(0),p.getDouble(1),p.getDouble(2));
-            if(!anchors.add(at)||!residentSource(family,at,vec,data))return Optional.empty();
+            if(q.size()!=3||p.size()!=3||!data.contains("id",Tag.TAG_STRING))return false;
+            var at=new BlockPos(q.getInt(0),q.getInt(1),q.getInt(2)).offset(offset);var vec=new Vec3(p.getDouble(0)+offset.getX(),p.getDouble(1)+offset.getY(),p.getDouble(2)+offset.getZ());
+            if(!anchors.add(at)||!residentSource(family,at,vec,data))return false;
             residents.add(new Resident(at,vec,data.copy()));
         }
-        if(family.floating()&&!residents.isEmpty()||family==Family.DECLINING&&residents.size()!=3||family==Family.CURSED&&residents.size()!=4||family==Family.LOST&&residents.size()!=1||family==Family.GATE&&!residents.isEmpty())return Optional.empty();
-        var g=new Geometry(Map.copyOf(cols),List.copyOf(residents),Set.copyOf(voids));CACHE.put(source.get(),g);return Optional.of(g);
+        return true;
     }
     private static boolean neutralFrame(CompoundTag tag){
         for(String q:List.of("Fixed","Invisible","Invulnerable"))if(tag.contains(q)&&(!tag.contains(q,Tag.TAG_BYTE)||tag.getByte(q)!=0))return false;
@@ -373,6 +394,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
     private static boolean full(BlockState s,BlockGetter l,BlockPos p){return !s.isAir()&&!s.hasBlockEntity()&&s.getFluidState().isEmpty()&&!(s.getBlock() instanceof FallingBlock)&&s.isCollisionShapeFullBlock(l,p);}
     private static boolean bearing(BlockState s,BlockGetter l,BlockPos p){return (nativeTerrain(s)||s.is(Blocks.BEDROCK))&&full(s,l,p)&&!s.is(BlockTags.LOGS)&&!s.is(BlockTags.LEAVES)&&!s.is(Blocks.SNOW_BLOCK)&&!s.is(Blocks.ICE)&&!s.is(Blocks.CACTUS)&&!s.is(Blocks.MUSHROOM_STEM)&&!s.is(Blocks.BROWN_MUSHROOM_BLOCK)&&!s.is(Blocks.RED_MUSHROOM_BLOCK);}
     private void hold(ChunkPos chunk,String why,BlockPos p){LOG.warn("RIFTSTRATA_ADAPTIVE_SURFACE_HOLD family={} root={} chunk={} reason={} at={}",nativeFamily(),root,chunk,why,p);}
+    private static boolean intersectsXZ(BoundingBox b,ChunkPos chunk){return b.minX()<=chunk.getMaxBlockX()&&b.maxX()>=chunk.getMinBlockX()&&b.minZ()<=chunk.getMaxBlockZ()&&b.maxZ()>=chunk.getMinBlockZ();}
     private static boolean add(Map<BlockPos,BlockState> map,BlockPos at,BlockState s){var p=map.putIfAbsent(at,s);return p==null||p.equals(s);}
     @Override public void postProcess(WorldGenLevel level,StructureManager structures,ChunkGenerator generator,RandomSource random,BoundingBox writable,ChunkPos chunk,BlockPos start){
         if(!valid||!(level instanceof WorldGenRegion region)||!region.getCenter().equals(chunk))return;
@@ -414,7 +436,9 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
             else if(!allowed.test(q)||!add(terrain,q,row.getValue())){hold(chunk,"corruption mouth landing protected",q);return;}
         }
         if(family.micro())for(var row:microPad().entrySet())if(new ChunkPos(row.getKey()).equals(chunk)){
-            var q=row.getKey();if(expected.containsKey(q)||!allowed.test(q)||!add(terrain,q,row.getValue())){hold(chunk,"micro ice shaft landing",q);return;}
+            var q=row.getKey();var original=expected.get(q);
+            if(original!=null){if(original.tag()!=null||!original.state().isAir()){hold(chunk,"micro ice source backing unexpectedly occupied",q);return;}sourceLanding.put(q,row.getValue());}
+            else if(!allowed.test(q)||!add(terrain,q,row.getValue())){hold(chunk,"micro ice shaft landing",q);return;}
         }
         if(family.floating())for(var p:floatingPad())if(new ChunkPos(p).equals(chunk)){
             if(!expected.containsKey(p)&&(!allowed.test(p)||!add(terrain,p,Blocks.END_STONE.defaultBlockState()))){hold(chunk,"floating pad protected",p);return;}
@@ -467,7 +491,12 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
             var settings=new StructurePlaceSettings().setRotation(getRotation()).setRotationPivot(BlockPos.ZERO).setBoundingBox(clip)
                     .setIgnoreEntities(false).setFinalizeEntities(true).setKeepLiquids(false).setKnownShape(true);
             if(family.village)settings.addProcessor(dev.riftstrata.world.longnight.VillageFrameAnchor.stockProcessor());
-            if(!source.placeInWorld(region,getPosition(),getPosition(),settings,random,2)){hold(chunk,"source placement refused",getPosition());return;}
+            if(family.waystation())settings.addProcessor(JigsawReplacementProcessor.INSTANCE);
+            if(intersectsXZ(authored,chunk)&&!source.placeInWorld(region,getPosition(),getPosition(),settings,random,2)){hold(chunk,"source placement refused",getPosition());return;}
+            for(var child:children)if(intersectsXZ(child.bounds(getPosition(),getRotation()),chunk)){
+                var template=manager.get(new ResourceLocation(child.asset())).orElseThrow();var origin=world(child.offset());
+                if(!template.placeInWorld(region,origin,origin,settings,random,2)){hold(chunk,"waystation source child refused",origin);return;}
+            }
         }
         for(var row:terrain.entrySet())if(!expected.containsKey(row.getKey())&&!equivalent(region.getBlockState(row.getKey()),row.getValue())){hold(chunk,"terrain readback",row.getKey());return;}
         for(var row:expected.entrySet()){
@@ -480,7 +509,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         }
         for(var row:sourceLanding.entrySet()){
             if(!region.getBlockState(row.getKey()).isAir()||!region.setBlock(row.getKey(),row.getValue(),2)&&!region.getBlockState(row.getKey()).equals(row.getValue())){
-                hold(chunk,"corruption authored-air landing readback",row.getKey());return;}
+                hold(chunk,"exact authored-air landing readback",row.getKey());return;}
         }
         if(family==Family.MINE_W){
             for(int z=14;z<=15;z++)for(int y=1;y<=2;y++){
