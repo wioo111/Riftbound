@@ -80,6 +80,38 @@ public final class NativeStructureProtection {
         case "riftstrata:water_lift_station" -> 18;
         default -> -1;
     };}
+    /** The exact current registered implementations are the sole owners of
+     * prospective geometry. Unsupported replacements are UNKNOWN. */
+    public static DirectedStart knownDirected(Structure member,Structure.GenerationContext context,ChunkGeneratorStructureState state){
+        var key=context.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(member);
+        if(key==null)return DirectedStart.unknown();
+        String id=key.toString();
+        if(id.equals("riftstrata:wild_badlands_settlement")&&member.getClass()==dev.riftstrata.world.badlands.BadlandsProductionTown.class){
+            var plan=dev.riftstrata.world.badlands.BadlandsProductionTown.nativePlan(context,state);
+            return switch(plan.verdict()){
+                case CONFLICT -> DirectedStart.absent();
+                case UNKNOWN -> DirectedStart.unknown();
+                case CLEAR -> plan.instance().isPresent()?DirectedStart.admitted(plan.logicalBoxes(),plan.relation()):DirectedStart.unknown();
+            };
+        }
+        AdaptiveStockSurfaceStructure.Plan plan;
+        if(member.getClass()==AdaptiveStockSurfaceStructure.class){
+            var surface=(AdaptiveStockSurfaceStructure)member;String family=surface.nativeFamily();
+            String expected=family.equals("far_rift_gate")?"riftstrata:far_rift_gate":"riftstrata:long_night/"+family;
+            if(!Set.of("far_rift_gate","declining_village","cursed_village","lost_village").contains(family)
+                    ||!expected.equals(id)||!surface.matchesFamily(family))return DirectedStart.unknown();
+            plan=surface.nativePlan(context,state);
+        }else if(id.equals("riftstrata:ancient_watchtower")&&member.getClass()==dev.riftstrata.world.ancient.AncientWatchtowerStructure.class){
+            plan=((dev.riftstrata.world.ancient.AncientWatchtowerStructure)member).nativePlan(context,state);
+        }else if(id.equals("riftstrata:facility/abandoned_farm")&&member.getClass()==dev.riftstrata.world.facilities.AbandonedFarmStructure.class){
+            plan=((dev.riftstrata.world.facilities.AbandonedFarmStructure)member).nativePlan(context,state);
+        }else return DirectedStart.unknown();
+        return switch(plan.status()){
+            case ABSENT -> DirectedStart.absent();
+            case UNKNOWN -> DirectedStart.unknown();
+            case COMPLETE -> DirectedStart.admitted(plan.logicalBoxes(),plan.protection()::relation);
+        };
+    }
     private static boolean otherworld(String set){return set.startsWith("riftstrata:far_rift_")&&!set.equals("riftstrata:far_rift_gate");}
     public static Survey begin(Structure.GenerationContext context){return new Survey(context);}
     public static Survey begin(Structure.GenerationContext context,ChunkGeneratorStructureState confined){return new Survey(context,confined);}
