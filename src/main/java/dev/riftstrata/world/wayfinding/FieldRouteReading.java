@@ -65,7 +65,8 @@ final class FieldRouteReading {
                 ||r.surveyRoot()!=null&&Wayfinding.saleAnchor(l,id,r.surveyRoot(),r.position())
                 ||!WayfindingTargets.isSurveyTarget(id)&&"generated_structure_area".equals(r.evidence())));
         if(!honest){
-            player.displayClientMessage(Component.translatable("riftstrata.wayfinding.clue."+route.clue()),true);
+            var next=Component.translatable("riftstrata.wayfinding.clue."+route.clue());
+            player.displayClientMessage(VillageWayfinding.fieldStatus(route,r,next),true);
             if(WayfindingTargets.crystal(WayfindingTargets.get(id)))Wayfinding.follow(player,id);
         }else if(held.is(Items.FILLED_MAP)&&!original){
             var exact=r.status()==Wayfinding.Status.ENTRANCE;

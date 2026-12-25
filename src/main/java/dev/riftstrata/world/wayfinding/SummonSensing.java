@@ -120,7 +120,7 @@ public final class SummonSensing {
             if("pending".equals(result.evidence())){
                 boolean listening=surveyed&&Wayfinding.awaitSense(player,origin,route,held);
                 tell(player,listening?"listening":"pending");
-            }else fallback(player,target,seal);
+            }else fallback(player,target,seal,result);
             return;
         }
         point(player,target,result,seal);
@@ -138,13 +138,14 @@ public final class SummonSensing {
             return;
         }
         if(seal&&held!=p.getMainHandItem())return;
-        if(result.status()==Wayfinding.Status.UNAVAILABLE){fallback(p,route.getPath(),seal);return;}
+        if(result.status()==Wayfinding.Status.UNAVAILABLE){fallback(p,route.getPath(),seal,result);return;}
         point(p,route.getPath(),result,seal);
     }
 
-    private static void fallback(ServerPlayer p,String target,boolean seal){
-        if(seal)p.displayClientMessage(Component.translatable("riftstrata.wayfinding.clue.copper_rails"),true);
-        else tell(p,"fallback."+target);
+    private static void fallback(ServerPlayer p,String target,boolean seal,Wayfinding.Result result){
+        var clue=seal?Component.translatable("riftstrata.wayfinding.clue.copper_rails"):Component.translatable(TEXT+"fallback."+target);
+        var route=VillageWayfinding.routeFor(id(target));
+        p.displayClientMessage(route==null?clue:VillageWayfinding.fieldStatus(route,result,clue),true);
     }
 
     private static void point(ServerPlayer player,String target,Wayfinding.Result result,boolean seal){

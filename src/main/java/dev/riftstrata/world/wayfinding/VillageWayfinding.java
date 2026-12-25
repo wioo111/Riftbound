@@ -202,13 +202,17 @@ public final class VillageWayfinding {
         var found = chart(level, origin, route.target())
             .filter(c -> !Wayfinding.isInvalidated(level, route.target(), c.anchor()));
         Component hint = Component.translatable("riftstrata.wayfinding.clue." + route.clue());
-        if (found.isEmpty()) return areaLead(level, origin, route.target()).append("\n").append(hint);
+        if (found.isEmpty()) return areaLead(level, origin, route.target(),false).append("\n").append(hint);
         return Component.translatable("riftstrata.wayfinding.entrance", direction(origin, found.get().anchor()))
             .append("\n").append(hint);
     }
 
     /** A free lead, never a sale: nominal area hints are explicitly distinguished from an actual entrance. */
-    public static net.minecraft.network.chat.MutableComponent areaLead(ServerLevel level, BlockPos origin, ResourceLocation target) {
+    public static net.minecraft.network.chat.MutableComponent areaLead(ServerLevel level,BlockPos origin,ResourceLocation target){
+        return areaLead(level,origin,target,true);
+    }
+    /** Physical notes live longer than a search job. Do not print stale "searching" or "no result" on a permanent book page. */
+    private static net.minecraft.network.chat.MutableComponent areaLead(ServerLevel level,BlockPos origin,ResourceLocation target,boolean live){
         if (!ROUTES.containsKey(target)) return Component.translatable("riftstrata.wayfinding.missing");
         var result = Wayfinding.currentLead(level,origin,target,Wayfinding.resolve(level,origin,target));
         // A known entrance remains useful even if this visit has no chart for sale.
@@ -221,8 +225,22 @@ public final class VillageWayfinding {
             && level.dimension().equals(result.dimension())
             && result.position() != null && level.getWorldBorder().isWithinBounds(result.position()))
             return Component.translatable("riftstrata.wayfinding.area", direction(origin, result.position()));
-        return Component.translatable("riftstrata.wayfinding.short." + target.getPath())
-            .append(" · ").append(Component.translatable("riftstrata.wayfinding.sign." + ROUTES.get(target).clue()));
+        var hint=Component.translatable("riftstrata.wayfinding.sign."+ROUTES.get(target).clue());
+        return live&&result.status()==Wayfinding.Status.UNAVAILABLE?fieldStatus(ROUTES.get(target),result,hint):
+                Component.translatable("riftstrata.wayfinding.short."+target.getPath()).append(" · ").append(hint);
+    }
+
+    static net.minecraft.network.chat.MutableComponent fieldStatus(Route route,Wayfinding.Result result,Component next){
+        String key=switch(result.evidence()){
+            case "pending"->"seeking";
+            case "not_requested"->"no_record";
+            case "no_evidence_in_range"->"not_found";
+            case "queue_full","survey_interrupted"->"incomplete";
+            case "no_verified_lead","invalid_lead","invalidated_entrance","area_recheck"->"unconfirmed";
+            default->null;
+        };
+        var name=Component.translatable(route.shortKey());
+        return key==null?name.append(" · ").append(next):Component.translatable("riftstrata.wayfinding.search."+key,name,next);
     }
 
     private static Component direction(BlockPos origin, BlockPos anchor) {
