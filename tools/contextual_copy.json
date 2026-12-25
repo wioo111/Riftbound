@@ -1438,5 +1438,9 @@
   "riftstrata.wayfinding.field.alternate_entrance": [
     "原图标记保留；已确认入口：%s",
     "Original mark kept. Verified entrance: %s"
+  ],
+  "riftstrata.daily.wreck_sighting": [
+    "断桅露出水面，水下或有沉船。",
+    "Broken masts mark a wreck below."
   ]
 }

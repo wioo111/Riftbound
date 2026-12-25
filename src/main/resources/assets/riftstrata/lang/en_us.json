@@ -1554,5 +1554,6 @@
   "riftstrata.lost_village.board.old_well": "Old well",
   "riftstrata.wayfinding.field.tip": "Sneak and use in open air to check the route.",
   "riftstrata.wayfinding.field.alternate_area": "Original mark kept. Nearby lead: %s",
-  "riftstrata.wayfinding.field.alternate_entrance": "Original mark kept. Verified entrance: %s"
+  "riftstrata.wayfinding.field.alternate_entrance": "Original mark kept. Verified entrance: %s",
+  "riftstrata.daily.wreck_sighting": "Broken masts mark a wreck below."
 }

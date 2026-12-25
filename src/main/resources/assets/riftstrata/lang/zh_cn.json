@@ -1554,5 +1554,6 @@
   "riftstrata.lost_village.board.old_well": "旧井",
   "riftstrata.wayfinding.field.tip": "潜行对空使用：核对这条路",
   "riftstrata.wayfinding.field.alternate_area": "原图标记保留；附近线索：%s",
-  "riftstrata.wayfinding.field.alternate_entrance": "原图标记保留；已确认入口：%s"
+  "riftstrata.wayfinding.field.alternate_entrance": "原图标记保留；已确认入口：%s",
+  "riftstrata.daily.wreck_sighting": "断桅露出水面，水下或有沉船。"
 }

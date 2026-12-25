@@ -1070,7 +1070,9 @@
     "reshape/mine/southeast_deep_chamber": "5e5fe79f7db378f7f6735d0e6a88389e4ddfc3aaed1b8e9cf654b46c9fb6b476",
     "reshape/mine/southwest_ore_galleries": "8bde42ff69369a82ea5a5ef6a5d7fccdcb00a9c1d32c07a6b4c596834cd2d687",
     "reshape/mine/west_crosscut": "87aa919f69ad548dfd7c43a9760f9673e9bbf90598266d03a407d814f60a947e",
-    "reshape/mine/western_sorting_hall": "32065ff9f8327c764ebbeb95227bbfd336d092f5efb7335c7cb4992e8cac7015"
+    "reshape/mine/western_sorting_hall": "32065ff9f8327c764ebbeb95227bbfd336d092f5efb7335c7cb4992e8cac7015",
+    "world/corruption/nest_complex_0": "015c1b73b7da2b24d4d0bbbe1e2ecbeb181b35495e00454323908a5f6ad0b204",
+    "world/corruption/nest_complex_1": "2359910a17bbe39a965f450bb7525e441a49e98d713f365be65fd0f925a0cc4c"
   },
   "structures": {
     "ancient_watchtower": {
