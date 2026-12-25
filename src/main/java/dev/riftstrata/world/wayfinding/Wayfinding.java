@@ -285,6 +285,18 @@ public final class Wayfinding {
                 ruined && WayfindingTargets.missingEntranceFabric(level,t,at));
     }
 
+    /** Confirm a cached Overworld bearing against the already-loaded site now. Never start a search from the spyglass. */
+    @Nullable public static Result inspectOverworldSight(ServerLevel level,ResourceLocation target,BlockPos at){
+        if(!level.getServer().isSameThread()||!Level.OVERWORLD.equals(level.dimension())||level.isOutsideBuildHeight(at)
+                ||!level.getWorldBorder().isWithinBounds(at))return null;
+        var type=WayfindingTargets.get(target);if(type==null||!type.dimension().equals(level.dimension()))return null;
+        if(WayfindingTargets.crystal(type))return CrystalEntranceWitness.recheck(level,at)==CrystalEntranceWitness.Check.OPEN
+                ?new Result(Status.ENTRANCE,level.dimension(),at,"verified_crystal_mouth"):null;
+        if(type.structure()==null)return null;
+        var current=WayfindingTargets.loaded(level,type,at.getX()>>4,at.getZ()>>4,at);
+        return current!=null&&at.equals(current.position())?current:null;
+    }
+
     /** Telescope-only horizontal memory of already generated, witnessed structure roots. */
     public static Result requestLandmark(ServerLevel level, BlockPos origin, ResourceLocation target) {
         var spec=WayfindingTargets.get(target);

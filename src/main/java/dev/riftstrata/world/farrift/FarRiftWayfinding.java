@@ -188,6 +188,22 @@ public final class FarRiftWayfinding {
         // Let vanilla actually raise and zoom the spyglass. The existing upward whale gesture is untouched.
     }
 
+    /** Conservative optical check. Inspect actual resident cells only; opaque/unknown or absent floor cannot be seen. */
+    static boolean visibleFooting(ServerPlayer viewer,BlockPos feet,int range){
+        var level=viewer.serverLevel();var floor=feet.below();Vec3 eye=viewer.getEyePosition();
+        Vec3 face=new Vec3(floor.getX()+.5,floor.getY()+.99,floor.getZ()+.5);var ray=face.subtract(eye);
+        if(range<1||range>192||ray.lengthSqr()<1||ray.lengthSqr()>range*(double)range
+                ||ray.normalize().dot(viewer.getLookAngle())<.86)return false;
+        return net.minecraft.world.level.BlockGetter.traverseBlocks(eye,face,level,(world,at)->{
+            if(world.isOutsideBuildHeight(at))return Boolean.FALSE;
+            var c=world.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);if(c==null)return Boolean.FALSE;
+            var s=c.getBlockState(at);
+            if(at.equals(floor))return !s.isAir()&&s.getFluidState().isEmpty()&&s.isCollisionShapeFullBlock(c,at);
+            // Be conservative with foliage, water and shapes whose occlusion depends on neighbours.
+            return s.isAir()||s.is(Blocks.GLASS)?null:Boolean.FALSE;
+        },world->Boolean.FALSE);
+    }
+
     private static void sightOverworld(ServerPlayer player, ServerLevel level) {
         var origin = player.blockPosition();
         // An underground viewer gets no above-ground bearing. Ordinary spyglass zoom always continues.
@@ -198,7 +214,7 @@ public final class FarRiftWayfinding {
         VillageWayfinding.Route label = null;
         int range = Math.min(192, level.getServer().getPlayerList().getViewDistance() * 16);
         for (var route : VillageWayfinding.routes()) {
-            // Passive cache read only: repeatedly panning with glass cannot queue any searches.
+            // Collect existing bearings. Recheck only the best-aligned one below; never start searches while panning.
             var result = Wayfinding.resolve(level, origin, route.target());
             var at = result.position();
             boolean confirmed = result.status() == Wayfinding.Status.ENTRANCE
@@ -212,12 +228,16 @@ public final class FarRiftWayfinding {
             match = at;
             label = route;
         }
-        if (match == null) {
+        var site=match==null?null:Wayfinding.inspectOverworldSight(level,label.target(),match);
+        if (site == null) {
             player.displayClientMessage(message("view_open_land"), true);
             return;
         }
-        DirectionCue.pointArea(player, match, Component.translatable(TEXT + "sight_landmark",
-            Component.translatable(label.shortKey())), ParticleTypes.END_ROD);
+        // A genuine site behind a ridge, underwater or underground gives a bearing, not a sighting.
+        // Only call it visible when the player actually faces and can see its verified entrance floor.
+        boolean visible=site.status()==Wayfinding.Status.ENTRANCE&&visibleFooting(player,match,range);
+        String key=visible?TEXT+"sight_landmark":"riftstrata.summon_sensing.area";
+        DirectionCue.pointArea(player,match,Component.translatable(key,Component.translatable(label.shortKey())),ParticleTypes.END_ROD);
     }
 
     private static boolean nearStockLens(ServerLevel level, BlockPos center) {

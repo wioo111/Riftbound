@@ -99,7 +99,29 @@ public final class NativeRecovery {
     static List<ItemStack> contents(net.minecraft.world.Container box){
         var items=new ArrayList<ItemStack>();for(int i=0;i<box.getContainerSize();i++)items.add(box.getItem(i).copy());return items;
     }
-    void fieldControls(){
+    // Real native collision and resident cells in the private spawn sky. A ray does not establish a native structure.
+    void opticalControls()throws Exception{
+        var test=dev.riftstrata.world.farrift.FarRiftWayfinding.class.getDeclaredMethod("visibleFooting",ServerPlayer.class,BlockPos.class,int.class);
+        test.setAccessible(true);var spawn=new ChunkPos(w.getSharedSpawnPos());int y=w.getMaxBuildHeight()-8,z=spawn.getMiddleBlockZ(),x=spawn.getMiddleBlockX()-4;
+        var feet=new BlockPos(x+8,y,z);var floor=feet.below();var wall=new BlockPos(x+4,y,z);
+        var c=w.getChunkSource().getChunkNow(spawn.x,spawn.z);check(c!=null&&new ChunkPos(floor).equals(spawn),"optical fixture residency");
+        var initial=c.getBlockState(floor);var oldWall=c.getBlockState(wall);var oldUpper=c.getBlockState(wall.above());
+        check(initial.isAir()&&oldWall.isAir()&&oldUpper.isAir(),"optical sky positions occupied");
+        var saved=p.position();float yaw=p.getYRot(),pitch=p.getXRot();var material=net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        try{
+            p.moveTo(x+.5,y,z+.5,-90,0);
+            check(!((Boolean)test.invoke(null,p,feet,32)),"empty target considered visible");w.setBlock(floor,material,2);
+            check((Boolean)test.invoke(null,p,feet,32),"visible native footing rejected");check(!((Boolean)test.invoke(null,p,feet,4)),"range ignored");
+            p.moveTo(x+.5,y,z+.5,90,0);check(!((Boolean)test.invoke(null,p,feet,32)),"backwards sight");
+            p.moveTo(x+.5,y,z+.5,-90,0);w.setBlock(wall,material,2);w.setBlock(wall.above(),material,2);
+            check(!((Boolean)test.invoke(null,p,feet,32)),"opaque ridge reported as visible");
+            var window=net.minecraft.world.level.block.Blocks.GLASS.defaultBlockState();w.setBlock(wall,window,2);w.setBlock(wall.above(),window,2);
+            check((Boolean)test.invoke(null,p,feet,32),"clear window blocked native sight");
+        }finally{w.setBlock(floor,initial,2);w.setBlock(wall,oldWall,2);w.setBlock(wall.above(),oldUpper,2);p.moveTo(saved.x,saved.y,saved.z,yaw,pitch);}
+        check(w.getForcedChunks().isEmpty(),"optical fixture force-loaded");log("PASS_OPTICS realFooting=true glass=true wallBlocked=true outsideRangeBlocked=true behindPlayerBlocked=true noFloorBlocked=true naturalLandmark=false");
+    }
+    void fieldControls()throws Exception{
+        opticalControls();
         var src=new LinkedHashMap<String,String>();
         for(var k:List.of("plains","desert","savanna","taiga","snowy"))src.put("minecraft:chests/village/village_"+k+"_house","lost_village");
         src.put("minecraft:chests/shipwreck_map","deep_sea_trench");src.put("riftstrata:chests/abyss/large_wreck_captain","deep_sea_trench");
