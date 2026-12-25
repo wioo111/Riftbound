@@ -51,7 +51,7 @@ def check(jar):
         base=main+"badlands_production/"
         source=json.loads(z.read(base+"source-manifest.json"))
         source_dir=Path(__file__).resolve().parents[1]/"src/main/resources/data/riftstrata/badlands_production"
-        assert len(source["partsSHA"])==source["parts"]==127 and source["sourceSolids"]==2361489
+        assert len(source["partsSHA"])==source["parts"]==127 and source["sourceSolids"]==2361490
         assert z.read(base+"parts.tsv")== (source_dir/"parts.tsv").read_bytes()
         assert z.read(base+"palette.txt")== (source_dir/"palette.txt").read_bytes()
         assert z.read(base+"integration.json")== (source_dir/"integration.json").read_bytes()
