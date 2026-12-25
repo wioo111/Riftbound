@@ -1071,8 +1071,26 @@
     "reshape/mine/southwest_ore_galleries": "8bde42ff69369a82ea5a5ef6a5d7fccdcb00a9c1d32c07a6b4c596834cd2d687",
     "reshape/mine/west_crosscut": "87aa919f69ad548dfd7c43a9760f9673e9bbf90598266d03a407d814f60a947e",
     "reshape/mine/western_sorting_hall": "32065ff9f8327c764ebbeb95227bbfd336d092f5efb7335c7cb4992e8cac7015",
-    "world/corruption/nest_complex_0": "015c1b73b7da2b24d4d0bbbe1e2ecbeb181b35495e00454323908a5f6ad0b204",
-    "world/corruption/nest_complex_1": "2359910a17bbe39a965f450bb7525e441a49e98d713f365be65fd0f925a0cc4c"
+    "world/corruption/nest_complex_0": "db102c7738466307adb5b4a5ec4063180ea033d6f8e70f751b7198b8261f2e6c",
+    "world/corruption/nest_complex_1": "e6fffc9869cba91ae140c25b042388ae5987d20486dcca6a3d9c67cd20f46daa",
+    "reshape/royal_court/archive_tribunal": "fa55f89d81f8fa49fcda9db9054ae746efd948b5aa1249e89d24177ef49ed0c0",
+    "reshape/royal_court/barracks_foundry": "63e35751051fc1691b6865f8bf05d2fe4f709b69ce2f5c41eb32574db06d7e43",
+    "reshape/royal_court/eastern_archivum": "c7889eaee18e7c6e23f265ffbcfd72cd6cdf178a70aad450494e8d0ed652932c",
+    "reshape/royal_court/eastern_royal_crypt": "22d81e150c2f80f3a60eba4b97f58a8fddbd4b1a60854883ea5b2b5e2de14c35",
+    "reshape/royal_court/eastern_tribunal": "d8e4a9bd70f1f096ce151539f9fa5bedc68974755a437055fdb113416d621cb7",
+    "reshape/royal_court/foundry_memorial": "ffe1e85f66cfdaf66106d27fd1e10b7d7dc9eb6f0224558a5cbb4c79bac4f36a",
+    "reshape/royal_court/memorial_sanctum": "8c55701e1ab76da90c4a33d9f86d89a70f1d36c0ce23ab594d89f0e155ef998d",
+    "reshape/royal_court/old_north_procession": "f09ae0f8d8927968f716efd50e000b7e321df7c7576a830ab74b6c19506faf56",
+    "reshape/royal_court/old_south_court": "b85994077e328d357a7b5a8a33e504436a55b759f7adb57606a4c973334dbcf0",
+    "reshape/royal_court/processional_rotunda": "760adf514ec00f6e3cd953542bff720e2806ac2d9b35a263013a607547aae75c",
+    "reshape/royal_court/rotunda_archive": "dd1d00332ff32dffa79ba253446590333b17246dde0629081485c96bbc6b193b",
+    "reshape/royal_court/rotunda_barracks": "c9fed29ba77777c9e81954969d6b8e2b6a165cc82ce98ec89bba0ec95a9f53d7",
+    "reshape/royal_court/sanctum_royal_crypt": "b42b36a624643cec46946a4b3f0abc94f4355d9fdbe19772dc63c9439f08ee69",
+    "reshape/royal_court/southern_crowned_sanctum": "86dab725dfa648881147e84635f8ab0bc84b0eb572ffd425cb72dc4860965636",
+    "reshape/royal_court/tribunal_royal_crypt": "9513eb37ea4a8941586a78d8ad48535c852e46c3224b3e3102e8c9a23eac75ff",
+    "reshape/royal_court/western_foundry_aqueduct": "6e5fd81d8b909ca419fad0612f5e56e07860c4a66ceb37aa574360886a43aa14",
+    "reshape/royal_court/western_guard_quarters": "1f6d1b9c7a1913d1f3574a3b9013d9107ebed387f1745cea49c27fc9931af48b",
+    "reshape/royal_court/western_memorial_catacombs": "d9eedb4bb9acefcd909c29310b7e00a9ad76f7aaee6f14b41af80bc5d0eae62c"
   },
   "structures": {
     "ancient_watchtower": {
