@@ -206,6 +206,7 @@ public final class BadlandsProductionPiece extends StructurePiece {
             if(loot.isPresent()){
                 if(!(region.getBlockEntity(q) instanceof RandomizableContainerBlockEntity be))throw new IllegalStateException("native container missing "+q);
                 be.setLootTable(loot.get(),region.getSeed()^q.asLong());be.setChanged();
+                if(be instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest)BadlandsRewardTransfer.mark(chest,instance);
             }
         }
         return true;
