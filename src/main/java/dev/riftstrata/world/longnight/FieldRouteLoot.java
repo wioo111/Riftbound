@@ -31,7 +31,11 @@ final class FieldRouteLoot {
         Map.entry("riftstrata:chests/abyss/large_wreck_captain","deep_sea_trench"),
         Map.entry("minecraft:chests/abandoned_mineshaft","expansion_mine"),
         Map.entry("minecraft:chests/ruined_portal","far_rift_ring"),
-        Map.entry("minecraft:chests/ancient_city","ancient_waystation"));
+        Map.entry("minecraft:chests/ancient_city","ancient_waystation"),
+        Map.entry("minecraft:chests/igloo_chest","ice_temple"),
+        Map.entry("minecraft:chests/simple_dungeon","crystal_cavern"),
+        Map.entry("riftstrata:chests/corruption_cache","crimson_nest"),
+        Map.entry("riftstrata:chests/wilderness/altar","corruption_ravine"));
     private FieldRouteLoot(){}
     // Vanilla splits stock to fill at most its available cells. A clue must never push an original item off the end.
     // Count the real filled slots without touching a still-sealed inventory or invoking its unpack twice.

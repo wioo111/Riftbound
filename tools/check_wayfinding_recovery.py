@@ -1,7 +1,7 @@
 """Source and finite-state recovery checks. Never reads/writes a Minecraft save."""
 from pathlib import Path
 from itertools import product
-import gzip, struct, subprocess, sys
+import gzip, struct, subprocess, sys, json, re
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 from crafts_stonework_veins import read_nbt
@@ -59,6 +59,20 @@ for statuses in product(('UNKNOWN','RUINED','CURRENT'),repeat=4):
         seen.add(i)
         if statuses[i]=='CURRENT':answer=i;break
     assert answer==expected and before==statuses
+# Active Forge GLM wiring matches every field route and both traditional cartographer stores.
+# Serving a book at an ice temple itself is not counted as its independent route: a vanilla igloo exists too.
+data=ROOT/'src/main/resources/data'
+source_pairs=dict(re.findall(r'Map.entry\("([^"]+)","([^"]+)"\)',src('longnight/FieldRouteLoot.java')))
+routes=set(re.findall(r'route\("([a-z_]+)"',v))
+glm=json.loads((data/'riftstrata/loot_modifiers/long_night/cartographer_wayfinding.json').read_text())
+terms=[c['loot_table_id'] for c in glm['conditions'][0]['terms']]
+assert set(terms)==set(source_pairs)|{'minecraft:chests/village/village_cartographer','riftstrata:chests/long_night/cartographer'}
+assert len(terms)==len(set(terms)) and glm['cartographer'] is True
+global_index=json.loads((data/'forge/loot_modifiers/global_loot_modifiers.json').read_text())['entries']
+assert global_index.count('riftstrata:long_night/cartographer_wayfinding')==1
+assert len(source_pairs)==14 and (routes-set(source_pairs.values()))=={'wild_badlands_settlement'}
+assert 'BiomeTags.IS_BADLANDS' in src('longnight/FieldRouteLoot.java')
+print('PASS 14 actual registered field-loot table filters, 10 existing navigable targets including the badlands minecart split')
 # Exact actual source dimensions and historical assets, not guessed layouts.
 rows=[
  ('f4877325','wild_badlands/settlement_a',(59,21,51)),

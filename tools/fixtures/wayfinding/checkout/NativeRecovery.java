@@ -150,6 +150,10 @@ public final class NativeRecovery {
         for(var k:List.of("plains","desert","savanna","taiga","snowy"))src.put("minecraft:chests/village/village_"+k+"_house","lost_village");
         src.put("minecraft:chests/shipwreck_map","deep_sea_trench");src.put("riftstrata:chests/abyss/large_wreck_captain","deep_sea_trench");
         src.put("minecraft:chests/ruined_portal","far_rift_ring");src.put("minecraft:chests/ancient_city","ancient_waystation");
+        src.put("minecraft:chests/igloo_chest","ice_temple");
+        src.put("minecraft:chests/simple_dungeon","crystal_cavern");
+        src.put("riftstrata:chests/corruption_cache","crimson_nest");
+        src.put("riftstrata:chests/wilderness/altar","corruption_ravine");
         var spawn=w.getSharedSpawnPos();var at=new BlockPos(spawn.getX(),w.getMaxBuildHeight()-4,spawn.getZ());
         var chunk=w.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);check(chunk!=null,"field fixture spawn chunk not resident");
         var initial=chunk.getBlockState(at);check(initial.is(net.minecraft.world.level.block.Blocks.AIR)&&chunk.getBlockEntity(at)==null,"field fixture needs original sky air");
@@ -203,8 +207,8 @@ public final class NativeRecovery {
             }
             n++;
         }
-        check(n==10&&w.getForcedChunks().isEmpty(),"field inventory tests count or forced chunks");
-        log("PASS_FIELD_RECORDS actualChestTables=9 actualMinecartTables=1 sourceLessLocations=10 seededStockComparisons=10 saveReload=10 duplicateOwned=true fullChestUntouched=true naturalLootDiscovery=false");
+        check(n==14&&w.getForcedChunks().isEmpty(),"field inventory tests count or forced chunks");
+        log("PASS_FIELD_RECORDS actualChestTables=13 actualMinecartTables=1 sourceLessLocations=14 seededStockComparisons=14 saveReload=14 duplicateOwned=true fullChestUntouched=true naturalLootDiscovery=false");
     }
     void setup(ItemStack result,boolean exhausted){
         o=new MerchantOffer(new ItemStack(Items.EMERALD,2),new ItemStack(Items.COMPASS),result.copy(),4,1,0F);

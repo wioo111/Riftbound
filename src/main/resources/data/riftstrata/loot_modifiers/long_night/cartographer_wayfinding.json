@@ -51,6 +51,22 @@
         {
           "condition": "forge:loot_table_id",
           "loot_table_id": "minecraft:chests/ancient_city"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "minecraft:chests/igloo_chest"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "minecraft:chests/simple_dungeon"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "riftstrata:chests/corruption_cache"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "riftstrata:chests/wilderness/altar"
         }
       ]
     }
