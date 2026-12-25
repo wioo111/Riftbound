@@ -96,9 +96,32 @@ def main():
     started=time.monotonic();proc=subprocess.Popen(cmd,cwd=run,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,start_new_session=True)
     (run/'owned-java-child.json').write_text(json.dumps(dict(pid=proc.pid,bind=bind)))
     q=queue.Queue(maxsize=4096)
-    markers={}
+    markers={};stageSamples=[];receivedFull=0
+    pinnedStart=(Path('/proc')/str(proc.pid)/'stat').read_text().rsplit(')',1)[1].split()[19]
+    def stage(stage,chunk=None):
+        # Observe THIS JVM's Linux status at the moment the native stdout marker is received.
+        # The observer evaluates each FULL only after exactly 20 continuously loaded server ticks.
+        if proc.poll()is not None:return
+        base=Path('/proc')/str(proc.pid)
+        try:
+            assert (base/'stat').read_text().rsplit(')',1)[1].split()[19]==pinnedStart
+            status=(base/'status').read_text()
+            row=dict(stage=stage,pid=proc.pid,utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),elapsed=time.monotonic()-started,fullChunks=receivedFull,lastChunk=chunk,settledTicksSinceFull=20 if chunk else None)
+            for k in ('VmRSS','VmHWM'):row[k+'KiB']=int(re.search(r'^'+k+r':\s+(\d+) kB$',status,re.M)[1])
+            assert proc.poll()is None and (base/'stat').read_text().rsplit(')',1)[1].split()[19]==pinnedStart
+            stageSamples.append(row)
+            with (run/'native-memory-milestones.jsonl').open('a')as f:f.write(json.dumps(row)+'\n')
+        except (OSError,AssertionError,TypeError,IndexError,ValueError):pass
     def pump():
+        nonlocal receivedFull
         for line in proc.stdout:
+            if 'Done ('in line and 'For help, type' in line:stage('server-ready')
+            elif 'RECOVERY_QA FULL chunk=' in line:
+                m=re.search(r'RECOVERY_QA FULL chunk=(-?\d+),(-?\d+)$',line.rstrip())
+                if m:
+                    receivedFull+=1
+                    if receivedFull in (1,32,64,96,128,160,197):stage('footprint-full',list(map(int,m.groups())))
+            elif 'RECOVERY_QA NATIVE_FOOTPRINT_COMPLETE' in line:stage('cohort-complete')
             if a.profile_native:
                 if m:=re.search(r'RECOVERY_QA FIRST_ELIGIBLE root=(-?\d+),(-?\d+) noReplacement=true',line):
                     markers.update(root=[int(m[1]),int(m[2])],firstEligibleReadUTCns=time.time_ns())
@@ -182,6 +205,6 @@ def main():
         watched=compare(run/'witnesses.tsv',raw,wcount)
         passed=clean and not hold and len(actual)==1 and list(map(int,actual[0].groups()[:2]))==prior['root'] and actual[0][3]==prior['digest'] and str(actual[0][4])==str(prior['pieceCount']) and foot==sorted(map(tuple,prior['footprint'])) and sorted(full)==foot and watched['passed'] and wcount>0 and any('NATIVE_FOOTPRINT_COMPLETE' in l for l in lines)
         if a.mode=='physical':passed=passed and bool(prefix and prefix['exact'] and prefix['selected']==root)
-    receipt=dict(bind=bind,closedSpawnOnlyDonorSHA=a.detached_spawn_sha,mode=a.mode,clean=clean,passed=bool(passed),root=root,digest=digest,pieceCount=int(det[0][3])if len(det)==1 else prior.get('pieceCount')if prior else None,footprint=foot,selection=prefix,virgin=virgin,witnessSHA=a.witnesses_sha,witnessAudit=watched,priorSHA=a.prior_sha,worldFiles=tree(world),donorUnchanged=unchanged,javaExit=rc,eof=eof,forces=forces,dimensionQueries=sorted(force),dimensions=sorted(dims),rawSHA=sha(raw),stalledProcessThreadDumps=dumpCount,wallTimeSeconds=wall,memory=dict(scope='Owned headless physical diagnostic; no client or matched performance claim',samples=samples,observedPeakHWMKiB=max((r['VmHWMKiB']for r in samples if 'VmHWMKiB'in r),default=None)),scope='Native detached or controlled spectator footprint and explicit reviewed witnesses only; no survival or full source coverage claim.')
+    receipt=dict(bind=bind,closedSpawnOnlyDonorSHA=a.detached_spawn_sha,mode=a.mode,clean=clean,passed=bool(passed),root=root,digest=digest,pieceCount=int(det[0][3])if len(det)==1 else prior.get('pieceCount')if prior else None,footprint=foot,selection=prefix,virgin=virgin,witnessSHA=a.witnesses_sha,witnessAudit=watched,priorSHA=a.prior_sha,worldFiles=tree(world),donorUnchanged=unchanged,javaExit=rc,eof=eof,forces=forces,dimensionQueries=sorted(force),dimensions=sorted(dims),rawSHA=sha(raw),stalledProcessThreadDumps=dumpCount,wallTimeSeconds=wall,memory=dict(scope='Owned headless physical diagnostic; no client or matched performance claim',samples=samples,PID=proc.pid,alignedNativeMilestones=stageSamples,alignedNativeMilestoneSHA=sha(run/'native-memory-milestones.jsonl')if(run/'native-memory-milestones.jsonl').is_file()else None,observedPeakHWMKiB=max((r['VmHWMKiB']for r in samples if 'VmHWMKiB'in r),default=None)),scope='Native detached or controlled spectator footprint and explicit reviewed witnesses only; no survival or full source coverage claim.')
     (run/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print('RECOVERY_RECEIPT',receipt['passed'],receipt['clean'],receipt['root'],sha(run/'receipt.json'));return 0 if passed else 2
 if __name__=='__main__':raise SystemExit(main())
