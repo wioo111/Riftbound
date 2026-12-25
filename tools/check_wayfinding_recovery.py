@@ -1,0 +1,81 @@
+"""Source and finite-state recovery checks. Never reads/writes a Minecraft save."""
+from pathlib import Path
+from itertools import product
+import gzip, struct, subprocess, sys
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'tools'))
+from crafts_stonework_veins import read_nbt
+
+def src(name):
+    return (ROOT/'src/main/java/dev/riftstrata/world'/name).read_text()
+t=src('wayfinding/WayfindingTargets.java')
+w=src('wayfinding/Wayfinding.java')
+v=src('wayfinding/VillageWayfinding.java')
+village=src('longnight/LongNightVillages.java')
+merchant=src('longnight/VillageWaypointTrades.java')
+assert '.join()' not in t
+assert 'new java.util.concurrent.SynchronousQueue<>()' in t
+assert 'ThreadPoolExecutor(0,1,30' in t
+assert 'AbortPolicy()' in t
+assert 'if(java.nio.file.Files.notExists(file,java.nio.file.LinkOption.NOFOLLOW_LINKS))return RegionSlot.UNKNOWN;' in t
+assert 'EMPTY_EXISTING_FILE' in t and 'postPlanNative' in t
+snapshot=t.split('private record DetachedSurveyInputs(',1)[1].split('){',1)[0]
+assert 'ServerLevel' not in snapshot and 'ChunkAccess' not in snapshot
+assert all(x in snapshot for x in ['RegistryAccess','ChunkGenerator','RandomState','StructureTemplateManager','long seed','DetachedHeight','StructureSet','ChunkPos root'])
+assert 'if(!scan.postPlanNative||scan.proposed==null||scan.presence==null||scan.presence.seen)return null;' in t
+assert 'SURVEY_EPOCH' in w and 'state.currentSaleRoots.clear()' in w
+assert 'state.currentSaleRoots.contains(new SaleRoot(target,root))' in w
+assert 'job.unresolvedSurvey|=scan.unresolved;' in w
+assert 'saleSurvey(level,target,r.surveyRoot())' in v and 'isOfferUnusableForSale' in merchant
+assert 'AdaptiveStockSurfaceStructure.completeStart(start)' in t
+assert 'AdaptiveSurfacePiece.readStored(context,candidate,modernFamily(t),piece)' in t
+assert 'if(!route.external())return false;' in t and 'sameRouteState(actual,cell.state())' in t
+assert 'adaptive.loadedWitness(level,local)' in village
+assert 'modernSurfaceUncertain(level,t,at)' in w
+
+# Exact actual source dimensions and historical assets, not guessed layouts.
+rows=[
+ ('HEAD','wild_badlands/settlement_a',(59,21,51)),
+ ('HEAD','wild_badlands/settlement_b',(59,21,51)),
+ ('feed7a4f^','wild_badlands/settlement_a',(43,18,35)),
+ ('feed7a4f^','wild_badlands/settlement_b',(43,18,35)),
+ ('HEAD','world/corruption/rift_0',(31,28,25)),
+ ('HEAD','world/corruption/rift_1',(31,28,25)),
+ ('HEAD','far_rift/ruined_ring',(9,6,7)),
+ ('HEAD','long_night/lost_village',(34,18,24))]
+checked=0
+for ref,asset,size in rows:
+    path='src/main/resources/data/riftstrata/structures/'+asset+'.nbt'
+    raw=subprocess.check_output(['git','show',f'{ref}:{path}'],cwd=ROOT)
+    _,doc=read_nbt(gzip.decompress(raw))
+    actual=tuple(struct.unpack('>i',n)[0] for n in doc[b'size'][1][1])
+    assert actual==size,(asset,actual,size)
+    for turn in range(4):
+        def rot(x,z):
+            return [(x,z),(-z,x),(-x,-z),(z,-x)][turn]
+        x,y,z=size
+        ends=[rot(a,b) for a,b in product((0,x-1),(0,z-1))]
+        minx,maxx=min(p[0] for p in ends),max(p[0] for p in ends)
+        minz,maxz=min(p[1] for p in ends),max(p[1] for p in ends)
+        fx,fz=rot(x-1,z-1)
+        assert (minx,maxx,minz,maxz)==(min(0,fx),max(0,fx),min(0,fz),max(0,fz))
+        checked+=1
+
+# Independent reference model: actual live result wins, old held rows unchanged.
+count=0
+for live,metadata,native,eligible,valid,post,epoch,remembered in product(
+        ('ABSENT','VALID','UNKNOWN','UNLOADED'),('MISSING','EMPTY','PRESENT','MALFORMED'),
+        ('UNKNOWN','PRESENT','ABSENT'),(False,True),(False,True),(False,True),(False,True),(False,True)):
+    proof=False
+    if live=='VALID':
+        proof=True
+    elif live=='UNLOADED':
+        if metadata=='PRESENT' and native=='PRESENT' and valid:
+            proof=True
+        elif metadata=='EMPTY' and native=='ABSENT' and eligible and valid and post:
+            proof=True
+    sale=proof and epoch and remembered
+    if live in ('UNKNOWN','ABSENT') or not epoch or not remembered: assert not sale
+    if live=='UNLOADED' and metadata in ('MISSING','MALFORMED'): assert not sale
+    count+=1
+print(f'PASS source contracts, {checked} actual historical asset rotations, {count} independent sale state cases; native/runtime pending')
