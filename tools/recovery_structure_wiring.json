@@ -1050,7 +1050,27 @@
     "world/corruption/rift_0": "83bcbfefce827ffa78c03ab539a7218aafd9e1603f25fbd21bf9fc036b8f169b",
     "world/corruption/rift_1": "d45f9eb4a288e8a581345ce1b7ef191861e55484b43c55683c132ee683ec4060",
     "world/corruption/rift_complex_0": "b5dabe9f2951776aeb7da525e3aed14b19fe2abe567db952e9ddd08eeda932ff",
-    "world/corruption/rift_complex_1": "134c7fbca713c5b3cd26c66079a2e79bf776aa05c71510c39dadefacdebead82"
+    "world/corruption/rift_complex_1": "134c7fbca713c5b3cd26c66079a2e79bf776aa05c71510c39dadefacdebead82",
+    "reshape/mine/crosscut_ore": "ef8a87872c2286ac7ea076389d7a88c663ea2b07061daea2c311c9a8422bd461",
+    "reshape/mine/eastern_switchback_gallery": "64dbc66d84961f6723594945cef4539a15919db01713cd826b3001fd7ea966f9",
+    "reshape/mine/front_0": "b818de9562ba2cf93210713df6c96b79e365da8a31a8eb73a9ea01953bdb8011",
+    "reshape/mine/front_1": "bd59f0d0e8b18f9832adbd2f4d50bc58d2eddabb4deb397be02131d78b50e5e5",
+    "reshape/mine/gallery_deep": "9da00da55fbfb499d298b9ac17c78c13bd13f042ee8eb65ebc8466abe9e1be42",
+    "reshape/mine/lift_rail": "c1e73fea78f090579b41570282ac43bf367a4d27e299d30e6fdf7ad4da71efda",
+    "reshape/mine/lift_sorting": "af8a98979de04beb936e938eb4ec937a2c2f04371896395cfc5c30c9293f0098",
+    "reshape/mine/north_lift_head": "c2c90e0d6c6162c99b72127f60bbc9a732806c812e2bc739514c4c7d7af9ab93",
+    "reshape/mine/northeast_rail_platform": "283c8f4afa372d0152145e2a5a88e43f995e3152dd9d227c127e812da523c871",
+    "reshape/mine/old_rear": "6da09bd0451034d6118e75e2ae2f4c4592d8b643d3f60cac4d29750f58bdb717",
+    "reshape/mine/old_side": "cdd664c62ae66d30618ec912fd79eb00990b7092b0c768e433af0a69f2f4f6a2",
+    "reshape/mine/rail_gallery": "d430e4547678bda7b612a95ea7c03e8016eb779bd71885d680c75a03817e7551",
+    "reshape/mine/shaft_deep": "95a0958fdd628ccea0b0a0eeeff1213f00001a489f2761f45b505c07c48d461c",
+    "reshape/mine/shaft_ore": "cf95d57da5748992bcd068b1cee1cdad6604f9f2948162bad83c480dc1ce53df",
+    "reshape/mine/sorting_crosscut": "ef8a87872c2286ac7ea076389d7a88c663ea2b07061daea2c311c9a8422bd461",
+    "reshape/mine/south_deep_shaft": "ffe6e0ba70803aa101740862a6d7b271fef1e41206220fd06c707d17a1aac450",
+    "reshape/mine/southeast_deep_chamber": "7111d709bbfa6f34df0979728f3fdcd5b9b0c18d932ef4d0f02f0981e724fc89",
+    "reshape/mine/southwest_ore_galleries": "c49cff7e9e9d392eb24ad51e0fb42ec3240c666cfe648721da4503cda0bf04dd",
+    "reshape/mine/west_crosscut": "d18dc36c5801dae3621b4fe9025f2d059b6be2f2ece8201c6ff009cd2074ef1d",
+    "reshape/mine/western_sorting_hall": "01ef1248f08313ee417ee13c784d765b3848495220ddaf161f8c02ca4562dacf"
   },
   "structures": {
     "ancient_watchtower": {

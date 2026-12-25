@@ -1,0 +1,1586 @@
+{
+  "scope": "actual source-only; native integration pending",
+  "variants": {
+    "0": {
+      "stats": {
+        "rows": 170562,
+        "occupiedBounds": [
+          [
+            -56,
+            72
+          ],
+          [
+            -25,
+            24
+          ],
+          [
+            -56,
+            72
+          ]
+        ],
+        "standing": 11349,
+        "sourceCaches": 15,
+        "sourceActors": 12
+      },
+      "modules": [
+        {
+          "asset": "riftstrata:reshape/mine/front_0",
+          "offset": [
+            6,
+            -1,
+            -12
+          ],
+          "size": [
+            7,
+            6,
+            12
+          ],
+          "rows": 394,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "old front approach": [
+              8,
+              1,
+              -1
+            ],
+            "lift approach": [
+              10,
+              1,
+              -12
+            ]
+          },
+          "sha256": "cf530d8954802884bcac90ef9740ca9c454c6011e2d02d5975f4518d24be8bd4"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/north_lift_head",
+          "offset": [
+            0,
+            0,
+            -38
+          ],
+          "size": [
+            21,
+            21,
+            26
+          ],
+          "rows": 11466,
+          "actors": [
+            {
+              "id": "riftstrata:silent_miner",
+              "feet": [
+                7,
+                1,
+                -19
+              ]
+            }
+          ],
+          "caches": {
+            "shaft tools": [
+              16,
+              1,
+              -17
+            ]
+          },
+          "nodes": {
+            "landing_(10, 1, -14)": [
+              10,
+              1,
+              -14
+            ],
+            "landing_(6, 9, -30)": [
+              6,
+              9,
+              -30
+            ],
+            "landing_(6, 17, -24)": [
+              6,
+              17,
+              -24
+            ],
+            "landing_(1, 9, -26)": [
+              1,
+              9,
+              -26
+            ],
+            "landing_(19, 17, -27)": [
+              19,
+              17,
+              -27
+            ]
+          },
+          "sha256": "fbfba9d691583c7cb59dfd44e6abd77d62c1677d7bec1d4c96bb5e4d45812221"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/western_sorting_hall",
+          "offset": [
+            -56,
+            6,
+            -56
+          ],
+          "size": [
+            45,
+            10,
+            37
+          ],
+          "rows": 15860,
+          "actors": [
+            {
+              "id": "riftstrata:iron_mask_prisoner",
+              "feet": [
+                -22,
+                9,
+                -34
+              ]
+            }
+          ],
+          "caches": {
+            "sorted ore": [
+              -45,
+              9,
+              -33
+            ],
+            "mezzanine tools": [
+              -42,
+              12,
+              -46
+            ]
+          },
+          "nodes": {
+            "upper sorting deck": [
+              -44,
+              12,
+              -45
+            ],
+            "sorting lane": [
+              -35,
+              9,
+              -34
+            ]
+          },
+          "sha256": "6d345cb9306f24fe297ff3466742e32c55e1d64aa622d3e541ee117faa1ebc21"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/northeast_rail_platform",
+          "offset": [
+            30,
+            14,
+            -56
+          ],
+          "size": [
+            43,
+            11,
+            37
+          ],
+          "rows": 17501,
+          "actors": [
+            {
+              "id": "riftstrata:lampless_watchman",
+              "feet": [
+                43,
+                17,
+                -44
+              ]
+            }
+          ],
+          "caches": {
+            "rail dispatch": [
+              37,
+              17,
+              -38
+            ],
+            "upper loading stores": [
+              65,
+              20,
+              -33
+            ]
+          },
+          "nodes": {
+            "rail platform": [
+              49,
+              17,
+              -35
+            ],
+            "load gallery": [
+              64,
+              20,
+              -32
+            ]
+          },
+          "sha256": "e739fcdfb405ad896b0e91932cdc175a1ee9e7fdf440fc22c71a43760c8b8d6f"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/eastern_switchback_gallery",
+          "offset": [
+            30,
+            -9,
+            -8
+          ],
+          "size": [
+            43,
+            30,
+            44
+          ],
+          "rows": 55057,
+          "actors": [
+            {
+              "id": "riftstrata:acid_beetle",
+              "feet": [
+                57,
+                1,
+                20
+              ]
+            },
+            {
+              "id": "riftstrata:corrosion_wing",
+              "feet": [
+                58,
+                -7,
+                29
+              ]
+            }
+          ],
+          "caches": {
+            "switchback reserve": [
+              64,
+              1,
+              22
+            ],
+            "bottom stores": [
+              60,
+              -7,
+              32
+            ]
+          },
+          "nodes": {
+            "switch_(50, 17, -7)": [
+              50,
+              17,
+              -7
+            ],
+            "switch_(38, 9, 0)": [
+              38,
+              9,
+              0
+            ],
+            "switch_(47, 1, 15)": [
+              47,
+              1,
+              15
+            ],
+            "switch_(50, -7, 34)": [
+              50,
+              -7,
+              34
+            ]
+          },
+          "sha256": "ed5b57c70f31224316e7caca4d213d4ea54d991922b46cc536c3843d4ef76b06"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/south_deep_shaft",
+          "offset": [
+            0,
+            -25,
+            35
+          ],
+          "size": [
+            23,
+            30,
+            20
+          ],
+          "rows": 13721,
+          "actors": [
+            {
+              "id": "riftstrata:crag_burrower",
+              "feet": [
+                8,
+                -23,
+                47
+              ]
+            }
+          ],
+          "caches": {
+            "shaft lower spare": [
+              18,
+              -23,
+              52
+            ]
+          },
+          "nodes": {
+            "shaft_(8, 1, 36)": [
+              8,
+              1,
+              36
+            ],
+            "shaft_(16, -11, 44)": [
+              16,
+              -11,
+              44
+            ],
+            "shaft_(7, -23, 51)": [
+              7,
+              -23,
+              51
+            ],
+            "shaft_(1, -11, 44)": [
+              1,
+              -11,
+              44
+            ],
+            "shaft_(21, -23, 44)": [
+              21,
+              -23,
+              44
+            ]
+          },
+          "sha256": "697bf5e16187e77617d284f1f0d7013e7917e017ae9eaf58e9e0b46997ec7b4b"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/southwest_ore_galleries",
+          "offset": [
+            -56,
+            -12,
+            35
+          ],
+          "size": [
+            47,
+            8,
+            38
+          ],
+          "rows": 13328,
+          "actors": [
+            {
+              "id": "riftstrata:silent_miner",
+              "feet": [
+                -43,
+                -11,
+                51
+              ]
+            },
+            {
+              "id": "riftstrata:crag_burrower",
+              "feet": [
+                -22,
+                -11,
+                48
+              ]
+            }
+          ],
+          "caches": {
+            "ore face reserve": [
+              -51,
+              -11,
+              59
+            ],
+            "rear support stock": [
+              -21,
+              -11,
+              60
+            ]
+          },
+          "nodes": {
+            "ore bypass": [
+              -34,
+              -11,
+              54
+            ],
+            "rear mining face": [
+              -24,
+              -11,
+              63
+            ]
+          },
+          "sha256": "92b5d153626950ab5af06f268fc40df2e98627bd78e005170899b5db03b3c5a8"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/southeast_deep_chamber",
+          "offset": [
+            30,
+            -25,
+            42
+          ],
+          "size": [
+            43,
+            22,
+            31
+          ],
+          "rows": 26970,
+          "actors": [
+            {
+              "id": "riftstrata:shriek_wraith",
+              "feet": [
+                55,
+                -23,
+                56
+              ]
+            },
+            {
+              "id": "riftstrata:crag_burrower",
+              "feet": [
+                48,
+                -23,
+                65
+              ]
+            }
+          ],
+          "caches": {
+            "deep relic cache": [
+              63,
+              -23,
+              66
+            ],
+            "collapse salvage": [
+              43,
+              -15,
+              52
+            ]
+          },
+          "nodes": {
+            "upper collapse landing": [
+              50,
+              -7,
+              44
+            ],
+            "deep lower court": [
+              61,
+              -23,
+              64
+            ],
+            "side bypass": [
+              57,
+              -23,
+              61
+            ],
+            "western hidden gap": [
+              52,
+              -23,
+              62
+            ],
+            "eastern hidden gap": [
+              59,
+              -23,
+              62
+            ]
+          },
+          "sha256": "753458d05a04fb1d6949d012635627a9f071524b98a11b9baebcb7e5db1079de"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/west_crosscut",
+          "offset": [
+            -48,
+            -5,
+            -8
+          ],
+          "size": [
+            25,
+            11,
+            32
+          ],
+          "rows": 8277,
+          "actors": [
+            {
+              "id": "riftstrata:bone_stitcher",
+              "feet": [
+                -28,
+                -3,
+                18
+              ]
+            }
+          ],
+          "caches": {
+            "crosscut transfer stores": [
+              -44,
+              1,
+              0
+            ]
+          },
+          "nodes": {
+            "transfer upper": [
+              -35,
+              1,
+              0
+            ],
+            "transfer lower": [
+              -35,
+              -3,
+              18
+            ]
+          },
+          "sha256": "4538d1b5ce49e1362cad83345f61cf0f0dab97c60cc238ae960cba92c9297555"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/lift_sorting",
+          "offset": [
+            -11,
+            7,
+            -28
+          ],
+          "size": [
+            11,
+            6,
+            5
+          ],
+          "rows": 308,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              -1,
+              9,
+              -26
+            ],
+            "exit": [
+              -11,
+              9,
+              -26
+            ]
+          },
+          "sha256": "4cd267e3f9fd8af93b5b2cf07ed2fd622437a52dd1cf4e0ff6b802555ca82cc0"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/lift_rail",
+          "offset": [
+            21,
+            15,
+            -29
+          ],
+          "size": [
+            9,
+            6,
+            5
+          ],
+          "rows": 252,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              21,
+              17,
+              -27
+            ],
+            "exit": [
+              29,
+              17,
+              -27
+            ]
+          },
+          "sha256": "d8550a1d264fc289e8fe60bee04ee33e6d7c6934d2d957d402e4c8bddb10d665"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/rail_gallery",
+          "offset": [
+            48,
+            15,
+            -19
+          ],
+          "size": [
+            5,
+            6,
+            11
+          ],
+          "rows": 308,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              50,
+              17,
+              -19
+            ],
+            "exit": [
+              50,
+              17,
+              -9
+            ]
+          },
+          "sha256": "0ed5b0369781b181df6f289e95c4ecf52e61279816789d75e8327520f2d7d1ec"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/old_rear",
+          "offset": [
+            6,
+            -1,
+            23
+          ],
+          "size": [
+            5,
+            6,
+            12
+          ],
+          "rows": 336,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              8,
+              1,
+              23
+            ],
+            "exit": [
+              8,
+              1,
+              34
+            ]
+          },
+          "sha256": "4754e5555b45310628658d059f19af2c9f33ef279c648900e596ed60a47ae8e3"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/shaft_ore",
+          "offset": [
+            -9,
+            -13,
+            42
+          ],
+          "size": [
+            9,
+            6,
+            5
+          ],
+          "rows": 252,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              -1,
+              -11,
+              44
+            ],
+            "exit": [
+              -9,
+              -11,
+              44
+            ]
+          },
+          "sha256": "e2653f6703f535891ba5259e38789c555c9e2d53ec4af407bdbeff0a07424fd6"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/shaft_deep",
+          "offset": [
+            23,
+            -25,
+            42
+          ],
+          "size": [
+            7,
+            6,
+            5
+          ],
+          "rows": 196,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              23,
+              -23,
+              44
+            ],
+            "exit": [
+              29,
+              -23,
+              44
+            ]
+          },
+          "sha256": "5432afe271288366303f064cf0eeebee6ceb4157e9de9d3aa9f2952bdc1977d8"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/gallery_deep",
+          "offset": [
+            48,
+            -9,
+            36
+          ],
+          "size": [
+            5,
+            6,
+            6
+          ],
+          "rows": 168,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              50,
+              -7,
+              36
+            ],
+            "exit": [
+              50,
+              -7,
+              41
+            ]
+          },
+          "sha256": "6f0945f6248f49f109d7ec28bd36f4abef03bf7bcc88e060fe5fab661aa6c3a0"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/sorting_crosscut",
+          "offset": [
+            -37,
+            -1,
+            -19
+          ],
+          "size": [
+            5,
+            14,
+            11
+          ],
+          "rows": 308,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              -35,
+              9,
+              -19
+            ],
+            "exit": [
+              -35,
+              1,
+              -9
+            ]
+          },
+          "sha256": "087f8961ce9d37f4b4fcf500c2f4ca20278346e75fce19a39f0dae564c6707b6"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/crosscut_ore",
+          "offset": [
+            -37,
+            -13,
+            24
+          ],
+          "size": [
+            5,
+            14,
+            11
+          ],
+          "rows": 308,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              -35,
+              -3,
+              24
+            ],
+            "exit": [
+              -35,
+              -11,
+              34
+            ]
+          },
+          "sha256": "087f8961ce9d37f4b4fcf500c2f4ca20278346e75fce19a39f0dae564c6707b6"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/old_side",
+          "offset": [
+            19,
+            -1,
+            13
+          ],
+          "size": [
+            11,
+            6,
+            5
+          ],
+          "rows": 308,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              19,
+              1,
+              15
+            ],
+            "exit": [
+              29,
+              1,
+              15
+            ]
+          },
+          "sha256": "43d9a27e6470ab6bef546c5eff8826b99ef07d201bcd1d1daec1a71ab54ed338"
+        }
+      ]
+    },
+    "1": {
+      "stats": {
+        "rows": 170254,
+        "occupiedBounds": [
+          [
+            -56,
+            72
+          ],
+          [
+            -25,
+            24
+          ],
+          [
+            -56,
+            72
+          ]
+        ],
+        "standing": 11289,
+        "sourceCaches": 15,
+        "sourceActors": 12
+      },
+      "modules": [
+        {
+          "asset": "riftstrata:reshape/mine/front_1",
+          "offset": [
+            8,
+            -1,
+            -12
+          ],
+          "size": [
+            7,
+            6,
+            12
+          ],
+          "rows": 394,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "old front approach": [
+              12,
+              1,
+              -1
+            ],
+            "lift approach": [
+              10,
+              1,
+              -12
+            ]
+          },
+          "sha256": "9de40beb63323778339ee79102f8c554c8eca2b1ec1b308cbe4b81ba528c5629"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/north_lift_head",
+          "offset": [
+            0,
+            0,
+            -38
+          ],
+          "size": [
+            21,
+            21,
+            26
+          ],
+          "rows": 11466,
+          "actors": [
+            {
+              "id": "riftstrata:silent_miner",
+              "feet": [
+                7,
+                1,
+                -19
+              ]
+            }
+          ],
+          "caches": {
+            "shaft tools": [
+              16,
+              1,
+              -17
+            ]
+          },
+          "nodes": {
+            "landing_(10, 1, -14)": [
+              10,
+              1,
+              -14
+            ],
+            "landing_(6, 9, -30)": [
+              6,
+              9,
+              -30
+            ],
+            "landing_(6, 17, -24)": [
+              6,
+              17,
+              -24
+            ],
+            "landing_(1, 9, -26)": [
+              1,
+              9,
+              -26
+            ],
+            "landing_(19, 17, -27)": [
+              19,
+              17,
+              -27
+            ]
+          },
+          "sha256": "fbfba9d691583c7cb59dfd44e6abd77d62c1677d7bec1d4c96bb5e4d45812221"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/western_sorting_hall",
+          "offset": [
+            -56,
+            6,
+            -56
+          ],
+          "size": [
+            45,
+            10,
+            37
+          ],
+          "rows": 15860,
+          "actors": [
+            {
+              "id": "riftstrata:iron_mask_prisoner",
+              "feet": [
+                -22,
+                9,
+                -34
+              ]
+            }
+          ],
+          "caches": {
+            "sorted ore": [
+              -45,
+              9,
+              -33
+            ],
+            "mezzanine tools": [
+              -42,
+              12,
+              -46
+            ]
+          },
+          "nodes": {
+            "upper sorting deck": [
+              -44,
+              12,
+              -45
+            ],
+            "sorting lane": [
+              -35,
+              9,
+              -34
+            ]
+          },
+          "sha256": "6d345cb9306f24fe297ff3466742e32c55e1d64aa622d3e541ee117faa1ebc21"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/northeast_rail_platform",
+          "offset": [
+            30,
+            14,
+            -56
+          ],
+          "size": [
+            43,
+            11,
+            37
+          ],
+          "rows": 17501,
+          "actors": [
+            {
+              "id": "riftstrata:lampless_watchman",
+              "feet": [
+                43,
+                17,
+                -44
+              ]
+            }
+          ],
+          "caches": {
+            "rail dispatch": [
+              37,
+              17,
+              -38
+            ],
+            "upper loading stores": [
+              65,
+              20,
+              -33
+            ]
+          },
+          "nodes": {
+            "rail platform": [
+              49,
+              17,
+              -35
+            ],
+            "load gallery": [
+              64,
+              20,
+              -32
+            ]
+          },
+          "sha256": "e739fcdfb405ad896b0e91932cdc175a1ee9e7fdf440fc22c71a43760c8b8d6f"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/eastern_switchback_gallery",
+          "offset": [
+            30,
+            -9,
+            -8
+          ],
+          "size": [
+            43,
+            30,
+            44
+          ],
+          "rows": 55057,
+          "actors": [
+            {
+              "id": "riftstrata:acid_beetle",
+              "feet": [
+                57,
+                1,
+                20
+              ]
+            },
+            {
+              "id": "riftstrata:corrosion_wing",
+              "feet": [
+                58,
+                -7,
+                29
+              ]
+            }
+          ],
+          "caches": {
+            "switchback reserve": [
+              64,
+              1,
+              22
+            ],
+            "bottom stores": [
+              60,
+              -7,
+              32
+            ]
+          },
+          "nodes": {
+            "switch_(50, 17, -7)": [
+              50,
+              17,
+              -7
+            ],
+            "switch_(38, 9, 0)": [
+              38,
+              9,
+              0
+            ],
+            "switch_(47, 1, 15)": [
+              47,
+              1,
+              15
+            ],
+            "switch_(50, -7, 34)": [
+              50,
+              -7,
+              34
+            ]
+          },
+          "sha256": "ed5b57c70f31224316e7caca4d213d4ea54d991922b46cc536c3843d4ef76b06"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/south_deep_shaft",
+          "offset": [
+            0,
+            -25,
+            35
+          ],
+          "size": [
+            23,
+            30,
+            20
+          ],
+          "rows": 13721,
+          "actors": [
+            {
+              "id": "riftstrata:crag_burrower",
+              "feet": [
+                8,
+                -23,
+                47
+              ]
+            }
+          ],
+          "caches": {
+            "shaft lower spare": [
+              18,
+              -23,
+              52
+            ]
+          },
+          "nodes": {
+            "shaft_(8, 1, 36)": [
+              8,
+              1,
+              36
+            ],
+            "shaft_(16, -11, 44)": [
+              16,
+              -11,
+              44
+            ],
+            "shaft_(7, -23, 51)": [
+              7,
+              -23,
+              51
+            ],
+            "shaft_(1, -11, 44)": [
+              1,
+              -11,
+              44
+            ],
+            "shaft_(21, -23, 44)": [
+              21,
+              -23,
+              44
+            ]
+          },
+          "sha256": "697bf5e16187e77617d284f1f0d7013e7917e017ae9eaf58e9e0b46997ec7b4b"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/southwest_ore_galleries",
+          "offset": [
+            -56,
+            -12,
+            35
+          ],
+          "size": [
+            47,
+            8,
+            38
+          ],
+          "rows": 13328,
+          "actors": [
+            {
+              "id": "riftstrata:silent_miner",
+              "feet": [
+                -43,
+                -11,
+                51
+              ]
+            },
+            {
+              "id": "riftstrata:crag_burrower",
+              "feet": [
+                -22,
+                -11,
+                48
+              ]
+            }
+          ],
+          "caches": {
+            "ore face reserve": [
+              -51,
+              -11,
+              59
+            ],
+            "rear support stock": [
+              -21,
+              -11,
+              60
+            ]
+          },
+          "nodes": {
+            "ore bypass": [
+              -34,
+              -11,
+              54
+            ],
+            "rear mining face": [
+              -24,
+              -11,
+              63
+            ]
+          },
+          "sha256": "92b5d153626950ab5af06f268fc40df2e98627bd78e005170899b5db03b3c5a8"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/southeast_deep_chamber",
+          "offset": [
+            30,
+            -25,
+            42
+          ],
+          "size": [
+            43,
+            22,
+            31
+          ],
+          "rows": 26970,
+          "actors": [
+            {
+              "id": "riftstrata:shriek_wraith",
+              "feet": [
+                55,
+                -23,
+                56
+              ]
+            },
+            {
+              "id": "riftstrata:crag_burrower",
+              "feet": [
+                48,
+                -23,
+                65
+              ]
+            }
+          ],
+          "caches": {
+            "deep relic cache": [
+              63,
+              -23,
+              66
+            ],
+            "collapse salvage": [
+              43,
+              -15,
+              52
+            ]
+          },
+          "nodes": {
+            "upper collapse landing": [
+              50,
+              -7,
+              44
+            ],
+            "deep lower court": [
+              61,
+              -23,
+              64
+            ],
+            "side bypass": [
+              57,
+              -23,
+              61
+            ],
+            "western hidden gap": [
+              52,
+              -23,
+              62
+            ],
+            "eastern hidden gap": [
+              59,
+              -23,
+              62
+            ]
+          },
+          "sha256": "753458d05a04fb1d6949d012635627a9f071524b98a11b9baebcb7e5db1079de"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/west_crosscut",
+          "offset": [
+            -48,
+            -5,
+            -8
+          ],
+          "size": [
+            25,
+            11,
+            32
+          ],
+          "rows": 8277,
+          "actors": [
+            {
+              "id": "riftstrata:bone_stitcher",
+              "feet": [
+                -28,
+                -3,
+                18
+              ]
+            }
+          ],
+          "caches": {
+            "crosscut transfer stores": [
+              -44,
+              1,
+              0
+            ]
+          },
+          "nodes": {
+            "transfer upper": [
+              -35,
+              1,
+              0
+            ],
+            "transfer lower": [
+              -35,
+              -3,
+              18
+            ]
+          },
+          "sha256": "4538d1b5ce49e1362cad83345f61cf0f0dab97c60cc238ae960cba92c9297555"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/lift_sorting",
+          "offset": [
+            -11,
+            7,
+            -28
+          ],
+          "size": [
+            11,
+            6,
+            5
+          ],
+          "rows": 308,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              -1,
+              9,
+              -26
+            ],
+            "exit": [
+              -11,
+              9,
+              -26
+            ]
+          },
+          "sha256": "4cd267e3f9fd8af93b5b2cf07ed2fd622437a52dd1cf4e0ff6b802555ca82cc0"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/lift_rail",
+          "offset": [
+            21,
+            15,
+            -29
+          ],
+          "size": [
+            9,
+            6,
+            5
+          ],
+          "rows": 252,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              21,
+              17,
+              -27
+            ],
+            "exit": [
+              29,
+              17,
+              -27
+            ]
+          },
+          "sha256": "d8550a1d264fc289e8fe60bee04ee33e6d7c6934d2d957d402e4c8bddb10d665"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/rail_gallery",
+          "offset": [
+            48,
+            15,
+            -19
+          ],
+          "size": [
+            5,
+            6,
+            11
+          ],
+          "rows": 308,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              50,
+              17,
+              -19
+            ],
+            "exit": [
+              50,
+              17,
+              -9
+            ]
+          },
+          "sha256": "0ed5b0369781b181df6f289e95c4ecf52e61279816789d75e8327520f2d7d1ec"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/old_rear",
+          "offset": [
+            6,
+            -1,
+            23
+          ],
+          "size": [
+            5,
+            6,
+            12
+          ],
+          "rows": 336,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              8,
+              1,
+              23
+            ],
+            "exit": [
+              8,
+              1,
+              34
+            ]
+          },
+          "sha256": "4754e5555b45310628658d059f19af2c9f33ef279c648900e596ed60a47ae8e3"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/shaft_ore",
+          "offset": [
+            -9,
+            -13,
+            42
+          ],
+          "size": [
+            9,
+            6,
+            5
+          ],
+          "rows": 252,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              -1,
+              -11,
+              44
+            ],
+            "exit": [
+              -9,
+              -11,
+              44
+            ]
+          },
+          "sha256": "e2653f6703f535891ba5259e38789c555c9e2d53ec4af407bdbeff0a07424fd6"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/shaft_deep",
+          "offset": [
+            23,
+            -25,
+            42
+          ],
+          "size": [
+            7,
+            6,
+            5
+          ],
+          "rows": 196,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              23,
+              -23,
+              44
+            ],
+            "exit": [
+              29,
+              -23,
+              44
+            ]
+          },
+          "sha256": "5432afe271288366303f064cf0eeebee6ceb4157e9de9d3aa9f2952bdc1977d8"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/gallery_deep",
+          "offset": [
+            48,
+            -9,
+            36
+          ],
+          "size": [
+            5,
+            6,
+            6
+          ],
+          "rows": 168,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              50,
+              -7,
+              36
+            ],
+            "exit": [
+              50,
+              -7,
+              41
+            ]
+          },
+          "sha256": "6f0945f6248f49f109d7ec28bd36f4abef03bf7bcc88e060fe5fab661aa6c3a0"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/sorting_crosscut",
+          "offset": [
+            -37,
+            -1,
+            -19
+          ],
+          "size": [
+            5,
+            14,
+            11
+          ],
+          "rows": 308,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              -35,
+              9,
+              -19
+            ],
+            "exit": [
+              -35,
+              1,
+              -9
+            ]
+          },
+          "sha256": "087f8961ce9d37f4b4fcf500c2f4ca20278346e75fce19a39f0dae564c6707b6"
+        },
+        {
+          "asset": "riftstrata:reshape/mine/crosscut_ore",
+          "offset": [
+            -37,
+            -13,
+            24
+          ],
+          "size": [
+            5,
+            14,
+            11
+          ],
+          "rows": 308,
+          "actors": [],
+          "caches": {},
+          "nodes": {
+            "entry": [
+              -35,
+              -3,
+              24
+            ],
+            "exit": [
+              -35,
+              -11,
+              34
+            ]
+          },
+          "sha256": "087f8961ce9d37f4b4fcf500c2f4ca20278346e75fce19a39f0dae564c6707b6"
+        }
+      ]
+    }
+  },
+  "outerPorts": [
+    [
+      -35,
+      8,
+      -57
+    ],
+    [
+      50,
+      16,
+      -57
+    ]
+  ]
+}

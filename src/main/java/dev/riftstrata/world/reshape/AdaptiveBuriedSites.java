@@ -50,11 +50,12 @@ public final class AdaptiveBuriedSites {
             if(!family.mine()||!source.getPosition().atY(0).equals(family.rootOrigin(c.chunkPos(),source.getRotation())))return AdaptiveStockSurfaceStructure.Plan.unknown();
             var box=source.getBoundingBox();
             if(box.getYSpan()!=family.size.getY()||!((box.getXSpan()==family.size.getX()&&box.getZSpan()==family.size.getZ())||(box.getXSpan()==family.size.getZ()&&box.getZSpan()==family.size.getX())))return AdaptiveStockSurfaceStructure.Plan.unknown();
+            family=family.expandedMine();var mineWings=MineNetworkWing.canonical(family.mineArm());
             var routes=new ArrayList<SurfaceRoute>();for(var port:family.ports()){
                 var p=source.getPosition().offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(port.local(),Mirror.NONE,source.getRotation(),BlockPos.ZERO));
                 routes.add(SurfaceRoute.adapt(c,p,source.getRotation().rotate(port.direction())));
             }
-            var piece=new AdaptiveSurfacePiece(c.structureTemplateManager(),source,c.chunkPos(),family,routes);
+            var piece=new AdaptiveSurfacePiece(c.structureTemplateManager(),source,c.chunkPos(),family,routes,List.of(),List.of(),mineWings);
             return reserve(c,AdaptiveStockSurfaceStructure.Plan.complete(c,host,piece),family,confined);
         }catch(RuntimeException unavailable){return AdaptiveStockSurfaceStructure.Plan.unknown();}
     }
