@@ -52,7 +52,7 @@ public final class EverydaySeaContact {
     private static final ResourceLocation SALVAGE=id("long_night/trail/sea_salvage"),CHART=id("long_night/trail/wreck_chart");
     private static final ResourceLocation WRECK=id("abyss/large_wreck"),SEA_CITY=id("deep_sea_trench");
     private static final int[][] MASTS={{20,30,28},{49,32,30},{81,27,25}};
-    private record Pending(long tick) {}
+    private record Pending(ServerLevel origin,ItemFishedEvent event,int before,long tick,boolean salvage,boolean chart) {}
     private record BoatGate(long next, Long lastRoot) {}
     private record Wreck(long root,BlockPos mast) {}
     private static final Map<UUID,Pending> FISHING=new HashMap<>();
@@ -96,16 +96,27 @@ public final class EverydaySeaContact {
         // hidden observation if the event was canceled; only a real fish stat
         // increment in this actual player's retrieval completes it.
         var stat=Stats.CUSTOM.get(Stats.FISH_CAUGHT);int before=p.getStats().getValue(stat);
-        var server=l.getServer();UUID who=p.getUUID();long now=l.getGameTime();var token=new Pending(now);
-        FISHING.put(who,token);final boolean s=salvage,c=chart;
+        var server=l.getServer();UUID who=p.getUUID();long now=l.getGameTime();var token=new Pending(l,e,before,now,salvage,chart);
+        FISHING.put(who,token);
         server.tell(new TickTask(server.getTickCount(),()->{
-            if(FISHING.get(who)!=token)return;FISHING.remove(who);
+            if(FISHING.get(who)!=token)return;
             var actual=server.getPlayerList().getPlayer(who);
-            if(actual==null||!recipient(actual)||actual.level()!=l||e.isCanceled()
-                ||l.getGameTime()>now+10||actual.getStats().getValue(stat)<=before)return;
-            if(s&&e.getDrops().stream().anyMatch(drop->drop.is(CraftsMaterials.SCRAP_COPPER_PARTS.get())&&drop.getCount()==1))complete(actual,SALVAGE);
-            if(c&&e.getDrops().stream().anyMatch(drop->drop.hasTag()&&drop.getTag().getBoolean("RiftstrataWreckClue")&&drop.getCount()==1))complete(actual,CHART);
+            // A native logout/clone handler settles the original actual player before its
+            // state is saved. Do not drop a successful retrieval just because the connection closed.
+            if(actual!=null)settle(actual,token);
+            else FISHING.remove(who,token);
         }));
+    }
+    private static void settle(ServerPlayer actual,Pending token){
+        var who=actual.getUUID();if(!FISHING.remove(who,token))return;
+        if(token.event().getEntity()!=actual||token.event().isCanceled()
+            ||actual instanceof FakePlayer||token.origin().getServer()!=actual.serverLevel().getServer()
+            ||token.origin().getGameTime()>token.tick()+10
+            ||actual.getStats().getValue(Stats.CUSTOM.get(Stats.FISH_CAUGHT))<=token.before())return;
+        // The real native reward must still be in Forge's actual drop list; a later
+        // canceled or removed result never consumes the one-time observation.
+        if(token.salvage()&&token.event().getDrops().stream().anyMatch(drop->drop.is(CraftsMaterials.SCRAP_COPPER_PARTS.get())&&drop.getCount()==1))complete(actual,SALVAGE);
+        if(token.chart()&&token.event().getDrops().stream().anyMatch(drop->drop.hasTag()&&drop.getTag().getBoolean("RiftstrataWreckClue")&&drop.getCount()==1))complete(actual,CHART);
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void boat(EntityEvent.EnteringSection e){
@@ -140,13 +151,22 @@ public final class EverydaySeaContact {
         var old=BOATS.get(p.getUUID());BOATS.put(p.getUUID(),new BoatGate(p.serverLevel().getGameTime()+200,old==null?null:old.lastRoot()));
     }
     @SubscribeEvent public static void dimension(PlayerEvent.PlayerChangedDimensionEvent e){
-        if(e.getEntity() instanceof ServerPlayer p&&!(p instanceof FakePlayer))holdBoat(p);
+        if(e.getEntity() instanceof ServerPlayer p&&!(p instanceof FakePlayer)){
+            var pending=FISHING.get(p.getUUID());if(pending!=null)settle(p,pending);holdBoat(p);
+        }
     }
     @SubscribeEvent public static void clone(PlayerEvent.Clone e){
+        if(e.getOriginal() instanceof ServerPlayer original&&!(original instanceof FakePlayer)){
+            var pending=FISHING.get(original.getUUID());if(pending!=null)settle(original,pending);
+        }
         if(e.getEntity() instanceof ServerPlayer p&&!(p instanceof FakePlayer))holdBoat(p);
     }
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent e){
-        var who=e.getEntity().getUUID();FISHING.remove(who);BOATS.remove(who);
+        var who=e.getEntity().getUUID();
+        if(e.getEntity() instanceof ServerPlayer p&&!(p instanceof FakePlayer)){
+            var pending=FISHING.get(who);if(pending!=null)settle(p,pending);
+        }else FISHING.remove(who);
+        BOATS.remove(who);
     }
     @SubscribeEvent public static void stop(net.minecraftforge.event.server.ServerStoppedEvent e){FISHING.clear();BOATS.clear();}
 
