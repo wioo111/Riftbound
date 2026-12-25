@@ -1048,7 +1048,9 @@
     "world/corruption/nest_deep_0": "c9ff0f961adbf1c5d6801dbe62d2f7423765db54b4ac0584b93655248d97c221",
     "world/corruption/nest_deep_1": "5e765868ab9763978df610ce024cb65b9c9f30f2c30e7f44578ca060cbd07bad",
     "world/corruption/rift_0": "83bcbfefce827ffa78c03ab539a7218aafd9e1603f25fbd21bf9fc036b8f169b",
-    "world/corruption/rift_1": "d45f9eb4a288e8a581345ce1b7ef191861e55484b43c55683c132ee683ec4060"
+    "world/corruption/rift_1": "d45f9eb4a288e8a581345ce1b7ef191861e55484b43c55683c132ee683ec4060",
+    "world/corruption/rift_complex_0": "b67ad309cd45dac0f8287679c7d58845e58d11c9de40904acde282c761c8e488",
+    "world/corruption/rift_complex_1": "4f55e4bb82ea6daa63c3a5aab1c75968e5a1145ae3727178374b70a94abed1c0"
   },
   "structures": {
     "ancient_watchtower": {
