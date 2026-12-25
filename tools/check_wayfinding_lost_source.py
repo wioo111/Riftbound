@@ -4,7 +4,7 @@ import argparse, gzip, hashlib, json, re, struct
 from collections import Counter
 from pathlib import Path
 
-def check(src, repo):
+def check(src, repo, blocked_baseline=False):
     folder=src/'src/main/resources/data/riftstrata/lost_village_production'
     manifest=json.loads((folder/'source-manifest.json').read_text())
     data=json.loads((folder/'integration.json').read_text())
@@ -64,6 +64,14 @@ def check(src, repo):
         return body.startswith('barrel:') or body.startswith('chest:') and above=='air'
     assert not usable_box('chest:facing=east','dark_oak_log') and usable_box('barrel:facing=west','dark_oak_log')
     usable=usable_box(state(82,26,132),state(82,27,132))
+    if blocked_baseline:
+        assert not usable and state(82,27,132)=='dark_oak_log', 'fixture must really contain the historic blocked chest'
+    else:
+        assert usable, ('real roadside supply cannot open', state(82,26,132), state(82,27,132))
+    for rec in data['containers']:
+        x,y,z=rec['block'];typ=state(x,y,z);assert typ.startswith(('barrel:','chest:')),rec
+        if not (blocked_baseline and rec['key']=='road_supply'):
+            assert usable_box(typ,state(x,y+1,z)),('blocked original cache',rec['key'],typ,state(x,y+1,z))
     rot=lambda x,z:(143-z,x)
     cells=set(fixed)|{(x,25,z)for x,z in route}
     for x,y,z in cells:
@@ -77,5 +85,5 @@ def check(src, repo):
                 entranceSteps=30,blockedOrMissingStepNegatives=90,forgeRoomClearColumns=36,wagonWalk=22,wagonObstructionCases=66,wagonSourceContainer=state(82,26,132),wagonSourceAbove=state(82,27,132),wagonCanOpen=usable,
                 forgeNativeCage=state(108,30,66),naturalResidents=len(data['encounters']),sourceGridSHA=manifest['gridSHA'])
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('source',nargs='?',type=Path,default=Path('.'));args=p.parse_args()
-    print(json.dumps(check(args.source,Path(__file__).resolve().parents[1]),indent=2))
+    p=argparse.ArgumentParser();p.add_argument('source',nargs='?',type=Path,default=Path('.'));p.add_argument('--inspect-blocked-baseline',action='store_true');args=p.parse_args()
+    print(json.dumps(check(args.source,Path(__file__).resolve().parents[1],args.inspect_blocked_baseline),indent=2))
