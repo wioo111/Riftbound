@@ -27,13 +27,21 @@ public final class NativeFootingSampler implements AutoCloseable {
     private static final class NativeAccess {
         static final java.lang.reflect.Field FLUIDS;
         static final MethodHandle STATE;
+        static final DensityFunctions.BeardifierOrMarker EMPTY_BEARDIFIER;
         static {
-            java.lang.reflect.Field field=null;MethodHandle handle=null;
+            java.lang.reflect.Field field=null;MethodHandle handle=null;DensityFunctions.BeardifierOrMarker marker=null;
             try{
                 field=ObfuscationReflectionHelper.findField(NoiseBasedChunkGenerator.class,"f_188607_");
                 handle=MethodHandles.lookup().unreflect(ObfuscationReflectionHelper.findMethod(NoiseChunk.class,"m_209247_"));
-            }catch(ReflectiveOperationException|RuntimeException unavailable){field=null;handle=null;}
-            FLUIDS=field;STATE=handle;
+                // The pinned Forge bytecode takes the unique protected enum
+                // INSTANCE; its public interface is the native constructor ABI.
+                Class<?> enumType=Class.forName("net.minecraft.world.level.levelgen.DensityFunctions$BeardifierMarker",true,DensityFunctions.class.getClassLoader());
+                Object[] constants=enumType.getEnumConstants();
+                if(constants==null||constants.length!=1||!(constants[0] instanceof Enum<?> e)||!e.name().equals("INSTANCE")
+                        ||!(constants[0] instanceof DensityFunctions.BeardifierOrMarker m))throw new IllegalStateException("native empty beardifier unavailable");
+                marker=m;
+            }catch(ReflectiveOperationException|RuntimeException unavailable){field=null;handle=null;marker=null;}
+            FLUIDS=field;STATE=handle;EMPTY_BEARDIFIER=marker;
         }
     }
     private record Cell(NoiseChunk chunk,int startX,int startZ){}
@@ -50,7 +58,7 @@ public final class NativeFootingSampler implements AutoCloseable {
         if(width<=0||height<=0||noise.height()<=0||minY%height!=0||noise.height()%height!=0)throw new IllegalArgumentException("unsupported native noise height");
     }
     public static java.util.Optional<NativeFootingSampler> open(Structure.GenerationContext c){
-        if(c.chunkGenerator().getClass()!=NoiseBasedChunkGenerator.class||NativeAccess.FLUIDS==null||NativeAccess.STATE==null)return java.util.Optional.empty();
+        if(c.chunkGenerator().getClass()!=NoiseBasedChunkGenerator.class||NativeAccess.FLUIDS==null||NativeAccess.STATE==null||NativeAccess.EMPTY_BEARDIFIER==null)return java.util.Optional.empty();
         try{
             var supplier=(Supplier<?>)NativeAccess.FLUIDS.get(c.chunkGenerator());
             if(!(supplier.get() instanceof Aquifer.FluidPicker fluids))return java.util.Optional.empty();
@@ -63,7 +71,7 @@ public final class NativeFootingSampler implements AutoCloseable {
         if(cache.size()==4){
             var it=cache.entrySet().iterator();var old=it.next();it.remove();old.getValue().chunk().stopInterpolation();
         }
-        var chunk=new NoiseChunk(1,context.randomState(),sx,sz,noise,DensityFunctions.BeardifierMarker.INSTANCE,generatorSettings,fluids,Blender.empty());
+        var chunk=new NoiseChunk(1,context.randomState(),sx,sz,noise,NativeAccess.EMPTY_BEARDIFIER,generatorSettings,fluids,Blender.empty());
         chunk.initializeForFirstCellX();chunk.advanceCellX(0);cell=new Cell(chunk,sx,sz);cache.put(key,cell);return cell;
     }
     private int layer(int y){return Math.floorDiv(y-minY,height);}
