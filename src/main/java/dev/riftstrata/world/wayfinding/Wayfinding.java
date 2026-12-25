@@ -89,6 +89,7 @@ public final class Wayfinding {
         int step;
         long storedOuterRingStarted = -1;
         Result best;
+        boolean unresolvedSurvey;
         @Nullable int[] genericSurveyOrder;
         @Nullable WayfindingTargets.AbyssScan abyssScan;
         void detachAbyssScan(){
@@ -350,9 +351,9 @@ public final class Wayfinding {
             if (step(level, state, job)) {
                 job.detachAbyssScan();
                 state.active.remove(job.key);
-                var answer = job.best == null ? unavailable(level, job.target.feature() ? "feature_no_fixed_entrance" : "no_evidence_in_range") : job.best;
+                var answer = job.best == null ? unavailable(level, job.target.feature() ? "feature_no_fixed_entrance" : job.unresolvedSurvey ? "survey_interrupted" : "no_evidence_in_range") : job.best;
                 if (answer.surveyRoot()!=null && !rememberSurvey(level,WayfindingTargets.surveyId(job.target),answer.surveyRoot()))
-                    answer=unavailable(level,"no_evidence_in_range");
+                    answer=unavailable(level,"survey_interrupted");
                 int life = switch (answer.status()) {
                     case ENTRANCE -> POSITIVE_TICKS;
                     case AREA -> AREA_TICKS;
@@ -522,6 +523,7 @@ public final class Wayfinding {
         int localSide = LOCAL_RADIUS * 2 + 1, localCount = localSide * localSide;
         if (job.target.structure() == null) localCount = 0;
         if(job.storedOuterRingStarted>=0 && level.getGameTime()-job.storedOuterRingStarted>=STORED_OUTER_RING_TICKS){
+            job.unresolvedSurvey=true;
             job.detachAbyssScan();
             return true;
         }
@@ -530,6 +532,7 @@ public final class Wayfinding {
             // The deadline spans both preflight and native phases. A timed-out
             // request can complete naturally but never gets a later native dispatch.
             if(level.getGameTime()-scan.startedTick()>=120){
+                job.unresolvedSurvey=true;
                 job.detachAbyssScan();
                 return true;
             }
@@ -537,6 +540,7 @@ public final class Wayfinding {
             if(!scan.nativeStarted && WayfindingTargets.advanceAbyssScan(level,job.target,scan))
                 return false; // same owned slot, a second server-thread survey phase
             var lead=WayfindingTargets.finishAbyssScan(level,job.target,job.origin,scan);
+            job.unresolvedSurvey|=scan.unresolved;
             job.detachAbyssScan();
             if(lead!=null && horizontalDistance(job.origin,lead.position())<=(long)MAX_RANGE*MAX_RANGE)
                 offer(job,lead);
@@ -574,8 +578,8 @@ public final class Wayfinding {
             if(job.genericSurveyOrder!=null)offsetIndex=job.genericSurveyOrder[distant-first];
         }
         int[] offset = ringOffset(offsetIndex);
-        if(WayfindingTargets.storedOnlySurvey(job.target) && state.abyssInFlight.size()>=MAX_JOBS)
-            return true; // ordinary bounded result/miss; never dispatch a seventh native read
+        if(WayfindingTargets.storedOnlySurvey(job.target) && state.abyssInFlight.size()>=MAX_JOBS){
+            job.unresolvedSurvey=true;return true;} // ordinary bounded result/miss; never dispatch a seventh native read
         var lead = WayfindingTargets.potential(level, job.target, job.origin, offset[0], offset[1],job.best,scan->{
             state.abyssInFlight.add(scan);
             job.abyssScan=scan;

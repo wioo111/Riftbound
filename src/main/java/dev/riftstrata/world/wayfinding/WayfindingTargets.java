@@ -816,8 +816,8 @@ final class WayfindingTargets {
         final long startedTick;
         java.util.concurrent.CompletableFuture<?> future;
         @Nullable CollectFields fields;
-        boolean nativeStarted, detached;
-        AbyssScan(ChunkPos candidate,long startedTick,java.util.concurrent.CompletableFuture<Boolean> preflight){
+        boolean nativeStarted, detached, unresolved=true;
+        AbyssScan(ChunkPos candidate,long startedTick,java.util.concurrent.CompletableFuture<RegionSlot> preflight){
             this.candidate=candidate;this.startedTick=startedTick;this.future=preflight;
         }
         long startedTick(){return startedTick;}
@@ -829,19 +829,27 @@ final class WayfindingTargets {
     /** The native RegionFileStorage scan may create absent files. Preflight only
      * the immutable path on Minecraft's I/O executor, not level or registry data.
      * No region header read or creation, and unknown/unreadable paths fail closed. */
-    private static boolean existingAbyssRegion(java.nio.file.Path file){
+    private enum RegionSlot { PRESENT, ABSENT, UNKNOWN }
+    private static RegionSlot existingAbyssRegion(java.nio.file.Path file,ChunkPos root){
         try{
+            if(java.nio.file.Files.notExists(file,java.nio.file.LinkOption.NOFOLLOW_LINKS))return RegionSlot.ABSENT;
             var attributes=java.nio.file.Files.readAttributes(file,java.nio.file.attribute.BasicFileAttributes.class,
                     java.nio.file.LinkOption.NOFOLLOW_LINKS);
-            return attributes.isRegularFile() && attributes.size()>=8192;
-        }catch(java.io.IOException|SecurityException unreadable){return false;}
+            if(!attributes.isRegularFile()||attributes.size()<8192)return RegionSlot.UNKNOWN;
+            try(var channel=java.nio.channels.FileChannel.open(file,java.nio.file.StandardOpenOption.READ)){
+                var header=java.nio.ByteBuffer.allocate(4);
+                long offset=4L*(Math.floorMod(root.x,32)+32*Math.floorMod(root.z,32));
+                while(header.hasRemaining())if(channel.read(header,offset+header.position())<=0)return RegionSlot.UNKNOWN;
+                header.flip();return header.getInt()==0?RegionSlot.ABSENT:RegionSlot.PRESENT;
+            }
+        }catch(java.io.IOException|SecurityException unreadable){return RegionSlot.UNKNOWN;}
     }
 
     @Nullable private static AbyssScan beginAbyssScan(ServerLevel level,Target t,ChunkPos candidate){
         var file=level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
                 .resolve("region").resolve("r."+Math.floorDiv(candidate.x,32)+"."+Math.floorDiv(candidate.z,32)+".mca");
         try{
-            var preflight=java.util.concurrent.CompletableFuture.supplyAsync(()->existingAbyssRegion(file),net.minecraft.Util.ioPool());
+            var preflight=java.util.concurrent.CompletableFuture.supplyAsync(()->existingAbyssRegion(file,candidate),net.minecraft.Util.ioPool());
             return new AbyssScan(candidate,level.getGameTime(),preflight);
         }catch(RuntimeException unavailable){return null;}
     }
@@ -853,7 +861,8 @@ final class WayfindingTargets {
         Object existing;
         try{existing=request.future().getNow(null);}
         catch(java.util.concurrent.CompletionException|java.util.concurrent.CancellationException unreadable){return false;}
-        if(!Boolean.TRUE.equals(existing))return false;
+        if(existing==RegionSlot.ABSENT){request.unresolved=false;return false;}
+        if(existing!=RegionSlot.PRESENT)return false;
         var candidate=request.candidate;
         if(!storedOnlySurvey(t)||!storedSurveyType(level,t)||!Wayfinding.surveyUsable(level,surveyId(t),candidate.toLong()))return false;
         var chunks=level.getChunkSource();
@@ -873,23 +882,36 @@ final class WayfindingTargets {
 
     @Nullable static Wayfinding.Result finishAbyssScan(ServerLevel level,Target t,BlockPos origin,AbyssScan scan){
         if(!scan.future().isDone())return null;
-        try{scan.future().getNow(null);}
-        catch(java.util.concurrent.CompletionException|java.util.concurrent.CancellationException unreadable){return null;}
         var candidate=scan.candidate;
-        if(!storedOnlySurvey(t)||!storedSurveyType(level,t)||!Wayfinding.surveyUsable(level,surveyId(t),candidate.toLong()))return null;
+        if(!storedOnlySurvey(t)||!storedSurveyType(level,t))return null;
         var chunks=level.getChunkSource();
         var loaded=chunks.getChunkNow(candidate.x,candidate.z);
         if(loaded!=null){
+            scan.unresolved=true; // live FULL supersedes earlier disk absence
             var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure());
-            return type==null?null:fromStart(level,t,loaded.getStartForStructure(type),origin);
+            var start=type==null?null:loaded.getStartForStructure(type);
+            if(type!=null&&(start==null||!start.isValid())){scan.unresolved=false;return null;}
+            if(!Wayfinding.surveyUsable(level,surveyId(t),candidate.toLong()))return null;
+            var lead=fromStart(level,t,start,origin);
+            if(lead!=null&&lead.surveyRoot()!=null&&lead.surveyRoot()==candidate.toLong()){scan.unresolved=false;return lead;}
+            return null;
         }
+        try{scan.future().getNow(null);}
+        catch(java.util.concurrent.CompletionException|java.util.concurrent.CancellationException unreadable){return null;}
+        if(!Wayfinding.surveyUsable(level,surveyId(t),candidate.toLong()))return null;
         if(!scan.nativeStarted||scan.fields==null||!(scan.fields.getResult() instanceof CompoundTag saved)
                 || !"minecraft:full".equals(saved.getString("Status"))
                 || !saved.contains("DataVersion",Tag.TAG_INT)
                 || saved.getInt("DataVersion")!=net.minecraft.SharedConstants.getCurrentVersion().getDataVersion().getVersion()
                 || !saved.contains("xPos",Tag.TAG_INT) || !saved.contains("zPos",Tag.TAG_INT)
                 || saved.getInt("xPos")!=candidate.x || saved.getInt("zPos")!=candidate.z)return null;
-        var start=saved.getCompound("structures").getCompound("starts").getCompound(t.structure().toString());
+        var structures=saved.getCompound("structures");
+        var starts=structures.getCompound("starts");
+        // A selective projection cannot distinguish absent/malformed parent/target; UNKNOWN.
+        if(!saved.contains("structures",Tag.TAG_COMPOUND)||!structures.contains("starts",Tag.TAG_COMPOUND)
+                ||!starts.contains(t.structure().toString(),Tag.TAG_COMPOUND))return null;
+        var start=starts.getCompound(t.structure().toString());
+        if("INVALID".equals(start.getString("id"))){scan.unresolved=false;return null;}
         if(!t.structure().toString().equals(start.getString("id"))
                 || !start.contains("ChunkX",Tag.TAG_INT) || !start.contains("ChunkZ",Tag.TAG_INT)
                 || start.getInt("ChunkX")!=candidate.x || start.getInt("ChunkZ")!=candidate.z)return null;
@@ -920,6 +942,7 @@ final class WayfindingTargets {
         }
         if(level.isOutsideBuildHeight(site)||level.isOutsideBuildHeight(center)
                 || !level.getWorldBorder().isWithinBounds(site))return null;
+        scan.unresolved=false;
         return new Wayfinding.Result(AREA,level.dimension(),site,"stored_structure_site",candidate.toLong());
     }
 
