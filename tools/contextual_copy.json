@@ -1386,5 +1386,13 @@
   "riftstrata.wayfinding.sign.blue_buoy": [
     "浮标·灯路·下潜",
     "Buoy: lit dive"
+  ],
+  "riftstrata.badlands.deep_seal_title": [
+    "矿井残篇",
+    "Notes from the deep mine"
+  ],
+  "riftstrata.badlands.deep_seal_clue": [
+    "矿脉深处的古拱与印纹出自同一文明。手持旧王印，潜行时朝空气使用，便可探查古代驿站。若四周仍无回响，先去找废轨、铜饰与通风井。",
+    "The buried arch and seal bear the same ancient mark. Hold the Old King Seal, crouch and use it toward open air to survey an ancient waystation. If no lead returns, look for old rails, copperwork and a vent shaft."
   ]
 }

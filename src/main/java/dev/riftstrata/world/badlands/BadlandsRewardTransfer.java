@@ -56,7 +56,28 @@ public final class BadlandsRewardTransfer {
                 if(item.isEmpty()||!BuiltInRegistries.ITEM.getKey(item.getItem()).equals(SEAL))continue;
                 if(seal!=null||item.getCount()!=1)return;seal=item;
             }
-            if(seal!=null){seal.getOrCreateTag().put(PROVENANCE,marker.copy());chest.setChanged();}
+            if(seal!=null){
+                seal.getOrCreateTag().put(PROVENANCE,marker.copy());
+                // A region reward also continues the existing adventure. Only
+                // issue a chart from the established proven entrance; otherwise
+                // use an honest vanilla book with the existing route clue and
+                // the same seal's existing sensing gesture. No far chunk search.
+                if(raw.getLevel() instanceof ServerLevel l){
+                    var target=new ResourceLocation("riftstrata","ancient_waystation");
+                    int empty=-1;for(int n=0;n<chest.getContainerSize();n++)if(chest.getItem(n).isEmpty()){empty=n;break;}
+                    if(empty>=0){
+                        var book=dev.riftstrata.world.wayfinding.VillageWayfinding.newExplorationMap(l,chest.getBlockPos(),target).orElseGet(()->{
+                            var clue=dev.riftstrata.world.wayfinding.VillageWayfinding.newClueBook(l,chest.getBlockPos(),target);
+                            var page=net.minecraft.network.chat.Component.translatable("riftstrata.badlands.deep_seal_clue");
+                            clue.getOrCreateTag().getList("pages",net.minecraft.nbt.Tag.TAG_STRING).add(net.minecraft.nbt.StringTag.valueOf(net.minecraft.network.chat.Component.Serializer.toJson(page)));
+                            clue.setHoverName(net.minecraft.network.chat.Component.translatable("riftstrata.badlands.deep_seal_title"));
+                            return clue;
+                        });
+                        chest.setItem(empty,book);
+                    }
+                }
+                chest.setChanged();
+            }
         }catch(RuntimeException ignored){}
     }
     private static boolean survival(ServerPlayer p){return p.isAlive()&&p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL;}

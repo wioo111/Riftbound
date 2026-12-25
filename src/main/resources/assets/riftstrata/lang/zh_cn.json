@@ -1544,5 +1544,7 @@
   "riftstrata.wayfinding.sign.watchtower_return": "记住来路",
   "riftstrata.wayfinding.sign.mechanical_yard_switch": "推杆点灯",
   "riftstrata.wayfinding.sign.mechanical_yard_night": "夜立灯上",
-  "riftstrata.wayfinding.sign.mechanical_yard_outward": "背井向野"
+  "riftstrata.wayfinding.sign.mechanical_yard_outward": "背井向野",
+  "riftstrata.badlands.deep_seal_title": "矿井残篇",
+  "riftstrata.badlands.deep_seal_clue": "矿脉深处的古拱与印纹出自同一文明。手持旧王印，潜行时朝空气使用，便可探查古代驿站。若四周仍无回响，先去找废轨、铜饰与通风井。"
 }
