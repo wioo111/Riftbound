@@ -93,6 +93,29 @@ def main():
         for owner,name in [('net/minecraft/world/level/block/entity/RandomizableContainerBlockEntity','unpackLootTable'),('net/minecraft/world/entity/vehicle/ContainerEntity','unpackChestVehicleLootTable')]:
             owner_class=cls(owner);assert [k for k in owner_class.methods if k[1]==unpack]==[(name,unpack)]
             assert owner_class.calls(name,unpack).count((base+'LootTable',*fill))==1
+        brush=cls('net/minecraft/world/level/block/entity/BrushableBlockEntity')
+        brush_sig='(J'+P+'Lnet/minecraft/core/Direction;)Z';get_sig='(Lnet/minecraft/world/level/storage/loot/LootParams;J)Lit/unimi/dsi/fastutil/objects/ObjectArrayList;'
+        assert [m for m,v in brush.methods.items() if v[0]&1 and m[1] in (unpack,brush_sig)]==[('brush',brush_sig),('unpackLootTable',unpack)]
+        assert (('net/minecraft/world/level/block/entity/BrushableBlockEntity','unpackLootTable',unpack) in brush.calls('brush',brush_sig))
+        assert brush.calls('unpackLootTable',unpack).count((base+'LootTable','getRandomItems',get_sig))==1
+        # Exact native field read/write order: vanilla does not clear the sealed loot-table ID until after
+        # evaluating the actual archaeology loot; the narrow guard is allowed to inspect it without unpacking.
+        def member_op(k,method,owner,name,opcode):
+            code=k.methods[method][1]
+            for i,row in enumerate(k.cp):
+                if not isinstance(row,tuple) or row[0] not in (9,10):continue
+                _,cl,nt=row;_,n,d=k.cp[nt]
+                if k.cp[k.cp[cl][1]]==owner and k.cp[n]==name:
+                    pos=code.find(bytes([opcode])+i.to_bytes(2,'big'))
+                    if pos!=-1:return pos
+            return -1
+        unpack_method=('unpackLootTable',unpack);owner='net/minecraft/world/level/block/entity/BrushableBlockEntity'
+        evaluated=member_op(brush,unpack_method,base+'LootTable','getRandomItems',0xb6)
+        sealed_clear=member_op(brush,unpack_method,owner,'lootTable',0xb5)
+        assert 0<=evaluated<sealed_clear
+        nested=cls(base+'entries/LootTableReference')
+        assert any((base+'LootTable','getRandomItemsRaw','(Lnet/minecraft/world/level/storage/loot/LootContext;Ljava/util/function/Consumer;)V') in nested.calls(*m) for m in nested.methods)
+        print('PASS actual Forge archaeology method ABI and nested raw loot only; physical brushing not run.')
         print('PASS actual Forge bytecode: exact native randomizable-container and chest-cart unpack each directly call the same unique LootTable.fill descriptor; no transformed class or JVM needed for this static check.')
         normal=cls(inv+'AbstractContainerMenu')
         assert any(any(n=='mayPickup' for _,n,_ in normal.calls(*m)) for m in normal.methods if m[0]=='doClick')

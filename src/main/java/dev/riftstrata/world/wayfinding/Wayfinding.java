@@ -634,6 +634,9 @@ public final class Wayfinding {
         }
     }
 
+    /** A new wrapped cartographer cache must still be the actual original native structure marker. */
+    public static boolean nativeCartographerCache(ServerLevel level,BlockPos at){return LostVillageMapRoute.cartographerSource(level,at);}
+
     /** Only the four authored, generated reward barrels can start the two deep adventure links. */
     public static boolean nativeDeepRecordSource(ServerLevel level,BlockPos at,ResourceLocation table){
         return WayfindingTargets.deepRecordSource(level,at,table);

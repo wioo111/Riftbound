@@ -48,6 +48,36 @@ public final class ArchaeologyLoot implements LootItemFunction {
         return roll < 65 ? 0 : roll < 90 ? 1 : roll < 98 ? 2 : 3;
     }
 
+    private static final StackWalker FRAMES=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
+    private static final java.lang.invoke.MethodType UNPACK=java.lang.invoke.MethodType.methodType(void.class,net.minecraft.world.entity.player.Player.class);
+    private static final java.lang.invoke.MethodType BRUSH=java.lang.invoke.MethodType.methodType(boolean.class,long.class,
+            net.minecraft.world.entity.player.Player.class,net.minecraft.core.Direction.class);
+    /** A raw loot preview must not create a map-id/SavedData entry. In native brushing the table
+     * is still sealed when this loot function executes, and the actual item is attached afterwards. */
+    private boolean actualBrushing(LootContext c,BlockPos at){
+        var level=c.getLevel();var center=c.getParamOrNull(LootContextParams.ORIGIN);
+        if(!level.getServer().isSameThread()||!level.dimension().equals(net.minecraft.world.level.Level.OVERWORLD)
+                ||level.isOutsideBuildHeight(at)||!level.getWorldBorder().isWithinBounds(at)
+                ||!net.minecraft.world.phys.Vec3.atCenterOf(at).equals(center))return false;
+        var actor=c.getParamOrNull(LootContextParams.THIS_ENTITY);
+        if(!(actor instanceof net.minecraft.server.level.ServerPlayer p)||!p.isAlive()||p.serverLevel()!=level)return false;
+        var chunk=level.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);if(chunk==null)return false;
+        var state=chunk.getBlockState(at);
+        if(!state.is(net.minecraft.world.level.block.Blocks.SUSPICIOUS_GRAVEL)&&!state.is(net.minecraft.world.level.block.Blocks.SUSPICIOUS_SAND))return false;
+        if(!(chunk.getBlockEntity(at) instanceof net.minecraft.world.level.block.entity.BrushableBlockEntity brush))return false;
+        var sealed=brush.saveWithoutMetadata();
+        if(!("riftstrata:archaeology/"+site.name()).equals(sealed.getString("LootTable")))return false;
+        return FRAMES.walk(frames->{
+            boolean unpack=false;var i=frames.limit(48).iterator();
+            while(i.hasNext()){
+                var f=i.next();if(f.getDeclaringClass()!=net.minecraft.world.level.block.entity.BrushableBlockEntity.class)continue;
+                if(f.getMethodType().equals(UNPACK)){unpack=true;continue;}
+                if(unpack&&f.getMethodType().equals(BRUSH))return true;
+            }
+            return false;
+        });
+    }
+
     @Override public ItemStack apply(ItemStack stock,LootContext context) {
         var level = context.getLevel();
         int group=tier(context.getRandom().nextInt(100));
@@ -55,13 +85,15 @@ public final class ArchaeologyLoot implements LootItemFunction {
         if (group==0) return new ItemStack(common);
         var pos=context.getParamOrNull(LootContextParams.ORIGIN);
         var target=new ResourceLocation("riftstrata",site.target);
-        if (group==2 && pos!=null) {
+        if(group==2&&pos!=null&&Double.isFinite(pos.x)&&Double.isFinite(pos.y)&&Double.isFinite(pos.z)) {
             var source=BlockPos.containing(pos);
-            Optional<Wayfinding.Result> proof = site.exclude > 0
-                    ? Wayfinding.otherEntrance(level,source,target,source,site.exclude)
-                    : Optional.of(Wayfinding.resolve(level,source,target));
-            var map=proof.flatMap(r -> VillageWayfinding.issueObserved(level,target,r));
-            if (map.isPresent()) return map.get();
+            if(actualBrushing(context,source)){
+                Optional<Wayfinding.Result> proof=site.exclude>0
+                        ?Wayfinding.otherEntrance(level,source,target,source,site.exclude)
+                        :Optional.of(Wayfinding.resolve(level,source,target));
+                var map=proof.flatMap(r->VillageWayfinding.issueObserved(level,target,r));
+                if(map.isPresent())return map.get();
+            }
         }
         String useful=site.alternateUseful!=null && context.getRandom().nextBoolean()
             ? site.alternateUseful : site.useful;

@@ -34,6 +34,17 @@ final class LostVillageMapRoute {
         return BadlandsMapRoute.apron(level,LostVillageApproach.plan(village),mode,new BlockPos(72,25,143),
                 village::world,village::world,proof,Blocks.COBBLESTONE,Blocks.COBBLESTONE_STAIRS);
     }
+    /** Restore the old cartographer book/map fallback inside the new native loot wrapper. */
+    static boolean cartographerSource(ServerLevel level,BlockPos at){
+        if(!level.getServer().isSameThread()||!net.minecraft.world.level.Level.OVERWORLD.equals(level.dimension())
+                ||level.isOutsideBuildHeight(at)||!level.getWorldBorder().isWithinBounds(at))return false;
+        var local=level.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);if(local==null)return false;
+        var v=LostVillageProductionStructure.loadedFinalInstance(level,local).orElse(null);if(v==null)return false;
+        var original=LostVillageProductionStructure.sourceMarker("cartographer_cache");if(original.isEmpty()||!v.world(original.get()).equals(at))return false;
+        var block=local.getBlockState(at);
+        return block.is(Blocks.CHEST)&&block.getValue(net.minecraft.world.level.block.ChestBlock.FACING)==v.world(net.minecraft.core.Direction.EAST)
+            &&local.getBlockEntity(at) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity;
+    }
     // A short way round the actual wheels. The tempting straight line from the south hits an overhead axle.
     private static final int[][] WAGON={{72,25,142},{82,25,142},{82,25,136},{82,26,135},{82,26,133},{81,26,133},{81,26,132}};
     static @javax.annotation.Nullable WayfindingTargets.FieldInteraction wagon(ServerLevel level,BlockPos gate,BlockPos actor){

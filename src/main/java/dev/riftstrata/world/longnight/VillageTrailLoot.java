@@ -60,11 +60,17 @@ public final class VillageTrailLoot extends LootModifier {
         var chunk=level.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);
         if(chunk==null || !(chunk.getBlockEntity(at) instanceof RandomizableContainerBlockEntity chest))return loot;
         var table=cx.getQueriedLootTableId();
-        if(table==null || !table.equals(new ResourceLocation("minecraft","chests/village/village_cartographer"))
-                && !table.equals(new ResourceLocation("riftstrata","chests/long_night/cartographer")))return loot;
+        if(table==null)return loot;
+        boolean modern=table.equals(new ResourceLocation("riftstrata","chests/reshape/lost_village/cartographer_cache"));
+        if(!modern&&!table.equals(new ResourceLocation("minecraft","chests/village/village_cartographer"))
+                &&!table.equals(new ResourceLocation("riftstrata","chests/long_night/cartographer")))return loot;
+        if(modern&&!dev.riftstrata.world.wayfinding.Wayfinding.nativeCartographerCache(level,at))return loot;
         if(level.getServer().getLootData().getLootTable(table).getParamSet()!=LootContextParamSets.CHEST||!net.minecraft.world.phys.Vec3.atCenterOf(at).equals(origin)||!FieldRouteLoot.nativeUnpack(false)||!FieldRouteLoot.hasRoom(chest,loot))return loot;
         for(var stack:loot)if(VillageWayfinding.mapTarget(stack)!=null || (stack.is(Items.WRITTEN_BOOK)
                 &&stack.hasTag()&&stack.getTag().getBoolean("RiftstrataCartographerClue")))return loot;
+        if(modern&&cx.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof net.minecraft.server.level.ServerPlayer p)
+            for(int i=0;i<p.getInventory().getContainerSize();i++)
+                if(VillageWayfinding.CORRUPTION.equals(VillageWayfinding.fieldTarget(p.getInventory().getItem(i))))return loot;
         if(cx.getRandom().nextFloat()<chance){
             var chart=VillageWayfinding.newExplorationMap(level,at,VillageWayfinding.CORRUPTION);
             if(chart.isPresent()){loot.add(chart.get());return loot;}

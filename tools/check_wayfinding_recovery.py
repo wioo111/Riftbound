@@ -66,7 +66,7 @@ source_pairs=dict(re.findall(r'Map.entry\("([^"]+)","([^"]+)"\)',src('longnight/
 routes=set(re.findall(r'route\("([a-z_]+)"',v))
 glm=json.loads((data/'riftstrata/loot_modifiers/long_night/cartographer_wayfinding.json').read_text())
 terms=[c['loot_table_id'] for c in glm['conditions'][0]['terms']]
-assert set(terms)==set(source_pairs)|{'minecraft:chests/village/village_cartographer','riftstrata:chests/long_night/cartographer'}
+assert set(terms)==set(source_pairs)|{'minecraft:chests/village/village_cartographer','riftstrata:chests/long_night/cartographer','riftstrata:chests/reshape/lost_village/cartographer_cache'}
 assert len(terms)==len(set(terms)) and glm['cartographer'] is True
 global_index=json.loads((data/'forge/loot_modifiers/global_loot_modifiers.json').read_text())['entries']
 assert global_index.count('riftstrata:long_night/cartographer_wayfinding')==1
