@@ -80,7 +80,7 @@ public final class NativeRecovery {
     }
     void setup(ItemStack result,boolean exhausted){
         o=new MerchantOffer(new ItemStack(Items.EMERALD,2),new ItemStack(Items.COMPASS),result.copy(),4,1,0F);
-        if(exhausted)o.setToOutOfStock();var rows=new MerchantOffers();rows.add(o);v.overrideOffers(rows);
+        if(exhausted)o.setToOutOfStock();var rows=new MerchantOffers();rows.add(o);v.setOffers(rows);
         m=new MerchantMenu(5,p.getInventory(),v);p.containerMenu=m;m.setSelectionHint(0);m.getSlot(0).set(new ItemStack(Items.EMERALD,2));m.getSlot(1).set(new ItemStack(Items.COMPASS));
         check(exhausted||!m.getSlot(2).getItem().isEmpty(),"no actual output");
     }
