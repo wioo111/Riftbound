@@ -1,0 +1,54 @@
+"""Actual private native Forge daily-contact observer. Never natural-world acceptance."""
+from pathlib import Path
+import argparse,hashlib,json,os,re,socket,subprocess,sys,zipfile,time,shutil
+D=Path(__file__).resolve().parent
+PIN={"renamer-2.0.4-all.jar":"86a5c5d35b87e19c3ea99ffdc6d8e12b2bca3067a646a40a9fd91b6dc0d9376c","mappings.tsrg":"bedbe39c5d32a2b2f59889b25eab290db3b0f5c82cdc3ece9ba24a28dfb16c15"}
+def digest(p):
+    with p.open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def need(ok,error):
+    if not ok:raise ValueError(error)
+def put(p,data):
+    with p.open('x')as f:json.dump(data,f,ensure_ascii=False,indent=2,sort_keys=True)
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--confirmed-sole-java-slot',action='store_true',required=True)
+    for k in ('workspace','official','forge','java','renamer','out'):p.add_argument('--'+k,type=Path,required=True)
+    p.add_argument('--receipt-sha',required=True);p.add_argument('--port',type=int,required=True);a=p.parse_args()
+    w=a.workspace.resolve(strict=True);need(sys.platform.startswith('linux')and a.confirmed_sole_java_slot and subprocess.run(['pgrep','-x','java'],stdout=subprocess.DEVNULL).returncode==1,'cloud single Java only')
+    for k in ('official','forge','java','renamer'):
+        q=getattr(a,k).resolve(strict=True);need(q.is_relative_to(w),'outside cloud workspace');setattr(a,k,q)
+    o=a.out.resolve();need(o.is_relative_to(w)and o!=w and not o.exists()and shutil.disk_usage(w).free>1024**3,'fresh private world only')
+    m=a.official/'mapped.jar';prod=a.official/'private-complete.jar';r=a.official/'official-receipt.json';rec=json.loads(r.read_text())
+    need(a.receipt_sha==digest(r) and rec['ship'] is False and rec['mapped']==digest(m)and rec['production']==digest(prod)and rec['java']==digest(a.java),'actual official JDK and source package')
+    cp=(a.official/'compile-classpath.txt').read_text().strip().split(os.pathsep)
+    need(all(Path(f).resolve(strict=True).is_relative_to(w)for f in cp)and [dict(name=Path(f).name,sha256=digest(Path(f)))for f in cp]==rec['actualCompileClasspath'],'actual ordered CP')
+    for k,v in PIN.items():need(digest(a.renamer/k)==v,k)
+    args='libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt';eula=a.forge/'eula.txt'
+    need((a.forge/args).is_file()and eula.is_file()and re.search(r'(?im)^eula\s*=\s*true\s*$',eula.read_text()),'existing authorized Forge installation')
+    need(1024<=a.port<=65535,'port');sock=socket.socket();sock.bind(('127.0.0.1',a.port));sock.close()
+    o.mkdir();classes=o/'classes';classes.mkdir();raw=o/'observer-mapped.jar';obs=o/'observer.jar'
+    with (o/'build.log').open('x')as log:
+        subprocess.run([str(a.java.parent/'javac'),'-J-Xmx240m','-J-XX:ActiveProcessorCount=1','-proc:none','--release','17','-cp',os.pathsep.join([str(m)]+cp),'-d',str(classes),str(D/'DailyContactAudit.java')],stdout=log,stderr=subprocess.STDOUT,check=True)
+        with zipfile.ZipFile(raw,'x',compression=zipfile.ZIP_DEFLATED)as z:
+            z.write(D/'META-INF-mods.toml','META-INF/mods.toml')
+            for f in classes.rglob('*.class'):z.write(f,f.relative_to(classes))
+        libs=[n for f in [str(m)]+cp for n in ('--lib',f)]
+        subprocess.run([str(a.java),'-Xmx320m','-XX:ActiveProcessorCount=1','-jar',str(a.renamer/'renamer-2.0.4-all.jar'),'--input',str(raw),'--output',str(obs),'--names',str(a.renamer/'mappings.tsrg'),*libs,'--disable-abstract-param'],stdout=log,stderr=subprocess.STDOUT,check=True)
+    with zipfile.ZipFile(prod)as z:need(z.testzip()is None and not any(n.startswith('privateqa/')for n in z.namelist()),'private observer must not be shipped')
+    with zipfile.ZipFile(obs)as z:need(z.testzip()is None and 'privateqa/daily/DailyContactAudit.class'in z.namelist(),'native private observer')
+    base=dict(source=rec['sourceCommit'],production=rec['production'],mapped=rec['mapped'],official=a.receipt_sha,observer=digest(obs),observerSource=digest(D/'DailyContactAudit.java'),seed=3362026,controlledFlatOcean=True,forgeArgs=digest(a.forge/args));put(o/'input.json',base)
+    (o/'mods').mkdir();(o/'mods/Complete.jar').symlink_to(prod);(o/'mods/observer.jar').symlink_to(obs);(o/'libraries').symlink_to(a.forge/'libraries');(o/'config').mkdir();(o/'config/fml.toml').write_text('versionCheck=false\n');(o/'eula.txt').write_text(eula.read_text());(o/'daily-private-marker').write_text('private controlled #336 fixture\n')
+    flat=json.dumps({'biome':'minecraft:ocean','features':False,'lakes':False,'layers':[{'height':1,'block':'minecraft:bedrock'},{'height':63,'block':'minecraft:stone'},{'height':3,'block':'minecraft:dirt'},{'height':1,'block':'minecraft:grass_block'}]},separators=(',',':'))
+    (o/'server.properties').write_text(f'level-name=RiftDailyQA\nlevel-seed=3362026\nlevel-type=minecraft:flat\ngenerate-structures=false\ngenerator-settings={flat}\nserver-ip=127.0.0.1\nserver-port={a.port}\nonline-mode=false\nview-distance=5\nsimulation-distance=4\nspawn-protection=0\ndifficulty=normal\nmax-tick-time=300000\n')
+    start=time.monotonic()
+    with (o/'native.log').open('x')as log:
+        proc=subprocess.Popen([str(a.java),'-Xms256m','-Xmx1280m','-XX:ActiveProcessorCount=2','@'+args,'nogui'],cwd=o,stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.PIPE,text=True);put(o/'owned-java-child.json',dict(pid=proc.pid,source=rec['sourceCommit']))
+        try:rc=proc.wait(timeout=1200)
+        except subprocess.TimeoutExpired:
+            try:proc.stdin.write('stop\n');proc.stdin.flush();proc.wait(timeout=180)
+            except subprocess.TimeoutExpired:proc.terminate();proc.wait(timeout=60)
+            raise RuntimeError('native daily bounded time HOLD, retain raw')
+    text=(o/'native.log').read_text(errors='replace');need(rc==0 and 'DAILY_CONTACT_QA CONTROLLED_PASS 'in text and 'DAILY_CONTACT_QA HOLD 'not in text and 'All dimensions are saved'in text,'native controlled fixture HOLD; no natural result')
+    rows=json.loads((o/'daily-observed.json').read_text());need(rows==[json.loads(s)for s in(o/'daily-observed.jsonl').read_text().splitlines()],'raw JSONL readback mismatch')
+    need([r['stage']for r in rows]==['chop','water','canceled_real_fish','completed_native_fish','completed_native_fish'],'complete actual action sequence')
+    put(o/'receipt.json',dict(base,elapsed=time.monotonic()-start,nativeLog=digest(o/'native.log'),nativeRows=digest(o/'daily-observed.jsonl'),results=rows,scope='Controlled actual native axe, source water, canceled and successful vanilla fishing; no natural discovery, wreck donor, GUI, human play or full survival claim.'))
+if __name__=='__main__':main()

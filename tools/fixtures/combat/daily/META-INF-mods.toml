@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="Private QA only"
+[[mods]]
+modId="dailycontactqa"
+version="1"
+displayName="Independent native daily survival contact observer"
