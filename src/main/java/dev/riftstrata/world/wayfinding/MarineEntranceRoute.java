@@ -18,8 +18,11 @@ final class MarineEntranceRoute {
     private final Map<Long,LevelChunk> checked=new HashMap<>();
     private MarineEntranceRoute(ServerLevel level,StructureStart st,MarineAdaptivePiece p){this.level=level;this.st=st;this.p=p;}
     @Nullable static BlockPos open(ServerLevel level,StructureStart st,MarineAdaptivePiece p,BlockPos origin){
+        return new MarineEntranceRoute(level,st,p).open(origin);
+    }
+    @Nullable private BlockPos open(BlockPos origin){
         if(p.role()!=MarineAdaptivePiece.Role.ROOT||p.getRotation()!=Rotation.NONE)return null;
-        var r=new MarineEntranceRoute(level,st,p);int top=p.upperTop()-p.getPosition().getY();
+        var r=this;int top=p.upperTop()-p.getPosition().getY();
         if(top<48||top>383)return null; // same hard bound as the native ROOT layout; never search above its own surface
         var mark=r.at(4,top,8);if(Wayfinding.horizontalDistance(mark,origin)>80L*80L)return null;
         if(!r.is(4,48,15,Blocks.STRIPPED_SPRUCE_LOG)||!r.is(2,52,14,Blocks.SEA_LANTERN)||!r.is(6,49,14,Blocks.RED_WOOL))return null;
@@ -49,12 +52,19 @@ final class MarineEntranceRoute {
     }
     /** Explicit re-reading at the genuine surface, descent, air bell or returning current. The global
      * chart keeps its original surface marker throughout; these are short, reversible local instructions. */
-    @Nullable static WayfindingTargets.FieldInteraction cue(ServerLevel level,StructureStart st,MarineAdaptivePiece p,BlockPos door,BlockPos actor){
-        var mark=open(level,st,p,actor);if(mark==null||!mark.equals(door))return null;
-        var r=new MarineEntranceRoute(level,st,p);int top=p.upperTop()-p.getPosition().getY();
+    @Nullable static WayfindingTargets.FieldInteraction cue(ServerLevel level,StructureStart st,MarineAdaptivePiece p,BlockPos door,net.minecraft.server.level.ServerPlayer viewer){
+        var actor=viewer.blockPosition();var r=new MarineEntranceRoute(level,st,p);
+        var mark=r.open(actor);if(mark==null||!mark.equals(door))return null;
+        int top=p.upperTop()-p.getPosition().getY();
         var a=actor.subtract(p.getPosition());int x=a.getX(),y=a.getY(),z=a.getZ();
-        if(x==4&&z==13&&y>=39&&y<=41)
+        var eye=BlockPos.containing(viewer.getEyePosition()).subtract(p.getPosition());
+        // Feet often remain in water at y39 before the eyes reach the y40 air pocket.
+        if(x==4&&z==13&&y>=39&&y<=41&&eye.getX()==4&&eye.getZ()==13
+                &&eye.getY()>=40&&r.air(eye.getX(),eye.getY(),eye.getZ())){
+            if(viewer.getAirSupply()<viewer.getMaxAirSupply())
+                return new WayfindingTargets.FieldInteraction("sea.breathe",r.at(4,40,13));
             return new WayfindingTargets.FieldInteraction("sea.return_current",r.at(4,37,8));
+        }
         if(x==4&&y>=36&&y<=39&&z>=9&&z<=13)
             return new WayfindingTargets.FieldInteraction("sea.first_air",r.at(4,40,13));
         if(x==4&&z==8&&y>=37&&y<top-1)
@@ -72,6 +82,11 @@ final class MarineEntranceRoute {
         }
         if(x==4&&z==9&&y>39&&y<top)
             return new WayfindingTargets.FieldInteraction("sea.bottom_turn",r.at(4,37,13));
+        // The extended shaft has a 3×3 footprint; swimmers can naturally descend in a side cell.
+        // Direct them to the actual adjacent down lane when the two-cell lateral path is swimmable.
+        if(y>=48&&y<top-1&&Math.abs(x-4)<=1&&Math.abs(z-8)<=1&&r.swim(x,y,z)
+                &&r.swim(x,y,8)&&r.swim(4,y,8)&&r.down(4,y,9))
+            return new WayfindingTargets.FieldInteraction("sea.descent",r.at(4,y,9));
         return new WayfindingTargets.FieldInteraction(top<=49?"sea.buoy":"sea.high_surface",mark);
     }
     record Access(boolean dry,BlockPos outside){}

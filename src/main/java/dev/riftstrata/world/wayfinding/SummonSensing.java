@@ -200,7 +200,7 @@ public final class SummonSensing {
             if(wagon!=null){DirectionCue.visibleTrace(player,wagon.position(),Component.translatable(TEXT+wagon.key()),particle);return true;}
         }
         if(target.equals("ancient_waystation")||target.equals("expansion_mine")||target.equals("deep_sea_trench")){
-            var cue=WayfindingTargets.fieldDoorCue(player.serverLevel(),target,at,player.blockPosition());
+            var cue=WayfindingTargets.fieldDoorCue(player,target,at);
             if(cue!=null){DirectionCue.visibleTrace(player,cue.position(),Component.translatable(TEXT+cue.key()),particle);return true;}
             if(target.equals("expansion_mine")||player.blockPosition().distSqr(at)>72*72)return false; // old layouts did not promise either new workshop
         }

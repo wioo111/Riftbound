@@ -954,7 +954,8 @@ final class WayfindingTargets {
     }
     /** An explicit nearby route reading only: read native references already resident at the real threshold. */
     record FieldInteraction(String key,BlockPos position){}
-    static @Nullable FieldInteraction fieldDoorCue(ServerLevel l,String name,BlockPos door,BlockPos actor){
+    static @Nullable FieldInteraction fieldDoorCue(net.minecraft.server.level.ServerPlayer viewer,String name,BlockPos door){
+        var l=viewer.serverLevel();var actor=viewer.blockPosition();
         if(!l.dimension().equals(Level.OVERWORLD)||!MarineEntranceRoute.readingRange(name,door,actor))return null;
         boolean mine="expansion_mine".equals(name),sea="deep_sea_trench".equals(name);
         if(!mine&&!sea&&!"ancient_waystation".equals(name))return null;
@@ -968,7 +969,7 @@ final class WayfindingTargets {
             if(st==null||!st.isValid()||!st.getChunkPos().equals(c.getPos()))continue;
             if(sea){
                 if(marinePieces(st)&&exactMarine(l,target,st)){
-                    var cue=MarineEntranceRoute.cue(l,st,(MarineAdaptivePiece)st.getPieces().get(0),door,actor);
+                    var cue=MarineEntranceRoute.cue(l,st,(MarineAdaptivePiece)st.getPieces().get(0),door,viewer);
                     if(cue!=null)return cue;
                 }
                 continue;
