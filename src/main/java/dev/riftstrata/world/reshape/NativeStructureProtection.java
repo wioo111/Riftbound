@@ -263,9 +263,10 @@ public final class NativeStructureProtection {
         public Verdict checkDirected(String caller,String target,BoundingBox search,int reach,List<BoundingBox> ownLogical,
                 Function<BoundingBox,Verdict> forward,DirectedProvider provider){
             int a=rank(caller),b=rank(target);
-            if(a<0||b<0||a==b||ownLogical.isEmpty()||ownLogical.size()>512)return Verdict.UNKNOWN;
-            if(b>a)return Verdict.CLEAR; // lower families must avoid this caller
+            if(a<0||b<0||ownLogical.isEmpty()||ownLogical.size()>512)return Verdict.UNKNOWN;
             if(otherworld(caller)!=otherworld(target))return Verdict.CLEAR;
+            if(a==b)return Verdict.UNKNOWN;
+            if(b>a)return Verdict.CLEAR; // lower families must avoid this caller
             if(target.equals("riftstrata:far_rift_gate"))reach=Math.max(reach,2);
             if(target.equals("riftstrata:expansion_dungeons_ocean"))reach=Math.max(reach,8);
             try{
