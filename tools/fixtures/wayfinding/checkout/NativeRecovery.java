@@ -84,6 +84,160 @@ public final class NativeRecovery {
                 +" priorOwned="+plan.owned()+" notes="+notes+" noteType="+item+" stockItems="+ordinary+" nativeSealedToOpened=true firstDiscoveryUnassessed=true");
         }
     }
+    /** A real connected survival observer. It never moves a player, creates a chart, chooses a seed,
+     * issues a command, opens a menu, mutates a block, inventory or travel record. */
+    @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid="privateqa_recoverynative")
+    public static final class NaturalRoutes{
+        private record Source(BlockPos at,long tick,String table){}
+        private record OpenBox(Source source,int menu,Map<CompoundTag,Integer> prior,List<ItemStack> originals){}
+        private record Brush(BlockPos at,long tick,long root,ItemStack seen){}
+        private static final class Journey{
+            final net.minecraft.resources.ResourceLocation target;final ItemStack held;final BlockPos start;final Long chartRoot;boolean started;BlockPos door,farPoint;long root=-1,last;net.minecraft.world.phys.Vec3 previous;boolean discontinuous,throughRift;
+            Journey(net.minecraft.resources.ResourceLocation t,ItemStack it,BlockPos a,Long r){target=t;held=it.copy();start=a;chartRoot=r;}
+        }
+        private static final Map<ServerPlayer,Source> clicked=new WeakHashMap<>();
+        private static final Map<ServerPlayer,OpenBox> boxes=new WeakHashMap<>();
+        private static final Map<ServerPlayer,Brush> brushes=new WeakHashMap<>();
+        private record PendingTrade(ItemStack result,int startTick){}
+        private static final Map<ServerPlayer,PendingTrade> pendingTrade=new WeakHashMap<>();
+        private static final Map<ServerPlayer,ItemStack> found=new WeakHashMap<>();
+        private static final Map<ServerPlayer,Journey> journeys=new WeakHashMap<>();
+        static boolean enabled(ServerPlayer p){
+            if(!Boolean.getBoolean("qa.riftstrata.naturalRoutes")||!p.isAlive()||p.isCreative()||p.isSpectator()||p.connection==null||!p.connection.isAcceptingMessages()
+               ||p instanceof net.minecraftforge.common.util.FakePlayer||!p.serverLevel().players().contains(p))return false;
+            var name=p.serverLevel().getServer().getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize().getFileName();
+            return name!=null&&name.toString().equals("PrivateNaturalWayfinding");
+        }
+        static Map<CompoundTag,Integer> carried(ServerPlayer p){
+            var all=new ArrayList<ItemStack>();for(int i=0;i<p.getInventory().getContainerSize();i++)all.add(p.getInventory().getItem(i));
+            return records(all);
+        }
+        static Map<CompoundTag,Integer> records(List<ItemStack> items){
+            var map=new HashMap<CompoundTag,Integer>();for(var item:items)if(VillageWayfinding.fieldTarget(item)!=null){var tag=item.save(new CompoundTag());tag.putByte("Count",(byte)1);map.merge(tag,item.getCount(),Integer::sum);}return map;
+        }
+        static void acquired(ServerPlayer p,ItemStack item,String source){
+            var t=VillageWayfinding.fieldTarget(item);if(t==null)return;
+            found.put(p,item.copy());log("OBSERVED_NATURAL_ACQUISITION player="+p.getUUID()+" target="+t+" source="+source+" item="+item.save(new CompoundTag()));
+        }
+        @net.minecraftforge.eventbus.api.SubscribeEvent
+        public static void trades(net.minecraftforge.event.entity.player.TradeWithVillagerEvent e){
+            if(!(e.getEntity() instanceof ServerPlayer p)||!enabled(p)||!(e.getAbstractVillager() instanceof Villager v)
+                ||v.getVillagerData().getProfession()!=VillagerProfession.CARTOGRAPHER||v.getTradingPlayer()!=p)return;
+            var o=e.getMerchantOffer();var out=o.getResult();var target=VillageWayfinding.fieldTarget(out);if(target==null)return;
+            var proof=out.getTagElement(VillageWayfinding.MAP_TAG);if(proof==null)return;
+            var spec=MapItem.getSavedData(out,p.serverLevel());var anchor=BlockPos.of(proof.getLong("anchor"));
+            var dec=out.getTag().getList("Decorations",net.minecraft.nbt.Tag.TAG_COMPOUND);
+            boolean correct=spec!=null&&spec.dimension.equals(Level.OVERWORLD)&&dec.size()==1&&dec.getCompound(0).getDouble("x")==anchor.getX()&&dec.getCompound(0).getDouble("z")==anchor.getZ();
+            var poi=v.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.JOB_SITE).orElse(null);
+            boolean table=poi!=null&&poi.dimension().equals(p.serverLevel().dimension())&&p.serverLevel().getChunkSource().getChunkNow(poi.pos().getX()>>4,poi.pos().getZ()>>4)!=null
+                &&p.serverLevel().getBlockState(poi.pos()).is(net.minecraft.world.level.block.Blocks.CARTOGRAPHY_TABLE);
+            log("OBSERVED_NATURAL_TRADE target="+target+" villager="+v.getUUID()+" level="+v.getVillagerData().getLevel()+" realJobBlock="+table
+                +" markerMatches="+correct+" kind="+(VillageWayfinding.isSurvey(out)?"AREA":"ENTRANCE")+" priceA="+o.getCostA()+" priceB="+o.getCostB()+" nativeUses="+o.getUses());
+            // Do not say the buyer has the chart merely from the native result event; track real inventory afterwards.
+            if(correct&&dev.riftstrata.world.wayfinding.WayfindingMerchantCheckout.currentlySaleable(p.serverLevel(),out))
+                pendingTrade.put(p,new PendingTrade(out.copy(),p.tickCount));
+        }
+        @net.minecraftforge.eventbus.api.SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+        public static void click(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock e){
+            if(!(e.getEntity() instanceof ServerPlayer p)||!enabled(p)||e.getHand()!=net.minecraft.world.InteractionHand.MAIN_HAND)return;
+            var l=p.serverLevel();var at=e.getPos();var c=l.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);if(c==null)return;var be=c.getBlockEntity(at);
+            if(be instanceof net.minecraft.world.level.block.entity.BrushableBlockEntity b&&e.getItemStack().is(Items.BRUSH)){
+                var root=dev.riftstrata.world.lostvillage.LostVillageProductionStructure.loadedFinalInstance(l,c).orElse(null);
+                if(root==null||!Set.of(new BlockPos(70,32,17),new BlockPos(98,32,11)).contains(root.local(at)))return;
+                if(!c.getBlockState(at).is(net.minecraft.world.level.block.Blocks.SUSPICIOUS_GRAVEL)||!c.getBlockState(at.below()).is(net.minecraft.world.level.block.Blocks.MOSSY_COBBLESTONE))return;
+                var saved=b.saveWithoutMetadata();if(!"riftstrata:archaeology/village".equals(saved.getString("LootTable")))return;
+                if(p.getEyePosition().distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(at))>36)return;
+                brushes.put(p,new Brush(at.immutable(),l.getGameTime(),root.root().toLong(),ItemStack.EMPTY));return;
+            }
+            if(be instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity b){
+                var raw=b.saveWithoutMetadata();
+                if(raw.contains("LootTable",net.minecraft.nbt.Tag.TAG_STRING))clicked.put(p,new Source(at.immutable(),l.getGameTime(),raw.getString("LootTable")));
+            }
+        }
+        @net.minecraftforge.eventbus.api.SubscribeEvent
+        public static void boxOpen(net.minecraftforge.event.entity.player.PlayerContainerEvent.Open e){
+            if(!(e.getEntity() instanceof ServerPlayer p)||!enabled(p))return;
+            var src=clicked.remove(p);if(src==null||p.serverLevel().getGameTime()-src.tick()>2||!(e.getContainer() instanceof ChestMenu m))return;
+            var at=src.at();var c=p.serverLevel().getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);if(c==null||m.getContainer()!=c.getBlockEntity(at))return;
+            var before=contents(m.getContainer());if(!records(before).isEmpty())boxes.put(p,new OpenBox(src,m.containerId,carried(p),before));
+        }
+        @net.minecraftforge.eventbus.api.SubscribeEvent
+        public static void boxClose(net.minecraftforge.event.entity.player.PlayerContainerEvent.Close e){
+            if(!(e.getEntity() instanceof ServerPlayer p)||!enabled(p))return;var was=boxes.remove(p);if(was==null||was.menu()!=e.getContainer().containerId)return;
+            var held=carried(p);for(var item:was.originals())if(VillageWayfinding.fieldTarget(item)!=null){
+                var key=item.save(new CompoundTag());key.putByte("Count",(byte)1);
+                if(held.getOrDefault(key,0)>was.prior().getOrDefault(key,0))acquired(p,item,"native-loot-transfer:"+was.source().table()+"@"+was.source().at());
+            }
+        }
+        @net.minecraftforge.eventbus.api.SubscribeEvent
+        public static void pickup(net.minecraftforge.event.entity.player.PlayerEvent.ItemPickupEvent e){
+            if(!(e.getEntity() instanceof ServerPlayer p)||!enabled(p))return;var b=brushes.get(p);var item=e.getStack();if(b==null||b.seen().isEmpty()||!ItemStack.isSameItemSameTags(b.seen(),item))return;
+            var c=p.serverLevel().getChunkSource().getChunkNow(b.at().getX()>>4,b.at().getZ()>>4);
+            if(!p.serverLevel().dimension().equals(Level.OVERWORLD)||c==null||e.getOriginalEntity().position().distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(b.at()))>25
+                ||!c.getBlockState(b.at()).is(net.minecraft.world.level.block.Blocks.GRAVEL))return;
+            if(VillageWayfinding.fieldTarget(item)!=null)acquired(p,item,"native-grave-brushing");
+            log("OBSERVED_NATURAL_ARCHAEOLOGY root="+b.root()+" pos="+b.at()+" actualBrushReward="+item.save(new CompoundTag())+" elapsedTicks="+(p.serverLevel().getGameTime()-b.tick()));
+            brushes.remove(p);
+        }
+        @net.minecraftforge.eventbus.api.SubscribeEvent
+        public static void read(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem e){
+            if(!(e.getEntity() instanceof ServerPlayer p)||!enabled(p)||!p.isShiftKeyDown())return;
+            var item=e.getItemStack();var remembered=found.get(p);
+            if(remembered==null||!ItemStack.isSameItemSameTags(remembered,item))return;
+            var target=VillageWayfinding.fieldTarget(item);if(target==null)return;var prior=journeys.get(p);if(prior!=null&&prior.target.equals(target))return;
+            var tag=item.getTagElement(VillageWayfinding.MAP_TAG);Long root=tag!=null&&tag.contains("root",net.minecraft.nbt.Tag.TAG_LONG)?tag.getLong("root"):null;
+            journeys.put(p,new Journey(target,item,p.blockPosition(),root));
+            log("OBSERVED_NATURAL_GESTURE target="+target+" itemHeld=true at="+p.blockPosition()+" legitimateRouteAcquisitionPreviouslyObserved=true");
+        }
+        @net.minecraftforge.eventbus.api.SubscribeEvent
+        public static void tick(net.minecraftforge.event.TickEvent.PlayerTickEvent e){
+            if(e.phase!=net.minecraftforge.event.TickEvent.Phase.END||!(e.player instanceof ServerPlayer p)||!enabled(p))return;
+            var trade=pendingTrade.get(p);
+            if(trade!=null){
+                boolean inCursor=ItemStack.isSameItemSameTags(p.containerMenu.getCarried(),trade.result());boolean inInventory=false;
+                for(int i=0;i<p.getInventory().getContainerSize();i++)if(ItemStack.isSameItemSameTags(p.getInventory().getItem(i),trade.result())){inInventory=true;break;}
+                if(inCursor||inInventory){pendingTrade.remove(p);acquired(p,trade.result(),"native-cartographer-paid-item-observed");}
+                else if(p.tickCount-trade.startTick()>20)pendingTrade.remove(p);
+            }
+            var b=brushes.get(p);var l=p.serverLevel();
+            if(b!=null){var at=b.at();if(l.getGameTime()-b.tick()>600||p.blockPosition().distSqr(at)>64)brushes.remove(p);
+                else {var c=l.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);
+                    if(c!=null&&c.getBlockEntity(at) instanceof net.minecraft.world.level.block.entity.BrushableBlockEntity dep
+                        &&!dep.getItem().isEmpty()&&b.seen().isEmpty())brushes.put(p,new Brush(at,b.tick(),b.root(),dep.getItem().copy()));}
+            }
+            var j=journeys.get(p);if(j==null||p.tickCount%10!=0)return;
+            if(j.previous!=null&&p.position().distanceToSqr(j.previous)>64*64)j.discontinuous=true;
+            j.previous=p.position();var at=p.blockPosition();if(!l.dimension().equals(Level.OVERWORLD))return;
+            if(j.door==null){
+                if(!p.onGround()&&!p.isInWater()&&!p.onClimbable())return;
+                // The exact resident source and optional chart root must identify this block as an entrance.
+                var actual=dev.riftstrata.world.wayfinding.Wayfinding.observedOverworldSite(l,j.target,at,j.chartRoot);
+                if(actual!=null&&actual.status()==dev.riftstrata.world.wayfinding.Wayfinding.Status.ENTRANCE){
+                    j.door=at.immutable();log("OBSERVED_NATURAL_THRESHOLD target="+j.target+" door="+at+" from="+j.start+" chartRoot="+j.chartRoot+" sampledDiscontinuity="+j.discontinuous);
+                }return;
+            }
+            if(j.farPoint==null&&at.distSqr(j.door)>400){j.farPoint=at.immutable();return;}
+            if(j.farPoint!=null&&at.distSqr(j.door)<=2&&(p.onGround()||p.isInWater()||p.onClimbable())){
+                log("OBSERVED_NATURAL_RETURN_TO_THRESHOLD target="+j.target+" door="+j.door+" outlyingFoot="+j.farPoint
+                    +" sampledDiscontinuity="+j.discontinuous+" explorationDirectionAndNoCommandsStillRequireClientEvidence=true");
+                journeys.remove(p);
+            }
+        }
+        @net.minecraftforge.eventbus.api.SubscribeEvent
+        public static void changed(net.minecraftforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent e){
+            if(!(e.getEntity() instanceof ServerPlayer p)||!enabled(p))return;
+            brushes.remove(p);clicked.remove(p);boxes.remove(p);pendingTrade.remove(p);
+            var j=journeys.get(p);
+            if(j==null||!j.target.getPath().equals("far_rift_ring")||j.door==null)return;
+            var r=dev.riftstrata.world.farrift.FarRiftPortal.DIMENSION;
+            if(e.getFrom().equals(Level.OVERWORLD)&&e.getTo().equals(r)){
+                j.throughRift=true;j.previous=null;log("OBSERVED_NATURAL_RIFT_ENTER originalGate="+j.door+" arrival="+p.blockPosition());
+            }else if(j.throughRift&&e.getFrom().equals(r)&&e.getTo().equals(Level.OVERWORLD)){
+                log("OBSERVED_NATURAL_RIFT_RETURN originalGate="+j.door+" actualReturn="+p.blockPosition()+" originalGateNear="+(p.blockPosition().distSqr(j.door)<=256));
+                journeys.remove(p);
+            }
+        }
+    }
     static void check(boolean pass,String why){if(!pass)throw new IllegalStateException(why);}
     static void log(String value){System.out.println("WAYFINDING_NATIVE "+value);}
     void init(TickEvent.ServerTickEvent e)throws Exception{
@@ -198,8 +352,54 @@ public final class NativeRecovery {
         check(roots==54,"root cases");log("PASS_ROOT_BINDING nativeChunkPosPairs=54 freeCluePairs=54 sameTypeNeighborRejected=true nativeNaturalEncounter=false");
         check(count==504,"threshold cases");log("PASS_THRESHOLD geometryCases=504 includesGroundWaterClimbFlightAndRoof=true naturalTraversal=false");
     }
+    /** Every registered trade route gets real map IDs but deliberately false proofs in this private save.
+        This is a controlled rejection trial; no natural merchant or route is claimed. */
+    void allRouteFailures()throws Exception{
+        var nether=w.getServer().getLevel(Level.NETHER);check(nether!=null,"missing native cross-dimension control");
+        var marked=Class.forName("dev.riftstrata.world.wayfinding.FieldRouteReading").getDeclaredMethod("marked",ServerLevel.class,ItemStack.class,net.minecraft.resources.ResourceLocation.class);
+        marked.setAccessible(true);
+        var status=Class.forName("dev.riftstrata.world.wayfinding.VillageWayfinding").getDeclaredMethod("fieldStatus",VillageWayfinding.Route.class,dev.riftstrata.world.wayfinding.Wayfinding.Result.class,Component.class);
+        status.setAccessible(true);
+        var reason=Map.of("pending","seeking","not_requested","no_record","no_evidence_in_range","not_found","queue_full","incomplete",
+            "survey_interrupted","incomplete","no_verified_lead","unconfirmed","invalid_lead","unconfirmed","invalidated_entrance","unconfirmed","area_recheck","unconfirmed");
+        var at=new BlockPos(far.getMiddleBlockX(),64,far.getMiddleBlockZ());int n=0,clicks=0,statuses=0;
+        for(var route:VillageWayfinding.routes()){
+            var target=route.target();var book=VillageWayfinding.newClueBook(w,at,target);var beforeBook=book.save(new CompoundTag());
+            check(target.equals(VillageWayfinding.fieldTarget(book)),"missing target's non-NPC clue "+target);
+            var pages=book.getTag().getList("pages",net.minecraft.nbt.Tag.TAG_STRING);
+            check(pages.size()==1&&pages.getString(0).contains("riftstrata.wayfinding.clue."+route.clue()),"unhelpful alternate clue "+target);
+            for(var why:reason.entrySet()){
+                var r=new dev.riftstrata.world.wayfinding.Wayfinding.Result(dev.riftstrata.world.wayfinding.Wayfinding.Status.UNAVAILABLE,Level.OVERWORLD,null,why.getKey());
+                var next=Component.translatable("riftstrata.wayfinding.clue."+route.clue());
+                Component msg=(Component)status.invoke(null,route,r,next);
+                var json=Component.Serializer.toJson(msg);
+                check(json.contains("riftstrata.wayfinding.search."+why.getValue())&&json.contains(route.shortKey())&&json.contains("riftstrata.wayfinding.clue."+route.clue()),"search state lost practical alternative "+target+" "+why.getKey());statuses++;
+            }
+            var old=MapItem.create(w,at.getX(),at.getZ(),(byte)2,true,true);
+            var tag=old.getOrCreateTagElement(VillageWayfinding.MAP_TAG);tag.putString("target",target.toString());tag.putString("dimension","minecraft:overworld");tag.putLong("anchor",at.asLong());
+            var planned=old.copy();var other=planned.getOrCreateTagElement(VillageWayfinding.MAP_TAG);other.putString("kind","planned_structure");other.putLong("root",far.toLong());other.putBoolean("sourceAnchor",true);
+            for(var held:List.of(old,planned)){
+                check(target.equals(VillageWayfinding.fieldTarget(held)),"historical held proof erased "+target);
+                var before=held.save(new CompoundTag());
+                check(marked.invoke(null,w,held,target)==null&&marked.invoke(null,nether,held,target)==null,"unsupported or cross-dimension mark read as real "+target);
+                check(!dev.riftstrata.world.wayfinding.WayfindingMerchantCheckout.currentlySaleable(w,held)
+                    &&!dev.riftstrata.world.wayfinding.WayfindingMerchantCheckout.currentlySaleable(nether,held),"unproven map saleable "+target);
+                for(var click:List.of(ClickType.PICKUP,ClickType.QUICK_MOVE)){
+                    setup(held,false);var row=o.createTag();var a=m.getSlot(0).getItem().save(new CompoundTag());var b=m.getSlot(1).getItem().save(new CompoundTag());
+                    m.clicked(2,0,click,p);
+                    check(row.equals(o.createTag())&&a.equals(m.getSlot(0).getItem().save(new CompoundTag()))&&b.equals(m.getSlot(1).getItem().save(new CompoundTag()))
+                        &&m.getCarried().isEmpty()&&before.equals(held.save(new CompoundTag())),"missing route charged or erased held proof "+target);clicks++;
+                }
+            }
+            var displaced=dev.riftstrata.world.wayfinding.Wayfinding.resolve(nether,at,target);
+            check(displaced.status()==dev.riftstrata.world.wayfinding.Wayfinding.Status.UNAVAILABLE&&"wrong_dimension".equals(displaced.evidence()),"cross-dimensional bearing "+target);
+            check(beforeBook.equals(book.save(new CompoundTag())),"field book mutated "+target);n++;
+        }
+        check(n==10&&clicks==40&&statuses==90&&w.getChunkSource().getChunkNow(far.x,far.z)==null&&w.getForcedChunks().isEmpty(),"all-route matrix cardinality or generated absent target");
+        log("PASS_ALL_ROUTE_FAILURES targets="+n+" nativeFailedClicks="+clicks+" feedbackBranches="+statuses+" oldMapHeldPreserved=true fieldBookPreserved=true wrongDimensionBothKinds=true noTargetGeneration=true");
+    }
     void fieldControls()throws Exception{
-        opticalControls();thresholdControls();
+        opticalControls();thresholdControls();allRouteFailures();
         var src=new LinkedHashMap<String,String>();
         for(var k:List.of("plains","desert","savanna","taiga","snowy"))src.put("minecraft:chests/village/village_"+k+"_house","lost_village");
         src.put("minecraft:chests/shipwreck_map","deep_sea_trench");src.put("riftstrata:chests/abyss/large_wreck_captain","deep_sea_trench");
