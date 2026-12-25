@@ -2,6 +2,7 @@
 Stock wreck and sea-city templates are never rewritten by this generator.
 """
 import json
+from collections import deque
 from pathlib import Path
 import abyss
 SIZE=(88,34,33);Z=16
@@ -221,6 +222,57 @@ def exterior(b):
       old=b.blocks.get(p);assert old is None or old[0][0] in ('minecraft:water','minecraft:bubble_column'),(p,old)
       if old is None:b.put(*p,W)
 
+# Structural ribs at stepped hull transitions. The original wet route and source hull cells
+# are deliberately not replaced to connect diagonal shell bands. Use only omitted exterior
+# corbel cells at the existing real timber ribs, one per actual rib row.
+FACE=((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1))
+def plus(p,d):return tuple(a+b for a,b in zip(p,d))
+def components(states):
+    solids={p for p,s in states.items() if s not in ('minecraft:air','minecraft:water','minecraft:bubble_column')};out=[]
+    while solids:
+      start=min(solids);solids.remove(start);got={start};q=deque([start])
+      while q:
+       p=q.popleft()
+       for d in FACE:
+        u=plus(p,d)
+        if u in solids:solids.remove(u);got.add(u);q.append(u)
+      out.append(got)
+    return sorted(out,key=lambda c:(-len(c),min(c)))
+
+def structural_ribs(b):
+    states={p:v[0][0] for p,v in b.blocks.items()};groups=components(states);ids={p:i for i,c in enumerate(groups) for p in c}
+    bands=[i for i,c in enumerate(groups[1:],1) if len(c)>=19 and all(states[p] in ('minecraft:stripped_spruce_log','minecraft:dark_oak_planks','minecraft:spruce_planks') for p in c)]
+    allowed={0,*bands};connectors=set();assert len(bands)==11
+    for i in bands:
+      c=groups[i];xs=sorted({x for x,y,z in c if states[x,y,z]=='minecraft:stripped_spruce_log'})
+      for x in xs:
+       opts=[]
+       for q in c:
+        if q[0]!=x or states[q]!='minecraft:stripped_spruce_log':continue
+        for d in FACE:
+         u=plus(q,d)
+         if u in states or u[0]!=x or not all(0<=n<a for n,a in zip(u,SIZE)):continue
+         if any(ids.get(plus(u,e),-1) in allowed-{i} for e in FACE):opts.append((d[1]!=-1,abs(u[2]-16),u))
+       if opts:connectors.add(min(opts)[2])
+    assert len(connectors)==69
+    for p in sorted(connectors):b.put(*p,R,axis='z')
+    # Actual foredeck stair stringers from existing full deck planks. The six replaced wet cells
+    # are only immediately beneath stair corners; all four normal exits and named shaft cells stay.
+    for x,y in ((8,21),(10,20)):
+      for z in (15,17):
+       assert b.blocks[x,y,z][0][0]=='minecraft:spruce_stairs' and b.blocks[x,18,z][0][0]=='minecraft:spruce_planks'
+       for h in range(19,y):
+        assert b.blocks[x,h,z][0][0]=='minecraft:water';b.put(x,h,z,R,axis='y')
+    # The apparently dangling snapped fore rigging actually hangs from the retained broken yard.
+    assert b.blocks[51,27,21][0][0]=='minecraft:chain' and b.blocks[51,31,21][0][0]=='minecraft:stripped_dark_oak_log'
+    for h in range(28,31):
+      assert (51,h,21) not in b.blocks;b.put(51,h,21,'chain',axis='y',waterlogged='false')
+    assert (50,30,21) not in b.blocks;b.put(50,30,21,'stripped_dark_oak_log',axis='x')
+    rooted=components({p:v[0][0] for p,v in b.blocks.items()})[0]
+    assert all(groups[i]<=rooted for i in bands)
+    assert all((x,y,z) in rooted for x,y in ((8,21),(9,21),(10,20),(11,20)) for z in (15,16,17))
+    assert (51,27,21) in rooted
+
 def loot(b):
     for x,y,z,table in REWARDS:
       state=b.blocks.get((x,y,z));assert state is not None,(x,y,z,'missing source')
@@ -239,7 +291,7 @@ def loot(b):
 
 def generate():
     abyss.SIZE=SIZE;b=abyss.Build(localized_signs=True)
-    hull(b);hold_and_crew(b);captain(b);masts(b);returns(b);exterior(b);loot(b);return b
+    hull(b);hold_and_crew(b);captain(b);masts(b);returns(b);exterior(b);loot(b);structural_ribs(b);return b
 
 def item(name,lo=1,hi=None):
     hi=lo if hi is None else hi
@@ -250,11 +302,11 @@ def item(name,lo=1,hi=None):
 def pool(*entries,rolls=1):return {'rolls':rolls,'entries':list(entries)}
 def write_loot():
     tables={
-      'large_wreck_cargo':[pool(item('iron_ingot',4,7)),pool(item('copper_ingot',5,9),item('gold_ingot',2,4)),pool(item('riftstrata:abyss_fish_soup'))],
+      'large_wreck_cargo':[pool(item('iron_ingot',4,7)),pool(item('copper_ingot',5,9),item('gold_ingot',2,4)),pool(item('riftstrata:abyss_fish_soup')),pool(item('riftstrata:rusted_iron_parts',2,4)),pool(item('riftstrata:scrap_copper_parts',3,5))],
       'large_wreck_crew':[pool(item('riftstrata:abyss_fish_soup',2)),pool(item('cooked_cod',3,5),item('dried_kelp',4,8)),pool(item('paper',2,5),item('string',2,4))],
       'large_wreck_bilge':[pool(item('copper_ingot',5,8)),pool(item('nautilus_shell'),item('prismarine_crystals',3,5)),pool(item('riftstrata:abyss_fish_soup'))],
       'large_wreck_captain':[pool(item('riftstrata:record_sunken_ship')),pool(item('prismarine_shard',4)),pool(item('prismarine_crystals',3)),pool(item('ender_pearl')),pool(item('amethyst_shard')),pool(item('nautilus_shell'))],
-      'large_wreck_hidden':[pool(item('gold_ingot',3,5)),pool(item('emerald',2,4),item('nautilus_shell')),pool(item('riftstrata:abyss_fish_soup'))],
+      'large_wreck_hidden':[pool(item('gold_ingot',3,5)),pool(item('emerald',2,4),item('nautilus_shell')),pool(item('riftstrata:abyss_fish_soup')),pool(item('riftstrata:glowberry_jam',1,2)),pool(item('riftstrata:crab_chowder'))],
     }
     for k,v in tables.items():abyss.json_file('loot_tables/chests/abyss/'+k+'.json',{'type':'minecraft:chest','pools':v})
 

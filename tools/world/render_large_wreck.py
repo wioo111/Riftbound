@@ -1,5 +1,6 @@
 """Read exact generated NBT to render a labelled orthographic source blueprint (not a Forge screenshot)."""
 from pathlib import Path
+import subprocess
 from PIL import Image,ImageDraw,ImageFont
 import abyss
 import large_wreck as wreck
@@ -66,4 +67,16 @@ def render():
     for color,label in [('water','Flooded'),('bubble_column','Bubble'),('air','Air refuge'),('dark_oak_planks','Hull'),('stripped_spruce_log','Rib/keel'),('chest','Reward'),('shroomlight','Warm guide')]:
       d.rectangle((x,y,x+14,y+14),fill=COLORS[color]);d.text((x+18,y),label,font=font(11),fill=INK);x+=150
     OUT.parent.mkdir(parents=True,exist_ok=True);im.save(OUT)
-if __name__=='__main__':render();print(OUT)
+def rib_comparison():
+    rev='2c97cb99d52d1a1d086b406561fcece8f30da587d3b162c7066a69cfdbfa471f';asset='src/main/resources/data/riftstrata/structures/abyss/large_wreck_hull.nbt'
+    _,old,_,_=read(subprocess.check_output(['git','show',rev+':'+asset]));_,new,_,_=read(abyss.ROOT/'structures/abyss/large_wreck_hull.nbt')
+    im=Image.new('RGB',(715,530),BG);d=ImageDraw.Draw(im);d.text((15,12),'AUTHORED TIMBER RIBS | ORTHOGONAL SOURCE SECTIONS',font=font(17,True),fill=INK)
+    d.text((15,36),'Before (top) / after (bottom) · gold outline = physically attached new source corbel',font=font(11),fill=MUTE)
+    for col,x in enumerate((20,38,62)):
+      for row,c in enumerate((old,new)):
+       origin=(15+col*233,65+row*230);d.text((origin[0],origin[1]-16),f'x={x} '+('before' if row==0 else 'after'),font=font(11),fill=INK);plot(d,origin,c,'cross',x)
+       if row:
+        for (xx,y,z),state in new.items():
+         if xx==x and (xx,y,z) not in old:d.rectangle((origin[0]+z*T,origin[1]+(33-y)*T,origin[0]+z*T+T-1,origin[1]+(33-y)*T+T-1),outline=(250,218,125))
+    im.save(OUT.parent/'rib-support.png')
+if __name__=='__main__':render();rib_comparison();print(OUT)

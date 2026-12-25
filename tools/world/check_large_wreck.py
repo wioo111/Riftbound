@@ -1,5 +1,5 @@
 """Independent static raw NBT source proof: shaped wreck, source hazards, rewards and real exits."""
-import gzip,sys,collections,hashlib,subprocess
+import gzip,sys,collections,hashlib,subprocess,json
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import large_wreck as g,abyss
@@ -17,7 +17,7 @@ def flood(states,starts):
     return dist
 
 def read(path):
-    raw=gzip.decompress(path.read_bytes());t=parse_spans(raw);palette=t['palette'][1]
+    raw=gzip.decompress(path if isinstance(path,bytes) else path.read_bytes());t=parse_spans(raw);palette=t['palette'][1]
     cells={};props={};bes={}
     for b in t['blocks'][1]:
       p=tuple(map(number,b['pos'][1]));s=palette[number(b['state'][1])];assert p not in cells
@@ -92,4 +92,37 @@ if __name__=='__main__':
          u,v=rot(x,z);wx=root[0]*16+8+dx+u-ox;wz=root[1]*16+8+dz+v-oz
          assert abs(wx//16-root[0])<=5 and abs(wz//16-root[1])<=5
         count+=1
+    # Independent exact historical source comparison, not the generator's component logic.
+    rev='2c97cb99d52d1a1d086b406561fcece8f30da587d3b162c7066a69cfdbfa471f';asset='src/main/resources/data/riftstrata/structures/abyss/large_wreck_hull.nbt'
+    oldtag,old,oldprops,oldbes=read(subprocess.check_output(['git','show',rev+':'+asset]));assert old.keys()<=cells.keys()
+    def norm(n):
+      if isinstance(n,dict):return {k:norm(v) for k,v in n.items()}
+      if isinstance(n,list):return [norm(v) for v in n]
+      if isinstance(n,tuple):return (n[0],norm(n[1]))
+      return n
+    assert norm(oldbes)==norm(bes) and norm(oldtag['entities'])==norm(t['entities'])
+    inserted=set(cells)-set(old);changed={p for p in old if old[p]!=cells[p] or oldprops[p]!=props[p]}
+    assert len(inserted)==73 and changed=={(x,h,z) for x,y in ((8,21),(10,20)) for z in (15,17) for h in range(19,y)}
+    assert all(old[p]=='water' and cells[p]=='stripped_spruce_log' for p in changed)
+    def solids(s):return {p for p,v in s.items() if v not in ('water','air','bubble_column')}
+    def connected(sol,starts):
+      seen=set(starts);q=collections.deque(starts)
+      while q:
+       p=q.popleft()
+       for d in D:
+        u=add(p,d)
+        if u in sol and u not in seen:seen.add(u);q.append(u)
+      return seen
+    prevsol=solids(old);rem=set(prevsol);groups=[]
+    while rem:
+      a=connected(prevsol,[min(rem)]);groups.append(a);rem-=a
+    groups.sort(key=lambda q:-len(q));root=connected(solids(cells),[min(groups[0])]);assert len(groups[0])==11234
+    bands=[c for c in groups[1:] if len(c)>=19 and all(old[p] in ('stripped_spruce_log','dark_oak_planks','spruce_planks') for p in c)]
+    assert len(bands)==11 and all(c<=root for c in bands) and inserted|changed<=root
+    assert all((x,y,z) in root for x,y in ((8,21),(9,21),(10,20),(11,20)) for z in (15,16,17)) and (51,27,21) in root
+    # Actual existing registry and recipe relationships; no free Boss reward or old pool removal.
+    for key,items in {'cargo':{'riftstrata:rusted_iron_parts','riftstrata:scrap_copper_parts'},'hidden':{'riftstrata:glowberry_jam','riftstrata:crab_chowder'}}.items():
+      rel=f'loot_tables/chests/abyss/large_wreck_{key}.json';prior=json.loads(subprocess.check_output(['git','show',rev+':src/main/resources/data/riftstrata/'+rel]));current=json.loads((abyss.ROOT/rel).read_bytes());assert current['pools'][:len(prior['pools'])]==prior['pools'];assert {e['name'] for v in current['pools'][len(prior['pools']):] for e in v['entries']}==items
+    recipes=abyss.ROOT/'recipes/crafts_1';assert json.loads((recipes/'blast_54.json').read_bytes())['ingredient']['item']=='riftstrata:rusted_iron_parts';assert json.loads((recipes/'blast_55.json').read_bytes())['ingredient']['item']=='riftstrata:scrap_copper_parts'
+    print('hull roots',len(root),'11 shell bands',sum(map(len,bands)),'new braces',len(inserted),'stair stringer wet substitutions',len(changed),'exact old BEs and entities',len(bes),len(entities),'existing salvage + vision + recovery')
     print('raw source SHA',hashlib.sha256(path.read_bytes()).hexdigest(),'typed rows',len(cells),'actual occupied extent',extent,'cross section widths',widths,'connected wet/air',len(seen),'air sealed rows',len(air),'loot',len(g.REWARDS),'original native births',len(entities),'key oxygen moves',key_dist,'breach',dist[start],'stern',dist[stern],'native bound cases',count,'all max breath moves',max(dist.values()))
