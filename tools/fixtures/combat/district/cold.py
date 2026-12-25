@@ -1,5 +1,6 @@
 """Prepare an isolated source-verified combat copy; re-open real saved Level/Player/Entity NBT. Never opens a running world for write."""
-import argparse, contextlib, fcntl, gzip, hashlib, json, math, os, re, shutil, struct, sys, uuid, zlib
+import argparse, contextlib, fcntl, gzip, hashlib, json, math, shutil, struct, sys, uuid, zlib
+from collections import Counter
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[4]
 sys.path[:0]=[str(ROOT/'tools/world'),str(ROOT/'tools')]
@@ -66,13 +67,20 @@ def start_ref(world,seed,root):
     need(start["Status"] in ("full","minecraft:full") and (start["xPos"],start["zPos"])==(x,z),"native full root")
     st=start["structures"]["starts"]["riftstrata:abyss_trench"]
     need(st["id"]=="riftstrata:abyss_trench" and (st["ChunkX"],st["ChunkZ"])==(x,z) and len(st["Children"])==62,"natural serialized 62-piece start")
-    bodies={}
+    bodies={};counts=Counter();origins=set()
     for piece in st["Children"]:
-        if piece.get("MarineRole")!="BODY":continue
-        key=piece["MarineAsset"]
-        need(key.startswith("riftstrata:abyss/district/body_") and piece["id"]=="riftstrata:marine_adaptive" and piece["MarineFormat"]==1,"native authored body")
-        need(piece["MarineRoot"] & ((1<<64)-1)==((x&0xffffffff)|((z&0xffffffff)<<32)),"foreign root marker")
+        role=piece["MarineRole"];key=piece["MarineAsset"]
+        need(piece["id"]=="riftstrata:marine_adaptive" and piece["MarineFormat"]==1 and
+             piece["MarineRoot"] & ((1<<64)-1)==((x&0xffffffff)|((z&0xffffffff)<<32)),"foreign/legacy native piece")
+        el=piece["pool_element"]
+        need(el.get("element_type")=="minecraft:single_pool_element" and el.get("location")==key and
+             el.get("processors")=="minecraft:empty" and el.get("projection")=="rigid",("incorrect native source template",role,key))
+        origin=tuple(piece[k] for k in ("PosX","PosY","PosZ"));need((role,origin) not in origins,("duplicate role and origin",role,origin))
+        origins.add((role,origin));counts[role]+=1
+        if role!="BODY":continue
+        need(key.startswith("riftstrata:abyss/district/body_"),"invalid body source")
         name=key.split("body_")[1];need(name not in bodies and name in SPEC,("duplicate/alien body",name));bodies[name]=piece["BB"]
+    need(counts=={"ROOT":1,"BODY":5,"SHAFT":20,"GALLERY":8,"TURN":4,"MARKER":24},"incorrect component roster")
     need(bodies.keys()==SPEC.keys(),"not all five bodies in one source")
     return bodies
 def immutable_snap(world,seed,root):
@@ -111,7 +119,7 @@ def verify(a):
         need(manifest(donor)==d["manifest"],"source changed after copy")
         hot=json.loads(a.hot.read_text());victim=d["victim"];n=hot["picked"]
         need(hot["case"]==d["case"] and hot["actor"]==d["actor"] and hot["victim"]==victim and hot["food"]==d["expectedFood"],"mismatched identity")
-        need(hot["removed"]=="KILLED" and hot["seenRemoved"] and hot["creditedDeath"] and hot["naturalPickup"] and hot["attackPackets"]>0 and hot["authoredWarning"] and hot["contactHpLoss"]>0,"missing warm provenance")
+        need(hot["removed"]=="KILLED" and hot["seenRemoved"] and hot["creditedDeath"] and hot["naturalPickup"] and hot["attackPackets"]>0 and hot["authoredWarning"] and 2<=hot["contactHpLoss"]<=4,"missing warm provenance")
         need(1<=n<=d["maxFood"] and len(set(hot["dropUuids"]))==len(hot["dropUuids"])>0,"bad reward")
         start_ref(copy,d["seed"],d["root"])
         current=population(copy,set(d["residents"])|set(hot["dropUuids"]))
