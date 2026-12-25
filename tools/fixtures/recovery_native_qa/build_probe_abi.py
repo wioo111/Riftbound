@@ -14,7 +14,7 @@ def main():
     assert r['actualCompileClasspath']==[dict(name=q.name,sha256=digest(q))for q in cp]
     j=Path(json.loads((WORK/'jdk-receipt.json').read_bytes())['java_home'])/'bin';assert digest(j/'java')==r['java']
     out=o/'abi-combat';out.mkdir();rows={};groups=dict(GROUPS);notInSource=[]
-    for key,path in {'daily-contact':'combat/daily/DailyContactAudit.java','footing':'native_footing_parity/FootingParity.java'}.items():
+    for key,path in {'daily-contact':'combat/daily/DailyContactAudit.java','footing':'native_footing_parity/FootingParity.java','part-cache':'adaptive_part_cache_qa/AdaptiveCacheParity.java'}.items():
         if (src/'tools/fixtures'/path).is_file():groups[key]=(path,)
         else:notInSource.append(path)
     for group,files in groups.items():
