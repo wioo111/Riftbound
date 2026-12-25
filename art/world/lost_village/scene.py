@@ -641,3 +641,12 @@ for x,y,z,face in ((70,27,93,'north'),(97,29,66,'north'),(98,27,92,'south'),(99,
 # exact two iron-door halves and west direction. The main return stays separate.
 cell(86,14,39,'chiseled_stone_bricks')
 door(86,15,39,'west','iron',False)
+
+# Exact original interaction anchors, with a real sturdy wall behind the notice.
+cell(61,30,94,None);cell(61,30,92,'spruce_wall_sign:facing=west')
+markers['sign']=[61,30,92]
+# Optional native one-shot cage in the smithy's open work bay. The complete
+# 6×6 floor is physically supported, three clear head cells and an open approach.
+box(105,29,63,110,29,68,'mossy_cobblestone')
+cell(108,30,66,'spawner')
+markers.update(forge_cage=[108,30,66],forge_anvil=[115,30,65],forge_room_min=[105,30,63],forge_room_max=[110,30,68])

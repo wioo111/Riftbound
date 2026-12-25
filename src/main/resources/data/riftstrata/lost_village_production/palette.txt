@@ -94,3 +94,4 @@ cobblestone_wall
 cobblestone_stairs:facing=south
 iron_door:half=lower,facing=west,open=false
 iron_door:half=upper,facing=west,open=false
+spawner
