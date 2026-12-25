@@ -2,6 +2,8 @@
 from pathlib import Path
 import argparse,hashlib,json,os,re,socket,subprocess,sys,zipfile,csv,time,shutil
 D=Path(__file__).resolve().parent
+sys.path.insert(0,str(D.parent))
+from cloud_lane_gate import verify_cloud_slot
 PIN={"renamer-2.0.4-all.jar":"86a5c5d35b87e19c3ea99ffdc6d8e12b2bca3067a646a40a9fd91b6dc0d9376c","mappings.tsrg":"bedbe39c5d32a2b2f59889b25eab290db3b0f5c82cdc3ece9ba24a28dfb16c15"}
 def digest(p):
     with p.open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -10,10 +12,10 @@ def need(ok,error):
 def put(p,a):
     with p.open('x')as f:json.dump(a,f,ensure_ascii=False,indent=2,sort_keys=True)
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--confirmed-sole-java-slot',action='store_true',required=True)
+    p=argparse.ArgumentParser(description=__doc__);lease=p.add_mutually_exclusive_group(required=True);lease.add_argument('--confirmed-sole-java-slot',action='store_true');lease.add_argument('--isolated-combat-lane',action='store_true',help='requires exact live QA wrapper lock, assigned CPU and non-performance allocation')
     for k in ('workspace','official','forge','java','renamer','out'):p.add_argument('--'+k,type=Path,required=True)
     p.add_argument('--controlled-flat',action='store_true',help='isolated command-controlled biome; never natural evidence');p.add_argument('--receipt-sha',required=True);p.add_argument('--profile',choices=('pulse','long','defense'),required=True);p.add_argument('--case-prefix',default='');p.add_argument('--port',type=int,required=True);p.add_argument('--legacy-prism',action='store_true');a=p.parse_args()
-    w=a.workspace.resolve(strict=True);need(sys.platform.startswith('linux')and a.confirmed_sole_java_slot and subprocess.run(['pgrep','-x','java'],stdout=subprocess.DEVNULL).returncode==1,'single cloud JVM lease only')
+    w=a.workspace.resolve(strict=True);allocation=verify_cloud_slot(w,a.isolated_combat_lane)
     for k in ('official','forge','java','renamer'):
         q=getattr(a,k).resolve(strict=True);need(q.is_relative_to(w),('cannot use path',q));setattr(a,k,q)
     o=a.out.resolve();need(o.is_relative_to(w)and o!=w and not o.exists()and shutil.disk_usage(w).free>1024**3,'fresh isolated output')
@@ -34,12 +36,12 @@ def main():
         subprocess.run([str(a.java),'-Xmx320m','-XX:ActiveProcessorCount=1','-jar',str(a.renamer/'renamer-2.0.4-all.jar'),'--input',str(raw),'--output',str(observer),'--names',str(a.renamer/'mappings.tsrg'),*libs,'--disable-abstract-param'],stdout=log,stderr=subprocess.STDOUT,check=True)
     with zipfile.ZipFile(pjar)as z:need(z.testzip() is None and not any(n.startswith('privateqa/')for n in z.namelist()),'invalid production')
     with zipfile.ZipFile(observer)as z:need(z.testzip() is None and 'privateqa/equipment/EquipmentAudit.class'in z.namelist(),'invalid private observer')
-    start=dict(source=rec['sourceCommit'],production=rec['production'],official=a.receipt_sha,mapped=rec['mapped'],observer=digest(observer),javaSource=digest(D/'EquipmentAudit.java'),catalog=digest(D/'source-candidate.csv'),profile=a.profile,casePrefix=a.case_prefix,legacyPrism=a.legacy_prism,controlledFlat=a.controlled_flat,levelSeed=3342026,forgeArgs=digest(a.forge/args));put(o/'input.json',start)
+    start=dict(qaAllocation=allocation,source=rec['sourceCommit'],production=rec['production'],official=a.receipt_sha,mapped=rec['mapped'],observer=digest(observer),javaSource=digest(D/'EquipmentAudit.java'),catalog=digest(D/'source-candidate.csv'),profile=a.profile,casePrefix=a.case_prefix,legacyPrism=a.legacy_prism,controlledFlat=a.controlled_flat,levelSeed=3342026,forgeArgs=digest(a.forge/args));put(o/'input.json',start)
     (o/'mods').mkdir();(o/'mods/Complete.jar').symlink_to(pjar);(o/'mods/observer.jar').symlink_to(observer);(o/'libraries').symlink_to(a.forge/'libraries');(o/'config').mkdir();(o/'config/fml.toml').write_text('versionCheck=false\n');(o/'eula.txt').write_text(eula.read_text());(o/'equipment-private-marker').write_text('new private F334 fixture\n')
     (o/'server.properties').write_text(f'level-name=RiftEquipmentQA\nlevel-seed=3342026\nserver-ip=127.0.0.1\nserver-port={a.port}\nonline-mode=false\nview-distance=5\nsimulation-distance=4\nspawn-protection=0\ndifficulty=normal\nmax-tick-time=300000\n'+('level-type=minecraft:flat\ngenerate-structures=false\n'if a.controlled_flat else ''))
     begin=time.monotonic();cmd=[str(a.java),'-Xms256m','-Xmx1280m','-XX:ActiveProcessorCount=2',f'-Dequipmentqa.profile={a.profile}',f'-Dequipmentqa.casePrefix={a.case_prefix}',f'-Dequipmentqa.legacyPrism={str(a.legacy_prism).lower()}',f'-Dequipmentqa.controlledFlat={str(a.controlled_flat).lower()}','@'+args,'nogui']
     with (o/'native.log').open('x')as log:
-        proc=subprocess.Popen(cmd,cwd=o,stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.PIPE,text=True)
+        proc=subprocess.Popen(cmd,cwd=o,stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.PIPE,text=True);put(o/'owned-java-child.json',dict(pid=proc.pid,source=rec['sourceCommit']))
         try:rc=proc.wait(timeout=5400 if a.profile=='long'and not a.case_prefix else 1500)
         except subprocess.TimeoutExpired:
             try:proc.stdin.write('stop\n');proc.stdin.flush();proc.wait(timeout=180)

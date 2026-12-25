@@ -2,6 +2,8 @@
 from pathlib import Path
 import argparse,hashlib,json,os,re,socket,subprocess,sys,zipfile,time,shutil
 D=Path(__file__).resolve().parent
+sys.path.insert(0,str(D.parent))
+from cloud_lane_gate import verify_cloud_slot
 PIN={"renamer-2.0.4-all.jar":"86a5c5d35b87e19c3ea99ffdc6d8e12b2bca3067a646a40a9fd91b6dc0d9376c","mappings.tsrg":"bedbe39c5d32a2b2f59889b25eab290db3b0f5c82cdc3ece9ba24a28dfb16c15"}
 def digest(p):
     with p.open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -10,10 +12,10 @@ def need(ok,error):
 def put(p,data):
     with p.open('x')as f:json.dump(data,f,ensure_ascii=False,indent=2,sort_keys=True)
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--confirmed-sole-java-slot',action='store_true',required=True)
+    p=argparse.ArgumentParser(description=__doc__);lease=p.add_mutually_exclusive_group(required=True);lease.add_argument('--confirmed-sole-java-slot',action='store_true');lease.add_argument('--isolated-combat-lane',action='store_true',help='requires exact live QA wrapper lock, assigned CPU and non-performance allocation')
     for k in ('workspace','official','forge','java','renamer','out'):p.add_argument('--'+k,type=Path,required=True)
     p.add_argument('--receipt-sha',required=True);p.add_argument('--port',type=int,required=True);a=p.parse_args()
-    w=a.workspace.resolve(strict=True);need(sys.platform.startswith('linux')and a.confirmed_sole_java_slot and subprocess.run(['pgrep','-x','java'],stdout=subprocess.DEVNULL).returncode==1,'cloud single Java only')
+    w=a.workspace.resolve(strict=True);allocation=verify_cloud_slot(w,a.isolated_combat_lane)
     for k in ('official','forge','java','renamer'):
         q=getattr(a,k).resolve(strict=True);need(q.is_relative_to(w),'outside cloud workspace');setattr(a,k,q)
     o=a.out.resolve();need(o.is_relative_to(w)and o!=w and not o.exists()and shutil.disk_usage(w).free>1024**3,'fresh private world only')
@@ -35,7 +37,7 @@ def main():
         subprocess.run([str(a.java),'-Xmx320m','-XX:ActiveProcessorCount=1','-jar',str(a.renamer/'renamer-2.0.4-all.jar'),'--input',str(raw),'--output',str(obs),'--names',str(a.renamer/'mappings.tsrg'),*libs,'--disable-abstract-param'],stdout=log,stderr=subprocess.STDOUT,check=True)
     with zipfile.ZipFile(prod)as z:need(z.testzip()is None and not any(n.startswith('privateqa/')for n in z.namelist()),'private observer must not be shipped')
     with zipfile.ZipFile(obs)as z:need(z.testzip()is None and 'privateqa/daily/DailyContactAudit.class'in z.namelist(),'native private observer')
-    base=dict(source=rec['sourceCommit'],production=rec['production'],mapped=rec['mapped'],official=a.receipt_sha,observer=digest(obs),observerSource=digest(D/'DailyContactAudit.java'),seed=3362026,controlledFlatOcean=True,forgeArgs=digest(a.forge/args));put(o/'input.json',base)
+    base=dict(qaAllocation=allocation,source=rec['sourceCommit'],production=rec['production'],mapped=rec['mapped'],official=a.receipt_sha,observer=digest(obs),observerSource=digest(D/'DailyContactAudit.java'),seed=3362026,controlledFlatOcean=True,forgeArgs=digest(a.forge/args));put(o/'input.json',base)
     (o/'mods').mkdir();(o/'mods/Complete.jar').symlink_to(prod);(o/'mods/observer.jar').symlink_to(obs);(o/'libraries').symlink_to(a.forge/'libraries');(o/'config').mkdir();(o/'config/fml.toml').write_text('versionCheck=false\n');(o/'eula.txt').write_text(eula.read_text());(o/'daily-private-marker').write_text('private controlled #336 fixture\n')
     flat=json.dumps({'biome':'minecraft:ocean','features':False,'lakes':False,'layers':[{'height':1,'block':'minecraft:bedrock'},{'height':63,'block':'minecraft:stone'},{'height':3,'block':'minecraft:dirt'},{'height':1,'block':'minecraft:grass_block'}]},separators=(',',':'))
     (o/'server.properties').write_text(f'level-name=RiftDailyQA\nlevel-seed=3362026\nlevel-type=minecraft:flat\ngenerate-structures=false\ngenerator-settings={flat}\nserver-ip=127.0.0.1\nserver-port={a.port}\nonline-mode=false\nview-distance=5\nsimulation-distance=4\nspawn-protection=0\ndifficulty=normal\nmax-tick-time=300000\n')
