@@ -84,8 +84,17 @@ def main():
     started=time.monotonic();proc=subprocess.Popen(cmd,cwd=run,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,start_new_session=True)
     (run/'owned-java-child.json').write_text(json.dumps(dict(pid=proc.pid,bind=bind)))
     q=queue.Queue(maxsize=4096)
+    markers={}
     def pump():
-        for line in proc.stdout:q.put(line)
+        for line in proc.stdout:
+            if a.profile_native:
+                if m:=re.search(r'RECOVERY_QA FIRST_ELIGIBLE root=(-?\d+),(-?\d+) noReplacement=true',line):
+                    markers.update(root=[int(m[1]),int(m[2])],firstEligibleReadUTCns=time.time_ns())
+                if m:=re.search(r'RECOVERY_QA NATIVE_GENERATE_NS root=(-?\d+),(-?\d+) nanos=(\d+)',line):
+                    end=time.time_ns();assert markers['root']==[int(m[1]),int(m[2])]
+                    markers.update(generateDoneReadUTCns=end,elapsedNanos=int(m[3]))
+                    (run/'native-profile-window.json').write_text(json.dumps(markers,indent=2)+'\n')
+            q.put(line)
         q.put(None)
     threading.Thread(target=pump,daemon=True).start();samples=[];next_sample=started;identity=None;lines=[];force=set();dims=set();stop=None;stopAt=None;eof=False
     def sample():
