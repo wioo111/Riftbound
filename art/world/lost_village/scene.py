@@ -542,8 +542,9 @@ gable_x(72,95,22,48,39,'spruce',broken=lambda x,y,z:x>=92 and 39<=z<=41)
 for z in(25,33,43):
     beam_x(72,95,38,z)
     for x in(74,93):post(x,z,32,38)
-for x in(78,89):
-    for z in(31,39):box(x,36,z,x,38,z,'chain');light(x,35,z,True)
+for z in (31,39):
+    beam_x(72,95,38,z)
+    for x in (78,89):box(x,36,z,x,37,z,'chain');light(x,35,z,True)
 way('nave_route',[(84,31,48),(84,31,42),(84,31,32),(84,31,23),(84,31,22)],'stone_bricks',1,terrain=False)
 door(84,32,48,'south',open_=True);door(84,32,22,'north',open_=True)
 # Tower lower stone block, upper 1m shift on timber corbels (lean reads in silhouette).
