@@ -1,0 +1,13 @@
+interface:
+  display_name: 游戏关卡与环境美术
+  short_description: 从场地与玩家行动推导建筑和关卡，检查重复套壳，按实玩结果返工
+  default_prompt: 用 $design-playable-spaces 设计或重做这段游戏空间，先搭可玩的灰盒，沿玩家实际视角查问题并返工。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
