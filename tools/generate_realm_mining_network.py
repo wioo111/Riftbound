@@ -13,7 +13,7 @@ from rework_dungeon_spaces import decoded
 from generate_far_rift_village_district import DIRS,BARREL,stairs,reward
 R=Path(__file__).resolve().parents[1];D=R/'src/main/resources/data/riftstrata';OUT=D/'structures/reshape/mine'
 CONTRACT=R/'docs/world/reshape/mine-network-contract.json'
-FLOORS={'deepslate_bricks','deepslate_tiles','cobbled_deepslate','polished_deepslate','dark_oak_planks','spruce_planks','deepslate_brick_stairs','cobblestone','stone_bricks','cut_copper','coarse_dirt'}
+FLOORS={'deepslate_bricks','deepslate_tiles','cobbled_deepslate','polished_deepslate','dark_oak_planks','spruce_planks','deepslate_brick_stairs','cobblestone','stone_bricks','cut_copper','coarse_dirt','deepslate','tuff','cracked_deepslate_bricks','chiseled_deepslate','deepslate_iron_ore','deepslate_copper_ore','polished_blackstone_bricks','cracked_deepslate_tiles'}
 class Module:
  def __init__(self,name):self.name=name;self.cells={};self.actors=[];self.caches={};self.nodes={}
  def put(self,x,y,z,n,p=None,be=None):self.cells[x,y,z]=(n,p or {},be)
@@ -243,6 +243,37 @@ TABLES={'tools':reward([('minecraft:iron_ingot',2,4),('minecraft:torch',6,10),('
  'ore':reward([('minecraft:raw_iron',4,7),('minecraft:raw_copper',3,5),('minecraft:redstone',2,4)]),
  'rail':reward([('minecraft:rail',8,12),('minecraft:powered_rail',2,4),('minecraft:iron_ingot',2,4)]),
  'deep':reward([('minecraft:diamond',1,1),('riftstrata:fallen_star',1,2),('minecraft:amethyst_shard',2,3)])}
+def finish_architecture(m):
+ # Only already-authored solid geology is refinished; never turn a route,
+ # resident anchor, container, stair, ladder or rail into a wall.
+ roles={
+  'north_lift_head':('polished_deepslate','chiseled_deepslate','cut_copper',7,5),
+  'western_sorting_hall':('cobbled_deepslate','cracked_deepslate_bricks','deepslate_iron_ore',8,7),
+  'northeast_rail_platform':('polished_deepslate','deepslate_tiles','cut_copper',9,5),
+  'eastern_switchback_gallery':('deepslate','tuff','cracked_deepslate_tiles',11,4),
+  'south_deep_shaft':('cobbled_deepslate','polished_blackstone_bricks','chiseled_deepslate',7,6),
+  'southwest_ore_galleries':('deepslate','tuff','deepslate_copper_ore',5,7),
+  'southeast_deep_chamber':('polished_blackstone_bricks','cracked_deepslate_bricks','chiseled_deepslate',9,8),
+  'west_crosscut':('cobbled_deepslate','cracked_deepslate_bricks','deepslate',6,5)}
+ if m.name not in roles:return m
+ rough,trim,accent,spacing,band=roles[m.name]
+ for (x,y,z),(name,props,be) in list(m.cells.items()):
+  if name not in ('deepslate_bricks','deepslate_tiles')or be or props:continue
+  if z in (-56,-55) and (abs(x+35)<=1 or abs(x-50)<=1):continue # exact outer handoff stones
+  around=[m.cells.get((x+dx,y,z+dz),('outside',))[0]for dx,dz in DIRS]
+  above=m.cells.get((x,y+1,z),('outside',))[0]
+  if name=='deepslate_tiles'and above in ('air','rail','powered_rail'):
+   # Functional floor strips register actual workshop lanes/approaches.
+   if x%spacing==0 or z%spacing==0:m.put(x,y,z,trim)
+   elif (x*5+z*3)%37<2:m.put(x,y,z,rough)
+  elif name=='deepslate_bricks'and 'outside'in around:
+   # Geological shell follows coherent strata rather than uniform masonry.
+   wave=(y+((x*3+z*2)//8))%band
+   if wave in (0,1):m.put(x,y,z,rough)
+   elif (x%spacing==0 or z%spacing==0):m.put(x,y,z,trim)
+   elif wave==2 and (x*11+z*7+y*3)%29 in (0,1):m.put(x,y,z,accent)
+ return m
+
 def modules(arm):
  common=[lift(),sorting(),railhead(),east_gallery(),deep_shaft(),ore_hall(),deepest(),crosscut(),
   straight('lift_sorting',(-1,-26),(-11,-26),8,8),
@@ -255,7 +286,7 @@ def modules(arm):
   straight('sorting_crosscut',(-35,-19),(-35,-9),8,0),
   straight('crosscut_ore',(-35,24),(-35,34),-4,-12)]
  if arm==0:common.append(straight('old_side',(19,15),(29,15),0,0))
- return [front(arm),*common]
+ return [front(arm),*(finish_architecture(m)for m in common)]
 def validate(arm,mods):
  old=D/'structures/ancient'/f'expansion_mine_{arm}.nbt';_,_,rows,_,_=decoded(old.read_bytes());rows=dict(rows)
  if arm==0:
