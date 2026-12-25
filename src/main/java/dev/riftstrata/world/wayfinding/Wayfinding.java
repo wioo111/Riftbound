@@ -93,6 +93,7 @@ public final class Wayfinding {
         final Key key;
         final BlockPos origin;
         final WayfindingTargets.Target target;
+        final Map<UUID,ResourceLocation> sensing=new LinkedHashMap<>();
         int step;
         long storedOuterRingStarted = -1;
         Result best;
@@ -329,6 +330,16 @@ public final class Wayfinding {
         return first.status()==Status.AREA?first:unavailable(level,"no_verified_lead");
     }
 
+    /** One completion cue per explicit gesture from this player's most recent active survey.
+     * Save only UUID and original item in the existing bounded job; retain no player, level or extra queue. */
+    static boolean awaitSense(ServerPlayer player,BlockPos origin,ResourceLocation route,ResourceLocation item){
+        var state=LEVELS.get(player.serverLevel());if(state==null||item==null)return false;
+        var job=state.active.get(Key.forOrigin(route,origin));if(job==null)return false;
+        for(var pending:state.active.values())pending.sensing.remove(player.getUUID());
+        if(job.sensing.size()>=8)return false;
+        job.sensing.put(player.getUUID(),item);return true;
+    }
+
     private static Result enqueue(ServerLevel level,BlockPos origin,ResourceLocation target){
         if(!level.getServer().isSameThread())return unavailable(level,"server_thread_only");
         var spec = WayfindingTargets.get(target);
@@ -466,6 +477,15 @@ public final class Wayfinding {
                 // A placement candidate may become FULL during the same distributed lookup, before its
                 // ChunkEvent can invalidate the not-yet-indexed answer. Publish just the recheck signal.
                 remember(state, job.key, answer, candidateNowLoaded(level,answer) ? AREA_RECHECK : level.getGameTime() + life);
+                if(!job.sensing.isEmpty()){
+                    var safe=currentLead(level,job.origin,job.key.target(),answer);
+                    for(var e:job.sensing.entrySet()){
+                        var viewer=level.getPlayerByUUID(e.getKey());
+                        if(viewer instanceof ServerPlayer sp&&sp.isAlive()&&!sp.isSpectator()
+                                &&horizontalDistance(sp.blockPosition(),job.origin)<=256L*256L)
+                            SummonSensing.deliver(sp,job.key.target(),e.getValue(),safe);
+                    }
+                }
             } else state.queue.addLast(job);
             if (surveySlot || System.nanoTime() - begin >= MAX_WORK_NANOS) break;
         }
