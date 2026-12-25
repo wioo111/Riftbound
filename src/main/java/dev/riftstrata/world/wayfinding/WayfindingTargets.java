@@ -144,7 +144,8 @@ final class WayfindingTargets {
     }
     private static BlockPos surfaceArea(AdaptiveSurfacePiece source){
         return PurpleComplexRoute.source(source.nativeFamily(),source.templateId())?
-                source.world(PurpleComplexRoute.AREA_MARK):MineNetworkRoute.source(source.nativeFamily(),source.templateId())?
+                source.world(PurpleComplexRoute.AREA_MARK):CrimsonComplexRoute.source(source.nativeFamily(),source.templateId())?
+                source.world(CrimsonComplexRoute.AREA_MARK):MineNetworkRoute.source(source.nativeFamily(),source.templateId())?
                 source.world(MineNetworkRoute.AREA_MARK):source.authoredBox().getCenter();
     }
     private static @Nullable LandmarkObservation surfaceLandmark(ServerLevel level,AdaptiveSurfacePiece source){
@@ -980,6 +981,7 @@ final class WayfindingTargets {
         var fs=p.nativeFamily();
         if(PurpleComplexRoute.source(fs,p.templateId()))return PurpleComplexRoute.mouth(l,p,r);
         if(MineNetworkRoute.source(fs,p.templateId()))return MineNetworkRoute.mouth(l,p,r);
+        if(CrimsonComplexRoute.source(fs,p.templateId()))return CrimsonComplexRoute.mouth(l,p,r);
         boolean purple=fs.equals("purple_w")||fs.equals("purple_e"),
                 crimson=fs.equals("crimson_w")||fs.equals("crimson_e"),
                 micro=fs.equals("micro_ice_w")||fs.equals("micro_ice_e");
@@ -1562,7 +1564,7 @@ final class WayfindingTargets {
             var context=net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext.fromLevel(level);
             if(AdaptiveSurfacePiece.readStored(context,candidate,identity.nativeFamily(),piece).isEmpty())return null;
             var site=new BlockPos(candidate.getMiddleBlockX(),64,candidate.getMiddleBlockZ());
-            var center=PurpleComplexRoute.source(identity.nativeFamily(),identity.templateId())?identity.world(PurpleComplexRoute.AREA_MARK):MineNetworkRoute.source(identity.nativeFamily(),identity.templateId())?identity.world(MineNetworkRoute.AREA_MARK):identity.authoredBox().getCenter();
+            var center=PurpleComplexRoute.source(identity.nativeFamily(),identity.templateId())?identity.world(PurpleComplexRoute.AREA_MARK):CrimsonComplexRoute.source(identity.nativeFamily(),identity.templateId())?identity.world(CrimsonComplexRoute.AREA_MARK):MineNetworkRoute.source(identity.nativeFamily(),identity.templateId())?identity.world(MineNetworkRoute.AREA_MARK):identity.authoredBox().getCenter();
             if(level.isOutsideBuildHeight(site)||level.isOutsideBuildHeight(center)
                     ||!level.getWorldBorder().isWithinBounds(site)||!level.getWorldBorder().isWithinBounds(center))return null;
             scan.unresolved=false;
