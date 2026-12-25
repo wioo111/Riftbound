@@ -1,0 +1,29 @@
+id,group,disposition
+froststone_guardian,boss,existing boss lifecycle and combat regression
+brain_of_cthulhu,boss,existing boss lifecycle and combat regression
+court_lord,boss,existing boss lifecycle and combat regression
+crystal_matriarch,boss,existing boss lifecycle and combat regression
+deerclops,boss,existing boss lifecycle and combat regression
+eater_of_worlds,boss,existing boss lifecycle and combat regression
+eidolon_wyrm,boss,existing boss lifecycle and combat regression
+eye_of_cthulhu,boss,existing boss lifecycle and combat regression
+king_slime,boss,existing boss lifecycle and combat regression
+moon_lord,boss,existing boss lifecycle and combat regression
+rift_ray,boss,existing boss lifecycle and combat regression
+sky_whale,boss,existing boss lifecycle and combat regression
+the_destroyer,boss,existing boss lifecycle and combat regression
+wall_of_flesh,boss,existing boss lifecycle and combat regression
+brain_guard,boss_owned,existing Brain phase rules; no ordinary ecology buff
+crown_slime,boss_owned,existing King Slime minion rules; no ordinary ecology buff
+destroyer_probe,boss_owned,existing Destroyer probe owner; no ordinary ecology buff
+destroyer_segment,boss_owned,existing Destroyer multipart mechanics; not isolated target
+eater_segment,boss_owned,existing Eater multipart mechanics; not isolated target
+eidolon_young,boss_owned,existing Wyrm youngster rules; no ordinary ecology buff
+moon_true_eye,boss_owned,existing Moon eye owner and phase; no ordinary ecology buff
+ray_pup,boss_owned,existing Ray companion; no ordinary ecology buff
+servant_of_cthulhu,boss_owned,existing Eye companion; no ordinary ecology buff
+vile_spit,boss_owned_projectile,existing Eater projectile; test via Boss source
+falling_star,progression_projectile,existing falling star event/collection
+magic_bolt,weapon_projectile,actual staff cast and damage in F334
+wild_arrow,weapon_projectile,actual native bow and crossbow ammo in F334
+wild_bottle,weapon_projectile,actual native item throw and potion effects in F334
