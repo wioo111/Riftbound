@@ -7,8 +7,9 @@ from pathlib import Path
 import numpy as np
 p=argparse.ArgumentParser()
 for k in ('repo','qa','native-dir','out'):p.add_argument('--'+k,type=Path,required=True)
+p.add_argument('--mode',choices=('physical','cold'),default='physical')
 a=p.parse_args()
-D=a.native_dir.resolve();P=D/'first-fixed-seed-physical';W=(P/'RecoveryBadlandsSynthetic').resolve()
+D=a.native_dir.resolve();P=D/('first-fixed-seed-'+a.mode);W=(P/'RecoveryBadlandsSynthetic').resolve()
 O=a.out.resolve();assert not O.is_relative_to(W)
 sys.path.insert(0,str(a.qa/'tools/fixtures/far_rift_life'))
 from collect_saved_population import read_chunk,palette
@@ -20,10 +21,11 @@ def filehash(f):
  return h.hexdigest()
 def snap():return {f.relative_to(W).as_posix():filehash(f)for f in sorted(W.rglob('*'))if f.is_file()and f.name!='session.lock'}
 R=P/'receipt.json';C=P/'closed-anvil-readback.json';A=D/'first-fixed-seed-authored-world.json'
-assert filehash(R)=='e1e94c521ba83ef5d598f10095163e93b9d06676743715f60f026e53cd06af14'
-assert filehash(C)=='93efc79137438e513d9c26f0a6621d10702af232d413933472396e36cb8bc807'
+pins={'physical':('e1e94c521ba83ef5d598f10095163e93b9d06676743715f60f026e53cd06af14','93efc79137438e513d9c26f0a6621d10702af232d413933472396e36cb8bc807'),'cold':('eeca0161006719d541c59b939ec7385103d765a7153b4f24c5a069aa92599036','1c1b21359184b6ee3def9f6277c1ef40b9e5f55b9f71a37e4fb49644a47349e6')}
+assert (filehash(R),filehash(C))==pins[a.mode]
 r=json.loads(R.read_text());cold=json.loads(C.read_text());author=json.loads(A.read_text())
-assert r['clean']and r['passed']and cold['passed']and cold['priorNativePassed']
+assert r['clean']and r['passed']and cold['passed']and cold['priorNativePassed'] and r['mode']==a.mode
+if a.mode=='cold':assert r['priorSHA']==pins['physical'][0] and r['donorUnchanged']
 assert r['root']==[-558,436]and r['pieceCount']==128 and len(r['footprint'])==197
 assert r['bind']['source']=='dc1fc78d32bba87d36fcfaa9d1c6895abc05c5ebb7a9a32fe60aef92c9ae16eb'
 assert all(not v for v in r['forces'].values())and r['javaExit']==0 and r['eof']
@@ -105,6 +107,7 @@ summary=dict(scope='Exact unchanged stopped physical world, specified source sta
   nativeSourceWitnesses=r['witnessAudit'],sourceMechanisms=len(mechanisms),mechanismCounts=dict(sorted(mechanism_counts.items())),mechanismMismatchCount=0,
   authoredRouteGroups=route_summary,routeUniqueSupportFeetHeadRows=len(route_rows),routeMismatchCount=0,cachesNativeUnopenedWithClearLid=26,changedSourceCellsSince533=101,changedMismatchCount=0,smelterFaces=6,rawEvidenceSHA=sha(gz),
   notCovered='Later 5e3ff4df and 18bae636 art source grids, real redstone state changes, player path execution, client lighting/visual recognition')
+if a.mode=='cold':summary.update(scope='Exact reopened-and-cleanly-stopped cold clone, specified source state properties and saved native metadata; no client or player movement.',physicalReceiptSHA=pins['physical'][0],nativeColdReceiptSHA=filehash(R))
 O.mkdir(parents=True,exist_ok=True);assert not(O/'actual-cold-art-rows.json.gz').exists()and not(O/'actual-cold-art-summary.json').exists()
 (O/'actual-cold-art-rows.json.gz').write_bytes(gz)
 (O/'actual-cold-art-summary.json').write_text(json.dumps(summary,indent=2)+'\n')
