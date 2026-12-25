@@ -3,6 +3,7 @@ package dev.riftstrata.world.dungeon;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.*;
+import dev.riftstrata.world.reshape.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.*;
@@ -45,36 +46,18 @@ public final class SurfaceCorruptAltarStructure extends Structure {
     }
     public static void register(IEventBus bus) { TYPES.register(bus); }
     @Override public StructureType<?> type() { return TYPE.get(); }
-    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
-        if (!(c.chunkGenerator() instanceof NoiseBasedChunkGenerator gen) || !gen.stable(NoiseGeneratorSettings.OVERWORLD)
-                || !(c.biomeSource() instanceof net.minecraft.world.level.biome.MultiNoiseBiomeSource source)
-                || !source.stable(net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterLists.OVERWORLD))
-            return Optional.empty();
-        var chunk=c.chunkPos();
-        int x=chunk.getMiddleBlockX(),z=chunk.getMiddleBlockZ();
-        int grade=gen.getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState())-1;
-        if (grade<64 || grade>120 || !c.validBiome().test(c.biomeSource().getNoiseBiome(x>>2,(grade+1)>>2,z>>2,c.randomState().sampler()))
-                || !avoids(c)) return Optional.empty();
-        var random=new WorldgenRandom(new LegacyRandomSource(0));
-        random.setLargeFeatureWithSalt(c.seed(),chunk.x,chunk.z,SALT^0x19cab401);
-        int arm=random.nextInt(2),first=random.nextInt(4),front=arm==0?5:13;
+    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){return AdaptiveStockSurfaceStructure.stub(nativePlan(c,null));}
+    public AdaptiveStockSurfaceStructure.Plan nativePlan(GenerationContext c,ChunkGeneratorStructureState confined){
+        if(!(c.chunkGenerator() instanceof NoiseBasedChunkGenerator generator)||!generator.stable(NoiseGeneratorSettings.OVERWORLD))return AdaptiveStockSurfaceStructure.Plan.unknown();
+        var chunk=c.chunkPos();int x=chunk.getMiddleBlockX(),z=chunk.getMiddleBlockZ();
+        int grade=generator.getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState())-1;
+        var random=new WorldgenRandom(new LegacyRandomSource(0));random.setLargeFeatureWithSalt(c.seed(),chunk.x,chunk.z,SALT^0x19cab401);
+        int arm=random.nextInt(2),first=random.nextInt(4);
         var holder=arm==0?west:east;
-        if (holder.unwrapKey().filter(k->k.location().equals(new ResourceLocation(MOD,"ancient/"+NAME+"_"+arm))).isEmpty()
-                || holder.value().size()!=1) return Optional.empty();
+        String name="ancient/expansion_corrupt_altar_"+arm;
+        if(holder.unwrapKey().filter(k->k.location().equals(new ResourceLocation("riftstrata",name))).isEmpty()||holder.value().size()!=1)return AdaptiveStockSurfaceStructure.Plan.unknown();
         var element=holder.value().getRandomTemplate(random);
-        if (!(element instanceof SinglePoolElement) || element.getProjection()!=StructureTemplatePool.Projection.RIGID) return Optional.empty();
-        for (int a=0;a<4;a++) {
-            int direction=(first+a)%4;
-            if (!fits(c,gen,x,grade,z,front,direction)) continue;
-            Rotation r=Rotation.values()[direction];
-            BlockPos origin=new BlockPos(x+dx(-front,1,direction),grade-13,z+dz(-front,1,direction));
-            var bounds=element.getBoundingBox(c.structureTemplateManager(),origin,r);
-            if (bounds.getYSpan()!=17 || (direction%2==0 ? bounds.getXSpan()!=19||bounds.getZSpan()!=23
-                    : bounds.getXSpan()!=23||bounds.getZSpan()!=19)) return Optional.empty();
-            return Optional.of(new GenerationStub(new BlockPos(x,grade+1,z), builder -> builder.addPiece(
-                new PoolElementStructurePiece(c.structureTemplateManager(),element,origin,element.getGroundLevelDelta(),r,bounds))));
-        }
-        return Optional.empty();
+        return AdaptiveBuriedSites.plan(c,arm==0?AdaptiveSurfacePiece.Family.ALTAR_W:AdaptiveSurfacePiece.Family.ALTAR_E,element,Rotation.values()[first],grade,confined);
     }
     static boolean avoids(GenerationContext c) {
         var reg=c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET);
