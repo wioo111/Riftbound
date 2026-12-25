@@ -62,7 +62,7 @@ public final class BadlandsProductionWitness {
     }
     static void noteLate(ChunkAccess chunk,Witness before){
         var k=key(chunk);if(k!=null)local.computeIfPresent(k,(ignored,current)->current.equals(before)?
-            new Witness(current.instance(),current.chunk(),current.dimension(),current.footings(),current.fresh(),true):current);
+            new Witness(current.instance(),current.chunk(),current.dimension(),Map.of(),current.fresh(),true):current);
     }
     public static Optional<BadlandsProductionTown.Instance> loadedInstance(ServerLevel level,LevelChunk chunk){
         var w=localWitness(level,chunk);if(w.isEmpty())return Optional.empty();var row=w.get();
