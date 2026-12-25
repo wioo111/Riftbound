@@ -149,6 +149,11 @@ final class WayfindingDirectory extends SavedData {
         return demolished(target,at) || entries.getOrDefault(target,List.of()).stream().anyMatch(e -> e.landmarkRoot()==null && e.at().equals(at));
     }
 
+    boolean positiveEntrance(ResourceLocation target,BlockPos at){
+        return !demolished(target,at)&&entries.getOrDefault(target,List.of()).stream().anyMatch(e ->
+                e.landmarkRoot()==null&&!e.ruined()&&e.at().equals(at)&&matchesTargetEvidence(target,e.evidence()));
+    }
+
     boolean invalid(ResourceLocation target, BlockPos at) {
         return demolished(target,at) || entries.getOrDefault(target,List.of()).stream().anyMatch(e -> e.landmarkRoot()==null && e.at().equals(at) && e.ruined());
     }

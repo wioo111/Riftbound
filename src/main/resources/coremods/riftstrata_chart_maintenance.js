@@ -1,4 +1,4 @@
-// The existing cartography inputs/result are used unchanged. Transform only the four exact Forge 1.20.1 sites.
+// Preserve vanilla cartography and trade transfers. Exact Forge 1.20.1 guards precede moving a result.
 function initializeCoreMod() {
     var API = Java.type('net.minecraftforge.coremod.api.ASMAPI');
     var O = Java.type('org.objectweb.asm.Opcodes');
@@ -29,6 +29,38 @@ function initializeCoreMod() {
         list.add(new Frame(O.F_SAME,0,null,0,null));
     }
     return {
+        // MerchantResultSlot inherits Slot.mayPickup in Forge 47.3.0. Preserve the
+        // parent predicate and add the tagged-chart check before ordinary pickup.
+        riftstrataSurveyTradePickup: {target:{type:'CLASS',name:'net.minecraft.world.inventory.MerchantResultSlot'},transformer:function(node){
+            var name=API.mapMethod('m_8010_'), desc='('+P+')Z';
+            for(var i=0;i<node.methods.size();i++){
+                var old=node.methods.get(i);
+                if(old.name===name&&old.desc===desc)throw new Error('merchant pickup target changed');
+            }
+            var m=new Method(O.ASM9,O.ACC_PUBLIC,name,desc,null,null), ins=m.instructions;
+            ins.add(new V(O.ALOAD,0));ins.add(new V(O.ALOAD,1));
+            ins.add(new M(O.INVOKESPECIAL,'net/minecraft/world/inventory/Slot',name,desc,false));
+            guard(ins,function(a){a.add(new I(O.ICONST_0));a.add(new I(O.IRETURN));});
+            ins.add(new V(O.ALOAD,0));
+            ins.add(new M(O.INVOKEVIRTUAL,'net/minecraft/world/inventory/Slot',API.mapMethod('m_7993_'),'()'+S,false));
+            ins.add(new V(O.ALOAD,1));
+            ins.add(new M(O.INVOKESTATIC,'dev/riftstrata/world/wayfinding/WayfindingMerchantCheckout','mayPickup','('+S+P+')Z',false));
+            ins.add(new I(O.IRETURN));m.maxStack=2;m.maxLocals=2;
+            node.methods.add(m);return node;
+        }},
+        // Shift-click enters MerchantMenu.quickMoveStack before onTake. Reject
+        // stale maps before moveItemStackTo can merge them into the inventory.
+        riftstrataSurveyTradeQuick: method('net.minecraft.world.inventory.MerchantMenu','m_7648_','('+P+'I)'+S,function(node){
+            var l=new L();
+            l.add(new V(O.ALOAD,0));l.add(new V(O.ALOAD,1));l.add(new V(O.ILOAD,2));
+            l.add(new M(O.INVOKESTATIC,'dev/riftstrata/world/wayfinding/WayfindingMerchantCheckout','allowQuickMove',
+                '(Lnet/minecraft/world/inventory/MerchantMenu;'+P+'I)Z',false));
+            guard(l,function(out){
+                out.add(new Field(O.GETSTATIC,'net/minecraft/world/item/ItemStack',API.mapField('f_41583_'),S));
+                out.add(new I(O.ARETURN));
+            });
+            node.instructions.insert(l);return node;
+        }),
         riftstrataCompassInput: method('net.minecraft.world.inventory.CartographyTableMenu$4','m_5857_','('+S+')Z',function(node) {
             var l = new L();
             l.add(new V(O.ALOAD,1)); l.add(call('compass','('+S+')Z'));
