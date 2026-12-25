@@ -258,7 +258,7 @@ def outer_quarters(b):
     for z,y in ((15,7),(14,8),(13,9),(12,10)):
         for x in (54,55):
             b.box((x,6,z),(x,y-1,z),RUBBLE)
-            stairs(b,x,y,z,"south")
+            stairs(b,x,y,z,"north")
             b.box((x,y+1,z),(x,y+3,z),"air")
     b.box((54,10,6),(57,10,11),TIMBER)
     b.box((54,11,6),(57,13,11),"air")
@@ -270,7 +270,7 @@ def outer_quarters(b):
     b.box((52,6,15),(55,6,17),TIMBER)
     b.box((52,7,15),(55,9,17),"air")
     # Restore the lowest step and stair air after the entrance apron.
-    for x in (54,55):stairs(b,x,7,15,"south")
+    for x in (54,55):stairs(b,x,7,15,"north")
     loot(b,57,11,7,"overlook")
     light(b,56,11,6)
 
@@ -326,7 +326,7 @@ def outer_quarters(b):
     for z,y in ((42,6),(43,5),(44,4),(45,3),(46,2),(47,1)):
         for x in (8,9):
             b.box((x,0,z),(x,y-1,z),RUBBLE)
-            stairs(b,x,y,z,"south")
+            stairs(b,x,y,z,"north")
             b.box((x,y+1,z),(x,y+3,z),"air")
     # East exit uses stairs in the opposite axis; it joins the market
     # through the alley, retaining a 2-block lower working area.
@@ -466,10 +466,10 @@ def verify(b):
         assert block((34,y,z)) in {RUBBLE,TIMBER,"coarse_dirt","red_sandstone_stairs"}
         assert all(b.blocks[(34,y+dy,z)][0]=="air" for dy in (1,2,3))
     for z,y in ((15,7),(14,8),(13,9),(12,10)):
-        assert block((55,y,z))=="red_sandstone_stairs"
+        assert block((55,y,z))=="red_sandstone_stairs" and dict(b.blocks[(55,y,z)][1])["facing"]=="north"
         assert all(b.blocks[(55,y+dy,z)][0]=="air" for dy in (1,2,3))
     for z,y in ((42,6),(43,5),(44,4),(45,3),(46,2),(47,1)):
-        assert block((9,y,z))=="red_sandstone_stairs"
+        assert block((9,y,z))=="red_sandstone_stairs" and dict(b.blocks[(9,y,z)][1])["facing"]=="north"
         assert all(b.blocks[(9,y+dy,z)][0]=="air" for dy in (1,2,3))
     for x,y in ((12,1),(13,2),(14,3),(15,4),(16,5),(17,6)):
         assert block((x,y,45))=="red_sandstone_stairs"

@@ -50,8 +50,8 @@ def check(jar):
             assert len(layout)>10000 and len(wanted)==11
             assert [layout[34,50-zz,zz][0] for zz in range(45,51)] == ["minecraft:red_sandstone_stairs"]*5+["minecraft:red_sandstone"]
             assert all(layout[34,50-zz+dy,zz][0] in residents.AIR for zz in range(45,51) for dy in (1,2,3))
-            assert all(layout[55,yy,zz][0]=="minecraft:red_sandstone_stairs" for zz,yy in ((15,7),(14,8),(13,9),(12,10)))
-            assert all(layout[9,yy,zz][0]=="minecraft:red_sandstone_stairs" for zz,yy in ((42,6),(43,5),(44,4),(45,3),(46,2),(47,1)))
+            assert all(layout[55,yy,zz][0]=="minecraft:red_sandstone_stairs" and layout[55,yy,zz][1]["facing"][1]=="north" for zz,yy in ((15,7),(14,8),(13,9),(12,10)))
+            assert all(layout[9,yy,zz][0]=="minecraft:red_sandstone_stairs" and layout[9,yy,zz][1]["facing"][1]=="north" for zz,yy in ((42,6),(43,5),(44,4),(45,3),(46,2),(47,1)))
             assert all(layout[xx,yy,45][0]=="minecraft:red_sandstone_stairs" for xx,yy in ((12,1),(13,2),(14,3),(15,4),(16,5),(17,6)))
             for x in (*range(0,6),*range(37,43)):
                 y = min(x,42-x)
