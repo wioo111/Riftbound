@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "riftstrata:abyss/large_wreck",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 34,
+    "separation": 12,
+    "salt": 49827013
+  }
+}

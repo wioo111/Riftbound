@@ -228,5 +228,10 @@ def write_loot():
     }
     for k,v in tables.items():abyss.json_file('loot_tables/chests/abyss/'+k+'.json',{'type':'minecraft:chest','pools':v})
 
+def write_data():
+    abyss.json_file('worldgen/structure/abyss/large_wreck.json',{'type':'riftstrata:large_wreck','biomes':'#riftstrata:has_structure/large_wreck','step':'surface_structures','spawn_overrides':{},'terrain_adaptation':'none'})
+    abyss.json_file('worldgen/structure_set/abyss_large_wrecks.json',{'structures':[{'structure':'riftstrata:abyss/large_wreck','weight':1}],'placement':{'type':'minecraft:random_spread','spacing':34,'separation':12,'salt':49827013}})
+    abyss.json_file('tags/worldgen/biome/has_structure/large_wreck.json',{'replace':False,'values':['minecraft:ocean','minecraft:deep_ocean','minecraft:cold_ocean','minecraft:deep_cold_ocean','minecraft:lukewarm_ocean','minecraft:deep_lukewarm_ocean','minecraft:warm_ocean']})
+
 if __name__=='__main__':
-    b=generate();b.write(ASSET);write_loot();abyss.SIZE=(31,53,29)
+    b=generate();b.write(ASSET);write_loot();write_data();abyss.SIZE=(31,53,29)
