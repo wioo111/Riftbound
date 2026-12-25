@@ -1,6 +1,7 @@
 """Exact official Forge package + controlled native E333 actor. No second cloud Java; no natural survival claim."""
 from pathlib import Path
-from collections import Counter,defaultdict
+from collections import Counter
+from gate_analyzer import classify
 import argparse,hashlib,json,os,re,socket,subprocess,sys,zipfile,csv,time,shutil
 D=Path(__file__).resolve().parent;PIN={"renamer-2.0.4-all.jar":"86a5c5d35b87e19c3ea99ffdc6d8e12b2bca3067a646a40a9fd91b6dc0d9376c","mappings.tsrg":"bedbe39c5d32a2b2f59889b25eab290db3b0f5c82cdc3ece9ba24a28dfb16c15"}
 def digest(p):
@@ -47,21 +48,12 @@ def main():
     data=json.loads((o/'warm-35.json').read_text());need(data==[json.loads(s)for s in (o/'case-observed.jsonl').read_text().splitlines()],'native append/readback mismatch');expected=len(wanted)*(30 if a.mode=='matrix'else 1);need(len(data)==expected and {r['case']['id']for r in data}=={r['id']for r in wanted},'missing native cases')
     reviewed=[]
     for row in data:
-        c=row['case'];ev=row['timeline'];by=defaultdict(list)
-        for x in ev:by[x['tick']].append(x)
-        unmatched=Counter()
-        for tick,events in by.items():
-            attempts=[x for x in events if x['event']=='attempt'];hurt=sum(x['event']=='pre_armor'for x in events);blocked=sum(x['event']=='shield_native'for x in events)
-            if len(attempts)>hurt+blocked:
-                for x in attempts:
-                    if 'canceled=true'in x['details']:unmatched['explicit_cancel']+=1
-                    elif (inv:=re.search(r'invTime=(\d+) nativeLastHurt=([0-9.]+) bypassCooldown=false',x['details']))and int(inv[1])>10 and 'blocking=false'in x['details']and (raw:=re.search(r'raw=([0-9.]+)',x['details']))and float(raw[1])<=float(inv[2]):unmatched['native_invulnerability_gate_conditions_observed']+=1
-                    else:unmatched['unresolved_no_pre_armor']+=1
+        c=row['case'];unmatched,chains=classify(row['timeline'])
         got=Counter();counts=Counter({k:n-row['initialPlayerInventoryCounts'].get(k,0)for k,n in row['actualPlayerInventoryCounts'].items()});
         for v in row['actualOfferedLoot'].values():got[v['item']]+=v['count']
         pickupVerified=bool(got)and row['creditedDeath']and row['nativeKilledRemoval']and set(row['actualPickupRequestUUIDs'])==set(row['actualOfferedLoot'])and not row['remainingDropEntities']and all(counts[k]>=n for k,n in got.items())
         directOutcome='measured' if row['postArmorEvents']>0 else 'shield_observed' if row['shieldEvents'] else 'no_actual_damage_in_condition'
-        reviewed.append(dict(case=c,measured=directOutcome,actualHpLoss=row['actualOwnHpLoss'],timingMismatch=dict(unmatched),playerCredit=row['creditedDeath'],pickupVerified=pickupVerified,noMobLootSuppressionObserved=a.mode=='no-loot' and row['creditedDeath']and row['nativeKilledRemoval']and not got,loot=got,blocked=row['shieldEvents'],unsafeExtraDamage=row['unrelatedHpLoss']))
+        reviewed.append(dict(case=c,measured=directOutcome,actualHpLoss=row['actualOwnHpLoss'],nativeAttemptGateCounts=unmatched,nativeAttemptChains=chains,playerCredit=row['creditedDeath'],pickupVerified=pickupVerified,noMobLootSuppressionObserved=a.mode=='no-loot' and row['creditedDeath']and row['nativeKilledRemoval']and not got,loot=got,blocked=row['shieldEvents'],unsafeExtraDamage=row['unrelatedHpLoss']))
     registered={x['id'].split(':',1)[1]for x in json.loads((o/'runtime-entities.json').read_text())};expectedRegistry={r['id']for r in rows}|{r['id']for r in csv.DictReader((D/'registry-difference.csv').open())};
     put(o/'native-execution.json',dict(begin,runtimeRegistry=digest(o/'runtime-entities.json'),runtimeIDs=len(registered),sourceRegistryIDs=len(expectedRegistry),uncategorizedNativeIDs=sorted(registered-expectedRegistry),missingNativeIDs=sorted(expectedRegistry-registered),observed=len(data),rawSHA=digest(log),timelineSHA=digest(o/'case-observed.jsonl'),actualElapsed=time.monotonic()-t,rows=reviewed,scope='Controlled spawn real AI/actual native player hit events only. Runtime observations separate from all natural encounters, true graphics/human play, and comprehensive balance/final acceptance.'))
     return 0
