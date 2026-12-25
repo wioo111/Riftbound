@@ -18,7 +18,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ClipContext;
 
 public final class Rimeblade extends SwordItem {
-    Rimeblade() { super(Tiers.DIAMOND,4,-2.5f,new Item.Properties().rarity(Rarity.EPIC)); }
+    Rimeblade() { super(Tiers.DIAMOND,5,-2.5f,new Item.Properties().rarity(Rarity.EPIC)); }
 
     @Override public void appendHoverText(ItemStack stack, net.minecraft.world.level.Level level,
             java.util.List<net.minecraft.network.chat.Component> tooltip, TooltipFlag flag) {
@@ -35,7 +35,7 @@ public final class Rimeblade extends SwordItem {
             if (empowered && !PlayerProgression.cast(caster, stack, 35, 120))
                 return InteractionResultHolder.fail(stack);
             int reach = empowered ? 10 : 7;
-            float damage = empowered ? ProgressionContent.spellDamage(player, stack, 10) : 7;
+            float damage = empowered ? ProgressionContent.spellDamage(player, stack, 12) : 8;
             var aim = player.getLookAngle();
             for (var e : world.getEntitiesOfClass(LivingEntity.class,player.getBoundingBox().inflate(reach))) {
                 if (!(e instanceof Enemy) || player.distanceToSqr(e)>reach * reach || !player.hasLineOfSight(e)

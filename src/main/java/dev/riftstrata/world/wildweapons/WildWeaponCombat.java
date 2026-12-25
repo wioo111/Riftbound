@@ -52,8 +52,11 @@ public final class WildWeaponCombat {
         if (!(event.getLevel() instanceof ServerLevel) || event.loadedFromDisk()) return;
         var volley = NIGHTWATCH_SHOOTER.get();
         if (event.getEntity() instanceof AbstractArrow arrow && arrow.shotFromCrossbow()
-            && volley != null && arrow.getOwner() == volley.shooter())
+            && volley != null && arrow.getOwner() == volley.shooter()
+            && !arrow.getPersistentData().contains(NIGHTWATCH_VOLLEY)) {
+            arrow.setBaseDamage(arrow.getBaseDamage()+.65d);
             arrow.getPersistentData().putLong(NIGHTWATCH_VOLLEY, volley.sequence());
+        }
     }
 
     static Volley beginVolley(Player player) {

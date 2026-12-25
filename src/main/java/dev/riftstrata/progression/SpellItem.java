@@ -135,7 +135,7 @@ final class SpellItem extends Item {
 
     private void launch(ServerLevel level, ServerPlayer caster, ItemStack stack) {
         boolean star = spell == Spell.STARLIGHT;
-        var bolt = new MagicBolt(level, caster, star, ProgressionContent.spellDamage(caster, stack, star ? 7 : 4),
+        var bolt = new MagicBolt(level, caster, star, ProgressionContent.spellDamage(caster, stack, star ? 11 : 6),
             EnchantmentHelper.getItemEnchantmentLevel(ProgressionContent.LEECH.get(), stack));
         bolt.shootFromRotation(caster, caster.getXRot(), caster.getYRot(), 0, star ? 1.6f : 1.15f, 0);
         level.addFreshEntity(bolt);

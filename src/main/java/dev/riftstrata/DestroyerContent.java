@@ -141,7 +141,7 @@ public final class DestroyerContent {
                 if(target!=null && target.getEntity() instanceof LivingEntity living) {
                     float health = living.getHealth(), absorption = living.getAbsorptionAmount();
                     boolean accepted = living.hurt(caster.damageSources().indirectMagic(caster,caster),
-                        ProgressionContent.spellDamage(caster,stack,11.5f));
+                        ProgressionContent.spellDamage(caster,stack,14f));
                     end=target.getLocation();
                     if (accepted && (living.getHealth() < health || living.getAbsorptionAmount() < absorption))
                         server.sendParticles(ParticleTypes.CRIT, end.x, end.y, end.z, 5, .15, .15, .15, .05);

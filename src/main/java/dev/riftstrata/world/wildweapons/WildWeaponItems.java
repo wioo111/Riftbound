@@ -39,23 +39,28 @@ final class WildWeaponItems {
     }
 
     static final class Gravedigger extends ShovelItem {
-        Gravedigger() { super(Tiers.IRON, 1.5f, -3f, new Item.Properties()); }
+        Gravedigger() { super(Tiers.IRON, 2.5f, -3f, new Item.Properties()); }
     }
     static final class FuneralBell extends AxeItem {
-        FuneralBell() { super(Tiers.IRON, 6f, -3.1f, new Item.Properties()); }
+        FuneralBell() { super(Tiers.IRON, 7f, -3.1f, new Item.Properties()); }
     }
     static final class PaleHunter extends BowItem {
         PaleHunter() { super(new Item.Properties().durability(340)); }
         @Override public AbstractArrow customArrow(AbstractArrow arrow) {
+            // The expensive named bow has a permanent ordinary shot advantage,
+            // including against bosses; perk eligibility and vanilla arrow
+            // speed, Power enchantment, ammo and critical logic stay intact.
+            if(!arrow.getPersistentData().getBoolean(WildWeaponCombat.PALE_MARK))
+                arrow.setBaseDamage(arrow.getBaseDamage()+.75d);
             arrow.getPersistentData().putBoolean(WildWeaponCombat.PALE_MARK, true);
             return arrow;
         }
     }
     static final class Nameless extends SwordItem {
-        Nameless() { super(Tiers.IRON, 2, -1.8f, new Item.Properties()); }
+        Nameless() { super(Tiers.IRON, 3, -1.8f, new Item.Properties()); }
     }
     static final class AshOath extends SwordItem {
-        AshOath() { super(Tiers.IRON, 3, -2.4f, new Item.Properties()); }
+        AshOath() { super(Tiers.IRON, 5, -2.4f, new Item.Properties()); }
     }
 
     static final class DeepWell extends HintedItem {
