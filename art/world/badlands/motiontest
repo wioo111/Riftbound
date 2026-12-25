@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu -o pipefail
+python bake.py
+python walk.py > motioncams
+if [ ! -f ray ] || [ ray.cpp -nt ray ];then g++ -O3 -fopenmp -ffast-math -march=native ray.cpp -o ray;fi
+python soundscape.py
+./video_scene
+./mux

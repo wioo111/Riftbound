@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+ffmpeg -v error -y -i views/silent.mp4 -i listen.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -movflags +faststart views/walk.mp4
+ffprobe -v quiet -show_entries stream=width,height,channels,nb_frames,duration views/walk.mp4

@@ -1,0 +1,5 @@
+#!/bin/bash
+set -euo pipefail
+ffmpeg -loglevel error -y -ss 10.75 -t 5.25 -i views/walk.mp4 -filter_complex "[0:v]scale=640:360:flags=lanczos,fps=10,split[main][sample];[sample]palettegen=max_colors=224:stats_mode=diff[pal];[main][pal]paletteuse=dither=bayer:bayer_scale=4" -loop 0 views/window.gif
+ffmpeg -loglevel error -i views/window.gif -f null -
+ffprobe -v quiet -show_entries stream=width,height,nb_frames,duration views/window.gif

@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+awk 'NR==319 || $1=="motion/f1758" || $1=="motion/f1790" || $1=="motion/f1809" || NR>=1640 && (NR%18==0 || $1=="motion/f1709" || $1=="motion/f1720" || $1=="motion/f1755" || $1=="motion/f1780" || $1=="motion/f1805" || NR==1909)' motioncams | OMP_NUM_THREADS=8 ./ray 336 188 1 --stream 2>/dev/null | ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb24 -s 336x188 -i - -vf 'tile=4x6:padding=2' -frames:v 1 views/return.jpg

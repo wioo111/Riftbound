@@ -1,0 +1,4 @@
+execute if data storage badlands_test:test active in minecraft:overworld run execute positioned 92.5 107.5 126.5 run playsound badlands_test:latch ambient @a[gamemode=survival,distance=..25] ~ ~ ~ 1.6 1
+execute if data storage badlands_test:test active in minecraft:overworld run execute if block 90 107 125 minecraft:shroomlight if block 94 107 125 minecraft:shroomlight if block 92 107 127 minecraft:wither_skeleton_skull[rotation=0] if block 92 106 127 minecraft:black_wool if block 92 105 127 minecraft:black_wool run function badlands_test:effect/window14
+execute if data storage badlands_test:test active in minecraft:overworld run data modify storage badlands_test:test passed.window set value 1b
+execute if data storage badlands_test:test active in minecraft:overworld run data remove storage badlands_test:test pending.window

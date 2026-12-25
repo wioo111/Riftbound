@@ -1,0 +1,14 @@
+#!/bin/bash
+set -eu
+cd -- "$(dirname -- "$0")"
+here="$PWD"
+mkdir -p before/compare/views
+grep -E '^(hall|nave|approach|window) ' localcams|sed 's/^/old_/' >before/compare/cams
+(
+ cd before/compare
+ ln -sf "$here/ray" ray
+ for file in palette.txt grid.bin; do ln -sf "$here/before/$file" "$file"; done
+ OMP_NUM_THREADS=4 ./ray 1440 810 2 <cams
+ for file in views/old_*.ppm; do convert "$file" -quality 94 "../../${file%.ppm}.jpg"; rm "$file"; done
+)
+./panels

@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+./mux
+ffmpeg -v error -i views/walk.mp4 -vf "select='eq(n,28)+eq(n,153)+eq(n,276)+eq(n,314)+eq(n,324)+eq(n,497)+eq(n,620)+eq(n,737)+eq(n,881)+eq(n,1020)+eq(n,1170)+eq(n,1396)+eq(n,1500)+eq(n,1549)+eq(n,1594)+eq(n,1719)',scale=296:166,tile=4x4:padding=2" -frames:v 1 -y views/video.jpg
+ffmpeg -v error -i views/walk.mp4 -f null -
+python audit_views.py

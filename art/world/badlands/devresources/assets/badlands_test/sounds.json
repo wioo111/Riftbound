@@ -1,0 +1,74 @@
+{
+  "latch": {
+    "sounds": [
+      {
+        "name": "badlands_test:latch",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "step": {
+    "sounds": [
+      {
+        "name": "badlands_test:step",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "chain": {
+    "sounds": [
+      {
+        "name": "badlands_test:chain",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "bell": {
+    "sounds": [
+      {
+        "name": "badlands_test:bell",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "stone": {
+    "sounds": [
+      {
+        "name": "badlands_test:stone",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "drip": {
+    "sounds": [
+      {
+        "name": "badlands_test:drip",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "creak": {
+    "sounds": [
+      {
+        "name": "badlands_test:creak",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "wind": {
+    "sounds": [
+      {
+        "name": "badlands_test:wind",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  }
+}

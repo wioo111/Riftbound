@@ -1,0 +1,2 @@
+execute if data storage badlands_test:test active in minecraft:overworld run execute positioned 116.5 75.5 16.5 run playsound badlands_test:stone ambient @a[gamemode=survival,distance=..25] ~ ~ ~ 1.6 1
+execute if data storage badlands_test:test active in minecraft:overworld run execute if block 105 81 8 minecraft:soul_lantern[hanging=true] if block 114 81 8 minecraft:soul_lantern[hanging=true] run function badlands_test:effect/cache9

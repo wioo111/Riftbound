@@ -1,0 +1,4 @@
+#!/bin/bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+OMP_NUM_THREADS=8 ./ray 832 468 1 --stream < motioncams 2>walk.log | ffmpeg -y -hide_banner -loglevel error -f rawvideo -pix_fmt rgb24 -video_size 832x468 -r 24 -i - -an -vcodec libx264 -threads 2 -preset veryfast -crf 16 -pix_fmt yuv420p views/silent.mp4

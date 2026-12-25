@@ -1,0 +1,19 @@
+#!/bin/bash
+# Local regression run. Does not start a server or write into any game save.
+set -eu -o pipefail
+cd -- "$(dirname -- "$0")"
+mkdir -p views
+python check.py | tee ck.log
+python reach.py | tee reach.log
+python review.py localcams | tee review.log
+python bake.py
+python export.py | tee dev.log
+python validate.py | tee verify.log
+./render 1440 810 2 localcams > render.log 2>&1
+./motiontest > motion.log
+python sweep.py | tee sweep.log
+python audit_views.py | tee viewpoints.log
+python verify_flow.py | tee events.log
+ffmpeg -v error -i views/walk.mp4 -f null -
+./window_loop
+./compare_scene

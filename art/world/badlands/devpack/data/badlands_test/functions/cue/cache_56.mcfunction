@@ -1,0 +1,1 @@
+execute if data storage badlands_test:test active in minecraft:overworld run execute if block 105 81 8 minecraft:soul_lantern[hanging=true] if block 114 81 8 minecraft:soul_lantern[hanging=true] run function badlands_test:effect/cache56

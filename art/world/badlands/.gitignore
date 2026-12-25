@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+/ray
+/views/*.ppm
+/before/compare/ray
+/before/compare/grid.bin
+/before/compare/palette.txt
+/before/compare/views/

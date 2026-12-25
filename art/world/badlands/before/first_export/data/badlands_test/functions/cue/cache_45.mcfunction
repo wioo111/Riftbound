@@ -1,0 +1,1 @@
+execute if data storage badlands_test:test active in minecraft:overworld run execute positioned 94.5 73.5 14.5 run playsound badlands_test:chain ambient @a[gamemode=survival,distance=..25] ~ ~ ~ 1.6 1

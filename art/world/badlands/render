@@ -1,0 +1,7 @@
+#!/bin/bash
+set -e
+mkdir -p views
+python bake.py
+if [ ! -f ray ] || [ ray.cpp -nt ray ];then g++ -O3 -fopenmp -ffast-math -march=native ray.cpp -o ray;fi
+OMP_NUM_THREADS=8 ./ray "$1" "$2" "$3" < "$4"
+while read -r name rest; do convert "views/$name.ppm" -quality 94 "views/$name.jpg" && rm -f -- "views/$name.ppm"; done < "$4"

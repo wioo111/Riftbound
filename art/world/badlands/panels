@@ -1,0 +1,4 @@
+#!/bin/bash
+set -euo pipefail
+montage views/{old_approach,approach,old_window,window,old_nave,nave,old_hall,hall}.jpg -geometry 1008x567+3+3 -tile 2x4 -background '#12161e' -quality 95 views/comparison.jpg
+montage views/{return_light,exit_lever}.jpg -geometry 1008x567+3+3 -tile 2x1 -background '#12161e' -quality 95 views/return_pair.jpg

@@ -60,6 +60,7 @@ Riftstrata 是 Minecraft Java 的单一生存模组。保留原版采集、战�
 - [0.17.0 候选构建与实机记录](docs/world/WILDERNESS_0.17.0_QA.zh-CN.md)
 - [首领注册表](docs/BOSS_REGISTRY.md) · [测试与实机标准](docs/TESTING.md) · [开发规范](AGENTS.md)
 - [Super 与各线程开工约定](AGENTS.md) · [完整关卡与环境美术流程](.agents/skills/design-playable-spaces/SKILL.md) · [结构复用](.agents/skills/design-playable-spaces/references/structure.md) · [独立评审与复验](.agents/skills/design-playable-spaces/references/review.md)
+- [恶地聚落完整制作基线](art/world/badlands/README.md) · [本地 Super 正式接入与验收指令](art/world/badlands/SUPER.zh-CN.md)（开发资料，尚未接入正式包）
 - [各历史版本与原始档案](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088)。请按历史发布页面原有文件名查找旧附件。
 
 开发者可查 [技术架构](docs/TECHNICAL_ARCHITECTURE.md) 和 [美术流程](docs/ART_PIPELINE.md)。
