@@ -1,5 +1,5 @@
 """Explicit cloud Java lease; never launches on Windows. Isolated native QA only."""
-import argparse,datetime,gzip,hashlib,json,os,queue,re,shutil,socket,subprocess,sys,threading,time,zipfile
+import argparse,datetime,gzip,hashlib,json,os,queue,re,shutil,signal,socket,subprocess,sys,threading,time,zipfile
 from pathlib import Path
 from selection import sha,cohort,verify_prefix
 from witness_stream import expected_count,compare
@@ -103,7 +103,7 @@ def main():
         except (OSError,AssertionError,TypeError,IndexError,ValueError):
             row.pop('VmRSSKiB',None);row.pop('VmHWMKiB',None);row['unavailable']=True
         samples.append(row)
-    raw=run/'native.log'
+    raw=run/'native.log';lastProgress=started;progressKey=None;dumpCount=0;lastDump=0.
     with raw.open('x')as out:
         def normal_stop(reason):
             nonlocal stop,stopAt
@@ -114,6 +114,11 @@ def main():
                 except BrokenPipeError:pass
         while True:
             sample()
+            now=time.monotonic()
+            if stop is None and proc.poll()is None and now-lastProgress>100 and now-lastDump>120 and dumpCount<3:
+                # Thread diagnostics only for the single Process object this runner launched.
+                proc.send_signal(signal.SIGQUIT);lastDump=now;dumpCount+=1
+                out.write(f'QA> captured owned native thread stacks stage={progressKey} unchangedSeconds={now-lastProgress:.1f}\n');out.flush()
             if stop is None and (mem()<1536*1024 or shutil.disk_usage(W).free<5*1024**3 or time.monotonic()-started>2400 or (run/'abort.flag').exists()):normal_stop('safety')
             if stopAt is not None and proc.poll() is None and time.monotonic()-stopAt>120:
                 out.write('QA> graceful stop deadline exceeded; terminating only this owned server\n');out.flush()
@@ -125,6 +130,11 @@ def main():
             if l is None:eof=True;break
             out.write(l)
             if 'RECOVERY_QA WITNESS 'not in l:out.flush()
+            key=None
+            if ms:=re.search(r'Preparing spawn area: (\d+)%',l):key='spawn '+ms[1]
+            elif 'RECOVERY_QA 'in l:key=l[l.index('RECOVERY_QA '):].strip()
+            elif 'Preparing level' in l or 'Preparing start region' in l or 'Done ('in l:key=l.strip()
+            if key and key!=progressKey:lastProgress=now;progressKey=key
             if m:=re.search(r'No force loaded chunks were found in ([a-z_]+:[a-z_]+)$',l.rstrip()):force.add(m[1])
             if m:=re.search(r"Saving chunks for level '[^']*'/([a-z_]+:[a-z_]+)",l):dims.add(m[1])
             if 'RECOVERY_QA WITNESS 'in l:continue  # full untouched row remains on disk in native.log
@@ -150,6 +160,6 @@ def main():
         watched=compare(run/'witnesses.tsv',raw,wcount)
         passed=clean and not hold and len(actual)==1 and list(map(int,actual[0].groups()[:2]))==prior['root'] and actual[0][3]==prior['digest'] and str(actual[0][4])==str(prior['pieceCount']) and foot==sorted(map(tuple,prior['footprint'])) and sorted(full)==foot and watched['passed'] and wcount>0 and any('NATIVE_FOOTPRINT_COMPLETE' in l for l in lines)
         if a.mode=='physical':passed=passed and bool(prefix and prefix['exact'] and prefix['selected']==root)
-    receipt=dict(bind=bind,mode=a.mode,clean=clean,passed=bool(passed),root=root,digest=digest,pieceCount=int(det[0][3])if len(det)==1 else prior.get('pieceCount')if prior else None,footprint=foot,selection=prefix,virgin=virgin,witnessSHA=a.witnesses_sha,witnessAudit=watched,priorSHA=a.prior_sha,worldFiles=tree(world),donorUnchanged=unchanged,javaExit=rc,eof=eof,forces=forces,dimensionQueries=sorted(force),dimensions=sorted(dims),rawSHA=sha(raw),wallTimeSeconds=wall,memory=dict(scope='Owned headless physical diagnostic; no client or matched performance claim',samples=samples,observedPeakHWMKiB=max((r['VmHWMKiB']for r in samples if 'VmHWMKiB'in r),default=None)),scope='Native detached or controlled spectator footprint and explicit reviewed witnesses only; no survival or full source coverage claim.')
+    receipt=dict(bind=bind,mode=a.mode,clean=clean,passed=bool(passed),root=root,digest=digest,pieceCount=int(det[0][3])if len(det)==1 else prior.get('pieceCount')if prior else None,footprint=foot,selection=prefix,virgin=virgin,witnessSHA=a.witnesses_sha,witnessAudit=watched,priorSHA=a.prior_sha,worldFiles=tree(world),donorUnchanged=unchanged,javaExit=rc,eof=eof,forces=forces,dimensionQueries=sorted(force),dimensions=sorted(dims),rawSHA=sha(raw),stalledProcessThreadDumps=dumpCount,wallTimeSeconds=wall,memory=dict(scope='Owned headless physical diagnostic; no client or matched performance claim',samples=samples,observedPeakHWMKiB=max((r['VmHWMKiB']for r in samples if 'VmHWMKiB'in r),default=None)),scope='Native detached or controlled spectator footprint and explicit reviewed witnesses only; no survival or full source coverage claim.')
     (run/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print('RECOVERY_RECEIPT',receipt['passed'],receipt['clean'],receipt['root'],sha(run/'receipt.json'));return 0 if passed else 2
 if __name__=='__main__':raise SystemExit(main())
