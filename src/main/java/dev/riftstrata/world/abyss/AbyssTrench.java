@@ -83,8 +83,14 @@ public final class AbyssTrench extends Structure {
             if(matches(j.get("location"),"riftstrata:abyss/trench_living"))root=RandomSource.create(c.seed()^c.chunkPos().toLong()^POCKET_SALT).nextInt(4)==0?"abyss/trench_living_wreck_pocket_route":"abyss/trench_living_route";
             else if(matches(j.get("location"),"riftstrata:abyss/thermal_living"))root="abyss/thermal_living_route";
             else return MarineAdaptivePiece.Plan.failure(unknown);
-            int surface=g.getBaseHeight(cx-11,cz-6,net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
-            int upper=Math.min(hi-1,Math.max(base+48,surface-1));
+            // The exact root extension writes local x3..5,z7..9 relative to (cx-15,cz-14).
+            // One center height cannot witness a complete opening on an irregular ridge.
+            int surface=Integer.MIN_VALUE;
+            for(int x=3;x<=5;x++)for(int z=7;z<=9;z++)surface=Math.max(surface,g.getBaseHeight(cx-15+x,cz-14+z,
+                net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState()));
+            // At the maximum legal height, the water reaches the last actual build block;
+            // do not leave an unmodified highest rock over the owned mouth. Above is world air.
+            int upper=Math.min(hi,Math.max(base+48,surface-1));
             var center=new BlockPos(cx,base,cz);var survey=confined==null?dev.riftstrata.world.reshape.NativeStructureProtection.begin(c):dev.riftstrata.world.reshape.NativeStructureProtection.begin(c,confined);
             int first=RandomSource.create(c.seed()^c.chunkPos().toLong()^0x4d4152494e45L).nextBoolean()?1:-1;boolean unresolved=false;
             for(int sign:new int[]{first,-first}){

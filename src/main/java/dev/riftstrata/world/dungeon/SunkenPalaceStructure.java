@@ -93,8 +93,13 @@ public final class SunkenPalaceStructure extends Structure {
             boolean unresolved=false;
             for(var offset:offsets){
                 var p=original.offset(offset);var returns=p.offset(StructureTemplate.transform(new BlockPos(front-2,2,-9),Mirror.NONE,rotation,BlockPos.ZERO));
-                var ascent=returns.offset(StructureTemplate.transform(new BlockPos(2,0,1),Mirror.NONE,rotation,BlockPos.ZERO));
-                int surface=c.chunkGenerator().getBaseHeight(ascent.getX(),ascent.getZ(),Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
+                // Match every column of the actual rotated five-by-three return tower, not
+                // just the middle lift. Keep the exact same selected root/offset/rotation.
+                int surface=Integer.MIN_VALUE;
+                for(int x=0;x<5;x++)for(int z=0;z<3;z++){
+                    var ascent=returns.offset(StructureTemplate.transform(new BlockPos(x,0,z),Mirror.NONE,rotation,BlockPos.ZERO));
+                    surface=Math.max(surface,c.chunkGenerator().getBaseHeight(ascent.getX(),ascent.getZ(),Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState()));
+                }
                 int upper=Math.min(hi,Math.max(floor+6,Math.max(sea-1,surface)));
                 var a=dev.riftstrata.world.abyss.MarineAdaptivePiece.create(c,dev.riftstrata.world.abyss.MarineAdaptivePiece.Role.PALACE,id,p,rotation,0);
                 var b=dev.riftstrata.world.abyss.MarineAdaptivePiece.create(c,dev.riftstrata.world.abyss.MarineAdaptivePiece.Role.RETURN,new net.minecraft.resources.ResourceLocation("riftstrata","abyss/district/palace_return"),returns,rotation,upper);
