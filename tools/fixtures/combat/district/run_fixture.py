@@ -28,7 +28,7 @@ def build(a):
     with (o/"build.log").open("x") as log:
         def run(argv):subprocess.run([str(v) for v in argv],stdout=log,stderr=subprocess.STDOUT,check=True)
         classes=o/"classes";classes.mkdir()
-        run([a.java.parent/"javac","-J-Xmx240m","-J-XX:ActiveProcessorCount=1","-proc:none","--release","17","-cp",os.pathsep.join([str(a.mapped)]+cp),"-d",classes,D/"DistrictCombat.java"])
+        run([a.java.parent/"javac","-J-Xmx240m","-J-XX:ActiveProcessorCount=1","-proc:none","--release","17","-cp",os.pathsep.join([str(a.mapped)]+cp),"-d",classes,D/"DistrictCombat.java",D/"MarineDonor.java"])
         raw=o/"observer-mapped.jar";out=o/"observer-srg.jar"
         with zipfile.ZipFile(raw,"x",compression=zipfile.ZIP_DEFLATED) as z:
             z.write(D/"META-INF/mods.toml","META-INF/mods.toml")
@@ -39,19 +39,19 @@ def build(a):
             need(z.testzip() is None and ("privateqa/district/DistrictCombat.class" in z.namelist()) and
                 "districtcombatqa" in z.read("META-INF/mods.toml").decode(),"invalid private observer")
     dump(o/"observer.json",{"sourceCommit":r["sourceCommit"],"production":r["production"],"mapped":r["mapped"],"observer":cold.digest(out),
-         "source":cold.digest(D/"DistrictCombat.java"),"metadata":cold.digest(D/"META-INF/mods.toml"),"officialReceipt":a.receipt_sha})
+         "source":cold.digest(D/"DistrictCombat.java"),"donorSource":cold.digest(D/"MarineDonor.java"),"metadata":cold.digest(D/"META-INF/mods.toml"),"officialReceipt":a.receipt_sha})
 def execute(a):
     W,r,o=bind(a);need=cold.need;official=cold.digest(a.official_receipt)
     for name in ("production","observer","observer_manifest","donor","native_receipt","forge"):
         q=getattr(a,name).resolve(strict=True);need(q.is_relative_to(W),("outside cloud",name));setattr(a,name,q)
     bindrow=json.loads(a.observer_manifest.read_text())
     need(bindrow=={"sourceCommit":r["sourceCommit"],"production":r["production"],"mapped":r["mapped"],"observer":cold.digest(a.observer),
-         "source":cold.digest(D/"DistrictCombat.java"),"metadata":cold.digest(D/"META-INF/mods.toml"),"officialReceipt":official},"wrong probe or classpath")
+         "source":cold.digest(D/"DistrictCombat.java"),"donorSource":cold.digest(D/"MarineDonor.java"),"metadata":cold.digest(D/"META-INF/mods.toml"),"officialReceipt":official},"wrong probe or classpath")
     need(cold.digest(a.production)==r["production"],"wrong official production")
     with zipfile.ZipFile(a.production) as p:
         need(p.testzip() is None and not any(n.startswith("privateqa/") for n in p.namelist()),"test classes in production")
     n=json.loads(a.native_receipt.read_text());need(cold.digest(a.native_receipt)==a.native_receipt_sha and n.get("clean") and n.get("passed"),"need accepted natural physical/cold donor receipt")
-    need(n.get("mode") in ("physical","cold") and n.get("pieceCount")==62 and n.get("javaExit")==0 and n.get("forces")==[] and n.get("donorUnchanged") is not False,"invalid physical donor: detached/legacy/forced/not clean")
+    need(n.get("mode") in ("physical","cold") and n.get("pieceCount")==62 and n.get("javaExit")==0 and isinstance(n.get("forces"),dict) and len(n["forces"])==4 and all(not forced for forced in n["forces"].values()) and n.get("donorUnchanged") is not False,"invalid physical donor: detached/legacy/forced/not clean")
     need(cold.digest(a.native_receipt.parent/"native.log")==n["rawSHA"],"lost or changed native origin raw evidence")
     nb=n["bind"]
     need(nb["source"]==r["sourceCommit"] and nb["production"]==r["production"] and nb["mapped"]==r["mapped"] and nb["seed"]==a.seed and n["root"]==[a.rx,a.rz],"donor/revision-root mismatch")
