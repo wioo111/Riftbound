@@ -604,14 +604,6 @@ for x,z,y,style in [(66,12,31,0),(70,15,31,1),(75,9,31,2),(80,16,31,0),(90,13,31
     elif style==1:cell(x,y+1,z,'chiseled_stone_bricks');cell(x,y+2,z,'stone_brick_slab')
     else:cell(x,y+1,z,'cobblestone_wall');cell(x,y+2,z,'cobblestone_wall');cell(x,y+3,z,'stone_brick_slab')
 for x,z in[(61,8),(104,10),(94,20)]:tree(x,z,31,7,-1,True)
-# The two original village archaeology opportunities survived the old village
-# NBT. Preserve the same brushable block/table in two real grave-foot deposits,
-# with the original mossy bearing and ordinary gravel spoil as visible clues.
-for x,z in ((70,17),(98,11)):
-    assert g(x,31,z)=='coarse_dirt' and g(x,32,z)==g(x+1,32,z)=='air'
-    cell(x,31,z,'mossy_cobblestone');cell(x,32,z,'suspicious_gravel')
-    cell(x+1,32,z,'gravel')
-    archaeology.append(dict(block=[x,32,z],table='riftstrata:archaeology/village'))
 stash('cemetery_ward',95,32,17,'barrel:facing=up')
 site('grave_coffin','shriek_wraith',93,32,12,'cemetery','老墓碑遮挡与东北缺墙提供绕开路线')
 role('cemetery',[59,31,6,107,42,22],'顺坡墓碑、家族墓区及真实后门道路','不同年代墓碑由苔石和旧石砖区分，边墙破口指向撤离',[84,32,22],[100,32,10])
@@ -750,3 +742,14 @@ for z in (29,30,31):
 for x,z in ((96,28),(96,29)):
     y=14+43-z
     if g(x,y,z)!='air':cell(x,y+1,z,'mossy_cobblestone')
+
+# Append these two native material IDs after the pre-existing scene palette;
+# unrelated historical part byte arrays remain exact.
+# The two original village archaeology opportunities survived the old village
+# NBT. Preserve the same brushable block/table in two real grave-foot deposits,
+# with the original mossy bearing and ordinary gravel spoil as visible clues.
+for x,z in ((70,17),(98,11)):
+    assert g(x,31,z)=='coarse_dirt' and g(x,32,z)==g(x+1,32,z)=='air'
+    cell(x,31,z,'mossy_cobblestone');cell(x,32,z,'suspicious_gravel')
+    cell(x+1,32,z,'gravel')
+    archaeology.append(dict(block=[x,32,z],table='riftstrata:archaeology/village'))
