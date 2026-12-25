@@ -1,0 +1,51 @@
+{
+  "status": "source only; no native generation, art client or survival verification",
+  "variants": [
+    {
+      "size": [
+        121,
+        45,
+        121
+      ],
+      "occupiedExtent": [
+        121,
+        36,
+        117
+      ],
+      "originalRows": 7658,
+      "originalNonAirPreserved": 2593,
+      "exactApprovedPadAirOverlays": 12,
+      "typedRows": 37091,
+      "reachableFeet": 3434,
+      "originalCaches": 3,
+      "newCaches": 4,
+      "authoredResidents": 5,
+      "asset": "rift_complex_0.nbt",
+      "sourceSHA256": "bdae0e619e31111bd1ff10e88c01d72eb25315eb60ebc275e7c6d42f80bc4abc",
+      "assetSHA256": "6fd31de7223630302832a6248622cef8bd289c49f4b7642d13cd1f61a0277a79"
+    },
+    {
+      "size": [
+        121,
+        45,
+        121
+      ],
+      "occupiedExtent": [
+        121,
+        36,
+        117
+      ],
+      "originalRows": 7563,
+      "originalNonAirPreserved": 2561,
+      "exactApprovedPadAirOverlays": 12,
+      "typedRows": 37003,
+      "reachableFeet": 3439,
+      "originalCaches": 3,
+      "newCaches": 4,
+      "authoredResidents": 5,
+      "asset": "rift_complex_1.nbt",
+      "sourceSHA256": "db5f4ac8c421da2ba75055171b9d12f1b19fe1f6e04734159d9f388df5758184",
+      "assetSHA256": "d8a305a57f3322c81243692bf8ee9032d77f7ecd61cb869eedc1068ecc993768"
+    }
+  ]
+}
