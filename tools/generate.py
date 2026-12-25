@@ -40,4 +40,5 @@ subprocess.run([sys.executable,str(tools/"sync_badlands_production_sounds.py")],
 subprocess.run([sys.executable,str(tools/"generate_badlands_rewards.py")],env=env,check=True)
 
 # Restore exact adaptive routing only after legacy generators have completed.
+subprocess.run([sys.executable,str(tools/"generate_far_rift_village_district.py"),"--write"],env=env,check=True)
 subprocess.run([sys.executable,str(tools/"check_recovery_structure_wiring.py"),"--apply"],env=env,check=True)
