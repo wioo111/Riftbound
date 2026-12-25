@@ -188,6 +188,7 @@ public final class Riftstrata {
         dev.riftstrata.world.reshape.NativeCorruptionRifts.register(bus);
         dev.riftstrata.world.badlands.BadlandsProductionPiece.register(bus);
         dev.riftstrata.world.abyss.MarineAdaptivePiece.register(bus);
+        dev.riftstrata.world.abyss.LargeWreckStructure.register(bus);
         dev.riftstrata.world.abyss.MarineFreshSettlement.register(bus);
         dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.register(bus);
         dev.riftstrata.world.reshape.AdaptiveSurfacePiece.register(bus);

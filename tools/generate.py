@@ -22,6 +22,7 @@ subprocess.run([sys.executable,str(tools/'crafts_4_assets.py')],env=env,check=Tr
 subprocess.run([sys.executable,str(tools/'generate_crafts_archaeology.py'),'--write'],env=env,check=True)
 subprocess.run([sys.executable,str(tools/"world/abyss_wreck_pocket.py")],env=env,check=True)
 subprocess.run([sys.executable,str(tools/"world/abyss_districts.py")],env=env,check=True)
+subprocess.run([sys.executable,str(tools/"world/large_wreck.py")],env=env,check=True)
 subprocess.run([sys.executable,str(tools/'crafts_9.py')],env=env,check=True)
 subprocess.run([sys.executable,str(tools/'crafts5.py')],env=env,check=True)
 subprocess.run([sys.executable,str(tools/'crafts_smithing.py')],env=env,check=True)
@@ -40,5 +41,6 @@ subprocess.run([sys.executable,str(tools/"sync_badlands_production_sounds.py")],
 subprocess.run([sys.executable,str(tools/"generate_badlands_rewards.py")],env=env,check=True)
 
 # Restore exact adaptive routing only after legacy generators have completed.
+subprocess.run([sys.executable,str(tools/"generate_corruption_complex.py"),"--write"],env=env,check=True)
 subprocess.run([sys.executable,str(tools/"generate_far_rift_village_district.py"),"--write"],env=env,check=True)
 subprocess.run([sys.executable,str(tools/"check_recovery_structure_wiring.py"),"--apply"],env=env,check=True)

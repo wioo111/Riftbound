@@ -64,7 +64,7 @@ public final class NativeStructureProtection {
         "riftstrata:long_night_villages","riftstrata:ancient_watchtowers","riftstrata:expansion_dungeons_ocean",
         "riftstrata:shallow_library","riftstrata:expansion_prison","riftstrata:full_ice_temple","riftstrata:shallow_ice_temple",
         "riftstrata:expansion_corrupt_altar","riftstrata:abandoned_farm","riftstrata:shallow_supply",
-        "riftstrata:coastal_lighthouse","riftstrata:water_lift_station");
+        "riftstrata:coastal_lighthouse","riftstrata:water_lift_station","riftstrata:abyss_large_wrecks");
     private static final List<String> FAR_RIFT_PRIORITY=List.of(
         "riftstrata:far_rift_relay","riftstrata:far_rift_suspended_village","riftstrata:far_rift_collapsed_palace",
         "riftstrata:far_rift_starlit_observatory","riftstrata:far_rift_whale_skeleton","riftstrata:far_rift_lost_shipyard");
@@ -94,6 +94,8 @@ public final class NativeStructureProtection {
             return ((dev.riftstrata.world.facilities.CoastalLighthouseStructure)member).nativePlan(context,state).directed(context);
         if(id.equals("riftstrata:facility/water_lift_station")&&member.getClass()==dev.riftstrata.world.facilities.WaterLiftStationStructure.class)
             return ((dev.riftstrata.world.facilities.WaterLiftStationStructure)member).nativePlan(context,state).directed(context);
+        if(id.equals("riftstrata:abyss/large_wreck")&&member.getClass()==dev.riftstrata.world.abyss.LargeWreckStructure.class)
+            return dev.riftstrata.world.abyss.LargeWreckStructure.nativePlan(context,state).directed(context);
         AdaptiveStockSurfaceStructure.Plan plan;
         if(member.getClass()==AdaptiveStockSurfaceStructure.class){
             var surface=(AdaptiveStockSurfaceStructure)member;String family=surface.nativeFamily();
