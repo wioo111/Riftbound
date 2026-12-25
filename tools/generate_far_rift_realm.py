@@ -108,6 +108,10 @@ def harbor():
  for x,z in product(range(37,49),range(-54,-49)):c.path(x,9,z,'dark_oak_planks')
  for i,z in enumerate(range(-48,-51,-1)):
   for x in (42,43,44):c.path(x,11-i,z,'deepslate_brick_stairs','south')
+ # The cut lower cargo floor moved down three blocks: replace the two
+ # inherited orphan upper fences with actual lower-edge guards.
+ for x,z in ((46,-54),(48,-52)):
+  assert c.cells[(x,9,z)][0]=='dark_oak_planks';c.put(x,13,z,'air');c.rail(x,10,z)
  # Actual articulated moored cargo vessel: pointed ends, curved full
  # timber hull, open raised deck, gangplank, central mast and backed rail.
  # It occupies the harbor's existing north working footprint, no new island.
@@ -420,6 +424,15 @@ def watch():
    if c.cells.get((x,35,z),('air',))[0]=='polished_blackstone_bricks':c.put(x,36,z,'chiseled_deepslate')
  for z in range(-30,-23,3):
   for x in (-40,-26):c.put(x,36,z,'chiseled_deepslate')
+ # Four masonry pylons and stepped external buttresses reach the
+ # island's actual floor under the covered upper lookout; it is a defensible
+ # tower on a floating island, not a second floating room.
+ for x,z in ((-39,-30),(-27,-30),(-39,-25),(-27,-25)):
+  c.path(x,16,z,'polished_blackstone_bricks')
+  for y in range(17,29):c.put(x,y,z,'polished_blackstone_bricks'if y%4!=0 else'chiseled_deepslate')
+  out=-1 if x==-39 else 1
+  for y in range(17,24):c.put(x+out,y,z,'polished_blackstone_bricks')
+  for y in range(17,20):c.put(x+2*out,y,z,'chiseled_deepslate')
  # Accessible east and west lookout ends behind the protected slit.
  c.node('covered west lookout',-38,30,-26);c.node('covered east lookout',-28,30,-26)
  c.cache('upper sentinel cache',-30,30,-26,'watch');c.cache('patrol stores',-43,17,-41,'salvage')

@@ -2,7 +2,7 @@
   "scope": "actual source-only modular realm, no native acceptance",
   "stats": {
     "deck_district": {
-      "rows": 188514,
+      "rows": 188562,
       "solidBounds": [
         [
           -60,
@@ -17,14 +17,14 @@
           124
         ]
       ],
-      "reachableExplicitStandingCells": 15313,
+      "reachableExplicitStandingCells": 15299,
       "satelliteIslands": 8,
       "bridges": 10,
       "sourceCaches": 22,
       "nativeResidents": 20
     },
     "deck_courtyard_district": {
-      "rows": 188495,
+      "rows": 188543,
       "solidBounds": [
         [
           -60,
@@ -39,7 +39,7 @@
           124
         ]
       ],
-      "reachableExplicitStandingCells": 15313,
+      "reachableExplicitStandingCells": 15299,
       "satelliteIslands": 8,
       "bridges": 10,
       "sourceCaches": 22,
@@ -127,8 +127,8 @@
           -35
         ]
       },
-      "sha256": "7bed081e764b1627912404fa35f58cc5da44ce3dc44256312e76fdf9a12e81a5",
-      "rawSha256": "c08fb10eb576bffb7d5a7937f6c7cf7f0809d3746040eb15d6881a0de6b9eea5"
+      "sha256": "b3053c6c5da6451b24f381c765be301f7d897bc0f6708a57bc23fd95ff7b398b",
+      "rawSha256": "4a1b49cef6e7ba16bced518843d7c2a573dee1053b0aa9e1928d42662fef7735"
     },
     {
       "asset": "riftstrata:far_rift/realm/northeast_observatory",
@@ -585,7 +585,7 @@
         32,
         48
       ],
-      "rows": 22396,
+      "rows": 22444,
       "residents": [
         {
           "id": "riftstrata:lost_sentinel",
@@ -648,8 +648,8 @@
           -35
         ]
       },
-      "sha256": "328de885302a8b0d2df848a5aa27afa0b27564c9d6f282d64e12b464e41f89d0",
-      "rawSha256": "fff2b97ac8ba9b0d9e0116a8524245cb6cc981eb0c526166cebe0872ef6a914d"
+      "sha256": "b457eae2d0985aa16d78675768e66d23b5502aa243d45e4526033b688ddc6762",
+      "rawSha256": "a82775bee0e870da4c560c689a9ca91cd3bfac39a2d10f78d61c60af9b888aaa"
     },
     {
       "asset": "riftstrata:far_rift/realm/central_north",

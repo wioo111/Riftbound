@@ -40,6 +40,8 @@ for m in C['modules']:
   if label not in m['nodes']:continue
   x,y,z=m['nodes'][label];assert rows[x,y-1,z]in FLOORS and all(rows[x,y+h,z]=='air'for h in range(3));new.append(label)
 assert protected==120 and len(new)==4
+for x,z in ((46,-54),(48,-52)):
+ assert total[x,13,z]=='air'and total[x,10,z]=='dark_oak_fence'and total[x,9,z]=='dark_oak_planks'
 # Structural connection of the cargo mast, meridian arch and actual
 # enclosed lookout roof. Every proof reads original final serialized voxels.
 assert all(total[35,y,-47]=='stripped_dark_oak_log'for y in range(16,23))
@@ -52,4 +54,6 @@ while todo:
   if q in instrument and q not in seen:seen.add(q);todo.append(q)
 assert instrument==seen and (106,30)in seen and (101,35)in seen
 for p in ((-38,35,-26),(-28,35,-26)):assert total[p]=='polished_blackstone_bricks'
+for x,z in ((-39,-30),(-27,-30),(-39,-25),(-27,-25)):
+ assert all(total[x,y,z]in ('polished_blackstone_bricks','chiseled_deepslate')for y in range(16,30))
 print(json.dumps(dict(scope='static final actual NBT, not native camera',modules=len(C['modules']),guardedArrivalCells=protected,realNewNodes=new,nativeWingExact=True,continuousMeridianCells=len(seen)),indent=2))
