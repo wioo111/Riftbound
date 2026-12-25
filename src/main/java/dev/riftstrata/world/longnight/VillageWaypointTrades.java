@@ -326,9 +326,7 @@ public final class VillageWaypointTrades {
                 && !offered.contains(VillageWayfinding.CORRUPTION)
                 && VillageWayfinding.CORRUPTION.equals(chart.route().target());
             if(offered.size()>=slots&&!latePurple)continue;
-            VillageWayfinding.newMerchantExplorationMap(level,origin,chart.route().target()).ifPresent(map->{
-                var offer=new MerchantOffer(new ItemStack(Items.EMERALD,chart.route().emeralds()),
-                    new ItemStack(Items.COMPASS),map,merchant instanceof WanderingTrader?1:4,5,.05f);
+            VillageWayfinding.newMerchantRow(level,origin,chart.route().target(),merchant instanceof WanderingTrader).ifPresent(offer->{
                 // Native Villager.updateSpecialPrices runs before the screen opens.
                 // A late row receives exactly the original session's calculation;
                 // never rerun it over existing offers or reset a live discount.
