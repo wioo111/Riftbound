@@ -1570,5 +1570,9 @@
   "riftstrata.wayfinding.search.unconfirmed": "The entrance to %1$s cannot be confirmed yet. %2$s",
   "riftstrata.wayfinding.field.rift_return": "This chart points to the Overworld. %s",
   "riftstrata.wayfinding.field.rift_unpaired": "This chart points to the Overworld. Sneak-use an amethyst shard on end stone here to return toward spawn.",
-  "riftstrata.wayfinding.field.nether_return": "This chart points to the Overworld. Return through a Nether portal, then check the landmarks."
+  "riftstrata.wayfinding.field.nether_return": "This chart points to the Overworld. Return through a Nether portal, then check the landmarks.",
+  "riftstrata.wayfinding.field.at_threshold": "You’re at the entrance to %s. Note the way back before going in.",
+  "riftstrata.wayfinding.field.at_water_threshold": "You’ve reached the buoy above %s. Follow the lights down to the first air bell.",
+  "riftstrata.wayfinding.field.trade_refresh": "No payment taken. Clear the trade slots, then check the new chart.",
+  "riftstrata.wayfinding.field.no_charge": "No payment taken. %s"
 }

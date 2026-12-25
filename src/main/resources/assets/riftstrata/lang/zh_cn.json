@@ -1570,5 +1570,9 @@
   "riftstrata.wayfinding.search.unconfirmed": "暂时核实不了%1$s的入口。%2$s",
   "riftstrata.wayfinding.field.rift_return": "这张图指向主世界。%s",
   "riftstrata.wayfinding.field.rift_unpaired": "这是主世界的图。持紫水晶碎片，潜行点异界的末地石可请求返回出生点。",
-  "riftstrata.wayfinding.field.nether_return": "这是主世界的图。先过下界传送门，回去再对照路标。"
+  "riftstrata.wayfinding.field.nether_return": "这是主世界的图。先过下界传送门，回去再对照路标。",
+  "riftstrata.wayfinding.field.at_threshold": "已到%s的入口。认住来路，再往里走。",
+  "riftstrata.wayfinding.field.at_water_threshold": "已到%s的浮标。沿灯下潜，先找气室。",
+  "riftstrata.wayfinding.field.trade_refresh": "旧图未收款。取回交易栏里的物品，再看新图。",
+  "riftstrata.wayfinding.field.no_charge": "未收款。%s"
 }
