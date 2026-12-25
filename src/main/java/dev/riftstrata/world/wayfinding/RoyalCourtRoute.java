@@ -22,6 +22,30 @@ final class RoyalCourtRoute {
     static final int[][] WEST={{-50,32,-57},{-50,32,-40},{-30,32,-40},{-30,32,-33},{12,32,-33},{12,32,0}};
     static final int[][] EAST={{72,32,-58},{71,32,-58},{71,32,-33},{12,32,-33},{12,32,0}};
     static final int[][] SOUTH={{12,17,91},{12,17,89},{19,17,89},{19,17,64},{12,17,64},{12,27,54},{12,27,14}};
+    static final int[][] ROTUNDA_CACHE={{12,32,-52},{12,32,-38},{-9,32,-38}};
+    static final int[][] BARRACK_CACHE={{-50,32,-57},{-50,32,-32},{-63,32,-32}};
+    static final int[][] ARCHIVE_CACHE={{72,32,-58},{71,32,-58},{71,32,-36},{60,32,-36}};
+    static final int[][] SANCTUM_CACHE={{12,17,91},{12,17,89},{25,17,89},{25,17,81}};
+    private record Store(int[][] door,int[][] way,BlockPos barrel,String key){}
+    private static final java.util.List<Store> STORES=java.util.List.of(
+            new Store(NORTH,ROTUNDA_CACHE,new BlockPos(-9,32,-37),"rotunda"),new Store(WEST,BARRACK_CACHE,new BlockPos(-63,32,-31),"barracks"),
+            new Store(EAST,ARCHIVE_CACHE,new BlockPos(60,32,-35),"archive"),new Store(SOUTH,SANCTUM_CACHE,new BlockPos(25,17,80),"sanctum"));
+    record Cue(String key,BlockPos position){}
+    static @Nullable Cue cue(ServerLevel l,AdaptiveSurfacePiece p,BlockPos entrance,BlockPos player){
+        if(!source(p.nativeFamily(),p.templateId())||!RoyalCourtWing.exact(p.royalWings())||!WaystationChild.exact(p.waystationChildren()))return null;
+        for(var store:STORES){
+            var local=loc(store.door()[0]);if(!p.world(local).equals(entrance))continue;
+            var run=new RoyalCourtRoute(l,p);if(!run.step(local))return null;
+            var gate=new Cue("gate",entrance);
+            if(player.distSqr(entrance)>36||!run.open(store.way()))return gate;
+            var barrel=p.world(store.barrel());var c=run.chunk(barrel);
+            if(c==null||!c.getBlockState(barrel).is(Blocks.BARREL)
+                    ||c.getBlockState(barrel).getValue(BarrelBlock.FACING)!=Direction.UP
+                    ||!(c.getBlockEntity(barrel) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity))return gate;
+            return new Cue(store.key(),barrel);
+        }
+        return null;
+    }
     private final ServerLevel level;private final AdaptiveSurfacePiece piece;
     private final HashMap<Long,LevelChunk> chunks=new HashMap<>();
     private RoyalCourtRoute(ServerLevel l,AdaptiveSurfacePiece p){level=l;piece=p;}

@@ -192,6 +192,10 @@ public final class SummonSensing {
             case "deep_sea_trench" -> ParticleTypes.GLOW;
             default -> ParticleTypes.END_ROD;
         };
+        if(target.equals("ancient_waystation")){
+            var cue=WayfindingTargets.courtCue(player.serverLevel(),at,player.blockPosition());
+            if(cue!=null){DirectionCue.point(player,cue.position(),Component.translatable(TEXT+"court."+cue.key()),particle,sound);return true;}
+        }
         DirectionCue.point(player, at, Component.translatable(TEXT + "near." + target), particle, sound);
         return true;
     }

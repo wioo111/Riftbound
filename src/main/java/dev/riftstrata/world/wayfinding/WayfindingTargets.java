@@ -909,6 +909,23 @@ final class WayfindingTargets {
         };
         return expected!=null&&id(expected).equals(net.minecraft.core.registries.BuiltInRegistries.STRUCTURE_TYPE.getKey(type.type()));
     }
+    /** An explicit nearby route reading only: read native references already resident at the real threshold. */
+    static @Nullable RoyalCourtRoute.Cue courtCue(ServerLevel l,BlockPos door,BlockPos actor){
+        if(!l.dimension().equals(Level.OVERWORLD)||actor.distSqr(door)>72*72)return null;
+        var target=get(id("ancient_waystation"));var type=l.registryAccess().registryOrThrow(Registries.STRUCTURE).get(target.structure());
+        var chunks=l.getChunkSource();var local=chunks.getChunkNow(door.getX()>>4,door.getZ()>>4);if(type==null||local==null)return null;
+        var refs=local.getReferencesForStructure(type);if(refs.size()>MAX_REFERENCES)return null;
+        var roots=new java.util.LinkedHashSet<Long>();roots.add(local.getPos().toLong());for(long key:refs)roots.add(key);
+        for(long key:roots){
+            var c=chunks.getChunkNow(ChunkPos.getX(key),ChunkPos.getZ(key));if(c==null)continue;
+            var st=c.getStartForStructure(type);
+            if(st==null||!st.isValid()||!st.getChunkPos().equals(c.getPos()))continue;
+            var p=modernSurface(l,target,st);
+            if(p!=null){var cue=RoyalCourtRoute.cue(l,p,door,actor);if(cue!=null)return cue;}
+        }
+        return null;
+    }
+
     private static @Nullable AdaptiveSurfacePiece modernSurface(ServerLevel level,Target target,StructureStart start){
         if(!currentSurfaceType(level,target)||start.getStructure()!=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(target.structure()))return null;
         if(start.getStructure() instanceof AdaptiveStockSurfaceStructure)
