@@ -716,6 +716,17 @@ final class WayfindingTargets {
                 && (!storedOnlySurvey(get(target)) || actualStoredRoot(level,get(target),start));
     }
 
+    /** FULL exact loaded start absent is negative. Valid unsupported identities remain unknown;
+     * an older reader cannot permanently retire a modern native layout. */
+    @Nullable static Boolean surveyObservation(ServerLevel level,ResourceLocation target,LevelChunk chunk){
+        if(!isSurveyTarget(target))return null;
+        var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(get(target).structure());
+        if(type==null)return null;
+        var start=chunk.getStartForStructure(type);
+        if(start==null||!start.isValid())return false;
+        return hasSurveyRoot(level,target,chunk)?Boolean.TRUE:null;
+    }
+
     private static boolean abyssSurvey(Target t){
         return t.equals(get(id("deep_sea_trench")));
     }

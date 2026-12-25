@@ -305,7 +305,8 @@ public final class Wayfinding {
         }
         if(state!=null && Level.OVERWORLD.equals(level.dimension()))
             for(var target:WayfindingTargets.SURVEY_TARGETS) if(state.directory.hasSurvey(target,pos.toLong()))
-                state.directory.observeSurvey(target,pos.toLong(),WayfindingTargets.hasSurveyRoot(level,target,chunk));
+                { var actual=WayfindingTargets.surveyObservation(level,target,chunk);
+                    if(actual!=null)state.directory.observeSurvey(target,pos.toLong(),actual); }
         if (state == null || state.areaByChunk.isEmpty()) return;
         long now=level.getGameTime();
         // This only drops confidence in stale coarse results. It does not request, inspect or generate any chunk.
@@ -631,9 +632,9 @@ public final class Wayfinding {
         if(state==null || !state.directory.surveyUsable(target,root)) return false;
         var c=level.getChunkSource().getChunkNow(pos.x,pos.z);
         if(c==null) return true;
-        boolean actual=WayfindingTargets.hasSurveyRoot(level,target,c);
-        if(state.directory.hasSurvey(target,root)) state.directory.observeSurvey(target,root,actual);
-        return actual && state.directory.surveyUsable(target,root);
+        var actual=WayfindingTargets.surveyObservation(level,target,c);
+        if(actual!=null&&state.directory.hasSurvey(target,root))state.directory.observeSurvey(target,root,actual);
+        return Boolean.TRUE.equals(actual) && state.directory.surveyUsable(target,root);
     }
 
     static boolean rememberSurvey(ServerLevel level,ResourceLocation target,long root) {
