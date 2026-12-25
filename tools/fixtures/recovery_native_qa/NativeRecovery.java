@@ -55,7 +55,11 @@ public final class NativeRecovery {
     public NativeRecovery(){if(Set.of("detached","physical","cold").contains(mode)){var bus=MinecraftForge.EVENT_BUS;bus.addListener(this::start);bus.addListener(this::tick);}}
     boolean noForce(){for(var l:w.getServer().getAllLevels())if(!l.getForcedChunks().isEmpty())return false;return true;}
     void start(ServerStartedEvent e){try{
-        var server=e.getServer();w=server.overworld();var dir=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
+        var server=e.getServer();w=server.overworld();
+        // Require the actually transformed SRG method in the running Forge JVM.
+        var clicked=net.minecraft.world.inventory.AbstractContainerMenu.class.getDeclaredMethod("riftstrata$nativeClicked",int.class,int.class,net.minecraft.world.inventory.ClickType.class,net.minecraft.world.entity.player.Player.class);
+        need(clicked.getReturnType()==void.class,"chest click exact declared wrapper");
+        log("CHEST_CLICK_TRANSFORM installed=true method="+clicked.getName());var dir=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
         need(dir.getFileName().toString().equals("RecoveryBadlandsSynthetic")&&dir.toRealPath().equals(dir),"exact private directory");
         var marker=dir.resolveSibling("recovery-native-private");need(Files.isRegularFile(marker)&&!Files.isSymbolicLink(marker)&&Files.readString(marker).strip().equals("private recovery native QA"),"private sentinel");
         need(index>=0&&index<6&&w.getSeed()==SEEDS[index]&&w.players().isEmpty()&&noForce(),"fixed cohort and zero force");
@@ -85,9 +89,9 @@ public final class NativeRecovery {
         if(candidates.isEmpty()){log("NO_ELIGIBLE fixed289=true");finish();return;}
         var q=candidates.remove();var chunks=w.getChunkSource();var g=chunks.getGenerator();
         need(chunks.getChunkNow(q.x,q.z)==null,"candidate already FULL "+q);
-        // Native fixed host proxy; compare against recovered production host
-        // contract before running. No surface suitability/travel score.
-        int x=q.getMiddleBlockX(),z=q.getMiddleBlockZ(),y=g.getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,w,chunks.randomState())-1;
+        // Same native anchor Y as BadlandsProductionTown.nativePlan and GenerationStub.
+        // No terrain-score or preference filter.
+        int x=q.getMiddleBlockX(),z=q.getMiddleBlockZ(),y=g.getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,w,chunks.randomState());
         boolean placement=spread.isStructureChunk(chunks.getGeneratorState(),q.x,q.z);
         boolean biome=structure.biomes().contains(g.getBiomeSource().getNoiseBiome(x>>2,y>>2,z>>2,chunks.randomState().sampler()));
         log("CANDIDATE i="+examined+++" root="+q.x+","+q.z+" placement="+placement+" biome="+biome+" surfaceY="+y);
