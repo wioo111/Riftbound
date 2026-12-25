@@ -93,7 +93,7 @@ public final class FirstTrail {
         return advancement!=null && !player.getAdvancements().getOrStartProgress(advancement).isDone()
             && player.getAdvancements().award(advancement,"observed");
     }
-    private record SiteClue(ResourceLocation logicalTarget,BlockPos area,BoundingBox bounds) {}
+    private record SiteClue(ResourceLocation logicalTarget,BlockPos area,BoundingBox bounds,long nativeRoot) {}
     private static void giveSiteCue(ServerLevel level,ServerPlayer player,BlockPos p,Set<ResourceLocation> targets,
                                     String near,String fallback) {
         var found=nearestKnownSite(level,p,targets);
@@ -103,14 +103,17 @@ public final class FirstTrail {
         }
         var clue=found.get();
         var verified=Wayfinding.resolve(level,p,clue.logicalTarget());
-        if (verified.status()==Wayfinding.Status.ENTRANCE && verified.dimension().equals(level.dimension())
-                && verified.position()!=null && verified.position().distSqr(p)<=48*48
-                && clue.bounds().isInside(verified.position())) {
+        boolean same=verified.dimension().equals(level.dimension())&&verified.position()!=null
+                && verified.position().distSqr(p)<=48*48&&clue.bounds().isInside(verified.position())
+                &&(verified.surveyRoot()==null||verified.surveyRoot()==clue.nativeRoot());
+        if (same&&verified.status()==Wayfinding.Status.ENTRANCE) {
             DirectionCue.point(player,verified.position(),Component.translatable(PREFIX+near),ParticleTypes.ASH);
-        } else {
-            // This is a genuine generated area's bearing: it cannot imply a door, destination or downward route.
-            DirectionCue.pointArea(player,clue.area(),Component.translatable(PREFIX+near),ParticleTypes.ASH);
-        }
+        } else if(same&&verified.status()==Wayfinding.Status.AREA&&"generated_structure_area".equals(verified.evidence())) {
+            // Only an actual resolver-confirmed generated area gets a horizontal
+            // bearing. Native detached predictions and unrelated roots cannot
+            // masquerade as nearby ruins just because a start bounds exists.
+            DirectionCue.pointArea(player,verified.position(),Component.translatable(PREFIX+near),ParticleTypes.ASH);
+        } else player.displayClientMessage(Component.translatable(PREFIX+fallback),true);
     }
 
     private static Optional<SiteClue> nearestKnownSite(ServerLevel level,BlockPos p,Set<ResourceLocation> targets) {
@@ -149,6 +152,6 @@ public final class FirstTrail {
                 || p.getY()<box.minY()-12 || p.getY()>box.maxY()+10) return old;
         var at=box.getCenter();
         var canonical=key.getPath().startsWith("long_night/")?site("lost_village"):key;
-        return old==null || at.distSqr(p)<old.area().distSqr(p) ? new SiteClue(canonical,at,box) : old;
+        return old==null || at.distSqr(p)<old.area().distSqr(p) ? new SiteClue(canonical,at,box,start.getChunkPos().toLong()) : old;
     }
 }
