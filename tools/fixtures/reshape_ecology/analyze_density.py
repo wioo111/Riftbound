@@ -12,7 +12,7 @@ FOUR=('minecraft:zombie','minecraft:skeleton','minecraft:spider','minecraft:cree
 CONTEXT={'surface_night':'surface','underground_day':'underground','underground_night':'underground'}
 VARIANTS=('control','modified')
 OLD_METRICS=('PLACEMENT_ATTEMPTS','LIVE_NATURAL_BIRTHS','STOCK_SAMPLE_SUM','VISIBLE_32_SAMPLE_SUM','TARGETING_ACTOR_SAMPLE_SUM')
-NEW_METRICS=('PLACEMENT_ALLOWED','BIRTH_SKY_EXPOSURE','NATIVE_NATURAL_STOCK_SAMPLE_SUM','DISTINCT_VISIBLE_LOS','DISTINCT_TARGETING_ACTOR','DISTINCT_NATURAL_VISIBLE_LOS','DISTINCT_NATURAL_TARGETING_ACTOR')
+NEW_METRICS=('PLACEMENT_ALLOWED','BIRTH_SKY_EXPOSURE','NATIVE_NATURAL_STOCK_SAMPLE_SUM','NATIVE_NATURAL_VISIBLE_32_SAMPLE_SUM','NATIVE_NATURAL_TARGETING_ACTOR_SAMPLE_SUM','DISTINCT_VISIBLE_LOS','DISTINCT_TARGETING_ACTOR','DISTINCT_NATURAL_VISIBLE_LOS','DISTINCT_NATURAL_TARGETING_ACTOR')
 
 class Hold(ValueError):pass
 
@@ -76,8 +76,11 @@ def load(receipt):
         a,b,c=key.split('/',2);need(b in ('openSky','covered'),'invalid sky category');sky[a+'/'+c]+=n
     need(dict(sky)==maps['LIVE_NATURAL_BIRTHS'],'actual birth sky partition mismatch')
     if maps['NATIVE_NATURAL_STOCK_SAMPLE_SUM'] is not None:
-        for k,n in maps['NATIVE_NATURAL_STOCK_SAMPLE_SUM'].items():need(n<=maps['STOCK_SAMPLE_SUM'].get(k,0),('natural-origin stock exceeds all stock',k))
-    for unique,samples in [('DISTINCT_VISIBLE_LOS','VISIBLE_32_SAMPLE_SUM'),('DISTINCT_TARGETING_ACTOR','TARGETING_ACTOR_SAMPLE_SUM')]:
+        need(w.get('unresolvedWarmupJoin',-1)==0 and w.get('confirmedNaturalIdentityCount',-1)==w.get('warmupNativeNatural',-2)+sum(maps['LIVE_NATURAL_BIRTHS'].values()),'natural origin warmup or measured UUID provenance incomplete')
+        for metric,total in [('NATIVE_NATURAL_STOCK_SAMPLE_SUM','STOCK_SAMPLE_SUM'),('NATIVE_NATURAL_VISIBLE_32_SAMPLE_SUM','VISIBLE_32_SAMPLE_SUM'),('NATIVE_NATURAL_TARGETING_ACTOR_SAMPLE_SUM','TARGETING_ACTOR_SAMPLE_SUM')]:
+            need(maps[metric] is not None,('missing actual v2 natural origin map',metric))
+            for k,n in maps[metric].items():need(n<=maps[total].get(k,0),('native-origin samples exceed all-origin',metric,k))
+    for unique,samples in [('DISTINCT_VISIBLE_LOS','VISIBLE_32_SAMPLE_SUM'),('DISTINCT_TARGETING_ACTOR','TARGETING_ACTOR_SAMPLE_SUM'),('DISTINCT_NATURAL_VISIBLE_LOS','NATIVE_NATURAL_VISIBLE_32_SAMPLE_SUM'),('DISTINCT_NATURAL_TARGETING_ACTOR','NATIVE_NATURAL_TARGETING_ACTOR_SAMPLE_SUM')]:
         if maps[unique] is not None:
             for k,n in maps[unique].items():need(n<=maps[samples].get(k,0),('distinct exceeds sampled observations',k))
     return dict(receipt=str(receipt),receipt_sha=sha(receipt),log_sha=r['sha256'],input=begin,anchor=anchor,window=w,weight=[old,actual],spawnable=int(ready_num[1]),metrics=maps)
@@ -112,6 +115,9 @@ def pair(c,m):
                 mean_stock_all_origins=mean_stock(run,n('STOCK_SAMPLE_SUM')),
                 mean_stock_native_natural_origin=mean_stock(run,n('NATIVE_NATURAL_STOCK_SAMPLE_SUM')),
                 mean_visible_LOS_observations=mean_stock(run,n('VISIBLE_32_SAMPLE_SUM')),
+                mean_natural_visible_LOS=mean_stock(run,n('NATIVE_NATURAL_VISIBLE_32_SAMPLE_SUM')),
+                mean_targeting_actor=mean_stock(run,n('TARGETING_ACTOR_SAMPLE_SUM')),
+                mean_natural_targeting_actor=mean_stock(run,n('NATIVE_NATURAL_TARGETING_ACTOR_SAMPLE_SUM')),
                 distinct_visible_LOS=n('DISTINCT_VISIBLE_LOS'),distinct_targeting_actor=n('DISTINCT_TARGETING_ACTOR'),
                 distinct_native_natural_visible_LOS=n('DISTINCT_NATURAL_VISIBLE_LOS'),distinct_native_natural_targeting_actor=n('DISTINCT_NATURAL_TARGETING_ACTOR'))
         for key in ('live_natural_births_per_player_hour','mean_stock_all_origins','mean_stock_native_natural_origin'):

@@ -14,10 +14,11 @@ def fixtures(root,legacy=False):
                 c=world/'datapacks/ecology-control';m=c/'data/riftstrata/forge/biome_modifier/ordinary_hostile_weights.json';m.parent.mkdir(parents=True);m.write_text('{"type":"forge:none"}');(c/'pack.mcmeta').write_text('{}');control={z.relative_to(c).as_posix():sha(z)for z in c.rglob('*')if z.is_file()}
             b=dict(sha='a'*64,package='b'*64,observer='c'*64,seed=99,x=0,z=0,ticks=2400,context=context,variant=variant,controlDatapack=control,stockForge='d'*64)
             (p/'input.json').write_text(json.dumps(b));k=layer+'/minecraft:zombie';mode=layer+'/riftstrata:wraith';ticks=dict(actualTicks=2400,samples=24,unmatchedJoin=0,longestNoVisibleSampleTicks=100)
-            if not legacy:ticks['longestNoVisibleModSampleTicks']=200
-            n=10 if variant=='control'else 3;anchor=f'pos=BlockPos{{x=0, y=5, z=0}} biome=Optional[minecraft:forest] layer={layer} time={6000 if context=="underground_day"else 18000}'
+            n=10 if variant=='control'else 3
+            if not legacy:ticks.update(longestNoVisibleModSampleTicks=200,warmupNativeNatural=2,unresolvedWarmupJoin=0,confirmedNaturalIdentityCount=2+n+4)
+            anchor=f'pos=BlockPos{{x=0, y=5, z=0}} biome=Optional[minecraft:forest] layer={layer} time={6000 if context=="underground_day"else 18000}'
             maps={'PLACEMENT_ATTEMPTS':{k:20,mode:10},'PLACEMENT_ALLOWED':{k:15,mode:8},'LIVE_NATURAL_BIRTHS':{k:n,mode:4},'BIRTH_SKY_EXPOSURE':{layer+'/covered/minecraft:zombie':n,layer+'/covered/riftstrata:wraith':4},'STOCK_SAMPLE_SUM':{k:120,mode:30},'VISIBLE_32_SAMPLE_SUM':{k:8,mode:10},'TARGETING_ACTOR_SAMPLE_SUM':{k:8,mode:10}}
-            if not legacy:maps.update({'NATIVE_NATURAL_STOCK_SAMPLE_SUM':{k:n*10,mode:25},'DISTINCT_VISIBLE_LOS':{k:2,mode:2},'DISTINCT_TARGETING_ACTOR':{k:2,mode:2},'DISTINCT_NATURAL_VISIBLE_LOS':{k:2,mode:2},'DISTINCT_NATURAL_TARGETING_ACTOR':{k:2,mode:2}})
+            if not legacy:maps.update({'NATIVE_NATURAL_STOCK_SAMPLE_SUM':{k:n*10,mode:25},'NATIVE_NATURAL_VISIBLE_32_SAMPLE_SUM':{k:4,mode:5},'NATIVE_NATURAL_TARGETING_ACTOR_SAMPLE_SUM':{k:4,mode:5},'DISTINCT_VISIBLE_LOS':{k:2,mode:2},'DISTINCT_TARGETING_ACTOR':{k:2,mode:2},'DISTINCT_NATURAL_VISIBLE_LOS':{k:2,mode:2},'DISTINCT_NATURAL_TARGETING_ACTOR':{k:2,mode:2}})
             rows=[f'START seed=99 variant={variant} context={context} x=0 z=0 ticks=2400 plainsZ=100->{100 if variant=="control"else 30}',f'ANCHOR {anchor}','NATIVE_READY actualSpawnableChunks=100 warmup=100','WINDOW '+' '.join(f'{k}={n}'for k,n in ticks.items())]+[k+' '+java_map(m)for k,m in maps.items()]+['DONE synthetic']
             raw=p/'native.log';raw.write_text(''.join('RESHAPE_ECOLOGY '+l+'\n'for l in rows));r=dict(input=b,passed=True,clean=True,failure=None,noHumanPlayer=True,sha256=sha(raw),actual=dict(window=ticks,anchor=anchor,**{j:maps[j]for j in OLD_METRICS}));f=p/'receipt.json';f.write_text(json.dumps(r));allfiles.append(f)
     return allfiles
