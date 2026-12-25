@@ -119,7 +119,9 @@ final class AbyssDistrictResidents {
     }
     private static boolean row(CompoundTag tag,UUID uuid,Kind kind,BlockPos p,int depth){
         if(!tag.hasUUID("UUID")||!tag.getUUID("UUID").equals(uuid)||!tag.getString("id").equals(kind.id)
-                ||!tag.getBoolean("PersistenceRequired")||!tag.contains("Pos",9)||!tag.getList("Passengers",10).isEmpty())return false;
+                ||!tag.getBoolean("PersistenceRequired")||!tag.contains("Pos",9)||!tag.getList("Passengers",10).isEmpty()
+                ||!tag.contains("Health",99)||!Float.isFinite(tag.getFloat("Health"))||tag.getFloat("Health")<=0
+                ||!tag.contains("DeathTime",99)||tag.getShort("DeathTime")!=0)return false;
         var pos=tag.getList("Pos",6);
         if(pos.size()!=3||pos.getDouble(0)!=p.getX()+.5||pos.getDouble(1)!=p.getY()||pos.getDouble(2)!=p.getZ()+.5)return false;
         return kind==Kind.JELLY&&depth>30?tag.contains(DEPTH,3)&&tag.getInt(DEPTH)==depth:!tag.contains(DEPTH);
@@ -170,6 +172,7 @@ final class AbyssDistrictResidents {
         var existing=stored.stream().filter(r->r.hasUUID("UUID")&&r.getUUID("UUID").equals(id)).toList();
         if(!existing.isEmpty())return existing.size()==1&&row(existing.get(0),id,site.kind,p,depth)
                 ||hold(root,template,site.index,"existing source UUID mismatch");
+        if(stored.size()==MAX_LOCAL_NATIVE_RECORDS)return hold(root,template,site.index,"local native actor cap");
         Mob mob=site.kind.create(region);
         if(mob==null)return hold(root,template,site.index,"native create");
         mob.moveTo(p.getX()+.5,p.getY(),p.getZ()+.5,0,0);
@@ -192,22 +195,19 @@ final class AbyssDistrictResidents {
         try{
             accepted=region.addFreshEntity(mob);
             List<CompoundTag> added=new ArrayList<>();
-            for(var tag:stored)if(!before.contains(tag))added.add(tag);
-            if(accepted&&added.size()==1&&row(added.get(0),id,site.kind,p,depth)
-                    &&before.stream().allMatch(old->stored.stream().anyMatch(current->current==old))){
+            Set<CompoundTag> after=Collections.newSetFromMap(new IdentityHashMap<>());
+            for(var tag:stored){after.add(tag);if(!before.contains(tag))added.add(tag);}
+            if(accepted&&stored.size()==before.size()+1&&added.size()==1&&row(added.get(0),id,site.kind,p,depth)
+                    &&after.containsAll(before)){
                 LOG.info("RIFTSTRATA_ABYSS_RESIDENT root={} template={} site={} type={} uuid={} pos={}",root,template,site.index,site.kind.id,id,p);
                 return true;
             }
         }catch(RuntimeException failed){
             LOG.warn("RIFTSTRATA_ABYSS_RESIDENT native serialize HOLD root={} template={} site={}",root,template,site.index,failed);
         }
-        // Native worldgen add is synchronous and has no secondary actor. Remove
-        // only exact newly appended source UUID records, or the sole malformed
-        // new record from this operation. Never remove prior inventory/entities.
-        List<CompoundTag> added=new ArrayList<>();
-        for(var tag:stored)if(!before.contains(tag))added.add(tag);
-        boolean single=added.size()==1;
-        stored.removeIf(tag->!before.contains(tag)&&(single||tag.hasUUID("UUID")&&tag.getUUID("UUID").equals(id)));
+        // A hook may have introduced an unrelated record, even as the sole new
+        // row. Only this deterministic UUID is ours; preserve all other records.
+        stored.removeIf(tag->!before.contains(tag)&&tag.hasUUID("UUID")&&tag.getUUID("UUID").equals(id));
         return hold(root,template,site.index,accepted?"native serialization readback":"native add rejected");
     }
     private static boolean hold(ChunkPos root,ResourceLocation template,int site,String reason){

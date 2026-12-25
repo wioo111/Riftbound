@@ -2,6 +2,8 @@ package dev.riftstrata.world.wayfinding;
 
 import java.util.ArrayDeque;
 import dev.riftstrata.world.abyss.AbyssTrench;
+import dev.riftstrata.world.abyss.MarineAdaptivePiece;
+import dev.riftstrata.world.dungeon.SunkenPalaceStructure;
 import dev.riftstrata.world.badlands.BadlandsProductionTown;
 import dev.riftstrata.world.badlands.BadlandsProductionPiece;
 import dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure;
@@ -203,6 +205,15 @@ final class WayfindingTargets {
         if(townPieces(start)){
             var town=exactTown(level,t,start);
             return town==null?null:townArea(level,town);
+        }
+        if(marinePieces(start)){
+            if(!exactMarine(level,t,start))return null;
+            var source=(MarineAdaptivePiece)start.getPieces().get(0);
+            var at=source.authoredBox().getCenter();
+            // This verifies the complete persisted layout only. No SEA entrance,
+            // paid OPEN chart, or fallback to the historical three-block buoy.
+            Long root=abyssSurvey(t)?Long.valueOf(start.getChunkPos().toLong()):null;
+            return new Wayfinding.Result(AREA,level.dimension(),at,"generated_structure_area",root);
         }
         if(start.getPieces().size()>8)return null;
         var modern=modernSurface(level,t,start);
@@ -743,6 +754,24 @@ final class WayfindingTargets {
         return hasSurveyRoot(level,target,chunk)?Boolean.TRUE:null;
     }
 
+    private static boolean marinePieces(StructureStart s){
+        var parts=s.getPieces();
+        return !parts.isEmpty()&&(parts.get(0) instanceof MarineAdaptivePiece
+                ||parts.size()<=8&&parts.stream().anyMatch(MarineAdaptivePiece.class::isInstance));
+    }
+    private static boolean exactMarine(ServerLevel level,Target t,StructureStart s){
+        var actual=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure());
+        if(s.getStructure()!=actual)return false;
+        boolean ok=abyssSurvey(t)?actual instanceof AbyssTrench&&MarineAdaptivePiece.completeAbyss(s)
+                :id("expansion_sunken_palace").equals(t.structure())
+                    &&actual instanceof SunkenPalaceStructure&&MarineAdaptivePiece.completePalace(s);
+        if(!ok)return false;
+        var src=(MarineAdaptivePiece)s.getPieces().get(0);
+        var box=src.authoredBox();
+        return !level.isOutsideBuildHeight(box.minY())&&!level.isOutsideBuildHeight(box.maxY())
+                &&level.getWorldBorder().isWithinBounds(box.getCenter());
+    }
+
     private static boolean currentTownType(ServerLevel level,Target t){
         return "badlands".equals(t.recipe())&&level.registryAccess().registryOrThrow(Registries.STRUCTURE)
                 .get(t.structure()) instanceof BadlandsProductionTown;
@@ -778,12 +807,12 @@ final class WayfindingTargets {
     /** No missing-route guess: a loaded modern source which may have distant
      * unloaded dependencies cannot inherit the old local three-cell demotion. */
     static boolean modernSurfaceUncertain(ServerLevel level,Target t,BlockPos at){
-        if(!currentSurfaceType(level,t)&&!currentTownType(level,t))return false;
+        if(!currentSurfaceType(level,t)&&!currentTownType(level,t)&&!abyssSurvey(t))return false;
         var local=level.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);
         if(local==null)return true;
         var structure=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure());
         var direct=local.getStartForStructure(structure);
-        if(direct!=null&&direct.isValid())return townPieces(direct)||modernSurface(level,t,direct)!=null
+        if(direct!=null&&direct.isValid())return marinePieces(direct)||townPieces(direct)||modernSurface(level,t,direct)!=null
                 ||direct.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance);
         var refs=local.getReferencesForStructure(structure);
         if(refs.isEmpty()||refs.size()>MAX_REFERENCES)return true;
@@ -794,7 +823,7 @@ final class WayfindingTargets {
             if(root==null)return true;
             var start=root.getStartForStructure(structure);
             if(start==null||!start.isValid()||start.getChunkPos().toLong()!=ref)return true;
-            if(townPieces(start)||modernSurface(level,t,start)!=null||start.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance))return true;
+            if(marinePieces(start)||townPieces(start)||modernSurface(level,t,start)!=null||start.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance))return true;
             if(exactSurveyStart(level,t,start))old=true;else return true;
         }
         return !old;
@@ -862,6 +891,7 @@ final class WayfindingTargets {
 
     private static boolean exactSurveyStart(ServerLevel level,Target target,StructureStart start){
         if(townPieces(start))return exactTown(level,target,start)!=null;
+        if(marinePieces(start))return exactMarine(level,target,start);
         if(modernSurface(level,target,start)!=null)return true;
         if(start.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance))return false;
         if(storedOnlySurvey(target))return actualStoredRoot(level,target,start);

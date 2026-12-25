@@ -140,7 +140,11 @@ public final class BadlandsProductionAtmosphere {
         Data d=data(p.serverLevel());var t=town(d,i,true);if(t!=null&&!t.reward){t.reward=true;d.setDirty();LOG.info("RIFTSTRATA_BADLANDS_REWARD root={} chest={}",i.root(),chest);}
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void onBreak(BlockEvent.BreakEvent e){if(e.getPlayer() instanceof ServerPlayer p)touch(p,e.getPos());}
-    @SubscribeEvent(priority=EventPriority.LOWEST) public static void onPlace(BlockEvent.EntityPlaceEvent e){if(e.getEntity() instanceof ServerPlayer p)touch(p,e.getPos());}
+    @SubscribeEvent(priority=EventPriority.LOWEST) public static void onPlace(BlockEvent.EntityPlaceEvent e){
+        if(!(e.getEntity() instanceof ServerPlayer p))return;
+        touch(p,e.getPos());
+        if(e instanceof BlockEvent.EntityMultiPlaceEvent multi)for(var snapshot:multi.getReplacedBlockSnapshots())touch(p,snapshot.getPos());
+    }
     private static void touch(ServerPlayer p,BlockPos w){
         var level=p.serverLevel();var found=localInstance(level,w);if(found.isEmpty())return;var i=found.get();
         Integer bit=Source.DEF.editBits.get(i.local(w));if(bit==null)return;
@@ -191,30 +195,37 @@ public final class BadlandsProductionAtmosphere {
     }
     private static void advance(ServerLevel level,Data d,TownState t,Event e,Slot s){
         int time=s.elapsed;
-        for(var cue:e.cues())if(cue.tick()==time)sound(level,t.i,cue);
-        edit(level,t,e,time);
+        boolean awaitingInitial=false;
+        // Native readiness is distinct from occupied. At the authored spawn offset,
+        // keep the timeline at that exact offset until every initial site has a real
+        // disposition (or the finite readiness HOLD). Never repeat a cue/edit while waiting.
         if(e.spawnCount()>0&&time>=e.spawnTick())for(int site=0;site<e.spawnCount();site++){
             int bit=1<<site;if((s.done&bit)!=0||time<s.due[site])continue;
+            boolean initial=(s.occupiedRetries&bit)==0&&time==e.spawnTick();
             var outcome=BadlandsProductionEncounters.attempt(level,t.i,e.name(),site);
             switch(outcome){
                 case RETRY_NOT_READY -> {
                     if(++s.wait[site]>=READY_WAIT){s.done|=bit;s.committed=true;LOG.info("RIFTSTRATA_BADLANDS_SITE_READINESS_HOLD root={} event={} site={}",t.i.root(),e.name(),site);}
+                    else if(initial)awaitingInitial=true;
                     else s.due[site]=time+1;
                 }
                 case RETRY_OCCUPIED -> {
                     if((s.occupiedRetries&bit)!=0){s.done|=bit;s.committed=true;}
-                    else{s.occupiedRetries|=bit;s.due[site]=time+60;s.committed=true;}
+                    else{s.occupiedRetries|=bit;s.due[site]=time+60;s.wait[site]=0;s.committed=true;}
                 }
                 case SPAWNED,SKIP -> {s.done|=bit;s.committed=true;}
             }
         }
+        if(awaitingInitial){d.setDirty();return;}
+        for(var cue:e.cues())if(cue.tick()==time)sound(level,t.i,cue);
+        edit(level,t,e,time);
         if(e.spawnCount()==0&&time>=e.commitTick())s.committed=true;
         if(time>=e.lastTick()&&s.done==((1<<e.spawnCount())-1)){s.complete=true;s.committed=true;}
         s.elapsed=Math.min(1000,time+1);d.setDirty();
     }
     /** Existing server-level END dispatch only; active work is proportional to nearby live survival players. */
     public static void tick(ServerLevel level){
-        if(!level.dimension().equals(Level.OVERWORLD)||level.players().isEmpty())return;
+        if(!level.dimension().equals(Level.OVERWORLD))return;
         var d=data(level);var seen=new HashMap<Long,List<ServerPlayer>>();var instances=new HashMap<Long,BadlandsProductionTown.Instance>();
         for(var p:level.players())if(survival(p)){
             var i=localInstance(level,p.blockPosition());if(i.isEmpty())continue;long root=i.get().root().toLong();

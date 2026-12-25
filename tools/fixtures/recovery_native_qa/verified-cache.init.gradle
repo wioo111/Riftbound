@@ -1,0 +1,17 @@
+def cacheMirror = new File(System.getenv('RIFT_QA_MAVEN')).toURI()
+beforeSettings { s -> s.pluginManagement.repositories.maven { name='RiftVerifiedCache'; url=cacheMirror } }
+allprojects { p ->
+    p.buildscript.repositories.maven { name='RiftVerifiedCache'; url=cacheMirror }
+    p.repositories.maven { name='RiftVerifiedCache'; url=cacheMirror }
+    p.pluginManager.withPlugin('java') {
+        // Export actual freshly produced Mojmap archive BEFORE Forge's reobf finalizer.
+        p.tasks.named('jar').configure { jar ->
+            jar.doLast {
+                def d = new File(System.getenv('RIFT_QA_RECEIPTS'))
+                d.mkdirs()
+                new File(d,'mapped.jar').bytes=jar.archiveFile.get().asFile.bytes
+                new File(d,'compile-classpath.txt').text=p.sourceSets.main.compileClasspath.asPath+'\n'
+            }
+        }
+    }
+}

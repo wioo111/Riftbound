@@ -2,6 +2,7 @@ package dev.riftstrata.world.dungeon;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.*;
+import dev.riftstrata.world.reshape.*;
 import java.util.function.Supplier;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
@@ -44,41 +45,22 @@ public final class ShallowPrisonStructure extends Structure {
     }
     public static void register(IEventBus bus) { TYPES.register(bus); }
     @Override public StructureType<?> type() { return TYPE.get(); }
-    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
-        if (!(c.chunkGenerator() instanceof NoiseBasedChunkGenerator generator)) return Optional.empty();
-        var chunk=c.chunkPos();
-        int x=chunk.getMiddleBlockX(),z=chunk.getMiddleBlockZ();
-        if (!host(c,x,80,z)) return Optional.empty();
-        var random=new WorldgenRandom(new LegacyRandomSource(0));
-        random.setLargeFeatureWithSalt(c.seed(),chunk.x,chunk.z,SALT^0x0102aba3);
-        int arm=random.nextInt(2),first=random.nextInt(4),front=arm==0?9:14;
+    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){return AdaptiveStockSurfaceStructure.stub(nativePlan(c,null));}
+    public AdaptiveStockSurfaceStructure.Plan nativePlan(GenerationContext c,ChunkGeneratorStructureState confined){
+        if(!(c.chunkGenerator() instanceof NoiseBasedChunkGenerator generator)||!generator.stable(NoiseGeneratorSettings.OVERWORLD))return AdaptiveStockSurfaceStructure.Plan.unknown();
+        var chunk=c.chunkPos();int x=chunk.getMiddleBlockX(),z=chunk.getMiddleBlockZ();
         int grade=generator.getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState())-1;
-        if (grade<64 || grade>128 || !host(c,x,grade,z) || !avoids(c)) return Optional.empty();
+        var random=new WorldgenRandom(new LegacyRandomSource(0));random.setLargeFeatureWithSalt(c.seed(),chunk.x,chunk.z,SALT^0x0102aba3);
+        int arm=random.nextInt(2),first=random.nextInt(4);
         var holder=arm==0?west:east;
-        String name="ancient/expansion_prison_"+arm;
-        if (holder.unwrapKey().filter(k->k.location().equals(new ResourceLocation(MOD,name))).isEmpty()
-            || holder.value().size()!=1) return Optional.empty();
-        var element=holder.value().getRandomTemplate(random);
-        if (!(element instanceof SinglePoolElement) || element.getProjection()!=StructureTemplatePool.Projection.RIGID) return Optional.empty();
-        for (int a=0;a<4;a++) {
-            int direction=(first+a)%4;
-            if (!fits(c,generator,x,grade,z,front,direction)) continue;
-            if (!avoidsStrongholds(c)) return Optional.empty();
-            Rotation r=Rotation.values()[direction];
-            BlockPos origin=new BlockPos(x+dx(-front,1,direction),grade-7,z+dz(-front,1,direction));
-            var compactBounds=element.getBoundingBox(c.structureTemplateManager(),origin,r);
-            if (!dimensions(compactBounds,direction,COMPACT_WIDTH)) return Optional.empty();
-            // Preserve compact admission and serialized compact template IDs.
-            // Extend only if the extra footprint has native support and the
-            // exact optional rigid pool is available; never retry a seed or
-            // load a remote chunk to make an annex fit.
-            var extension=expanded(c,generator,x,grade,z,front,direction,arm,origin,r);
-            var chosen=extension.orElse(element);
-            var bounds=extension.isPresent()?chosen.getBoundingBox(c.structureTemplateManager(),origin,r):compactBounds;
-            return Optional.of(new GenerationStub(new BlockPos(x,grade+1,z), builder -> builder.addPiece(
-                new PoolElementStructurePiece(c.structureTemplateManager(),chosen,origin,chosen.getGroundLevelDelta(),r,bounds))));
-        }
-        return Optional.empty();
+        String old="ancient/expansion_prison_"+arm,name="ancient/expansion_prison_extended_"+arm;
+        if(holder.unwrapKey().filter(k->k.location().equals(new ResourceLocation("riftstrata",old))).isEmpty()||holder.value().size()!=1)return AdaptiveStockSurfaceStructure.Plan.unknown();
+        var selected=c.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL).getHolder(ResourceKey.create(Registries.TEMPLATE_POOL,new ResourceLocation("riftstrata",name)));
+        if(selected.isEmpty()||selected.get().value().size()!=1)return AdaptiveStockSurfaceStructure.Plan.unknown();
+        var original=holder.value().getRandomTemplate(random);
+        if(!(original instanceof SinglePoolElement)||original.getProjection()!=StructureTemplatePool.Projection.RIGID)return AdaptiveStockSurfaceStructure.Plan.unknown();
+        var element=selected.get().value().getRandomTemplate(net.minecraft.util.RandomSource.create(0L));
+        return AdaptiveBuriedSites.plan(c,arm==0?AdaptiveSurfacePiece.Family.PRISON_W:AdaptiveSurfacePiece.Family.PRISON_E,element,Rotation.values()[first],grade,confined);
     }
     private static boolean dimensions(BoundingBox bounds,int direction,int width) {
         return bounds.getYSpan()==10 && (direction%2==0

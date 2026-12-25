@@ -41,8 +41,8 @@ public final class AdaptiveStockSurfaceStructure extends Structure {
     }
     public enum Status { COMPLETE, ABSENT, UNKNOWN }
     public record Plan(Status status,BlockPos anchor,AdaptiveSurfacePiece piece,AdaptiveSurfacePiece.Protection protection){
-        static Plan absent(){return new Plan(Status.ABSENT,null,null,null);}
-        static Plan unknown(){return new Plan(Status.UNKNOWN,null,null,null);}
+        public static Plan absent(){return new Plan(Status.ABSENT,null,null,null);}
+        public static Plan unknown(){return new Plan(Status.UNKNOWN,null,null,null);}
         static Plan complete(GenerationContext c,BlockPos host,AdaptiveSurfacePiece p){return new Plan(Status.COMPLETE,host,p,p.protection(c));}
         public List<BoundingBox> logicalBoxes(){return piece==null?List.of():List.of(piece.getBoundingBox());}
     }
