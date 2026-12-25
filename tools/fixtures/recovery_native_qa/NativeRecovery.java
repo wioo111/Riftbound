@@ -119,16 +119,19 @@ public final class NativeRecovery {
         need(chunks.getChunkNow(q.x,q.z)==null,"candidate already FULL "+q);
         // Same native anchor Y as BadlandsProductionTown.nativePlan and GenerationStub.
         // No terrain-score or preference filter.
-        int x=q.getMiddleBlockX(),z=q.getMiddleBlockZ(),y=g.getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,w,chunks.randomState());
+        long c0=System.nanoTime();int x=q.getMiddleBlockX(),z=q.getMiddleBlockZ(),y=g.getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,w,chunks.randomState());
         boolean placement=spread.isStructureChunk(chunks.getGeneratorState(),q.x,q.z);
         boolean biome=structure.biomes().contains(g.getBiomeSource().getNoiseBiome(x>>2,y>>2,z>>2,chunks.randomState().sampler()));
         log("CANDIDATE i="+examined+++" root="+q.x+","+q.z+" placement="+placement+" biome="+biome+" surfaceY="+y);
+        log("NATIVE_CANDIDATE_NS root="+q.x+","+q.z+" nanos="+(System.nanoTime()-c0));
         if(!placement||!biome)return;
         root=q;selected=true;log("FIRST_ELIGIBLE root="+root.x+","+root.z+" noReplacement=true");
-        var actual=structure.generate(w.registryAccess(),g,g.getBiomeSource(),chunks.randomState(),w.getStructureManager(),w.getSeed(),root,0,w,structure.biomes()::contains);
+        long g0=System.nanoTime();var actual=structure.generate(w.registryAccess(),g,g.getBiomeSource(),chunks.randomState(),w.getStructureManager(),w.getSeed(),root,0,w,structure.biomes()::contains);
+        log("NATIVE_GENERATE_NS root="+root.x+","+root.z+" nanos="+(System.nanoTime()-g0));
         need(chunks.getChunkNow(root.x,root.z)==null,"detached no native target load");
         if(!actual.isValid()){log("SELECTED_HOLD root="+root.x+","+root.z+" reason=invalidNativeStart");finish();return;}
-        String digest=identity(actual);var footprint=footprint(actual);
+        long i0=System.nanoTime();String digest=identity(actual);var footprint=footprint(actual);
+        log("OBSERVER_SIGNATURE_FOOTPRINT_NS nanos="+(System.nanoTime()-i0));
         var descriptor=actual.getPieces().get(0).createTag(StructurePieceSerializationContext.fromLevel(w));
         need(descriptor.contains("TownOrigin",Tag.TAG_LONG)&&descriptor.contains("TownTurn",Tag.TAG_STRING),"missing actual native town layout descriptor");
         need(descriptor.contains("TownVersion",Tag.TAG_INT)&&descriptor.contains("TownApproachEnd",Tag.TAG_INT)&&descriptor.contains("TownApproachMode",Tag.TAG_INT)&&descriptor.contains("TownApproachEndX",Tag.TAG_INT),"missing native producer approach fields");
