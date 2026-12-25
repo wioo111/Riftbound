@@ -148,7 +148,10 @@ public final class BadlandsProductionPiece extends StructurePiece {
         if(!clearForeign(region,supplied,instance,foreign)){hold(chunk,instance,"missing or ambiguous native structure metadata");return;}
         try{
             boolean success=order<127?source(region,supplied,writable,foreign):approach(region,supplied,writable,foreign);
-            if(success)com.mojang.logging.LogUtils.getLogger().info("RIFTSTRATA_BADLANDS_PRODUCTION_WRITE root={} chunk={} order={}",instance.root(),chunk,order);
+            if(success){
+                BadlandsProductionWitness.note(region.getLevel(),supplied,instance);
+                com.mojang.logging.LogUtils.getLogger().info("RIFTSTRATA_BADLANDS_PRODUCTION_WRITE root={} chunk={} order={}",instance.root(),chunk,order);
+            }
         }catch(Exception e){hold(chunk,instance,e.toString());}
     }
     private boolean source(WorldGenRegion region,ChunkAccess supplied,BoundingBox writable,List<BoundingBox> foreign)throws Exception{
