@@ -1,0 +1,335 @@
+{
+  "scope": "Exact original live command-controlled native iron case. Source-bound old actual failure, not post-fix or natural encounter proof.",
+  "input": {
+    "cohort": [
+      "acid_beetle",
+      "ash_feather_hunter",
+      "bell_keeper",
+      "bone_stitcher",
+      "coffin_revenant",
+      "copper_sentinel",
+      "corpse_dog",
+      "corrosion_wing",
+      "court_guard",
+      "crag_burrower",
+      "crimson_hunter",
+      "iron_mask_prisoner",
+      "lampless_watchman",
+      "lost_sentinel",
+      "mimic",
+      "night_hag",
+      "red_clad_ghost",
+      "rift_hound",
+      "shriek_wraith",
+      "silent_miner",
+      "stele_bearer",
+      "void_eel",
+      "wendigo",
+      "werewolf",
+      "wraith"
+    ],
+    "controlledFlat": true,
+    "difficulty": "normal",
+    "dispositionFilter": "active",
+    "exactRequested": [],
+    "fixedDayTime": 18000,
+    "forgeArgs": "8bf4398328de5707a6bfb5ea84d286cc20bf72884b19b83f351495f1e7cd654a",
+    "habitatFilter": "dry",
+    "javaSource": "d9d6131a8bbcf709e230a978ae03df8d7cf6e36d67418170a1308ecfb4d5afef",
+    "levelSeed": 3332026,
+    "mapped": "9e6d3a3c4ed4a007ddf85603c7a4a34e356b1eaf80dea61f9552d283785975e1",
+    "mode": "iron",
+    "observer": "62eea00c9a2470b4bd48c37f9b9744f2a2215acee3e7843421f8e3d85a72af9b",
+    "official": "220dfb565390e8ceaee706a5abd11148024c064af7d2f3a7c837c81744af4442",
+    "plan": "106fced4a5863bd9781374a7e13b9315ae2e69cf6d5cc124bd4dd6d2fc4fa521",
+    "prefix": "",
+    "production": "cac704f0c2c01b0beb47a12b38c0152a7eda99888ec416469c8e17cc29f14a86",
+    "qaAllocation": {
+      "allocationID": "dc1-iron-dry-active-01",
+      "allocationSHA": "d9e1460b50c09f3eb8f513db36bd2879e8aa9807a53d986750b098a4b76f6ced",
+      "cpu": [
+        0,
+        1,
+        2
+      ],
+      "mode": "combat",
+      "nonPerformance": true
+    },
+    "source": "dc1fc78d32bba87d36fcfaa9d1c6895abc05c5ebb7a9a32fe60aef92c9ae16eb",
+    "sourceCatalog": "011d829a9db8aa4aef42c92d159ac4ea8ced0926430b85b5b7640d58fa18199f"
+  },
+  "actualCaseLineSHA": "5c1173f0c648aec69d391ea485c473f5e529a72f784b2e6f1bdfbb11a15baecf",
+  "actualNativeCase": {
+    "case": {
+      "id": "rift_hound",
+      "disposition": "hostile",
+      "habitat": "land",
+      "distance": 3.0,
+      "armor": "iron",
+      "mode": "stand"
+    },
+    "elapsed": 300,
+    "actualDayTime": 18000,
+    "actualDifficulty": "normal",
+    "victimUUID": "727cf118-ad97-45c0-bcca-90e28c189bba",
+    "actualPlayerStart": [
+      0.5,
+      130.0,
+      0.5
+    ],
+    "actualCreatureStart": [
+      3.5,
+      130.0,
+      0.5
+    ],
+    "actualStartingArmor": [
+      "minecraft:iron_boots:enchanted=false",
+      "minecraft:iron_leggings:enchanted=false",
+      "minecraft:iron_chestplate:enchanted=false",
+      "minecraft:iron_helmet:enchanted=false"
+    ],
+    "actualClass": "dev.riftstrata.world.riftlife.RiftHound",
+    "isEnemy": true,
+    "nativeAwarenessTicks": 297,
+    "within3_2Ticks": 300,
+    "visibleTicks": 300,
+    "attemptEvents": 0,
+    "hurtEvents": 0,
+    "postArmorEvents": 0,
+    "shieldEvents": 0,
+    "attackAttemptsDuringPossibleInvulnerability": 0,
+    "otherAttackEvents": 0,
+    "startHP": 20.0,
+    "endHP": 20.0,
+    "actualOwnHpLoss": 0.0,
+    "unrelatedHpLoss": 0.0,
+    "armor": 15,
+    "armorWear": 0,
+    "shieldWear": 0,
+    "airRemaining": 300,
+    "creditedDeath": false,
+    "nativeKilledRemoval": false,
+    "playerAttackPackets": 0,
+    "actualOfferedLoot": {},
+    "nativeItemEntityJoinUUIDs": [],
+    "actualPickupRequestUUIDs": [],
+    "remainingDropEntities": [],
+    "actualPlayerInventoryCounts": {},
+    "initialPlayerInventoryCounts": {
+      "minecraft:arrow": 24,
+      "minecraft:bow": 1,
+      "minecraft:iron_sword": 1
+    },
+    "timeline": [
+      {
+        "tick": 0,
+        "event": "native_setup",
+        "details": "actual class=dev.riftstrata.world.riftlife.RiftHound Enemy=true AI=true maxHP=20.0 dimensions=1.02x0.92 attack=6.0 iron=15"
+      },
+      {
+        "tick": 28,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=0.978335"
+      },
+      {
+        "tick": 35,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.tear pitch=0.9822435"
+      },
+      {
+        "tick": 38,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=0.97698367"
+      },
+      {
+        "tick": 61,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=1.0187672"
+      },
+      {
+        "tick": 68,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.tear pitch=1.0309811"
+      },
+      {
+        "tick": 71,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=1.0103401"
+      },
+      {
+        "tick": 81,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=0.995694"
+      },
+      {
+        "tick": 88,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.tear pitch=1.0010886"
+      },
+      {
+        "tick": 91,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=1.0146928"
+      },
+      {
+        "tick": 101,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=1.0252761"
+      },
+      {
+        "tick": 108,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.tear pitch=1.0130824"
+      },
+      {
+        "tick": 111,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=0.98319215"
+      },
+      {
+        "tick": 121,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=0.9825406"
+      },
+      {
+        "tick": 128,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.tear pitch=0.968775"
+      },
+      {
+        "tick": 131,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=0.9767868"
+      },
+      {
+        "tick": 141,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=1.036465"
+      },
+      {
+        "tick": 148,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.tear pitch=1.026411"
+      },
+      {
+        "tick": 151,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=1.0129039"
+      },
+      {
+        "tick": 161,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=1.0146599"
+      },
+      {
+        "tick": 168,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.tear pitch=0.9736963"
+      },
+      {
+        "tick": 171,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=1.0331614"
+      },
+      {
+        "tick": 181,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=0.96511644"
+      },
+      {
+        "tick": 188,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.tear pitch=1.0364859"
+      },
+      {
+        "tick": 191,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=0.9803121"
+      },
+      {
+        "tick": 201,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=1.0130972"
+      },
+      {
+        "tick": 208,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.tear pitch=1.0047799"
+      },
+      {
+        "tick": 211,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=1.0243751"
+      },
+      {
+        "tick": 221,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=0.99589735"
+      },
+      {
+        "tick": 228,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.tear pitch=1.0170639"
+      },
+      {
+        "tick": 231,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=1.005823"
+      },
+      {
+        "tick": 241,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=0.994376"
+      },
+      {
+        "tick": 248,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.tear pitch=0.9741087"
+      },
+      {
+        "tick": 251,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=1.0170686"
+      },
+      {
+        "tick": 261,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=0.9725996"
+      },
+      {
+        "tick": 268,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.tear pitch=0.9953177"
+      },
+      {
+        "tick": 271,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=0.98844177"
+      },
+      {
+        "tick": 281,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=0.98023415"
+      },
+      {
+        "tick": 288,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.tear pitch=1.0325025"
+      },
+      {
+        "tick": 291,
+        "event": "native_sound",
+        "details": "riftstrata:rift.rift_hound.close pitch=1.026954"
+      }
+    ]
+  },
+  "actualHeartbeats": [
+    "HOSTILE_QA HEARTBEAT rift_hound age=40 HP=20.0 own loss=0.0 attempts=0 distance=2.344779",
+    "HOSTILE_QA HEARTBEAT rift_hound age=80 HP=20.0 own loss=0.0 attempts=0 distance=1.9843185",
+    "HOSTILE_QA HEARTBEAT rift_hound age=120 HP=20.0 own loss=0.0 attempts=0 distance=1.9843185",
+    "HOSTILE_QA HEARTBEAT rift_hound age=160 HP=20.0 own loss=0.0 attempts=0 distance=1.9843185",
+    "HOSTILE_QA HEARTBEAT rift_hound age=200 HP=20.0 own loss=0.0 attempts=0 distance=1.9843185",
+    "HOSTILE_QA HEARTBEAT rift_hound age=240 HP=20.0 own loss=0.0 attempts=0 distance=1.9843185",
+    "HOSTILE_QA HEARTBEAT rift_hound age=280 HP=20.0 own loss=0.0 attempts=0 distance=1.9843185"
+  ]
+}

@@ -85,9 +85,20 @@ public final class RiftHound extends Monster implements GeoEntity {
         nextHunt=Math.max(nextHunt,level().getGameTime()+600);
         huntOrigin=null;getNavigation().stop();
     }
+    /** Keep vanilla horizontal reach exactly. A committed vertical pounce can already be
+     * in physical body contact with the target while their two feet heights differ.
+     * Test the actual body intervals, allowing at most a narrow eighth-block gap at
+     * a single step or edge. Distant/above/below bodies still cannot be struck. */
+    static boolean pounceContact(double dx,double dz,float width,float targetWidth,
+                                  double minY,double maxY,double targetMinY,double targetMaxY){
+        float reach=width*2;
+        return dx*dx+dz*dz<=reach*reach+targetWidth
+                && minY<=targetMaxY+.125 && targetMinY<=maxY+.125;
+    }
     private boolean inReach(LivingEntity target){
-        float width=getBbWidth()*2;
-        return distanceToSqr(target)<=width*width+target.getBbWidth();
+        var body=getBoundingBox();var other=target.getBoundingBox();
+        return pounceContact(getX()-target.getX(),getZ()-target.getZ(),getBbWidth(),target.getBbWidth(),
+                body.minY,body.maxY,other.minY,other.maxY);
     }
     private void beginAttack(LivingEntity target){
         attackTarget=target;attackAge=0;posture(2);getNavigation().stop();
