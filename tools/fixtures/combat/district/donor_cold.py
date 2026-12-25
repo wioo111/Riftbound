@@ -1,0 +1,100 @@
+"""Strict independent, read-only marine source → saved Anvil oracle. Consumes the *official production JAR*."""
+from collections import Counter
+from pathlib import Path
+import gzip, hashlib, json, sys, zipfile
+import cold
+from cold import need
+sys.path.insert(0,str(cold.ROOT/'tools/fixtures/far_rift_life'))
+from collect_saved_population import read_chunk,palette
+FIXED=7105814753089342048;ROOT=(-456,486);RID='riftstrata:abyss_trench'
+FEET=[(x,y,z) for x,y in ((3,28),(7,24),(11,20),(15,16),(19,12),(23,8))for z in(8,20)]+[(27,4,14),(14,15,21),(16,15,21)]
+LIQ={'water','lava','bubble_column','seagrass','tall_seagrass','kelp','kelp_plant'};WET=LIQ-{'lava'}
+BED=set('stone granite diorite andesite cobblestone deepslate tuff dirt coarse_dirt rooted_dirt grass_block podzol mycelium clay sandstone red_sandstone calcite smooth_basalt basalt magma_block obsidian dripstone_block sculk infested_stone infested_deepslate ice packed_ice blue_ice snow_block moss_block mud terracotta bedrock'.split())|{p+'terracotta' for p in ('white_','orange_','magenta_','light_blue_','yellow_','lime_','pink_','gray_','light_gray_','cyan_','purple_','blue_','brown_','green_','red_','black_')}|{p+n+'_ore' for p in ('','deepslate_')for n in ('coal','iron','copper','gold','redstone','lapis','diamond','emerald')}
+# Neighbour joins, for exactly these nonmoving source materials; report every differing key.
+JOINS={'dark_oak_fence':{'west','north','east','south'},'prismarine_wall':{'west','north','east','south','up'},'redstone_wire':{'west','north','east','south'}}
+def text_value(s):
+    a=json.loads(s)
+    return a if isinstance(a,str) else a.get('text') if isinstance(a,dict) and set(a)=={'text'} else a
+
+def block_equal(want,got):
+    name=want['Name'].removeprefix('minecraft:');other=got['Name'].removeprefix('minecraft:');p=want.get('Properties',{});q=got.get('Properties',{})
+    if name=='water':return (other in WET and q.get('level','0')=='0'), ('wet-equivalent:'+other if other!=name else '')
+    if name!=other:return False,''
+    if name=='bubble_column' and p.get('drag','true')!=q.get('drag','true'):return False,''
+    different={k for k,v in p.items()if q.get(k)!=v}
+    return different<=JOINS.get(name,set()),','.join(sorted(different))
+
+def be_equal(want,got):
+    if not got or not want.get('id') or got.get('id')!=want.get('id'):return False
+    for k,v in want.items():
+        if k in ('front_text','back_text'):
+            real=got.get(k,{})
+            if real.get('color','black')!=v.get('color','black') or bool(real.get('has_glowing_text',False))!=bool(v.get('has_glowing_text',False)):return False
+            for msg in ('messages','filtered_messages'):
+                if msg in v and list(map(text_value,v[msg]))!=list(map(text_value,real.get(msg,[]))):return False
+        elif k not in ('x','y','z') and got.get(k,False if k=='is_waxed' else None)!=v:return False
+    return True
+
+def transformed(piece,point):
+    x,y,z=point;r=piece['rotation'];need(r in ('NONE','COUNTERCLOCKWISE_90'),'unsupported marine rotation '+r)
+    return (piece['PosX']+(x if r=='NONE' else z),piece['PosY']+y,piece['PosZ']+(z if r=='NONE' else -x))
+
+def exact_geometry(jar,pieces):
+    out={};feet=set();hist=Counter();asset_hashes={};tables={};bbs=[];v0=pieces[0]
+    for piece in pieces:
+        role=piece['MarineRole'];asset=piece['MarineAsset'];need(asset.startswith('riftstrata:abyss/'),'foreign template')
+        k=asset.split(':',1)[1]
+        if k not in tables:
+            raw=jar.read('data/riftstrata/structures/'+k+'.nbt');asset_hashes[k]=hashlib.sha256(raw).hexdigest();tables[k]=cold.nbt_lite(gzip.decompress(raw))
+        t=tables[k];d=t['size'];p0=transformed(piece,(0,0,0));p1=transformed(piece,tuple(i-1 for i in d));a=[min(i,j)for i,j in zip(p0,p1)];b=[max(i,j)for i,j in zip(p0,p1)];top=piece['MarineUpper'];need(top>=b[1] and (role=='ROOT' or top==b[1]) and piece['BB']==a+[b[0],top,b[2]],('typed bounds',asset));bbs.append(piece['BB'])
+        for row in t['blocks']:
+            pos=row['pos'];q=transformed(piece,pos);s=t['palette'][row['state']];need(q not in out,('source cells overlap',asset,q))
+            if piece['rotation']!='NONE':need(role=='GALLERY' and not s.get('Properties'),('rotated directional source requires new independent mapping',s))
+            out[q]=(s,row.get('nbt'));hist[role]+=1
+            name=s['Name'].split(':')[-1]
+            if role not in ('ROOT','SHAFT') and pos[1]==0 and name not in LIQ|{'air','void_air','cave_air'} and s.get('Properties',{}).get('waterlogged','false')!='true':feet.add((q,'dark_prismarine'))
+        if role=='ROOT':
+            for v in FEET:feet.add((transformed(piece,v),'cobbled_deepslate'))
+            for y in range(49,top-piece['PosY']+1):
+                for x in range(3,6):
+                    for z in range(7,10):
+                        q=transformed(piece,(x,y,z));need(q not in out,('root extension overlaps source',q));out[q]=({'Name':'minecraft:water'},None);hist['EXTRA']+=1
+    need(hist['BODY']>40000 and hist['ROOT']>8000 and hist['SHAFT']==20*675 and hist['GALLERY']==8*625 and hist['TURN']==4*125 and hist['MARKER']==24*4 and len(feet)>150,'insufficient authored source')
+    footprint={(cx,cz) for x,y,z,X,Y,Z in bbs for cx in range(x//16,X//16+1)for cz in range(z//16,Z//16+1)}
+    return out,feet,hist,asset_hashes,footprint
+
+def audit(world,jarpath,warm):
+    need(warm['seed']==FIXED and warm['startPieces']==62,'unexpected donor');raw=read_chunk(world/'region',*ROOT);need(raw is not None,'no natural fixed root');cold.start_ref(world,FIXED,ROOT)
+    st=raw['structures']['starts'][RID];need(warm['origin']==[st['Children'][0][k]for k in ('PosX','PosY','PosZ')],'source moved')
+    with zipfile.ZipFile(jarpath) as jar:authored,feet,hist,assets,foot=exact_geometry(jar,st['Children'])
+    need(foot==set(map(tuple,warm['footprint'])) and warm['checked']==len(foot)==len(warm['footprint']),'incomplete observer footprint')
+    packed=(ROOT[0]&0xffffffff)|((ROOT[1]&0xffffffff)<<32);chunks={};bes={};errors=[];diffs=Counter();nbe=0;support=0;beds=Counter()
+    for q in foot:
+        c=read_chunk(world/'region',*q);need(c and c['DataVersion']==3465 and c['Status']=='minecraft:full' and (c['xPos'],c['zPos'])==q,('current FULL',q))
+        need(q==ROOT or packed in (i&((1<<64)-1) for i in c['structures']['References'].get(RID,[])),('foreign/absent reference',q));chunks[q]={s['Y']:s.get('block_states') for s in c['sections']}
+        for be in c['block_entities']:
+            xyz=tuple(be[k]for k in ('x','y','z'));need(xyz not in bes,('duplicate block entity',xyz));bes[xyz]=be
+    def state(p):
+        x,y,z=p;s=chunks[x//16,z//16].get(y//16);need(s is not None,('no saved exact section',p));return palette(s,(y&15)*256+(z&15)*16+(x&15),4)
+    for q,(src,be) in authored.items():
+        got=state(q);ok,why=block_equal(src,got)
+        if not ok:
+            diffs['unexpected state']+=1
+            if len(errors)<100:errors.append(('state',q,src,got))
+        elif why:diffs[why]+=1
+        if be:
+            nbe+=1
+            if not be_equal(be,bes.get(q)):
+                diffs['wrong block entity']+=1
+                if len(errors)<100:errors.append(('block entity',q,be,bes.get(q)))
+    for (x,start,z),fill in feet:
+        for y in range(start-1,-65,-1):
+            q=(x,y,z);s=state(q);name=s['Name'].removeprefix('minecraft:')
+            if name==fill and not s.get('Properties'):support+=1;continue
+            if name in BED and s.get('Properties',{}).get('waterlogged','false')=='false' and q not in bes:beds[name]+=1;break
+            diffs['unexpected foundation']+=1
+            if len(errors)<100:errors.append(('foundation',q,fill,s))
+            break
+        else:diffs['unrooted']+=1;errors.append(('unrooted',(x,start,z)))
+    roster=cold.immutable_snap(world,FIXED,ROOT)
+    return dict(passed=not errors and len(roster)==15 and len(feet)==sum(beds.values()),fixedRoot=list(ROOT),seed=FIXED,full=len(foot),authoredOrExtendedChecks=len(authored),typedBlockEntityChecks=nbe,sourceRowsByRole=dict(hist),foundations=len(feet),shaftFillChecks=support,bedContacts=dict(beds),legalOrInvalidChanges=dict(diffs),residents=len(roster),errors=errors,assets=assets)
