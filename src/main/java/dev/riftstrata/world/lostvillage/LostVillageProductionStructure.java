@@ -266,6 +266,7 @@ public final class LostVillageProductionStructure extends Structure {
     public static Optional<Instance> loadedInstance(net.minecraft.server.level.ServerLevel level,net.minecraft.world.level.chunk.LevelChunk chunk){
         return LostVillageProductionWitness.loadedInstance(level,chunk);
     }
+    public static Optional<Instance> loadedFinalInstance(net.minecraft.server.level.ServerLevel level,net.minecraft.world.level.chunk.LevelChunk chunk){return loadedInstance(level,chunk);}
     public static Optional<Instance> fromStart(StructureStart start){
         if(start==null||!start.isValid()||!(start.getStructure() instanceof LostVillageProductionStructure))return Optional.empty();
         var children=start.getPieces();if(children.isEmpty()||!(children.get(0) instanceof LostVillageProductionPiece first))return Optional.empty();

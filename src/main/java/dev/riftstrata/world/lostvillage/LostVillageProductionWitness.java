@@ -65,7 +65,7 @@ public final class LostVillageProductionWitness {
             new Witness(current.instance(),current.chunk(),current.dimension(),Map.of(),current.fresh(),true):current);
     }
     public static Optional<LostVillageProductionStructure.Instance> loadedInstance(ServerLevel level,LevelChunk chunk){
-        var w=localWitness(level,chunk);if(w.isEmpty())return Optional.empty();var row=w.get();
+        var w=localWitness(level,chunk);if(w.isEmpty())return Optional.empty();var row=w.get();if(!row.lateVerified())return Optional.empty();
         var key=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(STRUCTURE);
         var root=row.instance().root();var resident=level.getChunkSource().getChunkNow(root.x,root.z);
         if(resident!=null&&!LostVillageProductionStructure.fromStart(resident.getStartForStructure(key)).filter(row.instance()::equals).isPresent())return Optional.empty();

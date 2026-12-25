@@ -29,7 +29,11 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid="riftstrata")
 public final class LostVillageProductionLateFeature extends Feature<NoneFeatureConfiguration> {
     private static final org.slf4j.Logger LOG=com.mojang.logging.LogUtils.getLogger();
-    private static final int TOP_CAP=2048,LOAD_CAP=128,MAX_PENDING=64,MAX_PER_TICK=8,MAX_WRITES_PER_TICK=512;
+    private static final int TOP_CAP=2048,MAX_PENDING=64,MAX_PER_TICK=8,MAX_WRITES_PER_TICK=512;
+    // An individual first-load transaction may consume the full already
+    // bounded per-tick budget. Never split an atomic correction across an
+    // exposure boundary. Actual native decoration can change >128 cells.
+    private static final int LOAD_CAP=MAX_WRITES_PER_TICK;
     private static final Set<String> CONNECTION=Set.of("north","east","south","west","up","shape","powered","attached","open","in_wall");
     private static final Map<LevelChunkSection,Receipt> completed=Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<ServerLevel,ArrayDeque<Ready>> pending=Collections.synchronizedMap(new WeakHashMap<>());
@@ -218,11 +222,18 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
             synchronized(pending){var q=pending.get(level);if(q==null||q.isEmpty()){pending.remove(level);return;}ready=q.removeFirst();}
             var chunk=ready.chunk().get();var r=ready.receipt();var p=ready.plan();
             if(chunk==null||level.getGameTime()-ready.tick()>2||level.getGameTime()<ready.tick()
-                ||p.edits().size()>remaining||playersNear(level,chunk.getPos())||!refs(chunk).equals(r.references())
+                ||playersNear(level,chunk.getPos())||!refs(chunk).equals(r.references())
                 ||level.getChunkSource().getChunkNow(chunk.getPos().x,chunk.getPos().z)!=chunk
                 ||LostVillageProductionWitness.localWitness(level,chunk).filter(w->w.instance().equals(r.initial().instance())&&w.lateVerified()).isEmpty()
                 ||!unchanged(chunk,p,r)){
                 LOG.info("RIFTSTRATA_LOST_VILLAGE_FIRST_LOAD_SKIPPED root={} chunk={} reason=age_identity_snapshot_or_budget",r.initial().instance().root(),r.initial().chunk());continue;
+            }
+            if(p.edits().size()>remaining){
+                // This transaction fits the next tick. Revalidate the original
+                // immutable snapshot, age, player exposure and identity before
+                // any write. The existing deadline makes backlog fail closed.
+                synchronized(pending){pending.computeIfAbsent(level,v->new ArrayDeque<>()).addFirst(ready);}
+                return;
             }
             var applied=new ArrayList<Change>();
             try{
