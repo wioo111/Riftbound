@@ -58,28 +58,18 @@ public final class NativeStructureProtection {
     @FunctionalInterface public interface DirectedProvider {
         DirectedStart plan(Structure member,Structure.GenerationContext context,ChunkGeneratorStructureState state);
     }
-    private static int rank(String set){return switch(set){
-        case "riftstrata:far_rift_gate","riftstrata:far_rift_relay" -> 0;
-        case "riftstrata:wild_badlands_settlement","riftstrata:far_rift_suspended_village" -> 1;
-        case "riftstrata:abyss_trench","riftstrata:far_rift_collapsed_palace" -> 2;
-        case "riftstrata:ancient_waystations","riftstrata:far_rift_starlit_observatory" -> 3;
-        case "riftstrata:corruption_rift","riftstrata:far_rift_whale_skeleton" -> 4;
-        case "riftstrata:crimson_nest","riftstrata:far_rift_lost_shipyard" -> 5;
-        case "riftstrata:expansion_mine" -> 6;
-        case "riftstrata:long_night_villages" -> 7;
-        case "riftstrata:ancient_watchtowers" -> 8;
-        case "riftstrata:expansion_dungeons_ocean" -> 9;
-        case "riftstrata:shallow_library" -> 10;
-        case "riftstrata:expansion_prison" -> 11;
-        case "riftstrata:full_ice_temple" -> 12;
-        case "riftstrata:shallow_ice_temple" -> 13;
-        case "riftstrata:expansion_corrupt_altar" -> 14;
-        case "riftstrata:abandoned_farm" -> 15;
-        case "riftstrata:shallow_supply" -> 16;
-        case "riftstrata:coastal_lighthouse" -> 17;
-        case "riftstrata:water_lift_station" -> 18;
-        default -> -1;
-    };}
+    private static final List<String> OVERWORLD_PRIORITY=List.of(
+        "riftstrata:far_rift_gate","riftstrata:wild_badlands_settlement","riftstrata:abyss_trench",
+        "riftstrata:ancient_waystations","riftstrata:corruption_rift","riftstrata:crimson_nest","riftstrata:expansion_mine",
+        "riftstrata:long_night_villages","riftstrata:ancient_watchtowers","riftstrata:expansion_dungeons_ocean",
+        "riftstrata:shallow_library","riftstrata:expansion_prison","riftstrata:full_ice_temple","riftstrata:shallow_ice_temple",
+        "riftstrata:expansion_corrupt_altar","riftstrata:abandoned_farm","riftstrata:shallow_supply",
+        "riftstrata:coastal_lighthouse","riftstrata:water_lift_station");
+    private static final List<String> FAR_RIFT_PRIORITY=List.of(
+        "riftstrata:far_rift_relay","riftstrata:far_rift_suspended_village","riftstrata:far_rift_collapsed_palace",
+        "riftstrata:far_rift_starlit_observatory","riftstrata:far_rift_whale_skeleton","riftstrata:far_rift_lost_shipyard");
+    private static List<String> order(String set){return FAR_RIFT_PRIORITY.contains(set)?FAR_RIFT_PRIORITY:OVERWORLD_PRIORITY;}
+    private static int rank(String set){return order(set).indexOf(set);}
     /** The exact current registered implementations are the sole owners of
      * prospective geometry. Unsupported replacements are UNKNOWN. */
     public static DirectedStart knownDirected(Structure member,Structure.GenerationContext context,ChunkGeneratorStructureState state){
@@ -152,7 +142,7 @@ public final class NativeStructureProtection {
             case COMPLETE -> DirectedStart.admitted(plan.logicalBoxes(),plan.protection()::relation);
         };
     }
-    private static boolean otherworld(String set){return set.startsWith("riftstrata:far_rift_")&&!set.equals("riftstrata:far_rift_gate");}
+    private static boolean otherworld(String set){return FAR_RIFT_PRIORITY.contains(set);}
     private record NativeStateEntry(long seed,java.lang.ref.WeakReference<Object> registry,
             java.lang.ref.WeakReference<Object> random,java.lang.ref.WeakReference<Object> biome,
             java.lang.ref.SoftReference<ChunkGeneratorStructureState> state){}
@@ -275,7 +265,7 @@ public final class NativeStructureProtection {
             int a=rank(caller),b=rank(target);
             if(a<0||b<0||a==b||ownLogical.isEmpty()||ownLogical.size()>512)return Verdict.UNKNOWN;
             if(b>a)return Verdict.CLEAR; // lower families must avoid this caller
-            if(otherworld(caller)!=otherworld(target)&&!target.equals("riftstrata:far_rift_gate"))return Verdict.CLEAR;
+            if(otherworld(caller)!=otherworld(target))return Verdict.CLEAR;
             if(target.equals("riftstrata:far_rift_gate"))reach=Math.max(reach,2);
             if(target.equals("riftstrata:expansion_dungeons_ocean"))reach=Math.max(reach,8);
             try{
@@ -294,6 +284,25 @@ public final class NativeStructureProtection {
                 }
                 return Verdict.CLEAR;
             }catch(RuntimeException unavailable){return Verdict.UNKNOWN;}
+        }
+        /**
+         * Complete same-dimension higher-priority graph. Every custom native
+         * source is constrained to the native +/-8 reference range, including
+         * authored approach extensions. Check all earlier legal roots rather
+         * than maintaining incomplete per-family lists. Exact predicted geometry
+         * and reverse write relation decide actual conflict. A true UNKNOWN
+         * cannot become clearance.
+         */
+        public Verdict checkHigher(String caller,BoundingBox search,List<BoundingBox> ownLogical,
+                Function<BoundingBox,Verdict> relation){
+            int n=rank(caller);if(n<0)return Verdict.UNKNOWN;
+            var familyOrder=order(caller);
+            for(int i=0;i<n;i++){
+                var target=familyOrder.get(i);
+                var verdict=checkDirected(caller,target,search,8,ownLogical,relation,NativeStructureProtection::knownDirected);
+                if(verdict!=Verdict.CLEAR)return verdict;
+            }
+            return Verdict.CLEAR;
         }
         public Verdict checkStock(String id,BoundingBox exact,int reach){
             return checkStock(id,exact,reach,box->exact.intersects(box)?Verdict.CONFLICT:Verdict.CLEAR);
