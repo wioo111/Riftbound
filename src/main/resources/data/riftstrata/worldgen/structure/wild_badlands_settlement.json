@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:jigsaw",
+  "type": "riftstrata:badlands_production_town",
   "biomes": "#riftstrata:has_structure/wild_badlands_settlement",
   "step": "surface_structures",
   "spawn_overrides": {
@@ -57,13 +57,5 @@
       ]
     }
   },
-  "terrain_adaptation": "beard_thin",
-  "start_pool": "riftstrata:wild_badlands/settlement",
-  "size": 1,
-  "start_height": {
-    "absolute": -6
-  },
-  "project_start_to_heightmap": "WORLD_SURFACE_WG",
-  "max_distance_from_center": 48,
-  "use_expansion_hack": false
+  "terrain_adaptation": "none"
 }
