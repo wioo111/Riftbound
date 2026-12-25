@@ -58,11 +58,11 @@ public final class LongNightVillages {
 
     public record Site(ResourceLocation id,Rotation rotation,BoundingBox bounds,
                        java.util.function.UnaryOperator<BlockPos> world,java.util.function.Predicate<BlockPos> witnessed,
-                       boolean fullVillage) {
+                       boolean fullVillage,@javax.annotation.Nullable PoolElementStructurePiece piece) {
         public Site(ResourceLocation id,PoolElementStructurePiece piece){
             this(id,piece.getRotation(),piece.getBoundingBox(),
                     local->piece.getPosition().offset(StructureTemplate.transform(local,Mirror.NONE,piece.getRotation(),BlockPos.ZERO)),
-                    at->true,false);
+                    at->true,false,piece);
         }
         public BlockPos anchor(BlockPos original){
             var at=fullVillage?LostVillageSourceMarkers.current(original):original;
