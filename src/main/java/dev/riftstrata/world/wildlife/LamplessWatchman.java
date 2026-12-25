@@ -62,7 +62,7 @@ public final class LamplessWatchman extends WildMonster {
         }));
     }
     @Override public net.minecraft.world.entity.MobType getMobType() { return net.minecraft.world.entity.MobType.UNDEAD; }
-    static AttributeSupplier.Builder attributes() { return basic(19, .23, 3, 9); }
+    static AttributeSupplier.Builder attributes() { return basic(24, .23, 6, 9); }
     @Override protected void registerGoals() { commonGoals(true); visibleTargets(); addMelee(); }
     @Override public void updateDynamicGameEventListener(BiConsumer<DynamicGameEventListener<?>, ServerLevel> change) {
         if (level() instanceof ServerLevel server){if(ears!=null)change.accept(ears,server);if(bellEars!=null)change.accept(bellEars,server);}

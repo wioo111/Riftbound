@@ -132,7 +132,7 @@ public final class VoidEel extends Monster implements GeoEntity {
     }
 
     static AttributeSupplier.Builder attributes() {
-        return createMonsterAttributes().add(Attributes.MAX_HEALTH, 15).add(Attributes.ATTACK_DAMAGE, 5)
+        return createMonsterAttributes().add(Attributes.MAX_HEALTH, 20).add(Attributes.ATTACK_DAMAGE, 7)
                 .add(Attributes.FOLLOW_RANGE, 6);
     }
 

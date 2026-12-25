@@ -58,8 +58,8 @@ public final class CorrosionWing extends Monster implements GeoEntity {
     }
 
     public static AttributeSupplier.Builder attributes() {
-        return createMonsterAttributes().add(Attributes.MAX_HEALTH, 12)
-            .add(Attributes.ATTACK_DAMAGE, 3).add(Attributes.FOLLOW_RANGE, 12);
+        return createMonsterAttributes().add(Attributes.MAX_HEALTH, 17)
+            .add(Attributes.ATTACK_DAMAGE, 6).add(Attributes.FOLLOW_RANGE, 12);
     }
 
     public static boolean canSpawn(EntityType<CorrosionWing> type, ServerLevelAccessor world,

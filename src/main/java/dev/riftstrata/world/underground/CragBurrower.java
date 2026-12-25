@@ -138,8 +138,8 @@ public final class CragBurrower extends Monster implements GeoEntity {
     }
 
     public static AttributeSupplier.Builder attributes() {
-        return createMonsterAttributes().add(Attributes.MAX_HEALTH, 14)
-            .add(Attributes.MOVEMENT_SPEED, .23).add(Attributes.ATTACK_DAMAGE, 3)
+        return createMonsterAttributes().add(Attributes.MAX_HEALTH, 20)
+            .add(Attributes.MOVEMENT_SPEED, .23).add(Attributes.ATTACK_DAMAGE, 6)
             .add(Attributes.FOLLOW_RANGE, 14);
     }
 

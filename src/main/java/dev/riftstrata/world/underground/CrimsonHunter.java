@@ -136,7 +136,7 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
         xpReward=4;
     }
     public static AttributeSupplier.Builder attributes() {
-        return createMonsterAttributes().add(Attributes.MAX_HEALTH,16)
+        return createMonsterAttributes().add(Attributes.MAX_HEALTH,23)
             .add(Attributes.ATTACK_DAMAGE,4).add(Attributes.MOVEMENT_SPEED,.26).add(Attributes.FOLLOW_RANGE,11);
     }
     public static boolean canSpawn(EntityType<CrimsonHunter> type,ServerLevelAccessor world,
@@ -317,7 +317,7 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
                     if(victim instanceof Player player) {
                         // Exactly the original player contact, shield and damage contract.
                         hit=RayFlight.strike(CrimsonHunter.this,player,hull,position().subtract(before),
-                            (float)getAttributeValue(Attributes.ATTACK_DAMAGE));
+                            (float)getAttributeValue(Attributes.ATTACK_DAMAGE)+3F);
                     } else if(ordinaryPrey(victim) && hasLineOfSight(victim)) {
                         // Same original swept contact and native damage source, no fake prey drops.
                         victim.hurt(damageSources().mobAttack(CrimsonHunter.this),(float)getAttributeValue(Attributes.ATTACK_DAMAGE));

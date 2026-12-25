@@ -61,7 +61,7 @@ public final class SilentMiner extends WildMonster {
 
     public SilentMiner(EntityType<? extends Monster> type, Level level) { super(type, level); addSoundGoals(); }
     @Override public net.minecraft.world.entity.MobType getMobType() { return net.minecraft.world.entity.MobType.UNDEAD; }
-    static AttributeSupplier.Builder attributes() { return basic(18, .24, 3, 10); }
+    static AttributeSupplier.Builder attributes() { return basic(24, .24, 6, 10); }
 
     @Override protected void defineSynchedData() { super.defineSynchedData(); entityData.define(DIG_START, -1L);
         entityData.define(SCRATCH_WALL,Optional.empty());entityData.define(SCRATCH_FACE,(byte)0);

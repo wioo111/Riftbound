@@ -226,7 +226,7 @@ public final class IronMaskPrisoner extends WildMonster {
     }
     public IronMaskPrisoner(EntityType<? extends Monster> type, Level level) { super(type, level); }
     @Override public net.minecraft.world.entity.MobType getMobType() { return net.minecraft.world.entity.MobType.UNDEAD; }
-    static AttributeSupplier.Builder attributes() { return basic(23, .23, 4, 11); }
+    static AttributeSupplier.Builder attributes() { return basic(30, .23, 8, 11); }
     @Override protected void registerGoals() {
         commonGoals(false);visibleTargets();
         goalSelector.addGoal(1,new PatrolRetreat());

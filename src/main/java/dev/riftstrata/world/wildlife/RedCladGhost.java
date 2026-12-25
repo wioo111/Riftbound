@@ -167,7 +167,7 @@ public final class RedCladGhost extends WildMonster {
     }
     public RedCladGhost(EntityType<? extends Monster> type, Level level) { super(type, level); }
     @Override public net.minecraft.world.entity.MobType getMobType() { return net.minecraft.world.entity.MobType.UNDEAD; }
-    static AttributeSupplier.Builder attributes() { return basic(17, .25, 4, 10); }
+    static AttributeSupplier.Builder attributes() { return basic(23, .25, 7, 10); }
     @Override protected void defineSynchedData() { super.defineSynchedData(); entityData.define(VEILED, false); entityData.define(TRACE, java.util.Optional.empty()); }
     @Override protected void registerGoals() {
         commonGoals(true);

@@ -84,8 +84,8 @@ public final class LostSentinel extends Monster implements GeoEntity, CourtBellR
     public LostSentinel(EntityType<? extends LostSentinel> type, Level level) { super(type,level); }
 
     static AttributeSupplier.Builder attributes() {
-        return createMonsterAttributes().add(Attributes.MAX_HEALTH, 20).add(Attributes.MOVEMENT_SPEED, .20)
-                .add(Attributes.ARMOR, 3).add(Attributes.ATTACK_DAMAGE, 4).add(Attributes.FOLLOW_RANGE, 11);
+        return createMonsterAttributes().add(Attributes.MAX_HEALTH, 27).add(Attributes.MOVEMENT_SPEED, .20)
+                .add(Attributes.ARMOR, 3).add(Attributes.ATTACK_DAMAGE, 7).add(Attributes.FOLLOW_RANGE, 11);
     }
 
     static boolean canSpawn(EntityType<LostSentinel> type, ServerLevelAccessor level,

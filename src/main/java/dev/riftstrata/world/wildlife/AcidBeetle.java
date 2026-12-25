@@ -25,7 +25,7 @@ public final class AcidBeetle extends WildMonster {
     private Vec3 lastImmersionPosition;
     private int slitherTicks;
     public AcidBeetle(EntityType<? extends Monster> type, Level level) { super(type, level); }
-    static AttributeSupplier.Builder attributes() { return basic(15, .245, 2, 11); }
+    static AttributeSupplier.Builder attributes() { return basic(20, .245, 6, 11); }
     @Override protected void registerGoals() { commonGoals(true); visibleTargets(); goalSelector.addGoal(2, new Spit()); }
     @Override public void aiStep() {
         super.aiStep();
@@ -69,7 +69,7 @@ public final class AcidBeetle extends WildMonster {
         if (!level().isClientSide && deathTime == 0 && rupture == 0) { rupture = RUPTURE_TICKS; cue("alert", .75F); ventWarning(); }
     }
     @Override protected void tickDeath() {
-        if (!level().isClientSide && rupture > 0 && --rupture == 0) acid(position(), 2.05, 2);
+        if (!level().isClientSide && rupture > 0 && --rupture == 0) acid(position(), 2.05, 4);
         super.tickDeath();
     }
     // Only an explicitly accepted, still-pending death burst may survive a chunk
@@ -147,7 +147,7 @@ public final class AcidBeetle extends WildMonster {
                                     point.x, point.y, point.z, 1, 0, 0, 0, 0);
                         }
                     }
-                    if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS) acid(end, 1.7, 3);
+                    if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS) acid(end, 1.7, (int)getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE));
                     predicted = null; ready = now + 52;
                 }
                 return;

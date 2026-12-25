@@ -1,11 +1,38 @@
 {
   "type": "minecraft:entity",
-  "pools": [{
-    "rolls": 1,
-    "entries": [
-      { "type": "minecraft:item", "name": "minecraft:flint", "weight": 1 },
-      { "type": "minecraft:empty", "weight": 2 }
-    ],
-    "conditions": [{ "condition": "minecraft:killed_by_player" }]
-  }]
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:flint"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:flint",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 2
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        }
+      ]
+    }
+  ]
 }

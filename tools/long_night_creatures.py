@@ -404,8 +404,10 @@ def generate(with_audio=False):
         if identifier=="mimic":
             mimic_immersion.fragments()
             if with_audio: mimic_immersion.audio()
+        guaranteed = "minecraft:" + {"wendigo": "bone", "wraith": "string", "coffin_revenant": "bone", "werewolf": "leather", "mimic": "rotten_flesh", "night_hag": "string", "drowner": "rotten_flesh", "shriek_wraith": "string"}[identifier]
         item="minecraft:string" if identifier in {"wraith","night_hag","shriek_wraith"} else "minecraft:bone" if identifier in {"wendigo","coffin_revenant"} else "minecraft:rotten_flesh"
         dump(DATA / f"loot_tables/entities/{identifier}.json", {"type":"minecraft:entity","pools":[
+            {"rolls":1,"entries":[{"type":"minecraft:item","name":guaranteed}],"conditions":[{"condition":"minecraft:killed_by_player"}]},
             {"rolls":1,"entries":[{"type":"minecraft:item","name":item}],"conditions":[
                 {"condition":"minecraft:killed_by_player"},
                 {"condition":"minecraft:random_chance_with_looting","chance":.25,"looting_multiplier":.075}]}]})

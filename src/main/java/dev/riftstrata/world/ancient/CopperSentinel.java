@@ -108,8 +108,8 @@ public final class CopperSentinel extends Monster implements GeoEntity {
     }
 
     public static AttributeSupplier.Builder attributes() {
-        return createMonsterAttributes().add(Attributes.MAX_HEALTH, 16)
-            .add(Attributes.ATTACK_DAMAGE, 4.0).add(Attributes.ARMOR, 2.0)
+        return createMonsterAttributes().add(Attributes.MAX_HEALTH, 24)
+            .add(Attributes.ATTACK_DAMAGE, 7.0).add(Attributes.ARMOR, 2.0)
             .add(Attributes.MOVEMENT_SPEED, .23).add(Attributes.FOLLOW_RANGE, 8.0);
     }
 

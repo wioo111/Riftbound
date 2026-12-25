@@ -440,9 +440,12 @@ def generate(with_audio=False):
             sounds[f"wild.{name}.{cue}"] = {"subtitle": key, "sounds": [f"riftstrata:wild/{name}/{cue}"]}
             if with_audio:
                 audio(name, cue, base, style)
-        # Existing survival materials, no compulsory drop or extra intermediate item.
+        # One usable, thematic vanilla reward on a player kill; retain the old chance pool as a bonus.
+        guaranteed = "minecraft:" + {"silent_miner": "coal", "bell_keeper": "copper_ingot", "iron_mask_prisoner": "iron_nugget", "ash_feather_hunter": "feather", "acid_beetle": "gunpowder", "stele_bearer": "bone", "lampless_watchman": "coal", "bone_stitcher": "bone", "red_clad_ghost": "string", "corpse_dog": "bone"}[name]
         item = "minecraft:bone" if style in {"pounce", "sniff"} else "minecraft:rotten_flesh" if style != "acid" else "minecraft:gunpowder"
         dump(DATA / f"loot_tables/entities/{name}.json", {"type": "minecraft:entity", "pools": [{
+            "rolls": 1, "entries": [{"type": "minecraft:item", "name": guaranteed}],
+            "conditions": [{"condition": "minecraft:killed_by_player"}]}, {
             "rolls": 1, "entries": [{"type": "minecraft:item", "name": item}],
             "conditions": [{"condition": "minecraft:killed_by_player"},
                            {"condition": "minecraft:random_chance_with_looting", "chance": .24, "looting_multiplier": .08}]}]})

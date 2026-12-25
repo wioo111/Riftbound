@@ -21,14 +21,14 @@ import net.minecraft.world.phys.Vec3;
 
 abstract class LongNightBeast extends WildMonster {
     enum Profile {
-        WENDIGO("wendigo", 26,.29,6,17, 24,36, 9),
-        WRAITH("wraith", 18,.24,4,15, 22,30, 4),
-        COFFIN("coffin_revenant", 25,.22,5,11, 16,28, 2.7),
-        WOLF("werewolf", 27,.29,6,15, 17,34, 6),
-        MIMIC("mimic", 17,.25,4,13, 22,34, 4.5),
-        HAG("night_hag", 19,.22,4,14, 28,38, 7),
-        DROWNER("drowner", 20,.23,4,13, 18,42, 3.0),
-        SHRIEKER("shriek_wraith", 17,.23,3,14, 30,65, 8);
+        WENDIGO("wendigo", 34,.29,9,17, 24,36, 9),
+        WRAITH("wraith", 24,.24,7,15, 22,30, 2.48),
+        COFFIN("coffin_revenant", 32,.22,8,11, 16,28, 2.48),
+        WOLF("werewolf", 34,.29,9,15, 17,34, 6),
+        MIMIC("mimic", 23,.25,7,13, 22,34, 2.48),
+        HAG("night_hag", 24,.22,5,14, 28,38, 7),
+        DROWNER("drowner", 25,.23,7,13, 18,42, 2.8),
+        SHRIEKER("shriek_wraith", 21,.23,5,14, 30,65, 8);
         final String id; final double health,speed,damage,range,reach; final int windup,recovery;
         Profile(String id,double health,double speed,double damage,double range,int windup,int recovery,double reach) {
             this.id=id; this.health=health; this.speed=speed; this.damage=damage; this.range=range;
@@ -71,6 +71,7 @@ abstract class LongNightBeast extends WildMonster {
     protected void release(LivingEntity target, Vec3 direction) { hitNear(target,2.48); }
     protected void duringWindup(LivingEntity target) {}
     protected boolean wantsAttack() { return true; }
+    protected double attackStartRange() { return profile().reach; }
     protected boolean continuousSight() { return true; }
     protected boolean toleratesGlass() { return false; }
     final boolean visibleForAction(LivingEntity target, double range) {
@@ -133,7 +134,7 @@ abstract class LongNightBeast extends WildMonster {
                     cue("action",.7f);
                     release(victim,facing);
                 }
-            } else if (visibleForAction(target,profile().reach)) {
+            } else if (visibleForAction(target,attackStartRange())) {
                 getNavigation().stop();
                 getLookControl().setLookAt(target,35,25);
                 committed=target;
@@ -652,7 +653,7 @@ abstract class LongNightBeast extends WildMonster {
         }
         private boolean visibleForHag(LivingEntity p){ return visibleForAction(p,profile().reach); }
         @Override protected void release(LivingEntity t,Vec3 direction){
-            if(visibleForHag(t) && t.hurt(damageSources().indirectMagic(this,this),4f))
+            if(visibleForHag(t) && t.hurt(damageSources().indirectMagic(this,this),(float)profile().damage))
                 t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,30));
         }
     }
@@ -684,13 +685,19 @@ abstract class LongNightBeast extends WildMonster {
             if(victim==null || victim.isBlocking() || !visible(victim,2.8)) return;
             if (!(level() instanceof net.minecraft.server.level.ServerLevel server)) return;
             BlockPos wet=LongNightHabitat.nearbyShallowWater(server,blockPosition());
-            if(wet==null)return;
-            Vec3 pull=Vec3.atCenterOf(wet).subtract(victim.position()).multiply(1,0,1).normalize().scale(.38);
-            if(hitNear(victim,2.8)){victim.push(pull.x,.03,pull.z);victim.hurtMarked=true;}
+            if (!hitNear(victim,2.8)) return;
+            if (wet != null) {
+                Vec3 pull=Vec3.atCenterOf(wet).subtract(victim.position()).multiply(1,0,1).normalize().scale(.38);
+                victim.push(pull.x,.03,pull.z);victim.hurtMarked=true;
+            }
         }
     }
     static final class Shrieker extends LongNightBeast {
         private final ShriekerImmersion immersion=new ShriekerImmersion();
+        private boolean closeAfterUnansweredCall;
+        @Override protected double attackStartRange() {
+            return closeAfterUnansweredCall ? 2.3 : super.attackStartRange();
+        }
         @Override protected void announce(LivingEntity target){super.announce(target);immersion.begin(this);}
         @Override protected void duringWindup(LivingEntity target){immersion.during(this);}
         @Override protected void customServerAiStep(){super.customServerAiStep();immersion.tick(this);}
@@ -704,7 +711,9 @@ abstract class LongNightBeast extends WildMonster {
         @Override public boolean hurt(DamageSource s,float n){if(preparing() && s.getEntity()!=null)interrupt(50);return super.hurt(s,n);}
         @Override protected void release(LivingEntity victim,Vec3 direction){
             if(!(level() instanceof net.minecraft.server.level.ServerLevel server) || !visible(victim,9))return;
-            immersion.recruit(this,victim);
+            // Keep its first distant rally. If no creature actually responds,
+            // close on the player after recovery instead of screaming harmlessly forever.
+            closeAfterUnansweredCall = immersion.recruit(this,victim) == 0;
             hitNear(victim,2.3);
         }
     }

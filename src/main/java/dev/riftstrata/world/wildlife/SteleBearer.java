@@ -23,7 +23,7 @@ public final class SteleBearer extends WildMonster {
     net.minecraft.core.BlockPos graveStand;
     public SteleBearer(EntityType<? extends Monster> type, Level level) { super(type, level); }
     @Override public net.minecraft.world.entity.MobType getMobType() { return net.minecraft.world.entity.MobType.UNDEAD; }
-    static AttributeSupplier.Builder attributes() { return basic(24, .20, 4, 10); }
+    static AttributeSupplier.Builder attributes() { return basic(32, .20, 8, 10); }
     @Override protected void registerGoals() { commonGoals(true); visibleTargets(); addMelee(); goalSelector.addGoal(5,new SteleGraveGoal(this)); }
     // Local actual movement; existing combat, damage and death lifecycle retained.
     @Override public void tick(){
