@@ -928,7 +928,8 @@ final class WayfindingTargets {
     record FieldInteraction(String key,BlockPos position){}
     static @Nullable FieldInteraction fieldDoorCue(ServerLevel l,String name,BlockPos door,BlockPos actor){
         if(!l.dimension().equals(Level.OVERWORLD)||actor.distSqr(door)>72*72)return null;
-        boolean mine="expansion_mine".equals(name);if(!mine&&!"ancient_waystation".equals(name))return null;
+        boolean mine="expansion_mine".equals(name),sea="deep_sea_trench".equals(name);
+        if(!mine&&!sea&&!"ancient_waystation".equals(name))return null;
         var target=get(id(name));var type=l.registryAccess().registryOrThrow(Registries.STRUCTURE).get(target.structure());
         var chunks=l.getChunkSource();var local=chunks.getChunkNow(door.getX()>>4,door.getZ()>>4);if(type==null||local==null)return null;
         var refs=local.getReferencesForStructure(type);if(refs.size()>MAX_REFERENCES)return null;
@@ -937,6 +938,13 @@ final class WayfindingTargets {
             var c=chunks.getChunkNow(ChunkPos.getX(key),ChunkPos.getZ(key));if(c==null)continue;
             var st=c.getStartForStructure(type);
             if(st==null||!st.isValid()||!st.getChunkPos().equals(c.getPos()))continue;
+            if(sea){
+                if(marinePieces(st)&&exactMarine(l,target,st)){
+                    var cue=MarineEntranceRoute.cue(l,st,(MarineAdaptivePiece)st.getPieces().get(0),door,actor);
+                    if(cue!=null)return cue;
+                }
+                continue;
+            }
             var p=modernSurface(l,target,st);
             if(p!=null){var cue=mine?MineNetworkRoute.cue(l,p,door,actor):RoyalCourtRoute.cue(l,p,door,actor);if(cue!=null)return cue;}
         }

@@ -192,7 +192,7 @@ public final class SummonSensing {
             case "deep_sea_trench" -> ParticleTypes.GLOW;
             default -> ParticleTypes.END_ROD;
         };
-        if(target.equals("ancient_waystation")||target.equals("expansion_mine")){
+        if(target.equals("ancient_waystation")||target.equals("expansion_mine")||target.equals("deep_sea_trench")){
             var cue=WayfindingTargets.fieldDoorCue(player.serverLevel(),target,at,player.blockPosition());
             if(cue!=null){DirectionCue.visibleTrace(player,cue.position(),Component.translatable(TEXT+cue.key()),particle);return true;}
             if(target.equals("expansion_mine"))return false; // old layouts did not promise either new workshop

@@ -44,6 +44,26 @@ final class MarineEntranceRoute {
         if(!r.swim(4,38,13)||!r.swim(4,39,13)||!r.air(4,40,13)||!r.air(4,41,13))return null;
         return mark; // same tested route reverses through the neighboring upward current
     }
+    /** Explicit re-reading at the genuine surface, descent, air bell or returning current. The global
+     * chart keeps its original surface marker throughout; these are short, reversible local instructions. */
+    @Nullable static WayfindingTargets.FieldInteraction cue(ServerLevel level,StructureStart st,MarineAdaptivePiece p,BlockPos door,BlockPos actor){
+        var mark=open(level,st,p,actor);if(mark==null||!mark.equals(door))return null;
+        var r=new MarineEntranceRoute(level,st,p);int top=p.upperTop()-p.getPosition().getY();
+        var a=actor.subtract(p.getPosition());int x=a.getX(),y=a.getY(),z=a.getZ();
+        if(x==4&&z==13&&y>=39&&y<=41)
+            return new WayfindingTargets.FieldInteraction("sea.return_current",r.at(4,37,8));
+        if(x==4&&y>=36&&y<=39&&z>=9&&z<=13)
+            return new WayfindingTargets.FieldInteraction("sea.first_air",r.at(4,40,13));
+        if(x==4&&z==8&&y>=37&&y<top-1)
+            return new WayfindingTargets.FieldInteraction("sea.rise",mark);
+        if(Math.abs(x-4)<=1&&z>=8&&z<=10&&y>=top-2&&y<=top+1){
+            var down=r.down(4,top,9)?r.at(4,top,9):r.at(4,top-1,9);
+            return new WayfindingTargets.FieldInteraction("sea.descent",down);
+        }
+        if(x==4&&z==9&&y>39&&y<top)
+            return new WayfindingTargets.FieldInteraction("sea.bottom_turn",r.at(4,37,13));
+        return new WayfindingTargets.FieldInteraction("sea.buoy",mark);
+    }
     private BlockPos at(int x,int y,int z){return p.getPosition().offset(x,y,z);}
     @Nullable private BlockState get(int x,int y,int z){
         var a=at(x,y,z);if(level.isOutsideBuildHeight(a)||!level.getWorldBorder().isWithinBounds(a))return null;
