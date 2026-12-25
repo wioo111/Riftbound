@@ -272,10 +272,12 @@ public final class BadlandsProductionTown extends Structure {
             }catch(Exception invalid){return Verdict.UNKNOWN;}
         }
         boolean bearingTouches(BlockPos p,BoundingBox box,NativeFootingSampler sampler){
-            // Exact interval of cells examined by the original top-down
-            // support walk; the first stable block itself is never written.
+            // The writer checks protectedCell before testing the first stable contact.
+            // Include that exact bearing cell in the protection interval even though
+            // it is never written. A missing bearing already spans to the world floor.
             if(p.getX()<box.minX()||p.getX()>box.maxX()||p.getZ()<box.minZ()||p.getZ()>box.maxZ())return false;
-            return Math.max(terrain.bearingBottom(p,sampler),box.minY())<=Math.min(p.getY()-1,box.maxY());
+            int guardedBottom=Math.max(c.heightAccessor().getMinBuildHeight(),terrain.bearingBottom(p,sampler)-1);
+            return Math.max(guardedBottom,box.minY())<=Math.min(p.getY()-1,box.maxY());
         }
     }
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){

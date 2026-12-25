@@ -248,8 +248,8 @@ public final class LostVillageProductionStructure extends Structure {
         boolean bearingTouches(BlockPos p,BoundingBox box){
             var col=c.chunkGenerator().getBaseColumn(p.getX(),p.getZ(),c.heightAccessor(),c.randomState());
             for(int y=p.getY()-1;y>=c.heightAccessor().getMinBuildHeight();y--){
-                var q=p.atY(y);if(BadlandsProductionPiece.stable(col.getBlock(y),q))return false;
-                if(box.isInside(q))return true;
+                var q=p.atY(y);if(box.isInside(q))return true;
+                if(BadlandsProductionPiece.stable(col.getBlock(y),q))return false;
             }
             return false;
         }
