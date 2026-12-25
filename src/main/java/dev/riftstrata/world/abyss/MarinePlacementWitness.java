@@ -42,6 +42,12 @@ public final class MarinePlacementWitness {
         try {var md=MessageDigest.getInstance("SHA-256");for(var any:st.getPieces()){
             if(!(any instanceof MarineAdaptivePiece p)||!p.validMarine()||!type(p).equals(type)||p.rootKey()!=st.getChunkPos().toLong())return null;
             var piece=Piece.of(p);if(!distinct.add(piece))return null;ps.add(piece);md.update(piece.toString().getBytes(StandardCharsets.UTF_8));md.update((byte)0);
+            // Other roles keep their historical byte-identical evidence payload. Same wreck upper max with a
+            // different swim shaft surface still denotes different geometry; bind all four in native order.
+            if(p.role()==MarineAdaptivePiece.Role.WRECK){
+                var tops=p.wreckTops();if(tops.size()!=4)return null;
+                for(int h:tops){md.update((byte)(h>>>24));md.update((byte)(h>>>16));md.update((byte)(h>>>8));md.update((byte)h);}
+            }
         }
         var answer=new Layout(type,List.copyOf(ps),HexFormat.of().formatHex(md.digest()));layouts.put(st,answer);return answer;
         }catch(NoSuchAlgorithmException e){throw new IllegalStateException(e);}
