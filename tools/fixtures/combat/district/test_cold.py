@@ -66,6 +66,20 @@ class DirectoryChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"corpse persisted"):self.verify()
         region(self.copy/"entities/r.0.0.mca",{"Entities":others})
         (self.d/"extra").write_text("different");self.assertRaisesRegex(ValueError,"source changed",self.verify)
+    def test_full_uuid_contract_and_mixed_layout(self):
+        pieces=self.rootnbt["structures"]["starts"]["riftstrata:abyss_trench"]["Children"]
+        for piece in pieces:
+            if piece["MarineRole"]=="BODY":
+                piece["MarineAsset"]+="_full";piece["pool_element"]["location"]=piece["MarineAsset"];piece["BB"]=[0,0,0,30,26,30]
+        region(self.d/"region/r.0.0.mca",self.rootnbt)
+        self.assertRaisesRegex(ValueError,"source lacks full exact",self.prepare) # original UUIDs cannot prove new native body IDs
+        for name,sites in cold.SPEC.items():
+            for i,_ in enumerate(sites):
+                for e in self.es:
+                    if cold.uid(list(e["UUID"]))==cold.expected(self.seed,self.root,name,i):e["UUID"]=uid(cold.expected(self.seed,self.root,name,i,True))
+        region(self.d/"entities/r.0.0.mca",{"Entities":self.es});d=self.prepare();self.assertEqual(d["layout"],"full");self.assertEqual(d["victim"],cold.expected(self.seed,self.root,"market",0,True));self.warm(d);self.verify()
+        body=next(p for p in pieces if p["MarineRole"]=="BODY");body["MarineAsset"]=body["MarineAsset"].removesuffix("_full");body["pool_element"]["location"]=body["MarineAsset"]
+        region(self.d/"region/r.0.0.mca",self.rootnbt);self.assertRaisesRegex(ValueError,"not all five bodies",cold.start_ref,self.d,self.seed,self.root)
     def test_duplicate(self):
         region(self.d/"entities/r.0.0.mca",{"Entities":self.es+[self.es[0]]})
         self.assertRaisesRegex(ValueError,"duplicate target",self.prepare)

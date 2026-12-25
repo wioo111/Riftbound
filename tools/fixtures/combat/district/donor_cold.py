@@ -71,7 +71,7 @@ def exact_geometry(jar,pieces):
         k=asset.split(':',1)[1]
         if k not in tables:
             raw=jar.read('data/riftstrata/structures/'+k+'.nbt');asset_hashes[k]=hashlib.sha256(raw).hexdigest();tables[k]=cold.nbt_lite(gzip.decompress(raw))
-        t=tables[k];d=t['size'];p0=transformed(piece,(0,0,0));p1=transformed(piece,tuple(i-1 for i in d));a=[min(i,j)for i,j in zip(p0,p1)];b=[max(i,j)for i,j in zip(p0,p1)];top=piece['MarineUpper'];need(top>=b[1] and (role=='ROOT' or top==b[1]) and piece['BB']==a+[b[0],top,b[2]],('typed bounds',asset));bbs.append(piece['BB'])
+        t=tables[k];d=t['size'];p0=transformed(piece,(0,0,0));p1=transformed(piece,tuple(i-1 for i in d));a=[min(i,j)for i,j in zip(p0,p1)];b=[max(i,j)for i,j in zip(p0,p1)];top=piece['MarineUpper'];need((a[1]+48<=top<=a[1]+383 if role=='ROOT' else top==b[1]) and piece['BB']==a+[b[0],max(top,b[1]),b[2]],('typed bounds',asset));bbs.append(piece['BB'])
         for row in t['blocks']:
             pos=row['pos'];q=transformed(piece,pos);s=t['palette'][row['state']];need(q not in out,('source cells overlap',asset,q))
             if piece['rotation']!='NONE':need(role=='GALLERY' and not s.get('Properties'),('rotated directional source requires new independent mapping',s))
