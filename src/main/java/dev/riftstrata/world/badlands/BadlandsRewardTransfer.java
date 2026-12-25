@@ -117,6 +117,7 @@ public final class BadlandsRewardTransfer {
             int removed=s.source()-sourceCount(s.chest(),s.signature());
             int received=actorCount(p,menu,s.signature())-s.actor();
             if(removed<=0||received!=removed)return;
+            dev.riftstrata.world.wayfinding.VillageWayfinding.rewardedBadlands(p,s.instance(),s.chest().getBlockPos(),s.signature());
             BadlandsProductionAtmosphere.onRewardTaken(p,s.instance(),s.chest().getBlockPos());
             s.chest().getPersistentData().putBoolean(TAKEN,true);s.chest().setChanged();
         }catch(RuntimeException ignored){/* Never interfere with the completed vanilla transaction. */}

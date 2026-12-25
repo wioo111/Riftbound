@@ -1555,5 +1555,7 @@
   "riftstrata.wayfinding.field.tip": "潜行对空使用：核对这条路",
   "riftstrata.wayfinding.field.alternate_area": "原图标记保留；附近线索：%s",
   "riftstrata.wayfinding.field.alternate_entrance": "原图标记保留；已确认入口：%s",
-  "riftstrata.daily.wreck_sighting": "断桅露出水面，水下或有沉船。"
+  "riftstrata.daily.wreck_sighting": "断桅露出水面，水下或有沉船。",
+  "riftstrata.wayfinding.field.seal_next_town": "这座矿镇的王印已取走。另一座矿镇的入口在",
+  "riftstrata.wayfinding.field.seal_to_court": "这座矿镇的王印已取走。主手持印，潜行对空使用，循旧轨寻找王庭。"
 }

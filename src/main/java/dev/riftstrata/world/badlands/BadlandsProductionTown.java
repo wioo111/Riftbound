@@ -96,7 +96,7 @@ public final class BadlandsProductionTown extends Structure {
                 &&(adaptiveApproachMode!=3||rotation==Rotation.NONE||rotation==Rotation.COUNTERCLOCKWISE_90)
                 &&(adaptiveApproachMode!=4||rotation==Rotation.CLOCKWISE_90||rotation==Rotation.CLOCKWISE_180);
         }
-        CompoundTag save(){
+        public CompoundTag save(){
             var t=new CompoundTag();t.putInt("TownVersion",version);t.putInt("TownRootX",root.x);t.putInt("TownRootZ",root.z);
             t.putLong("TownOrigin",origin.asLong());t.putString("TownTurn",rotation.name());
             t.putInt("TownApproachEnd",adaptiveApproachEnd);t.putInt("TownApproachMode",adaptiveApproachMode);t.putInt("TownApproachEndX",adaptiveApproachEndX);return t;

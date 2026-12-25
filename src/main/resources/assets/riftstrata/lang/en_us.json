@@ -1555,5 +1555,7 @@
   "riftstrata.wayfinding.field.tip": "Sneak and use in open air to check the route.",
   "riftstrata.wayfinding.field.alternate_area": "Original mark kept. Nearby lead: %s",
   "riftstrata.wayfinding.field.alternate_entrance": "Original mark kept. Verified entrance: %s",
-  "riftstrata.daily.wreck_sighting": "Broken masts mark a wreck below."
+  "riftstrata.daily.wreck_sighting": "Broken masts mark a wreck below.",
+  "riftstrata.wayfinding.field.seal_next_town": "You recovered this town’s seal. Another town entrance lies",
+  "riftstrata.wayfinding.field.seal_to_court": "You recovered this town’s seal. Hold it in your main hand and sneak-use it in open air to trace the old court rails."
 }

@@ -1430,5 +1430,13 @@
   "riftstrata.daily.wreck_sighting": [
     "断桅露出水面，水下或有沉船。",
     "Broken masts mark a wreck below."
+  ],
+  "riftstrata.wayfinding.field.seal_next_town": [
+    "这座矿镇的王印已取走。另一座矿镇的入口在",
+    "You recovered this town’s seal. Another town entrance lies"
+  ],
+  "riftstrata.wayfinding.field.seal_to_court": [
+    "这座矿镇的王印已取走。主手持印，潜行对空使用，循旧轨寻找王庭。",
+    "You recovered this town’s seal. Hold it in your main hand and sneak-use it in open air to trace the old court rails."
   ]
 }
