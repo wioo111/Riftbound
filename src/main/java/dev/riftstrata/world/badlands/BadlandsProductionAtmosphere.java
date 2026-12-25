@@ -195,6 +195,19 @@ public final class BadlandsProductionAtmosphere {
     }
     private static void advance(ServerLevel level,Data d,TownState t,Event e,Slot s){
         int time=s.elapsed;
+        // Establish readiness of the entire initial authored site group before any site
+        // is attempted. This preserves the original one occupied retry timing (+60 ticks).
+        if(e.spawnCount()>0&&time==e.spawnTick()){
+            boolean waiting=false;
+            for(int site=0;site<e.spawnCount();site++){
+                int bit=1<<site;if((s.done&bit)!=0||(s.occupiedRetries&bit)!=0)continue;
+                if(BadlandsProductionEncounters.awaitingEntityTicks(level,t.i,e.name(),site)){
+                    if(++s.wait[site]>=READY_WAIT){s.done|=bit;s.committed=true;LOG.info("RIFTSTRATA_BADLANDS_SITE_READINESS_HOLD root={} event={} site={}",t.i.root(),e.name(),site);}
+                    else waiting=true;
+                }
+            }
+            if(waiting){d.setDirty();return;}
+        }
         boolean awaitingInitial=false;
         // Native readiness is distinct from occupied. At the authored spawn offset,
         // keep the timeline at that exact offset until every initial site has a real
@@ -233,7 +246,17 @@ public final class BadlandsProductionAtmosphere {
             seen.computeIfAbsent(root,k->new ArrayList<>()).add(p);
         }
         for(long root:d.previouslyActive)if(!seen.containsKey(root)){
-            var t=d.towns.get(root);if(t!=null&&t.slots.entrySet().removeIf(q->!q.getValue().committed&&!q.getValue().complete))d.setDirty();
+            var t=d.towns.get(root);
+            if(t!=null){
+                if(t.slots.entrySet().removeIf(q->!q.getValue().committed&&!q.getValue().complete))d.setDirty();
+                // Original retry has a live nearby survival owner; leaving the instance
+                // must not defer an already-latched encounter into a later revisit.
+                for(var entry:t.slots.entrySet()){
+                    var s=entry.getValue();var e=Source.DEF.events.get(entry.getKey());
+                    int all=(1<<e.spawnCount())-1;
+                    if(s.committed&&s.done!=all){s.done=all;d.setDirty();}
+                }
+            }
         }
         d.previouslyActive.clear();d.previouslyActive.addAll(seen.keySet());
         for(var row:seen.entrySet()){
