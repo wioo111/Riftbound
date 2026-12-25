@@ -71,4 +71,19 @@ for arm,front in [(0,5),(1,13)]:
   assert not source&a1 and not source&a2 and not a1&a2
   cases+=3
  report.append({'asset':name,'rows':len(rows),'resident':0,'routes':2,'loot':sum('LootTable'in b.get('nbt',{})for b in a['blocks'])})
+for arm,x in [(0,2),(1,9)]:
+ name=f'micro_ice_temple_{arm}';a=nbt_lite(gzip.decompress((D/'structures/ancient'/f'{name}.nbt').read_bytes()))
+ assert a['size']==[11,6,6] and len(a['blocks'])==266 and not a['entities']
+ rows={tuple(b['pos']):a['palette'][b['state']]for b in a['blocks']}
+ for y in range(1,6):assert rows[(x,y,3)]['Name']=='minecraft:ladder'
+ assert rows[(x,5,3)]['Properties']['facing']==('east' if arm==0 else 'south')
+ for z in range(5):
+  for u in range(x-1,x+2):
+   if (u,z)!=(x,3):assert (u,5,z)not in rows
+   assert all((u,y,z)not in rows for y in (6,7,8))
+ back=(x-1,4,3) if arm==0 else (x,4,2);assert back not in rows
+ for r in range(4):
+  source={rot(u,z,r)for u,y,z in rows};outside={rot(u,z,r)for u in range(x-1,x+2)for z in range(-25,0)}
+  assert not source&outside;cases+=3
+ report.append({'asset':name,'rows':len(rows),'resident':0,'routes':1,'loot':sum('LootTable'in b.get('nbt',{})for b in a['blocks'])})
 print(json.dumps({'scope':'static exact source and rotated exterior only','cases':cases,'assets':report},indent=2))
