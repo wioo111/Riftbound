@@ -745,9 +745,12 @@ public final class Wayfinding {
     /** No map allocation or disk lookup here. Legacy center markers remain valid;
      * a non-centre chart must match the exact target, root and source anchor. */
     static boolean saleAnchor(ServerLevel level,ResourceLocation target,long root,BlockPos site){
+        return saleAnchor(level,target,root,site,false);
+    }
+    static boolean saleAnchor(ServerLevel level,ResourceLocation target,long root,BlockPos site,boolean legacyMidpoint){
         if(level.isOutsideBuildHeight(site)||!level.getWorldBorder().isWithinBounds(site)||!saleSurvey(level,target,root))return false;
         var pos=new ChunkPos(root);
-        if(site.getX()==pos.getMiddleBlockX()&&site.getY()==64&&site.getZ()==pos.getMiddleBlockZ())return true;
+        if(legacyMidpoint&&site.getX()==pos.getMiddleBlockX()&&site.getY()==64&&site.getZ()==pos.getMiddleBlockZ())return true;
         var loaded=level.getChunkSource().getChunkNow(pos.x,pos.z);
         if(loaded!=null)return site.equals(WayfindingTargets.liveSaleAnchor(level,target,loaded));
         return site.equals(LEVELS.get(level).currentSaleRoots.get(new SaleRoot(target,root)));

@@ -771,7 +771,8 @@ final class WayfindingTargets {
         if(s.getStructure()!=actual)return false;
         boolean ok=abyssSurvey(t)?actual instanceof AbyssTrench&&MarineAdaptivePiece.completeAbyss(s)
                 :id("expansion_sunken_palace").equals(t.structure())
-                    &&actual instanceof SunkenPalaceStructure&&MarineAdaptivePiece.completePalace(s);
+                    &&actual instanceof SunkenPalaceStructure&&MarineAdaptivePiece.completePalace(s)
+                    ||MarineAdaptivePiece.completeFacility(s)&&t.structure().toString().equals(MarineAdaptivePiece.facilityId(((MarineAdaptivePiece)s.getPieces().get(0)).role()));
         if(!ok)return false;
         var src=(MarineAdaptivePiece)s.getPieces().get(0);
         var box=src.authoredBox();
@@ -803,6 +804,7 @@ final class WayfindingTargets {
         return switch(target.recipe()){case "ring"->"far_rift_gate";case "lost_village"->"lost_village";default->null;};
     }
     private static boolean currentSurfaceType(ServerLevel level,Target target){
+        if(target==null||target.structure()==null)return false;
         var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(target.structure());
         var family=modernFamily(target);
         if(family!=null&&type instanceof AdaptiveStockSurfaceStructure stock)return stock.matchesFamily(family);
@@ -1183,6 +1185,7 @@ final class WayfindingTargets {
         @Nullable WayfindingRegionRead.Absence presence;
         @Nullable DetachedSurveyInputs inputs;
         @Nullable DetachedPlan proposed;
+        boolean canPlanVirgin;
         boolean nativeStarted, planningStarted, postPlanPreflight, postPlanNative, detached, unresolved=true;
         AbyssScan(ChunkPos candidate,long startedTick,java.nio.file.Path file,java.util.concurrent.CompletableFuture<RegionSlot> preflight){
             this.candidate=candidate;this.startedTick=startedTick;this.file=file;this.future=preflight;
@@ -1300,7 +1303,7 @@ final class WayfindingTargets {
                 // Only the exact existing-file empty slot plus native pending-write
                 // absence can authorize a detached preview. Never create a missing file.
                 if(request.presence==null||!request.presence.provenAbsent())return false;
-                if(storedOnlySurvey(t)){request.unresolved=false;return false;}
+                if(!request.canPlanVirgin){request.unresolved=false;return false;}
                 var inputs=DetachedSurveyInputs.capture(level,t,candidate);
                 if(inputs==null)return false;
                 request.future=java.util.concurrent.CompletableFuture.supplyAsync(inputs::plan,NATIVE_PLAN_WORKER);
@@ -1349,7 +1352,8 @@ final class WayfindingTargets {
             // A rejected modern structure may represent unresolved native protection;
             // preserve UNKNOWN rather than extrapolating from an ungenerated root.
             if(start==null||!start.isValid()||!start.getChunkPos().equals(candidate)||!exactSurveyStart(level,t,start))return null;
-            var site=new BlockPos(candidate.getMiddleBlockX(),64,candidate.getMiddleBlockZ());
+            var surf=modernSurface(level,t,start);
+            var site=surf!=null?surf.authoredBox().getCenter():marinePieces(start)?((MarineAdaptivePiece)start.getPieces().get(0)).authoredBox().getCenter():start.getBoundingBox().getCenter();
             var center=start.getBoundingBox().getCenter();
             if(level.isOutsideBuildHeight(site)||level.isOutsideBuildHeight(center)
                     ||!level.getWorldBorder().isWithinBounds(site)||!level.getWorldBorder().isWithinBounds(center))return null;
@@ -1518,7 +1522,11 @@ final class WayfindingTargets {
                         ||!surveyType(level,t)||!Wayfinding.surveyUsable(level,survey,candidate.toLong()))return null;
                 if(genericSurvey(t)&&Wayfinding.skipGenericSurveyMetadata(best,origin,site))return null;
                 var scan=beginAbyssScan(level,t,candidate);
-                if(scan!=null)defer.accept(scan);
+                if(scan!=null){
+                    // The outer 24 Abyss slots remain read-only. Weighted villages cannot prospect a single member.
+                    scan.canPlanVirgin=!lostSurvey(t)&&(!abyssSurvey(t)||Math.max(Math.abs(dx),Math.abs(dz))<=2);
+                    defer.accept(scan);
+                }
                 return null;
             }
             if(!placement.isStructureChunk(chunks.getGeneratorState(),candidate.x,candidate.z))return null;

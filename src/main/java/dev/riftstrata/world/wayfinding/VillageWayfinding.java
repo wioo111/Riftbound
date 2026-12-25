@@ -157,7 +157,7 @@ public final class VillageWayfinding {
         if(isOfferInvalidated(level,map))return true;
         if(!isSurvey(map))return false;
         var proof=map.getTagElement(MAP_TAG);
-        return !Wayfinding.saleAnchor(level,mapTarget(map),proof.getLong("root"),BlockPos.of(proof.getLong("anchor")));
+        return !Wayfinding.saleAnchor(level,mapTarget(map),proof.getLong("root"),BlockPos.of(proof.getLong("anchor")),!proof.getBoolean("sourceAnchor"));
     }
 
     public static ItemStack newClueBook(ServerLevel level, BlockPos origin, ResourceLocation target) {
