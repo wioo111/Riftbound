@@ -17,14 +17,14 @@ def require(x,why):
 def load(path,plan,roster):
     inp=json.loads((path/'input.json').read_text());raw=path/'native.log';jsonl=path/'case-observed.jsonl'
     require(inp['source']==plan['productionSource']and inp['production']==plan['productionSHA']and inp['official']==plan['officialReceiptSHA']and inp['levelSeed']==plan['seed']and inp['mode']=='iron'and inp['difficulty']==plan['difficulty']and inp['fixedDayTime']==plan['dayTime'],'unexpected native controlled package or settings')
-    require(inp['javaSource']==digest(D/'HostileAudit.java') and inp['sourceCatalog']==digest(D/'source-35.csv'),'different actual native observer/source catalog')
+    require(inp['javaSource']==plan['observerJavaSHA'] and inp['sourceCatalog']==plan['sourceCatalogSHA'],'different actual native frozen observer/source catalog')
     if inp['controlledFlat']:require(all(not roster[k]['test_habitat'].startswith('water')for k in inp['cohort']),'wet case misreported as land-only flat')
     else:require(all(roster[k]['test_habitat'].startswith('water')for k in inp['cohort']),'normal wet-only group expected')
     require(len(inp['cohort'])==len(set(inp['cohort']))and set(inp['cohort'])<=set(roster),'invalid exact input roster')
-    native=raw.read_text(errors='strict');rows=[] if not jsonl.exists()else[json.loads(l)for l in jsonl.read_text().splitlines()]
+    rawDigest=digest(raw);native=raw.read_text(errors='strict');rows=[] if not jsonl.exists()else[json.loads(l)for l in jsonl.read_text().splitlines()]
     resolved=path/'native-execution.json';complete=False
     if resolved.is_file():
-        evidence=json.loads(resolved.read_text());require(evidence['rawSHA']==digest(raw)and evidence['timelineSHA']==digest(jsonl)and evidence['source']==inp['source']and evidence['production']==inp['production']and evidence['observer']==inp['observer']and evidence['observed']==len(rows),'raw/native final receipt mismatch')
+        evidence=json.loads(resolved.read_text());require(evidence['rawSHA']==rawDigestand evidence['timelineSHA']==digest(jsonl)and evidence['source']==inp['source']and evidence['production']==inp['production']and evidence['observer']==inp['observer']and evidence['observed']==len(rows),'raw/native final receipt mismatch')
         require(json.loads((path/'warm-35.json').read_text())==rows,'append-only rows not exact final readback');require('HOSTILE_QA WARM_ONLY 'in native and 'HOSTILE_QA HOLD 'not in native and 'All dimensions are saved'in native,'final native shutdown not verified')
         require({row['case']['id']for row in rows}==set(inp['cohort']),'unaccounted exact final cohort');complete=True
     require(len(rows)==len({r['case']['id']for r in rows}), 'duplicate native case IDs within cohort')
@@ -45,12 +45,12 @@ def load(path,plan,roster):
         elif meta['disposition']=='passive':status='PASSIVE_NO_HIT_OBSERVED_IN_CONTROL'
         elif meta['disposition']=='conditional':status='CONDITIONAL_NO_HIT_IN_WINDOW_REQUIRES_TRIGGER_REVIEW'
         else:status='ACTIVE_NO_HIT_IN_WINDOW_REQUIRES_DIAGNOSIS'
-        return dict(id=k,status=status,sourceDisposition=meta['disposition'],sourceTrigger=meta['actual_trigger'],actualStartPlayer=row['actualPlayerStart'],actualStartMob=row['actualCreatureStart'],elapsedGameTicks=row['elapsed'],actualOwnHpLoss=row['actualOwnHpLoss'],unrelatedHpLoss=row['unrelatedHpLoss'],actualHPHits=events,actualAttemptEvents=row['attemptEvents'],actualHurtEvents=row['hurtEvents'],actualPostArmorEvents=row['postArmorEvents'],actualShieldEvents=row['shieldEvents'],actualArmorWear=row['armorWear'],actualEndArmorValue=row['armor'],actualNativeAwarenessTicks=row['nativeAwarenessTicks'],actualNearTicks=row['within3_2Ticks'],actualSightTicks=row['visibleTicks'],actualAirRemaining=row['airRemaining'],nativeSourceGateCounts=counts,observedSourcePhases=[e for e in row['timeline']if e['event']=='source_phase'],nativeSoundEvents=[e for e in row['timeline']if e['event']=='native_sound'],actualEventChains=chains,rawSHA=digest(raw),finalizedCohortReceipt=complete,caseUUID=row['victimUUID'])
-    return {'path':str(path),'cohort':inp['cohort'],'observer':inp['observer'],'allocation':inp.get('qaAllocation'),'rawSHA':digest(raw),'complete':complete,'retainedHold':[l for l in native.splitlines()if 'HOSTILE_QA HOLD 'in l],'rows':[case(r)for r in rows]}
+        return dict(id=k,status=status,sourceDisposition=meta['disposition'],sourceTrigger=meta['actual_trigger'],actualStartPlayer=row['actualPlayerStart'],actualStartMob=row['actualCreatureStart'],elapsedGameTicks=row['elapsed'],actualOwnHpLoss=row['actualOwnHpLoss'],unrelatedHpLoss=row['unrelatedHpLoss'],actualHPHits=events,actualAttemptEvents=row['attemptEvents'],actualHurtEvents=row['hurtEvents'],actualPostArmorEvents=row['postArmorEvents'],actualShieldEvents=row['shieldEvents'],actualArmorWear=row['armorWear'],actualEndArmorValue=row['armor'],actualNativeAwarenessTicks=row['nativeAwarenessTicks'],actualNearTicks=row['within3_2Ticks'],actualSightTicks=row['visibleTicks'],actualAirRemaining=row['airRemaining'],nativeSourceGateCounts=counts,observedSourcePhases=[e for e in row['timeline']if e['event']=='source_phase'],nativeSoundEvents=[e for e in row['timeline']if e['event']=='native_sound'],actualEventChains=chains,rawSHA=rawDigest,finalizedCohortReceipt=complete,caseUUID=row['victimUUID'])
+    return {'path':str(path),'cohort':inp['cohort'],'observer':inp['observer'],'allocation':inp.get('qaAllocation'),'rawSHA':rawDigest,'complete':complete,'retainedHold':[l for l in native.splitlines()if 'HOSTILE_QA HOLD 'in l],'rows':[case(r)for r in rows]}
 
 def report(paths):
     plan=json.loads((D/'dc1-iron-predeclared.json').read_text());roster={r['id']:r for r in csv.DictReader((D/'source-35.csv').open())}
-    require(set(roster)==set().union(*(set(r)for r in plan['cohorts'].values())),'35 exact source roster mismatch')
+    require(digest(D/'source-35.csv')==plan['sourceCatalogSHA'] and set(roster)==set().union(*(set(r)for r in plan['cohorts'].values())),'35 exact source roster mismatch')
     native=[load(p,plan,roster)for p in paths];observed={k:[]for k in roster}
     for run in native:
         for row in run['rows']:observed[row['id']].append(row)

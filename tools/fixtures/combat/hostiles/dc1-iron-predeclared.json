@@ -59,5 +59,7 @@
       "wreck_hermit"
     ]
   },
-  "scopeDetail": "Dry uses private native flat no-structures and actual enabled AI, wet uses original normal native seed and private filled tank; neither is a naturally discovered creature. Passive entries 7 receive ordinary non-hostility observation; conditional entries 8 require source-triggered follow-up if no hit; all-case false completeness prohibited. Native genuine shield, kill/drop/pickup and empowered weapon separate later. Any HOLD retains raw and append-only completed rows; exact unexecuted continuation may not remove the failed row."
+  "scopeDetail": "Dry uses private native flat no-structures and actual enabled AI, wet uses original normal native seed and private filled tank; neither is a naturally discovered creature. Passive entries 7 receive ordinary non-hostility observation; conditional entries 8 require source-triggered follow-up if no hit; all-case false completeness prohibited. Native genuine shield, kill/drop/pickup and empowered weapon separate later. Any HOLD retains raw and append-only completed rows; exact unexecuted continuation may not remove the failed row.",
+  "observerJavaSHA": "d9d6131a8bbcf709e230a978ae03df8d7cf6e36d67418170a1308ecfb4d5afef",
+  "sourceCatalogSHA": "011d829a9db8aa4aef42c92d159ac4ea8ced0926430b85b5b7640d58fa18199f"
 }
