@@ -71,7 +71,9 @@ public final class FarRiftWayfinding {
     }
 
     /** Explicit crouch-air shard feedback is optional; nearby empty-hand and shard block actions are unchanged. */
-    public static boolean senseReturn(ServerPlayer player) {
+    public static boolean senseReturn(ServerPlayer player) {return senseReturn(player,false);}
+    /** A held overworld chart can point to this player's actual recorded way home, never a projected overworld coordinate. */
+    public static boolean senseReturn(ServerPlayer player,boolean overworldRecord) {
         if (!player.serverLevel().dimension().equals(FarRiftPortal.DIMENSION)
                 || FarRiftPortal.savedDeparture(player).isEmpty()) return false;
         Integer last = SHARD.get(player);
@@ -80,26 +82,31 @@ public final class FarRiftWayfinding {
                 || (passive != null && passive.cue() >= 0 && player.tickCount >= passive.cue()
                     && player.tickCount - passive.cue() < 20)) return true;
         SHARD.put(player, player.tickCount);
-        return pointDeparture(player);
+        return pointDeparture(player,overworldRecord);
     }
 
-    private static boolean pointDeparture(ServerPlayer player) {
+    private static boolean pointDeparture(ServerPlayer player){return pointDeparture(player,false);}
+    private static boolean pointDeparture(ServerPlayer player,boolean overworldRecord) {
         var departure = FarRiftPortal.savedDeparture(player);
         if (departure.isEmpty()) return false;
         BlockPos at = departure.get();
         var level = player.serverLevel();
         if (!level.getWorldBorder().isWithinBounds(at)) {
             // The original emergency shard-on-rift-ground route remains available.
-            player.displayClientMessage(message("border"), true);
+            player.displayClientMessage(returnMessage("border",overworldRecord), true);
             return true;
         }
         var floor = FarRiftPortal.existing(level, at.below());
         String text = player.blockPosition().distSqr(at) <= 25
             ? (floor != null && FarRiftPortal.isRiftGround(floor)) || FarRiftPortal.isSafe(level, at) ? "return_close" : "return_obstructed"
             : "return_far";
-        DirectionCue.point(player, at, message(text),
+        DirectionCue.point(player, at, returnMessage(text,overworldRecord),
             new DustParticleOptions(new Vector3f(.8f, .3f, 1f), 1f));
         return true;
+    }
+
+    private static Component returnMessage(String key,boolean record){
+        var line=message(key);return record?Component.translatable("riftstrata.wayfinding.field.rift_return",line):line;
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

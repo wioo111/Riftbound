@@ -96,7 +96,12 @@ public final class SummonSensing {
             return;
         }
         if (!level.dimension().equals(Level.OVERWORLD)) {
-            tell(player, "overworld");
+            if(field!=null&&level.dimension().equals(FarRiftPortal.DIMENSION)){
+                if(!FarRiftWayfinding.senseReturn(player,true))
+                    player.displayClientMessage(Component.translatable("riftstrata.wayfinding.field.rift_unpaired"),true);
+            }else if(field!=null&&level.dimension().equals(Level.NETHER)){
+                player.displayClientMessage(Component.translatable("riftstrata.wayfinding.field.nether_return"),true);
+            }else tell(player, "overworld");
             return;
         }
         var route = id(target);
