@@ -1,0 +1,919 @@
+{
+  "scope": "actual source-only modular realm, no native acceptance",
+  "stats": {
+    "deck_district": {
+      "rows": 188267,
+      "solidBounds": [
+        [
+          -60,
+          124
+        ],
+        [
+          1,
+          31
+        ],
+        [
+          -60,
+          124
+        ]
+      ],
+      "reachableExplicitStandingCells": 15610,
+      "satelliteIslands": 8,
+      "bridges": 10,
+      "sourceCaches": 22,
+      "nativeResidents": 18
+    },
+    "deck_courtyard_district": {
+      "rows": 188248,
+      "solidBounds": [
+        [
+          -60,
+          124
+        ],
+        [
+          1,
+          31
+        ],
+        [
+          -60,
+          124
+        ]
+      ],
+      "reachableExplicitStandingCells": 15610,
+      "satelliteIslands": 8,
+      "bridges": 10,
+      "sourceCaches": 22,
+      "nativeResidents": 18
+    }
+  },
+  "modules": [
+    {
+      "asset": "riftstrata:far_rift/realm/north_harbor",
+      "offset": [
+        7,
+        3,
+        -60
+      ],
+      "size": [
+        49,
+        19,
+        40
+      ],
+      "rows": 17643,
+      "residents": [
+        {
+          "id": "riftstrata:rift_hound",
+          "feet": [
+            27,
+            13,
+            -35
+          ]
+        },
+        {
+          "id": "riftstrata:lost_sentinel",
+          "feet": [
+            38,
+            13,
+            -43
+          ]
+        }
+      ],
+      "caches": {
+        "dock stores": [
+          24,
+          13,
+          -32
+        ],
+        "lower cargo": [
+          47,
+          10,
+          -52
+        ]
+      },
+      "nodes": {
+        "gate_31_-21": [
+          31,
+          13,
+          -21
+        ],
+        "gate_55_-35": [
+          55,
+          13,
+          -35
+        ],
+        "gate_7_-40": [
+          7,
+          13,
+          -40
+        ],
+        "gate_31_-60": [
+          31,
+          13,
+          -60
+        ],
+        "lower cargo walk": [
+          45,
+          10,
+          -52
+        ],
+        "dock hall": [
+          31,
+          13,
+          -35
+        ]
+      },
+      "sha256": "d7e65e67b9d5d9a1af7a6e9c76c3ea3bce2ac3770038e8172ab3f7f772174d89"
+    },
+    {
+      "asset": "riftstrata:far_rift/realm/northeast_observatory",
+      "offset": [
+        72,
+        5,
+        -60
+      ],
+      "size": [
+        53,
+        28,
+        51
+      ],
+      "rows": 28203,
+      "residents": [
+        {
+          "id": "riftstrata:lost_sentinel",
+          "feet": [
+            84,
+            18,
+            -31
+          ]
+        },
+        {
+          "id": "riftstrata:rift_hound",
+          "feet": [
+            113,
+            18,
+            -35
+          ]
+        }
+      ],
+      "caches": {
+        "upper chart stand": [
+          103,
+          30,
+          -24
+        ],
+        "repair chest": [
+          93,
+          18,
+          -44
+        ]
+      },
+      "nodes": {
+        "gate_72_-35": [
+          72,
+          18,
+          -35
+        ],
+        "gate_96_-10": [
+          96,
+          18,
+          -10
+        ],
+        "roof observation": [
+          101,
+          30,
+          -24
+        ],
+        "middle stair landing": [
+          97,
+          25,
+          -33
+        ]
+      },
+      "sha256": "7a46448b3088eef865258ed467542f346dbf1e73740c4691476bd6d5eda00907"
+    },
+    {
+      "asset": "riftstrata:far_rift/realm/east_broken_court",
+      "offset": [
+        72,
+        4,
+        18
+      ],
+      "size": [
+        53,
+        24,
+        51
+      ],
+      "rows": 25992,
+      "residents": [
+        {
+          "id": "riftstrata:court_guard",
+          "feet": [
+            98,
+            15,
+            34
+          ]
+        },
+        {
+          "id": "riftstrata:lost_sentinel",
+          "feet": [
+            109,
+            15,
+            50
+          ]
+        }
+      ],
+      "caches": {
+        "upper court cache": [
+          103,
+          20,
+          52
+        ],
+        "outer guard stores": [
+          85,
+          15,
+          37
+        ]
+      },
+      "nodes": {
+        "gate_96_18": [
+          96,
+          15,
+          18
+        ],
+        "gate_96_68": [
+          96,
+          15,
+          68
+        ],
+        "upper court": [
+          98,
+          20,
+          51
+        ],
+        "alternate western stair": [
+          90,
+          20,
+          48
+        ]
+      },
+      "sha256": "cd7a2db54d6c9e86ad153c51ef1a94bc68179f6dc36b8b86f83e203ed7adc72c"
+    },
+    {
+      "asset": "riftstrata:far_rift/realm/southeast_foundry",
+      "offset": [
+        71,
+        1,
+        83
+      ],
+      "size": [
+        54,
+        16,
+        41
+      ],
+      "rows": 17679,
+      "residents": [
+        {
+          "id": "riftstrata:rift_hound",
+          "feet": [
+            92,
+            9,
+            108
+          ]
+        },
+        {
+          "id": "riftstrata:lost_sentinel",
+          "feet": [
+            106,
+            9,
+            105
+          ]
+        }
+      ],
+      "caches": {
+        "forge stock": [
+          87,
+          9,
+          109
+        ],
+        "loading platform": [
+          109,
+          14,
+          97
+        ]
+      },
+      "nodes": {
+        "gate_96_83": [
+          96,
+          9,
+          83
+        ],
+        "gate_71_102": [
+          71,
+          9,
+          102
+        ],
+        "upper loading platform": [
+          106,
+          14,
+          97
+        ],
+        "rail crossing": [
+          99,
+          9,
+          100
+        ]
+      },
+      "sha256": "754127f50190b1cb65490d9f68d949f0c776d3366c8d1dab748120b815c0f38c"
+    },
+    {
+      "asset": "riftstrata:far_rift/realm/south_waypoint",
+      "offset": [
+        3,
+        3,
+        85
+      ],
+      "size": [
+        54,
+        18,
+        40
+      ],
+      "rows": 19294,
+      "residents": [
+        {
+          "id": "riftstrata:rift_hound",
+          "feet": [
+            25,
+            13,
+            110
+          ]
+        }
+      ],
+      "caches": {
+        "return provisions": [
+          31,
+          13,
+          107
+        ],
+        "traveler stores": [
+          19,
+          13,
+          98
+        ]
+      },
+      "nodes": {
+        "gate_31_85": [
+          31,
+          13,
+          85
+        ],
+        "gate_56_102": [
+          56,
+          13,
+          102
+        ],
+        "gate_3_102": [
+          3,
+          13,
+          102
+        ],
+        "gate_31_124": [
+          31,
+          13,
+          124
+        ],
+        "market center": [
+          31,
+          13,
+          103
+        ],
+        "return cache approach": [
+          30,
+          13,
+          107
+        ]
+      },
+      "sha256": "34f05f294ef6c2ceaa1b079b57db0dd049cd33f5ff91ef3df1276dc6a8c49857"
+    },
+    {
+      "asset": "riftstrata:far_rift/realm/southwest_refuge",
+      "offset": [
+        -60,
+        1,
+        83
+      ],
+      "size": [
+        48,
+        16,
+        41
+      ],
+      "rows": 15858,
+      "residents": [
+        {
+          "id": "riftstrata:rift_hound",
+          "feet": [
+            -34,
+            9,
+            99
+          ]
+        }
+      ],
+      "caches": {
+        "concealed lower reserve": [
+          -44,
+          5,
+          111
+        ],
+        "shelter provisions": [
+          -30,
+          9,
+          109
+        ],
+        "upper reserve": [
+          -38,
+          13,
+          103
+        ]
+      },
+      "nodes": {
+        "gate_-14_102": [
+          -14,
+          9,
+          102
+        ],
+        "gate_-35_83": [
+          -35,
+          9,
+          83
+        ],
+        "west concealed stair lower": [
+          -47,
+          5,
+          107
+        ],
+        "east concealed stair lower": [
+          -37,
+          5,
+          107
+        ],
+        "concealed chamber return": [
+          -41,
+          5,
+          109
+        ],
+        "sheltered upper ledge": [
+          -41,
+          13,
+          102
+        ],
+        "lower refuge": [
+          -39,
+          9,
+          99
+        ]
+      },
+      "sha256": "e029def620a816c3787903ca27210ccf54f35e54440e9100bb5ede82e2ac4dff"
+    },
+    {
+      "asset": "riftstrata:far_rift/realm/west_crystal_garden",
+      "offset": [
+        -60,
+        4,
+        18
+      ],
+      "size": [
+        48,
+        19,
+        48
+      ],
+      "rows": 23629,
+      "residents": [
+        {
+          "id": "riftstrata:lost_sentinel",
+          "feet": [
+            -38,
+            17,
+            38
+          ]
+        },
+        {
+          "id": "riftstrata:rift_hound",
+          "feet": [
+            -30,
+            17,
+            53
+          ]
+        }
+      ],
+      "caches": {
+        "crystal station": [
+          -31,
+          20,
+          45
+        ],
+        "garden stores": [
+          -40,
+          17,
+          34
+        ]
+      },
+      "nodes": {
+        "gate_-35_18": [
+          -35,
+          17,
+          18
+        ],
+        "gate_-35_65": [
+          -35,
+          17,
+          65
+        ],
+        "crystal terrace": [
+          -35,
+          20,
+          45
+        ],
+        "quiet garden lane": [
+          -35,
+          17,
+          35
+        ]
+      },
+      "sha256": "a836a816c42ce6fedfdea5490c5df5f53886ea38fb588e7ad409d6fb8800ea6c"
+    },
+    {
+      "asset": "riftstrata:far_rift/realm/northwest_watch",
+      "offset": [
+        -60,
+        5,
+        -59
+      ],
+      "size": [
+        48,
+        28,
+        48
+      ],
+      "rows": 21842,
+      "residents": [
+        {
+          "id": "riftstrata:lost_sentinel",
+          "feet": [
+            -41,
+            17,
+            -32
+          ]
+        },
+        {
+          "id": "riftstrata:rift_hound",
+          "feet": [
+            -26,
+            17,
+            -39
+          ]
+        }
+      ],
+      "caches": {
+        "upper sentinel cache": [
+          -30,
+          30,
+          -26
+        ],
+        "patrol stores": [
+          -43,
+          17,
+          -41
+        ]
+      },
+      "nodes": {
+        "gate_-35_-12": [
+          -35,
+          17,
+          -12
+        ],
+        "gate_-13_-40": [
+          -13,
+          17,
+          -40
+        ],
+        "upper lookout": [
+          -33,
+          30,
+          -26
+        ],
+        "turning balcony": [
+          -33,
+          25,
+          -35
+        ]
+      },
+      "sha256": "bd25d4f5a4d84faff4fb7a2c7c6969b56bbeb25dfdcd9b56b76247f77eea2851"
+    },
+    {
+      "asset": "riftstrata:far_rift/realm/central_north",
+      "offset": [
+        28,
+        11,
+        -20
+      ],
+      "size": [
+        7,
+        5,
+        20
+      ],
+      "rows": 530,
+      "residents": [],
+      "caches": {},
+      "nodes": {
+        "bridge_a": [
+          31,
+          13,
+          -1
+        ],
+        "bridge_b": [
+          31,
+          13,
+          -20
+        ]
+      },
+      "sha256": "539aa613703f5cd19813ba075210ceafa4398d4f43b117c609ed818c3917a6f9"
+    },
+    {
+      "asset": "riftstrata:far_rift/realm/harbor_observatory",
+      "offset": [
+        56,
+        11,
+        -37
+      ],
+      "size": [
+        16,
+        10,
+        5
+      ],
+      "rows": 400,
+      "residents": [],
+      "caches": {},
+      "nodes": {
+        "bridge_a": [
+          56,
+          13,
+          -35
+        ],
+        "bridge_b": [
+          71,
+          18,
+          -35
+        ]
+      },
+      "sha256": "cd8f67e8d4d7fbebb9aad628daf41d3daeb53a993a9cd119dcf462d8aae88580"
+    },
+    {
+      "asset": "riftstrata:far_rift/realm/observatory_court",
+      "offset": [
+        93,
+        13,
+        -9
+      ],
+      "size": [
+        7,
+        8,
+        27
+      ],
+      "rows": 705,
+      "residents": [],
+      "caches": {},
+      "nodes": {
+        "bridge_a": [
+          96,
+          18,
+          -9
+        ],
+        "bridge_b": [
+          96,
+          15,
+          17
+        ]
+      },
+      "sha256": "d399bdaf198a53ef83e1cdd7c6f5554be76160e41e7ffae1ed9a1d369ad4cae4"
+    },
+    {
+      "asset": "riftstrata:far_rift/realm/court_foundry",
+      "offset": [
+        94,
+        7,
+        69
+      ],
+      "size": [
+        5,
+        11,
+        14
+      ],
+      "rows": 350,
+      "residents": [],
+      "caches": {},
+      "nodes": {
+        "bridge_a": [
+          96,
+          15,
+          69
+        ],
+        "bridge_b": [
+          96,
+          9,
+          82
+        ]
+      },
+      "sha256": "96f178d84b4f82bcdf30c370ead81911b03177995350ca5df9b6006fc7cd156f"
+    },
+    {
+      "asset": "riftstrata:far_rift/realm/foundry_waypoint",
+      "offset": [
+        57,
+        7,
+        100
+      ],
+      "size": [
+        14,
+        9,
+        5
+      ],
+      "rows": 350,
+      "residents": [],
+      "caches": {},
+      "nodes": {
+        "bridge_a": [
+          70,
+          9,
+          102
+        ],
+        "bridge_b": [
+          57,
+          13,
+          102
+        ]
+      },
+      "sha256": "e5534a65a5f9f2be63f511eb6c8ddee3c6245ba9bc7a52203a5cb2dc27257077"
+    },
+    {
+      "asset": "riftstrata:far_rift/realm/central_south",
+      "offset": [
+        28,
+        11,
+        65
+      ],
+      "size": [
+        7,
+        5,
+        20
+      ],
+      "rows": 530,
+      "residents": [],
+      "caches": {},
+      "nodes": {
+        "bridge_a": [
+          31,
+          13,
+          65
+        ],
+        "bridge_b": [
+          31,
+          13,
+          84
+        ]
+      },
+      "sha256": "ef1a453d7cb30a0528cdc1e15c00f0ae1b0372ce5e2e00c49922f37e4faf01d2"
+    },
+    {
+      "asset": "riftstrata:far_rift/realm/waypoint_refuge",
+      "offset": [
+        -13,
+        7,
+        100
+      ],
+      "size": [
+        16,
+        9,
+        5
+      ],
+      "rows": 400,
+      "residents": [],
+      "caches": {},
+      "nodes": {
+        "bridge_a": [
+          2,
+          13,
+          102
+        ],
+        "bridge_b": [
+          -13,
+          9,
+          102
+        ]
+      },
+      "sha256": "084707bbeefc718834bb39358c34841fd3352c381d3deaa9ffe6d81954c96f95"
+    },
+    {
+      "asset": "riftstrata:far_rift/realm/refuge_garden",
+      "offset": [
+        -37,
+        7,
+        66
+      ],
+      "size": [
+        5,
+        13,
+        17
+      ],
+      "rows": 425,
+      "residents": [],
+      "caches": {},
+      "nodes": {
+        "bridge_a": [
+          -35,
+          9,
+          82
+        ],
+        "bridge_b": [
+          -35,
+          17,
+          66
+        ]
+      },
+      "sha256": "684315ad14051c3cea591eb866b13b769ee80369e10f010d28b19daead75a921"
+    },
+    {
+      "asset": "riftstrata:far_rift/realm/garden_watch",
+      "offset": [
+        -38,
+        15,
+        -11
+      ],
+      "size": [
+        7,
+        5,
+        29
+      ],
+      "rows": 755,
+      "residents": [],
+      "caches": {},
+      "nodes": {
+        "bridge_a": [
+          -35,
+          17,
+          17
+        ],
+        "bridge_b": [
+          -35,
+          17,
+          -11
+        ]
+      },
+      "sha256": "6f864869a9e995c01a66ff8a0eaa9f729c3cd78efb5255b6ae22735ea0555ba4"
+    },
+    {
+      "asset": "riftstrata:far_rift/realm/watch_harbor",
+      "offset": [
+        -12,
+        11,
+        -42
+      ],
+      "size": [
+        19,
+        9,
+        5
+      ],
+      "rows": 475,
+      "residents": [],
+      "caches": {},
+      "nodes": {
+        "bridge_a": [
+          -12,
+          17,
+          -40
+        ],
+        "bridge_b": [
+          6,
+          13,
+          -40
+        ]
+      },
+      "sha256": "1c5f964749e68e63e440545114850a61c4b82784e897473f11053c2dfd2281bb"
+    }
+  ],
+  "outerPorts": [
+    {
+      "floor": [
+        31,
+        12,
+        -61
+      ],
+      "direction": "north"
+    },
+    {
+      "floor": [
+        31,
+        12,
+        125
+      ],
+      "direction": "south"
+    }
+  ]
+}
