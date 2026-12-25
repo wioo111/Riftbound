@@ -72,7 +72,7 @@ public final class Wayfinding {
     private static final class State {
         final WayfindingDirectory directory;
         long surveyEpoch=SURVEY_EPOCH.get();
-        final Set<SaleRoot> currentSaleRoots=new HashSet<>();
+        final Map<SaleRoot,BlockPos> currentSaleRoots=new HashMap<>();
 
         CrystalObservation crystalObservation;
         final Map<UUID, Follow> following = new LinkedHashMap<>();
@@ -416,7 +416,7 @@ public final class Wayfinding {
                     else if(surveyReady&&state.surveyEpoch==SURVEY_EPOCH.get()
                             && WayfindingTargets.exactSaleEvidence(job.target,answer.evidence())
                             && state.currentSaleRoots.size()<4096)
-                        state.currentSaleRoots.add(new SaleRoot(survey,answer.surveyRoot()));
+                        state.currentSaleRoots.put(new SaleRoot(survey,answer.surveyRoot()),answer.position());
                 }
                 int life = switch (answer.status()) {
                     case ENTRANCE -> POSITIVE_TICKS;
@@ -720,8 +720,31 @@ public final class Wayfinding {
         if(state==null||state.surveyEpoch!=SURVEY_EPOCH.get())return false;
         var pos=new ChunkPos(root);
         var loaded=level.getChunkSource().getChunkNow(pos.x,pos.z);
-        if(loaded!=null)return Boolean.TRUE.equals(WayfindingTargets.surveyObservation(level,target,loaded));
-        return state.currentSaleRoots.contains(new SaleRoot(target,root));
+        if(loaded!=null)return true; // knownSurvey rechecked the same FULL root this call.
+        return state.currentSaleRoots.containsKey(new SaleRoot(target,root));
+    }
+
+    /** No map allocation or disk lookup here. Legacy center markers remain valid;
+     * a non-centre chart must match the exact target, root and source anchor. */
+    static boolean saleAnchor(ServerLevel level,ResourceLocation target,long root,BlockPos site){
+        if(level.isOutsideBuildHeight(site)||!level.getWorldBorder().isWithinBounds(site)||!saleSurvey(level,target,root))return false;
+        var pos=new ChunkPos(root);
+        if(site.getX()==pos.getMiddleBlockX()&&site.getY()==64&&site.getZ()==pos.getMiddleBlockZ())return true;
+        var loaded=level.getChunkSource().getChunkNow(pos.x,pos.z);
+        if(loaded!=null)return site.equals(WayfindingTargets.liveSaleAnchor(level,target,loaded));
+        return site.equals(LEVELS.get(level).currentSaleRoots.get(new SaleRoot(target,root)));
+    }
+    @Nullable static Result cachedSaleArea(ServerLevel level,BlockPos origin,ResourceLocation target){
+        var state=LEVELS.get(level);
+        if(state==null||state.surveyEpoch!=SURVEY_EPOCH.get())return null;
+        var cached=state.answers.get(Key.forOrigin(target,origin));
+        if(cached==null||cached.until()<=level.getGameTime())return null;
+        var r=cached.result();
+        return r.status()==Status.AREA&&r.surveyRoot()!=null&&exactSaleArea(level,target,r)?r:null;
+    }
+    private static boolean exactSaleArea(ServerLevel level,ResourceLocation target,Result r){
+        return WayfindingTargets.exactSaleEvidence(WayfindingTargets.get(target),r.evidence())
+                &&!isInvalidated(level,target,r.position());
     }
 
     private static int surveyRank(Result r) {

@@ -68,24 +68,22 @@ public final class VillageWayfinding {
     /** A vanilla explorer chart can identify an authentic planned or stored structure root.
      * This does not claim that its ground-level entrance has already been witnessed. */
     public static Optional<MerchantChart> merchantChart(ServerLevel level, BlockPos origin, ResourceLocation target) {
-        var real=chart(level,origin,target).filter(c->!Wayfinding.isInvalidated(level,target,c.anchor()));
+        var real=chart(level,origin,target).filter(c->Wayfinding.saleEntrance(level,target,c.anchor()));
         if(real.isPresent()){var c=real.get();return Optional.of(new MerchantChart(c.route(),c.anchor(),null));}
         if(!WayfindingTargets.isSurveyTarget(target))return Optional.empty();
-        var r=Wayfinding.resolve(level,origin,target);
-        if(r.status()!=Wayfinding.Status.AREA || r.surveyRoot()==null || !level.dimension().equals(r.dimension())
-                || !Wayfinding.saleSurvey(level,target,r.surveyRoot())) return Optional.empty();
-        var root=new net.minecraft.world.level.ChunkPos(r.surveyRoot());
-        var site=new BlockPos(root.getMiddleBlockX(),64,root.getMiddleBlockZ());
-        return Optional.of(new MerchantChart(ROUTES.get(target),site,r.surveyRoot()));
+        var r=Wayfinding.cachedSaleArea(level,origin,target);
+        if(r==null||!Wayfinding.saleAnchor(level,target,r.surveyRoot(),r.position()))return Optional.empty();
+        return Optional.of(new MerchantChart(ROUTES.get(target),r.position(),r.surveyRoot()));
     }
 
     public static Optional<ItemStack> newMerchantExplorationMap(ServerLevel level, BlockPos origin, ResourceLocation target) {
         return merchantChart(level,origin,target).flatMap(c->{
-            if(c.surveyRoot()==null)return newExplorationMap(level,origin,target);
-            if(!Wayfinding.saleSurvey(level,c.route().target(),c.surveyRoot()))return Optional.empty();
+            if(c.surveyRoot()==null)return Wayfinding.saleEntrance(level,target,c.anchor())
+                    ?Optional.of(createMap(level,new Chart(c.route(),c.anchor()))):Optional.empty();
+            if(!Wayfinding.saleAnchor(level,c.route().target(),c.surveyRoot(),c.anchor()))return Optional.empty();
             var map=createMap(level,new Chart(c.route(),c.anchor()));
             var proof=map.getOrCreateTagElement(MAP_TAG);
-            proof.putString("kind","planned_structure");proof.putLong("root",c.surveyRoot());
+            proof.putString("kind","planned_structure");proof.putLong("root",c.surveyRoot());proof.putBoolean("sourceAnchor",true);
             map.setHoverName(Component.translatable("riftstrata.wayfinding.map.planned",Component.translatable(c.route().nameKey())));
             return Optional.of(map);
         });
@@ -144,7 +142,7 @@ public final class VillageWayfinding {
                     || !"minecraft:overworld".equals(proof.getString("dimension")))return true;
             var root=new net.minecraft.world.level.ChunkPos(proof.getLong("root"));
             var site=BlockPos.of(proof.getLong("anchor"));
-            if(site.getX()!=root.getMiddleBlockX() || site.getZ()!=root.getMiddleBlockZ() || site.getY()!=64)return true;
+            if(!proof.getBoolean("sourceAnchor")&&(site.getX()!=root.getMiddleBlockX() || site.getZ()!=root.getMiddleBlockZ() || site.getY()!=64))return true;
             // Old maps held by players are never edited. This only filters new merchant offers.
             return level.dimension().equals(net.minecraft.world.level.Level.OVERWORLD) && !Wayfinding.knownSurvey(level,target,root.toLong());
         }
@@ -158,7 +156,7 @@ public final class VillageWayfinding {
         if(isOfferInvalidated(level,map))return true;
         if(!isSurvey(map))return false;
         var proof=map.getTagElement(MAP_TAG);
-        return !Wayfinding.saleSurvey(level,mapTarget(map),proof.getLong("root"));
+        return !Wayfinding.saleAnchor(level,mapTarget(map),proof.getLong("root"),BlockPos.of(proof.getLong("anchor")));
     }
 
     public static ItemStack newClueBook(ServerLevel level, BlockPos origin, ResourceLocation target) {

@@ -24,9 +24,9 @@ assert 'ServerLevel' not in snapshot and 'ChunkAccess' not in snapshot
 assert all(x in snapshot for x in ['RegistryAccess','ChunkGenerator','RandomState','StructureTemplateManager','long seed','DetachedHeight','StructureSet','ChunkPos root'])
 assert 'if(!scan.postPlanNative||scan.proposed==null||scan.presence==null||scan.presence.seen)return null;' in t
 assert 'SURVEY_EPOCH' in w and 'state.currentSaleRoots.clear()' in w
-assert 'state.currentSaleRoots.contains(new SaleRoot(target,root))' in w
+assert 'state.currentSaleRoots.containsKey(new SaleRoot(target,root))' in w
 assert 'job.unresolvedSurvey|=scan.unresolved;' in w
-assert 'saleSurvey(level,target,r.surveyRoot())' in v and 'WayfindingMerchantCheckout.currentlySaleable(level,oldMap)' in merchant
+assert 'saleAnchor(level,target,r.surveyRoot(),r.position())' in v and 'WayfindingMerchantCheckout.currentlySaleable(level,oldMap)' in merchant
 assert 'offers.removeIf' not in merchant and 'tag.put("sell",replacement.get().save(' in merchant
 assert 'rows.set(n,new MerchantOffer(tag))' in merchant and 'if(idlePayments(menu))' in merchant
 assert 'unchangedPrefix(offers,watch.prefix)' in merchant and 'wayfinding' in merchant

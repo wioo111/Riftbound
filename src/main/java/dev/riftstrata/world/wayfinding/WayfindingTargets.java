@@ -743,6 +743,19 @@ final class WayfindingTargets {
                 && exactSurveyStart(level,get(target),start);
     }
 
+    /** Genuine area anchor for the exact current native root. Never request a chunk. */
+    @Nullable static BlockPos liveSaleAnchor(ServerLevel level,ResourceLocation target,LevelChunk chunk){
+        var t=get(target);
+        var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure());
+        var s=type==null?null:chunk.getStartForStructure(type);
+        if(s==null||!s.isValid()||!s.getChunkPos().equals(chunk.getPos()))return null;
+        if(townPieces(s)){var town=exactTown(level,t,s);return town==null?null:town.entryFeet();}
+        if(marinePieces(s))return exactMarine(level,t,s)?((MarineAdaptivePiece)s.getPieces().get(0)).authoredBox().getCenter():null;
+        var surface=modernSurface(level,t,s);
+        if(surface!=null)return surface.authoredBox().getCenter();
+        return exactSurveyStart(level,t,s)?s.getBoundingBox().getCenter():null;
+    }
+
     /** FULL exact loaded start absent is negative. Valid unsupported identities remain unknown;
      * an older reader cannot permanently retire a modern native layout. */
     @Nullable static Boolean surveyObservation(ServerLevel level,ResourceLocation target,LevelChunk chunk){
@@ -1230,7 +1243,10 @@ final class WayfindingTargets {
             if(level.isOutsideBuildHeight(site)||level.isOutsideBuildHeight(center)
                     ||!level.getWorldBorder().isWithinBounds(site)||!level.getWorldBorder().isWithinBounds(center))return null;
             scan.unresolved=false;
-            return new Wayfinding.Result(AREA,level.dimension(),site,"detached_structure_plan",candidate.toLong());
+            // A distant town's authored entrance is often outside the root chunk.
+            // Only the planner's actual complete structure can name this point.
+            var town=townPieces(start)?exactTown(level,t,start):null;
+            return new Wayfinding.Result(AREA,level.dimension(),town==null?site:town.entryFeet(),"detached_structure_plan",candidate.toLong());
         }
         if(!scan.nativeStarted||scan.fields==null||!(scan.fields.getResult() instanceof CompoundTag saved)
                 || !"minecraft:full".equals(saved.getString("Status"))
@@ -1272,7 +1288,7 @@ final class WayfindingTargets {
             if(level.isOutsideBuildHeight(site)||level.isOutsideBuildHeight(center)
                     ||!level.getWorldBorder().isWithinBounds(site)||!level.getWorldBorder().isWithinBounds(center))return null;
             scan.unresolved=false;
-            return new Wayfinding.Result(AREA,level.dimension(),site,"stored_verified_site",candidate.toLong());
+            return new Wayfinding.Result(AREA,level.dimension(),center,"stored_verified_site",candidate.toLong());
         }
         var element=piece.getCompound("pool_element");
         if(!"minecraft:jigsaw".equals(piece.getString("id"))
