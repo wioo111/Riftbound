@@ -76,14 +76,23 @@ public final class BadlandsProductionEncounters {
         if(old!=null)return old.getType()==BuiltInRegistries.ENTITY_TYPE.get(site.type())?Attempt.SPAWNED:Attempt.SKIP;
         var type=BuiltInRegistries.ENTITY_TYPE.getOptional(site.type()).orElse(null);
         if(type==null||!(type.create(l) instanceof Mob mob))return Attempt.SKIP;
-        mob.moveTo(p.getX()+.5,p.getY(),p.getZ()+.5,0,0);mob.setUUID(id);mob.setPersistenceRequired();
-        AABB box=mob.getBoundingBox();
-        if(!loaded(l,box)||!owns(l,i,p.below()))return Attempt.RETRY_NOT_READY;
-        // Never clear a player block or shift to a convenient alternative.
-        var floor=l.getBlockState(p.below());
+        mob.setUUID(id);mob.setPersistenceRequired();
+        if(!owns(l,i,p.below()))return Attempt.RETRY_NOT_READY;
+        // Exact source foot cell. A carpet has a physical 1/16 top and the
+        // 1.05-wide stele needs a small within-cell lateral alignment. Neither
+        // case changes the authored block or searches a different spawn site.
+        var floor=l.getBlockState(p.below());var foot=l.getBlockState(p);
         if(!floor.isFaceSturdy(l,p.below(),net.minecraft.core.Direction.UP)||floor.is(Blocks.MAGMA_BLOCK)
-                ||!l.getFluidState(p).isEmpty()||!l.getWorldBorder().isWithinBounds(box))return Attempt.SKIP;
-        if(l.getBlockCollisions(mob,box).iterator().hasNext())return Attempt.SKIP;
+                ||!l.getFluidState(p).isEmpty())return Attempt.SKIP;
+        double dy=foot.getBlock() instanceof net.minecraft.world.level.block.CarpetBlock?1.0/16:0;
+        AABB box=null;
+        for(double[] delta:new double[][]{{0,0},{0,-.12},{.12,0},{0,.12},{-.12,0}}){
+            mob.moveTo(p.getX()+.5+delta[0],p.getY()+dy,p.getZ()+.5+delta[1],i.world(net.minecraft.core.Direction.SOUTH).toYRot(),0);
+            var trial=mob.getBoundingBox();
+            if(!loaded(l,trial))return Attempt.RETRY_NOT_READY;
+            if(l.getWorldBorder().isWithinBounds(trial)&&!l.getBlockCollisions(mob,trial).iterator().hasNext()){box=trial;break;}
+        }
+        if(box==null)return Attempt.SKIP;
         if(!l.getEntities(mob,box,e->e.isAlive()).isEmpty())return Attempt.RETRY_OCCUPIED;
         ForgeEventFactory.onFinalizeSpawn(mob,l,l.getCurrentDifficultyAt(p),MobSpawnType.STRUCTURE,null,null);
         if(mob.isSpawnCancelled()||!mob.getUUID().equals(id)||!mob.blockPosition().equals(p)||!mob.isAlive()
