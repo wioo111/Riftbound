@@ -46,6 +46,7 @@ def main():
             raise RuntimeError('controlled native time limit; preserve all raw evidence')
     log=(o/'native.log');text=log.read_text(errors='replace');need(rc==0 and 'HOSTILE_QA WARM_ONLY 'in text and 'HOSTILE_QA HOLD 'not in text and 'All dimensions are saved'in text,'native HOLD / incomplete raw record; snapshot diagnostic only')
     data=json.loads((o/'warm-35.json').read_text());need(data==[json.loads(s)for s in (o/'case-observed.jsonl').read_text().splitlines()],'native append/readback mismatch');expected=len(wanted)*(30 if a.mode=='matrix'else 2 if a.mode=='response'else 1);need(len(data)==expected and {r['case']['id']for r in data}=={r['id']for r in wanted},'missing native cases')
+    if a.mode=='response':need({(r['case']['id'],r['case']['mode'])for r in data}=={(q['id'],mode)for q in wanted for mode in ('shield','fight')},'actual response shield and fight case pair mismatch')
     reviewed=[]
     for row in data:
         c=row['case'];unmatched,chains=classify(row['timeline'])
