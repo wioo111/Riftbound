@@ -1,5 +1,6 @@
 {
   "riftstrata_local_underground_biomes": "coremods/riftstrata_local_underground_biomes.js",
   "riftstrata_chart_maintenance": "coremods/riftstrata_chart_maintenance.js",
-  "riftstrata_badlands_cache": "coremods/riftstrata_badlands_cache.js"
+  "riftstrata_badlands_cache": "coremods/riftstrata_badlands_cache.js",
+  "riftstrata_legacy_badlands_piece": "coremods/riftstrata_legacy_badlands_piece.js"
 }
