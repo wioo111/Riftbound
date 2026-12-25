@@ -892,7 +892,11 @@ final class WayfindingTargets {
         boolean mine=fs.equals("mine_w")||fs.equals("mine_e");
         if(!mine&&!micro&&!purple&&!crimson)return null;
         var seen=new HashSet<ChunkPos>();
-        java.util.function.Predicate<BlockPos> witnessed=at->!seen.add(new ChunkPos(at))||surfaceWitness(l,p,at);
+        java.util.function.Predicate<BlockPos> witnessed=at->{
+            var c=new ChunkPos(at);if(seen.contains(c))return true;
+            if(!surfaceWitness(l,p,at))return false;
+            seen.add(c);return true;
+        };
         if(mine){
             // Original front, rear and west-variant side openings are not interchangeable.
             var ports=fs.equals("mine_w")?new int[][]{{8,-1,0,1},{8,23,0,-1},{19,15,-1,0}}
