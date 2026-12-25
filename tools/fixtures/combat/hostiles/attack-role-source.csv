@@ -1,0 +1,36 @@
+entity,disposition,source_attack_role,initial_band_actual_HP,source_rationale_not_runtime_claim
+wendigo,hostile,committed heavy charge,4–7,24-tick announced sustained charge and swept intercept; strong physical hunter
+wraith,hostile,ordinary main hit,2–4,manifested hitNear timed regular attack
+coffin_revenant,hostile,elite resistant close strike,4–7,"32-HP narrow tank, guarded front and timed attack; strong individual defender"
+werewolf,hostile,committed heavy charge,4–7,announced sustained leap/charge and authored swept contact
+mimic,conditional,conditional ordinary strike,2–4,only after real disguise/exposure; ordinary timed strike
+night_hag,hostile,warned committed curse,4–7,28-tick hum and fired indirectMagic with brief slowness; armor rules native
+drowner,conditional,conditional ordinary shore strike,2–4,actual water-edge engagement and normal timed hit
+shriek_wraith,hostile,support/control ordinary close hit,2–4,long scream chiefly warns or recruits; direct close strike separate
+star_deer,passive,passive ordinary ecology,no deliberate hit expected,source nonattacking/passive behavior; native zero in stand does not prove its characteristic routine
+crystal_butterfly,passive,passive ordinary ecology,no deliberate hit expected,source nonattacking/passive behavior; native zero in stand does not prove its characteristic routine
+floating_whale,passive,passive ordinary ecology,no deliberate hit expected,source nonattacking/passive behavior; native zero in stand does not prove its characteristic routine
+rock_shell,passive,passive ordinary ecology,no deliberate hit expected,source nonattacking/passive behavior; native zero in stand does not prove its characteristic routine
+rift_hound,hostile,ordinary mobile pounce,2–4,native fast pursuit attack with bounded recovery
+void_eel,hostile,ordinary mobile strike,2–4,"native 15-tick windup, short strike"
+lost_sentinel,hostile,ordinary guard strike,2–4,8-tick single ordinary guard attack
+court_guard,conditional,elite committed heavy strike,4–7,dedicated HeavyStrike with guarded doorway role and stagger
+copper_sentinel,conditional,conditional ordinary gate strike,2–4,"sound-sensitive paced deliberate strike, directional aim"
+ruin_scavenger,passive,passive ordinary ecology,no deliberate hit expected,source nonattacking/passive behavior; native zero in stand does not prove its characteristic routine
+silent_miner,conditional,conditional ordinary workplace strike,2–4,vanilla melee only after visual intruder admission
+bell_keeper,hostile,support/control ordinary strike,2–4,warning/coordination is distinct from native 8-tick melee
+iron_mask_prisoner,hostile,elite restrained brute strike,4–7,30-HP prison brute with approach warning and defensive interaction; regular repeated hits require separate frequency review
+ash_feather_hunter,hostile,ordinary ranged lane pressure,2–4,12-tick draw and finite reload; per projectile actual impact/distance
+acid_beetle,hostile,ordinary/control chemical pressure,2–4,"timed close splash and retreat; rupture/control distinct, test separately"
+stele_bearer,hostile,elite slow guard strike,4–7,32-HP slow tomb guard with sided .22 incoming damage response; damage frequency separate
+lampless_watchman,hostile,ordinary watcher strike,2–4,regular native melee; investigate separate
+bone_stitcher,hostile,ordinary leaping strike,2–4,small guarded leap and recovery; movement as pressure
+red_clad_ghost,conditional,conditional ordinary spectral strike,2–4,actual nearby facing eligibility and native melee
+corpse_dog,hostile,ordinary rapid bite,2–4,8-tick local bite windup and recovery
+crag_burrower,conditional,conditional ordinary ambush strike,2–4,"actual emergence and native melee, burrow controls route and cannot attack underground"
+corrosion_wing,hostile,warned aerial committed dive,4–7,explicit long approach/orbit/launch/dive and mandatory recovery; range control separate
+blood_sac_crawler,passive,passive ordinary ecology,no deliberate hit expected,source nonattacking/passive behavior; native zero in stand does not prove its characteristic routine
+crimson_hunter,hostile,warned committed pounce,4–7,separate player-target swept pounce damage and long warning; prey base not used
+lantern_jelly,passive,passive ordinary ecology,no deliberate hit expected,source nonattacking/passive behavior; native zero in stand does not prove its characteristic routine
+abyss_stalker,hostile,warned committed aquatic rush,4–7,single warning/rush actual sweep then mandatory retreat
+wreck_hermit,conditional,conditional defensive claw,2–4 or low if proven avoidance,territorial shell withdraw and one claw; no roaming hostile duty
