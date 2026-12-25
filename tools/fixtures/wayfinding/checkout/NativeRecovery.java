@@ -120,8 +120,20 @@ public final class NativeRecovery {
         }finally{w.setBlock(floor,initial,2);w.setBlock(wall,oldWall,2);w.setBlock(wall.above(),oldUpper,2);p.moveTo(saved.x,saved.y,saved.z,yaw,pitch);}
         check(w.getForcedChunks().isEmpty(),"optical fixture force-loaded");log("PASS_OPTICS realFooting=true glass=true wallBlocked=true outsideRangeBlocked=true behindPlayerBlocked=true noFloorBlocked=true naturalLandmark=false");
     }
+    void thresholdControls()throws Exception{
+        var test=dev.riftstrata.world.wayfinding.Wayfinding.class.getDeclaredMethod("arrivalFooting",BlockPos.class,BlockPos.class,boolean.class,boolean.class,boolean.class);
+        test.setAccessible(true);BlockPos door=new BlockPos(10,40,8);int count=0;
+        for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)for(int dy:new int[]{-72,-2,-1,0,1,2,72})
+            for(int motion=0;motion<8;motion++){
+                boolean dry=(motion&1)!=0,swim=(motion&2)!=0,climb=(motion&4)!=0;
+                boolean expected=dx==0&&dz==0&&((dy==0&&dry)||(dy>=-1&&dy<=1&&(swim||climb)));
+                check(expected==((Boolean)test.invoke(null,door.offset(dx,dy,dz),door,dry,swim,climb)),"false physical threshold "+dx+","+dy+","+dz+" motion="+motion);
+                count++;
+            }
+        check(count==504,"threshold cases");log("PASS_THRESHOLD geometryCases=504 includesGroundWaterClimbFlightAndRoof=true naturalTraversal=false");
+    }
     void fieldControls()throws Exception{
-        opticalControls();
+        opticalControls();thresholdControls();
         var src=new LinkedHashMap<String,String>();
         for(var k:List.of("plains","desert","savanna","taiga","snowy"))src.put("minecraft:chests/village/village_"+k+"_house","lost_village");
         src.put("minecraft:chests/shipwreck_map","deep_sea_trench");src.put("riftstrata:chests/abyss/large_wreck_captain","deep_sea_trench");

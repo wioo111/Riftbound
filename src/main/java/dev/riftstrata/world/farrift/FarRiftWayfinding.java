@@ -228,7 +228,7 @@ public final class FarRiftWayfinding {
             match = at;
             label = route;
         }
-        var site=match==null?null:Wayfinding.inspectOverworldSight(level,label.target(),match);
+        var site=match==null?null:Wayfinding.observedOverworldSite(level,label.target(),match);
         if (site == null) {
             player.displayClientMessage(message("view_open_land"), true);
             return;

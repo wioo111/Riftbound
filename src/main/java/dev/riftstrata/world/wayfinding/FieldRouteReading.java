@@ -64,6 +64,7 @@ final class FieldRouteReading {
                 Wayfinding.saleEntrance(l,id,r.position()):r.status()==Wayfinding.Status.AREA&&(original
                 ||r.surveyRoot()!=null&&Wayfinding.saleAnchor(l,id,r.surveyRoot(),r.position())
                 ||!WayfindingTargets.isSurveyTarget(id)&&"generated_structure_area".equals(r.evidence())));
+        if(honest&&r.status()==Wayfinding.Status.ENTRANCE)Wayfinding.followEntrance(player,id,r.position());
         if(!honest){
             var next=Component.translatable("riftstrata.wayfinding.clue."+route.clue());
             player.displayClientMessage(VillageWayfinding.fieldStatus(route,r,next),true);
