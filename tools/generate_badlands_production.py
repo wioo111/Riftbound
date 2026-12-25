@@ -24,7 +24,7 @@ for i,p in enumerate(index['parts']):
  count=sum(v!=0 for (v,) in struct.iter_unpack('<H',data)); assert count>0; occupied+=count
  out[name]=gzip.compress(bytes(data),compresslevel=9,mtime=0)
  assert gzip.decompress(out[name])==data
-assert occupied==2361400
+assert occupied==2361422
 assert all(flag or raw[i]==0 for i,flag in enumerate(coverage)), 'omitted nonzero source byte'
 rows=['# order\tx\ty\tz\tdx\tdy\tdz']
 rows += ['\t'.join(map(str,[p['order'],*p['origin'],*p['size']])) for p in index['parts']]

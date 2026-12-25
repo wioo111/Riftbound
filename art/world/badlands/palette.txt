@@ -203,3 +203,4 @@ cracked_stone_bricks
 red_nether_bricks
 skeleton_skull:rotation=4
 candle:candles=2,lit=true
+lever:face=floor,facing=east
