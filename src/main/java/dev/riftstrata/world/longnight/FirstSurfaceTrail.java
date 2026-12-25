@@ -2,6 +2,7 @@ package dev.riftstrata.world.longnight;
 
 import dev.riftstrata.Riftstrata;
 import dev.riftstrata.world.wayfinding.DirectionCue;
+import dev.riftstrata.world.reshape.AdaptiveSurfacePiece;
 import dev.riftstrata.world.wayfinding.Wayfinding;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -50,13 +51,13 @@ public final class FirstSurfaceTrail {
     private record Gate(long until) {}
     private static final Map<UUID,Gate> NEXT = new HashMap<>();
     private record Pair(BlockPos a, Block first, BlockPos b, Block second) {}
-    private record Site(ResourceLocation structure,String template,String text,Pair[] signatures) {}
+    private record Site(ResourceLocation structure,String template,String family,String text,Pair[] signatures) {}
     private record Witness(BlockPos at,String text) {}
     private static final Site[] SITES = {
-        new Site(id("facility/abandoned_farm"),"riftstrata:facility/abandoned_farm","surface_farm",new Pair[]{
+        new Site(id("facility/abandoned_farm"),"riftstrata:facility/abandoned_farm","abandoned_farm","surface_farm",new Pair[]{
             new Pair(new BlockPos(10,5,3),Blocks.OAK_PLANKS,new BlockPos(10,4,3),Blocks.OAK_LOG),
             new Pair(new BlockPos(2,5,14),Blocks.OAK_PLANKS,new BlockPos(2,4,14),Blocks.OAK_LOG)}),
-        new Site(id("ancient_watchtower"),"riftstrata:ancient/watchtower","surface_tower",new Pair[]{
+        new Site(id("ancient_watchtower"),"riftstrata:ancient/watchtower","watchtower","surface_tower",new Pair[]{
             new Pair(new BlockPos(3,4,0),Blocks.CUT_COPPER,new BlockPos(2,1,0),Blocks.YELLOW_WOOL),
             new Pair(new BlockPos(3,4,6),Blocks.CUT_COPPER,new BlockPos(2,1,6),Blocks.YELLOW_WOOL)})
     };
@@ -158,6 +159,15 @@ public final class FirstSurfaceTrail {
         if(start==null||!start.isValid()||!start.getChunkPos().equals(owner.getPos())||start.getPieces().size()!=1
                 ||!(start.getPieces().get(0) instanceof PoolElementStructurePiece piece)
                 ||!(piece.getElement() instanceof SinglePoolElement el))return null;
+        // The modern adaptive writer may have an authentic start even if this
+        // particular local feature clip was held. A pair of coincidental stock
+        // blocks alone must not consume the player's lifetime first-landmark cue.
+        if(owner.getStartForStructure(start.getStructure())!=start)return null;
+        AdaptiveSurfacePiece modern=piece instanceof AdaptiveSurfacePiece a?a:null;
+        if(modern!=null&&(!modern.validSurface()||!modern.rootChunk().equals(owner.getPos())
+                ||!modern.structureId().equals(site.structure().toString())
+                ||!modern.nativeFamily().equals(site.family())||!modern.templateId().equals(site.template())))return null;
+        if(modern==null&&piece.getClass()!=PoolElementStructurePiece.class)return null;
         var box=start.getBoundingBox();BlockPos feet=p.blockPosition();
         if(feet.getX()<box.minX()-32||feet.getX()>box.maxX()+32||feet.getZ()<box.minZ()-32||feet.getZ()>box.maxZ()+32
                 ||feet.getY()<box.minY()-12||feet.getY()>box.maxY()+12)return null;
@@ -168,6 +178,12 @@ public final class FirstSurfaceTrail {
             BlockPos a=world(piece,pair.a()),b=world(piece,pair.b());
             if(!piece.getBoundingBox().isInside(a)||!piece.getBoundingBox().isInside(b)
                     ||!matches(l,a,pair.first())||!matches(l,b,pair.second()))continue;
+            if(modern!=null){
+                var ac=l.getChunkSource().getChunkNow(a.getX()>>4,a.getZ()>>4);
+                var bc=l.getChunkSource().getChunkNow(b.getX()>>4,b.getZ()>>4);
+                if(!modern.authoredBox().isInside(a)||!modern.authoredBox().isInside(b)
+                        ||!modern.loadedWitness(l,ac)||!modern.loadedWitness(l,bc))continue;
+            }
             if(visible(l,p,a))best=better(p,best,new Witness(a,site.text()));
             if(visible(l,p,b))best=better(p,best,new Witness(b,site.text()));
         }
