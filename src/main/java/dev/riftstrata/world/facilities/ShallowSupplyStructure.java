@@ -43,28 +43,15 @@ public final class ShallowSupplyStructure extends Structure {
         for(int y=floor+1;y<sea;y++) if(!water.test(y))return false;
         return true;
     }
-    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
-        // The solid deck replaces the top seabed layer; the first swim block sits above it.
-        var pos=new BlockPos(c.chunkPos().getMiddleBlockX(),0,c.chunkPos().getMiddleBlockZ());
-        var result=JigsawPlacement.addPieces(c,pool,Optional.empty(),1,pos,false,
-            Optional.of(Heightmap.Types.OCEAN_FLOOR_WG),17);
-        if(result.isEmpty())return Optional.empty();
-        var stub=result.get();
-        var builder=stub.getPiecesBuilder();
-        var pieces=builder.build().pieces();
-        if(pieces.size()!=1 || !(pieces.get(0) instanceof PoolElementStructurePiece root))return Optional.empty();
-        int sea=c.chunkGenerator().getSeaLevel(), floor=root.getPosition().getY();
-        if(!shallow(sea-floor)||floor<c.heightAccessor().getMinBuildHeight()+4)return Optional.empty();
-        for(int[] p:new int[][]{{2,2},{8,2},{5,5},{2,8},{8,8}}){
-            var col=column(c,root,p[0],p[1]);
-            var support=col.getBlock(floor-1);
-            if(support.isAir()||!support.getFluidState().isEmpty()||!col.getBlock(sea).isAir()
-                ||!continuous(floor,sea,y->wet(col,y)))return Optional.empty();
-        }
-        // Each entrance must retain both dry-free lanes to an uncapped water column.
-        if(!port(c,root,-1,-2,floor,sea)||!port(c,root,11,12,floor,sea))return Optional.empty();
-        return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
+    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
+        var plan=nativePlan(c,null);
+        if(plan.verdict()!=dev.riftstrata.world.reshape.NativeStructureProtection.Verdict.CLEAR||plan.pieces().isEmpty())return Optional.empty();
+        return Optional.of(new GenerationStub(plan.point(),builder->plan.pieces().forEach(builder::addPiece)));
     }
+    public dev.riftstrata.world.abyss.MarineAdaptivePiece.Plan nativePlan(GenerationContext c,net.minecraft.world.level.chunk.ChunkGeneratorStructureState confined){
+        return FacilityAdaptiveAdmission.plan(c,pool,dev.riftstrata.world.abyss.MarineAdaptivePiece.Role.SUPPLY,confined);
+    }
+
     private static boolean port(GenerationContext c,PoolElementStructurePiece root,int nearZ,int farZ,int y,int sea){
         for(int x=4;x<=5;x++){
             var near=column(c,root,x,nearZ);

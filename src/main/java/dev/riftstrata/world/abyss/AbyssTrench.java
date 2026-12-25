@@ -84,7 +84,7 @@ public final class AbyssTrench extends Structure {
             else if(matches(j.get("location"),"riftstrata:abyss/thermal_living"))root="abyss/thermal_living_route";
             else return MarineAdaptivePiece.Plan.failure(unknown);
             int surface=g.getBaseHeight(cx-11,cz-6,net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
-            int upper=Math.min(hi,Math.max(base+52,surface+1));
+            int upper=Math.min(hi-1,Math.max(base+48,surface-1));
             var center=new BlockPos(cx,base,cz);var survey=confined==null?dev.riftstrata.world.reshape.NativeStructureProtection.begin(c):dev.riftstrata.world.reshape.NativeStructureProtection.begin(c,confined);
             int first=RandomSource.create(c.seed()^c.chunkPos().toLong()^0x4d4152494e45L).nextBoolean()?1:-1;boolean unresolved=false;
             for(int sign:new int[]{first,-first}){
