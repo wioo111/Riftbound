@@ -49,7 +49,7 @@ public final class FirstHostCohort {
         var plan=NativeStructureProtection.knownDirected(member,context,chunks.getGeneratorState());
         Host result=seen.size()!=1||observed.contains("<unbound>")||plan.verdict()!=NativeStructureProtection.Verdict.CLEAR||!plan.logical().isEmpty()
                 ?Host.UNKNOWN:seen.contains(true)?Host.YES:Host.NO;
-        log.accept("HOST root="+q+" holders="+observed+" members="+seen+" probe="+plan.verdict()+" result="+result);
+        log.accept("HOST root="+q.x+","+q.z+" holders="+observed+" members="+seen+" probe="+plan.verdict()+" result="+result);
         return result;
     }
     public static Selection select(ServerLevel w,Family family,int index,Consumer<String> log){
@@ -71,19 +71,19 @@ public final class FirstHostCohort {
             examined++;
             if(chunks.getChunkNow(q.x,q.z)!=null)throw new IllegalStateException("candidate already FULL "+q);
             boolean placement=spread.isStructureChunk(chunks.getGeneratorState(),q.x,q.z);
-            log.accept("CANDIDATE i="+examined+" root="+q+" placement="+placement);
+            log.accept("CANDIDATE i="+examined+" root="+q.x+","+q.z+" placement="+placement);
             if(!placement)continue;
             Host h=host(w,target,q,log);
             if(chunks.getChunkNow(q.x,q.z)!=null)throw new IllegalStateException("host probe loaded target "+q);
             if(h==Host.UNKNOWN)return new Selection(Outcome.HOST_UNKNOWN,q,null,examined);
             if(h==Host.NO)continue;
-            log.accept("FIRST_TARGET_HOST root="+q+" target="+family.target+" noReplacement=true");
+            log.accept("FIRST_TARGET_HOST root="+q.x+","+q.z+" target="+family.target+" noReplacement=true");
             // Same actual member order as native ChunkGenerator. Do not
             // ignore another valid member or search a different root.
             for(var entry:NativeStructureProtection.nativeMemberOrder(set,w.getSeed(),q)){
                 Structure member=entry.structure().value();
                 var actual=member.generate(w.registryAccess(),g,g.getBiomeSource(),chunks.randomState(),w.getStructureManager(),w.getSeed(),q,0,w,member.biomes()::contains);
-                log.accept("NATIVE_MEMBER root="+q+" id="+structures.getKey(member)+" valid="+actual.isValid());
+                log.accept("NATIVE_MEMBER root="+q.x+","+q.z+" id="+structures.getKey(member)+" valid="+actual.isValid());
                 if(chunks.getChunkNow(q.x,q.z)!=null)throw new IllegalStateException("detached generation loaded target "+q);
                 if(!actual.isValid())continue;
                 if(!actual.getChunkPos().equals(q)||actual.getStructure()!=member)throw new IllegalStateException("detached native identity");
