@@ -40,6 +40,49 @@ public final class NativeRecovery {
     private ChunkPos expected;private Path targetRegion;private BlockPos origin;
     private static final net.minecraft.resources.ResourceLocation TOWN=new net.minecraft.resources.ResourceLocation("riftstrata","wild_badlands_settlement");
     public NativeRecovery(){if(Boolean.getBoolean("qa.riftstrata.checkout"))MinecraftForge.EVENT_BUS.addListener(this::tick);}
+    /** Optional read-only observer in a separately provisioned private client/server QA world.
+     * It never feeds a command, opens a container, changes inventory, loads a chunk or creates a player. */
+    @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid="privateqa_recoverynative")
+    public static final class DeepRecordObserver{
+        private record Open(BlockPos at,long tick,net.minecraft.resources.ResourceLocation table,net.minecraft.resources.ResourceLocation dest,boolean owned){}
+        private static final Map<ServerPlayer,Open> waiting=new WeakHashMap<>();
+        private static boolean allowed(ServerPlayer p){
+            if(!Boolean.getBoolean("qa.riftstrata.observeDeepRecords")||p.isCreative()||p.isSpectator()
+                    ||p instanceof net.minecraftforge.common.util.FakePlayer||!p.isAlive()
+                    ||!p.serverLevel().dimension().equals(Level.OVERWORLD))return false;
+            var name=p.serverLevel().getServer().getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize().getFileName();
+            return name!=null&&name.toString().equals("PrivateWayfindingDeepRecord");
+        }
+        @net.minecraftforge.eventbus.api.SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+        public static void click(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock e){
+            if(!(e.getEntity() instanceof ServerPlayer p)||!allowed(p)||e.getHand()!=net.minecraft.world.InteractionHand.MAIN_HAND)return;
+            waiting.remove(p);var l=p.serverLevel();var at=e.getPos();
+            var c=l.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);
+            if(c==null||!(c.getBlockEntity(at) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity b)
+                ||p.getEyePosition().distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(at))>36)return;
+            var t=b.getLootTable();if(t==null||!t.getNamespace().equals("riftstrata"))return;
+            String target=switch(t.getPath()){case "chests/wilderness/reshape_mine_deep"->"ancient_waystation";case "chests/wilderness/reshape_court_relic"->"far_rift_ring";default->null;};if(target==null)return;
+            if(!dev.riftstrata.world.wayfinding.Wayfinding.nativeDeepRecordSource(l,at,t)){log("HOLD_DEEP_RECORD noNativeRootOrClip "+at+" "+t);return;}
+            var dest=new net.minecraft.resources.ResourceLocation("riftstrata",target);boolean owned=false;
+            for(int i=0;i<p.getInventory().getContainerSize();i++)if(dest.equals(VillageWayfinding.fieldTarget(p.getInventory().getItem(i)))){owned=true;break;}
+            waiting.put(p,new Open(at.immutable(),l.getGameTime(),t,dest,owned));
+        }
+        @net.minecraftforge.eventbus.api.SubscribeEvent
+        public static void open(net.minecraftforge.event.entity.player.PlayerContainerEvent.Open e){
+            if(!(e.getEntity() instanceof ServerPlayer p)||!allowed(p))return;var plan=waiting.remove(p);if(plan==null)return;
+            var l=p.serverLevel();var at=plan.at();var c=l.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);
+            if(l.getGameTime()<plan.tick()||l.getGameTime()-plan.tick()>2||c==null||!(e.getContainer() instanceof ChestMenu menu)
+                ||!(c.getBlockEntity(at) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity b)||menu.getContainer()!=b
+                ||b.getLootTable()!=null){log("HOLD_DEEP_RECORD menuOrUnpackMismatch "+at);return;}
+            int ordinary=0,notes=0;String item="none";
+            for(int i=0;i<b.getContainerSize();i++){var stack=b.getItem(i);if(stack.isEmpty())continue;
+                if(plan.dest().equals(VillageWayfinding.fieldTarget(stack))){notes+=stack.getCount();item=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();}
+                else ordinary+=stack.getCount();
+            }
+            log((notes==(plan.owned()?0:1)&&ordinary>0?"PASS_DEEP_RECORD ":"HOLD_DEEP_RECORD ")+plan.table()+" pos="+at+" target="+plan.dest()
+                +" priorOwned="+plan.owned()+" notes="+notes+" noteType="+item+" stockItems="+ordinary+" nativeSealedToOpened=true firstDiscoveryUnassessed=true");
+        }
+    }
     static void check(boolean pass,String why){if(!pass)throw new IllegalStateException(why);}
     static void log(String value){System.out.println("WAYFINDING_NATIVE "+value);}
     void init(TickEvent.ServerTickEvent e)throws Exception{
