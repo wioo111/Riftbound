@@ -112,9 +112,13 @@ public final class BadlandsProductionTown extends Structure {
         }
     }
     /** Detached terrain-only design. No mutable level, chunk tickets, or resources outside this source. */
+    private record Candidate(Instance instance,long score){}
     public static Optional<Instance> preview(GenerationContext c){
+        return candidates(c).stream().findFirst().map(Candidate::instance);
+    }
+    private static List<Candidate> candidates(GenerationContext c){
         final int lo=c.heightAccessor().getMinBuildHeight(),hi=c.heightAccessor().getMaxBuildHeight();
-        if(hi-lo<120)return Optional.empty();
+        if(hi-lo<120)return List.of();
         int bx=c.chunkPos().getMinBlockX()-112,bz=c.chunkPos().getMinBlockZ()-112;
         int[] h=new int[196];int k=0;
         for(int x=8;x<224;x+=16)for(int z=8;z<224;z+=16)
@@ -122,7 +126,7 @@ public final class BadlandsProductionTown extends Structure {
         Arrays.sort(h);
         int base=Math.max(lo+4,Math.min(hi-116,h[h.length/2]-GROUND));
         BlockPos origin=new BlockPos(bx,base,bz);
-        Instance best=null;long score=Long.MAX_VALUE;
+        var options=new ArrayList<Candidate>(52);
         // Stable seed-dependent rotation ordering, never retry different native roots.
         int first=Math.floorMod(Long.hashCode(c.seed()^c.chunkPos().toLong()),4);
         for(int i=0;i<4;i++){
@@ -143,47 +147,60 @@ public final class BadlandsProductionTown extends Structure {
                 var proposed=new Instance(c.chunkPos(),origin,r,VERSION,end,mode,x);
                 if(!BadlandsAdaptiveApproach.fits(proposed,lo,hi))continue;
                 long rank=Math.abs((long)end-GROUND)*16+Math.abs(x-70)+(mode==2?128:0);
-                if(rank<score){score=rank;best=proposed;}
+                options.add(new Candidate(proposed,rank));
             }
-            int fallback= Math.max(lo+4,Math.min(hi-6, h[h.length/2]))-base;
+            int exteriorZ=positive?254:238;
+            var outside=plain.world(new BlockPos(70,GROUND,exteriorZ));
+            int landing=c.chunkGenerator().getBaseHeight(outside.getX(),outside.getZ(),Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
+            int fallback=Math.max(lo+4,Math.min(hi-6,landing))-base;
             var deck=new Instance(c.chunkPos(),origin,r,VERSION,fallback,positive?3:4,70);
-            if(best==null&&BadlandsAdaptiveApproach.fits(deck,lo,hi))best=deck;
+            if(BadlandsAdaptiveApproach.fits(deck,lo,hi))options.add(new Candidate(deck,10_000L+Math.abs((long)fallback-GROUND)));
         }
-        return Optional.ofNullable(best);
+        options.sort(Comparator.comparingLong(Candidate::score));return List.copyOf(options);
     }
     /** Protected stock starts are compared to the actual intended local columns and route,
      * not a generous phantom building box. The same confined native state is shared by nested callers. */
     public record NativePlan(Verdict verdict,Optional<Instance> instance,List<BoundingBox> logicalBoxes,
                              java.util.function.Function<BoundingBox,Verdict> relation){}
     public static NativePlan nativePlan(GenerationContext c,ChunkGeneratorStructureState confined){
-        var designed=preview(c);if(designed.isEmpty())return new NativePlan(Verdict.UNKNOWN,Optional.empty(),List.of(),q->Verdict.UNKNOWN);
-        var i=designed.get();
+        var alternatives=candidates(c);
+        if(alternatives.isEmpty())return new NativePlan(Verdict.UNKNOWN,Optional.empty(),List.of(),q->Verdict.UNKNOWN);
         var host=new BlockPos(c.chunkPos().getMiddleBlockX(),c.chunkGenerator().getBaseHeight(c.chunkPos().getMiddleBlockX(),
             c.chunkPos().getMiddleBlockZ(),Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState()),c.chunkPos().getMiddleBlockZ());
         if(!c.validBiome().test(c.biomeSource().getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(host.getX()),
             net.minecraft.core.QuartPos.fromBlock(host.getY()),net.minecraft.core.QuartPos.fromBlock(host.getZ()),c.randomState().sampler())))
             return new NativePlan(Verdict.CONFLICT,Optional.empty(),List.of(),q->Verdict.CLEAR);
-        Relation relation;
-        try{relation=new Relation(c,i);}catch(RuntimeException invalid){return new NativePlan(Verdict.UNKNOWN,Optional.empty(),List.of(),q->Verdict.UNKNOWN);}
         var survey=confined==null?NativeStructureProtection.begin(c):NativeStructureProtection.begin(c,confined);
+        var excludedRotations=EnumSet.noneOf(Rotation.class);
         int min=c.heightAccessor().getMinBuildHeight(),max=c.heightAccessor().getMaxBuildHeight()-1;
-        BoundingBox search=new BoundingBox(i.origin().getX()-32,min,i.origin().getZ()-32,
-            i.origin().getX()+255,max,i.origin().getZ()+255);
-        for(String family:List.of("villages","pillager_outposts","ruined_portals","mineshafts","strongholds",
-            "desert_pyramids","jungle_temples","swamp_huts","igloos","trail_ruins","ancient_cities","woodland_mansions",
-            "ocean_monuments","shipwrecks","ocean_ruins","buried_treasures")){
-            var result=survey.checkStock("minecraft:"+family,search,8,relation::apply);
-            if(result!=Verdict.CLEAR)return new NativePlan(result,Optional.empty(),List.of(),q->Verdict.CLEAR);
+        for(var option:alternatives){
+            var i=option.instance();if(excludedRotations.contains(i.rotation()))continue;
+            Relation relation;
+            try{relation=new Relation(c,i);}catch(RuntimeException invalid){return new NativePlan(Verdict.UNKNOWN,Optional.empty(),List.of(),q->Verdict.UNKNOWN);}
+            BoundingBox search=new BoundingBox(i.origin().getX()-32,min,i.origin().getZ()-32,
+                i.origin().getX()+255,max,i.origin().getZ()+255);
+            Verdict result=Verdict.CLEAR;
+            for(String family:List.of("villages","pillager_outposts","ruined_portals","mineshafts","strongholds",
+                "desert_pyramids","jungle_temples","swamp_huts","igloos","trail_ruins","ancient_cities","woodland_mansions",
+                "ocean_monuments","shipwrecks","ocean_ruins","buried_treasures")){
+                result=survey.checkStock("minecraft:"+family,search,8,relation::apply);
+                if(result!=Verdict.CLEAR)break;
+            }
+            // Only a definite actual overlap permits a different geometry at this SAME native root.
+            // Uncertain source/stock metadata never manufactures a successful alternate.
+            if(result==Verdict.UNKNOWN)return new NativePlan(result,Optional.empty(),List.of(),q->Verdict.UNKNOWN);
+            if(result==Verdict.CONFLICT){if(relation.coreConflict)excludedRotations.add(i.rotation());continue;}
+            var boxes=new ArrayList<BoundingBox>(129);
+            for(int n=0;n<(i.adaptiveApproachMode()==3?129:128);n++)boxes.add(BadlandsProductionPiece.bounds(i,n));
+            return new NativePlan(Verdict.CLEAR,Optional.of(i),List.copyOf(boxes),relation::apply);
         }
-        var boxes=new ArrayList<BoundingBox>(129);
-        for(int n=0;n<(i.adaptiveApproachMode()==3?129:128);n++)boxes.add(BadlandsProductionPiece.bounds(i,n));
-        return new NativePlan(Verdict.CLEAR,designed,List.copyOf(boxes),relation::apply);
+        return new NativePlan(Verdict.CONFLICT,Optional.empty(),List.of(),q->Verdict.CLEAR);
     }
     public static Optional<Instance> nativeAdmission(GenerationContext c){return nativePlan(c,null).instance();}
     public static Optional<Instance> nativeAdmission(GenerationContext c,ChunkGeneratorStructureState confined){return nativePlan(c,confined).instance();}
     private static final class Relation {
         final GenerationContext c;final Instance i;
-        final BadlandsAdaptiveApproach.Plan approach;
+        final BadlandsAdaptiveApproach.Plan approach;boolean coreConflict;
         Relation(GenerationContext c,Instance i){this.c=c;this.i=i;approach=BadlandsAdaptiveApproach.plan(i);}
         Verdict apply(BoundingBox box){
             try{
@@ -203,10 +220,10 @@ public final class BadlandsProductionTown extends Structure {
                     if(low>high||high>=112)return Verdict.UNKNOWN;
                     int lower=o.getY()+low,upper=o.getY()+high+3;
                     if(box.maxY()>=lower){
-                        if(box.minY()<=upper)return Verdict.CONFLICT;
+                        if(box.minY()<=upper){coreConflict=true;return Verdict.CONFLICT;}
                         int natural=c.chunkGenerator().getBaseHeight(wx,wz,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
-                        if(box.minY()<=natural)return Verdict.CONFLICT;
-                    }else if(bearingTouches(new BlockPos(wx,lower,wz),box))return Verdict.CONFLICT;
+                        if(box.minY()<=natural){coreConflict=true;return Verdict.CONFLICT;}
+                    }else if(bearingTouches(new BlockPos(wx,lower,wz),box)){coreConflict=true;return Verdict.CONFLICT;}
                 }
                 return Verdict.CLEAR;
             }catch(Exception invalid){return Verdict.UNKNOWN;}
