@@ -5,6 +5,7 @@ import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.world.level.block.Rotation;
 
 /** Native old jigsaw loader compatibility. Official 43x18x35 IDs retain their
@@ -20,7 +21,7 @@ public final class LegacyBadlandsPieceMigration {
             ||!tag.contains("PosX",Tag.TAG_INT)||!tag.contains("PosY",Tag.TAG_INT)||!tag.contains("PosZ",Tag.TAG_INT)
             ||!tag.contains("BB",Tag.TAG_INT_ARRAY)||!tag.contains("rotation",Tag.TAG_STRING)
             ||!tag.contains("ground_level_delta",Tag.TAG_INT)||tag.getInt("ground_level_delta")!=1
-            ||!tag.contains("junctions",Tag.TAG_LIST)||!tag.getList("junctions",Tag.TAG_COMPOUND).isEmpty()
+            ||!(tag.get("junctions") instanceof ListTag junctions)||!junctions.isEmpty()
             ||!tag.contains("pool_element",Tag.TAG_COMPOUND))return tag;
         var element=tag.getCompound("pool_element");String loc=element.getString("location"),processor=element.getString("processors");
         if(!element.getString("element_type").equals("minecraft:single_pool_element")||!element.getString("projection").equals("rigid"))return tag;
