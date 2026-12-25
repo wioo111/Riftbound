@@ -33,6 +33,8 @@ public final class NativeRecovery {
     private MerchantMenu m;private MerchantOffer o;private int cues;
     private final ChunkPos far=new ChunkPos(320514,-321733);
     private CompletableFuture<Void> io;private Path regionFile;private WayfindingRegionRead.Absence absence;
+    private final ChunkPos adjacent=new ChunkPos(far.x+1,far.z);
+    private CompletableFuture<Void> ioOrphan;private Path orphan;private WayfindingRegionRead.Absence orphanProbe;
     private boolean done;int age;
     public NativeRecovery(){if(Boolean.getBoolean("qa.riftstrata.checkout"))MinecraftForge.EVENT_BUS.addListener(this::tick);}
     static void check(boolean pass,String why){if(!pass)throw new IllegalStateException(why);}
@@ -44,6 +46,9 @@ public final class NativeRecovery {
         check(WayfindingRegionRead.Installed.class.isAssignableFrom(RegionFileStorage.class),"native no-create hook absent");
         regionFile=world.resolve("region/r."+Math.floorDiv(far.x,32)+"."+Math.floorDiv(far.z,32)+".mca");
         check(Files.isDirectory(regionFile.getParent())&&Files.notExists(regionFile)&&w.getChunkSource().getChunkNow(far.x,far.z)==null,"region precondition");
+        orphan=regionFile.getParent().resolve("c."+adjacent.x+"."+adjacent.z+".mcc");
+        check(Files.notExists(orphan),"synthetic orphan already present");Files.write(orphan,new byte[]{67,84,76},StandardOpenOption.CREATE_NEW);
+        orphanProbe=new WayfindingRegionRead.Absence(adjacent,regionFile);ioOrphan=w.getChunkSource().chunkScanner().scanChunk(adjacent,orphanProbe);
         absence=new WayfindingRegionRead.Absence(far,regionFile);io=w.getChunkSource().chunkScanner().scanChunk(far,absence);
         p=new ServerPlayer(e.getServer(),w,new GameProfile(UUID.fromString("510a0000-0000-4000-8000-000000002330"),"CheckoutProbe")){
             @Override public void displayClientMessage(Component msg,boolean overlay){if(overlay)cues++;}
@@ -86,9 +91,10 @@ public final class NativeRecovery {
     }
     void tick(TickEvent.ServerTickEvent e){
         if(done||e.phase!=TickEvent.Phase.END)return;
-        try{if(w==null)init(e);if(++age>240)throw new IllegalStateException("pending native IO timeout");if(!io.isDone())return;
+        try{if(w==null)init(e);if(++age>240)throw new IllegalStateException("pending native IO timeout");if(!io.isDone()||!ioOrphan.isDone())return;
+            ioOrphan.join();check(!orphanProbe.provenAbsent()&&Arrays.equals(Files.readAllBytes(orphan),new byte[]{67,84,76})&&w.getChunkSource().getChunkNow(adjacent.x,adjacent.z)==null,"orphan was called virgin or mutated");
             io.join();check(absence.provenAbsent()&&Files.notExists(regionFile)&&w.getChunkSource().getChunkNow(far.x,far.z)==null,"native absence created file or loaded chunk");
-            log("PASS_COMPLETE nativeMissingRegionNoCreate=true controls=stale,soldout,full,pickup,quick priorOwnedMapUnchanged=true");
+            log("PASS_COMPLETE nativeMissingRegionNoCreate=true orphanExternalUnknownUnchanged=true controls=stale,soldout,full,pickup,quick priorOwnedMapUnchanged=true");
         }catch(Throwable failure){log("HOLD "+failure);failure.printStackTrace();}
         done=true;if(wire!=null)wire.finishAndReleaseAll();
     }
