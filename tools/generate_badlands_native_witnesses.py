@@ -98,8 +98,8 @@ assert len(routes)==24 and sum(map(len,routes.values()))==102
 # Exact authored seam to entry; source BFS excludes boundary z223, so explicitly
 # join its supported final row to adjacent original row222.
 seam=(78,223,34);inner=(78,222,34);entry=(91,198,34)
-f=[seam]+route(inner,entry,120);r=route(entry,inner,120)+[seam]
-path_witness(f,'sourceEntry.forward');path_witness(r,'sourceEntry.reverse')
+entry_forward=[seam]+route(inner,entry,120);entry_reverse=route(entry,inner,120)+[seam]
+path_witness(entry_forward,'sourceEntry.forward');path_witness(entry_reverse,'sourceEntry.reverse')
 for x in (77,78,79):
     for k in range(4):add((x,34+k,223),f'entry.seam.{x}.{k}',k==0)
 # All 26 actual source chests and exact production table identities; no loot sample fabrication.
@@ -189,7 +189,7 @@ def main():
         rows=emit(lambda q:q)
     text='# '+('WORLD coordinates pinned to native detached receipt'if desc else 'LOCAL design coordinates only; DO NOT use as actual world coordinates')+'\n'
     text+='\n'.join('\t'.join(map(str,row))for row in rows)+'\n';encoded=text.encode()
-    info=dict(scope='Design-source witnesses only; no native physical or survival claim.',gridSHA=M['gridSHA'],columnMaskSHA=M['columnMaskSHA'],integrationSHA=M['integrationSHA'],descriptor=desc,tsvSHA=sha(encoded),witnesses=len(rows),kinds=dict(Counter(row[4]for row in rows)),sourceParts=part_counts,hiddenOnlyParts=[k for k,v in part_counts.items()if not v],routes=routes,sourceEntry=dict(forward=[xyz(q)for q in f],reverse=[xyz(q)for q in r]),mechanisms=mechanisms,all26Loot=[dict(block=q,table=t)for q,(_,t) in sorted(lootrows.items())],foundationAnchorCount=224*224,footingNote='Lowest retained source cell exact, actual underlying geology chain must be verified separately by native initial/late footing receipts; no invented native material.')
+    info=dict(scope='Design-source witnesses only; no native physical or survival claim.',gridSHA=M['gridSHA'],columnMaskSHA=M['columnMaskSHA'],integrationSHA=M['integrationSHA'],descriptor=desc,tsvSHA=sha(encoded),witnesses=len(rows),kinds=dict(Counter(row[4]for row in rows)),sourceParts=part_counts,hiddenOnlyParts=[k for k,v in part_counts.items()if not v],routes=routes,sourceEntry=dict(forward=[xyz(q)for q in entry_forward],reverse=[xyz(q)for q in entry_reverse]),mechanisms=mechanisms,all26Loot=[dict(block=q,table=t)for q,(_,t) in sorted(lootrows.items())],foundationAnchorCount=224*224,footingNote='Lowest retained source cell exact, actual underlying geology chain must be verified separately by native initial/late footing receipts; no invented native material.')
     write_new(aa.out,encoded);write_new(aa.manifest,(json.dumps(info,indent=2)+'\n').encode())
     print('BADLANDS_DESIGN_WITNESSES',len(rows),info['kinds'],sha(encoded),file_sha(aa.manifest))
 if __name__=='__main__':main()
