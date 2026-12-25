@@ -16,11 +16,12 @@
         {
           "type": "minecraft:item",
           "name": "riftstrata:miners_lamp",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 2
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
         }
       ]
     },
@@ -30,11 +31,11 @@
         {
           "type": "minecraft:item",
           "name": "riftstrata:deep_well_staff",
-          "weight": 2
+          "weight": 3
         },
         {
           "type": "minecraft:empty",
-          "weight": 3
+          "weight": 2
         }
       ]
     },
@@ -44,11 +45,11 @@
         {
           "type": "minecraft:item",
           "name": "riftstrata:corrosion_bottle",
-          "weight": 2
+          "weight": 3
         },
         {
           "type": "minecraft:empty",
-          "weight": 3
+          "weight": 2
         }
       ]
     }

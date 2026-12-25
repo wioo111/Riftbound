@@ -1,5 +1,6 @@
 """Deterministic source for a small original-style dry dock gantry with no new floor."""
 import gzip,struct,io,sys
+from exploration_reward_loot import new_table, serialize
 from pathlib import Path
 p=lambda fmt,*v:struct.pack('>'+fmt,*v)
 def s(v):
@@ -37,7 +38,7 @@ def emit(ruptured=False):
  for pos,key in sorted(rows.items()):
   node={'pos':(9,(3,pos)),'state':(3,states.index(state_key(key)))}
   if key.startswith('barrel:'):
-   node['nbt']=(10,{'id':(8,'minecraft:barrel'),'LootTable':(8,'minecraft:chests/shipwreck_'+key.split(':')[1])})
+   node['nbt']=(10,{'id':(8,'minecraft:barrel'),'LootTable':(8,'riftstrata:chests/wilderness/shipyard_'+key.split(':')[1])})
   blocks.append(node)
  palette=[]
  for key in states:
@@ -60,3 +61,11 @@ if __name__=='__main__':
   if sys.argv[1]=='--write':
    target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(b)
   elif target.read_bytes()!=b:raise SystemExit(f'template differs: {target.name}')
+
+ for suffix in ("supply","treasure"):
+  key="wilderness/shipyard_"+suffix
+  target=folder.parents[2]/"loot_tables/chests"/(key+".json")
+  data=serialize(new_table(key))
+  if sys.argv[1]=="--write":
+   target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
+  elif target.read_bytes()!=data:raise SystemExit(f"loot differs: {target.name}")

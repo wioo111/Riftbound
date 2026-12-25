@@ -135,8 +135,12 @@ def chance(item, *, weight, count=1):
 def pools(cache, fixed=False):
     vanilla = [guaranteed({"type":"minecraft:item","name":item}) for item in COMPACT_ITEMS] if fixed else [
         guaranteed({"type":"minecraft:loot_table","name":cache.previous})]
-    return vanilla+[chance("riftstrata:"+cache.relic,weight=3)]+[
-        chance("riftstrata:"+e,weight=2,count=4 if e.endswith("_arrow") else 1) for e in cache.extras]
+    badlands = cache.structure == "wild_badlands_settlement"
+    relic = chance("riftstrata:"+cache.relic,weight=3) if badlands else guaranteed({
+        "type":"minecraft:item","name":"riftstrata:"+cache.relic,
+        "functions":[{"function":"minecraft:set_count","count":1}]})
+    return vanilla+[relic]+[
+        chance("riftstrata:"+e,weight=2 if badlands else 3,count=4 if e.endswith("_arrow") else 1) for e in cache.extras]
 
 def save_table(outs,path,cache,fixed=False):
     # #289 owns the named record roll in both observatory tables. Rebuilding

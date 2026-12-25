@@ -9,6 +9,7 @@ import re
 import struct
 from zipfile import ZipFile
 from generate_ancient import SUBFLOOR
+from exploration_reward_loot import with_bonus, PREFIX
 import sys
 
 BASE = Path("src/main/resources/data/riftstrata")
@@ -147,7 +148,13 @@ def main():
             assert loot["type"]=="minecraft:archaeology"
             assert any(f.get("function")=="riftstrata:archaeology_reward" and f.get("site")=="ancient"
                        for pool in loot["pools"] for row in pool["entries"] for f in row.get("functions",[]))
+        if t.startswith("riftstrata:chests/ancient/"):
+            key=t.removeprefix("riftstrata:chests/")
+            assert with_bonus(key, loot)==loot, ("approved exploration pool mismatch", t)
         for pool in loot["pools"]:
+            if pool.get("name","").startswith(PREFIX):
+                assert t.startswith("riftstrata:chests/ancient/") and all(row.get("type")=="minecraft:item" for row in pool["entries"]), t
+                continue
             for row in pool["entries"]:
                 # The existing ancient tomb includes one vanilla empty result.
                 if row.get("type") == "minecraft:empty":

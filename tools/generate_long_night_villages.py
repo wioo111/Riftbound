@@ -4,6 +4,7 @@ from hashlib import sha256
 import gzip
 import json
 import sys
+from exploration_reward_loot import with_bonus
 import generate_ancient as n
 from generate_crafts_archaeology import SITES as BRUSH_SITES, overlay as brush_overlay
 from wild_dungeon_loot import parse_spans, string_tag
@@ -219,9 +220,9 @@ def products():
     def j(path,body): products[path]=(json.dumps(body,ensure_ascii=False,indent=2)+"\n").encode()
     j("worldgen/processor_list/long_night/frame_anchor.json",{"processors":[{"processor_type":NS+"long_night_frame_anchor"}]})
     def loot(table, vanilla):
-        j("loot_tables/chests/long_night/"+table+".json",{"type":"minecraft:chest","pools":[
+        j("loot_tables/chests/long_night/"+table+".json",with_bonus("long_night/"+table, {"type":"minecraft:chest","pools":[
             {"rolls":1,"entries":[{"type":"minecraft:loot_table","name":vanilla}]}
-        ]})
+        ]}))
     loot("cartographer","minecraft:chests/village/village_cartographer")
     loot("blacksmith","minecraft:chests/village/village_toolsmith")
     loot("henhouse","minecraft:chests/village/village_butcher")

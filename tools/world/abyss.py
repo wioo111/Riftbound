@@ -6,6 +6,10 @@ import json
 import struct
 
 import argparse
+import sys
+# The authoring tool also runs directly from tools/world.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from exploration_reward_loot import with_bonus
 
 ROOT = Path(__file__).resolve().parents[2] / "src/main/resources/data/riftstrata"
 SIZE = (31, 53, 29)
@@ -352,6 +356,8 @@ def item(name,lo=1,hi=1,weight=1):
     return d
 def json_file(path,contents):
     f=ROOT/path;f.parent.mkdir(parents=True,exist_ok=True)
+    if path.startswith("loot_tables/chests/"):
+        contents=with_bonus(path.removeprefix("loot_tables/chests/").removesuffix(".json"),contents)
     f.write_text(json.dumps(contents,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 def data(living=True):
     json_file("worldgen/structure/abyss_trench.json",{"type":"riftstrata:abyss_trench","biomes":"#riftstrata:has_structure/abyss_trench",

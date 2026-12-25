@@ -16,11 +16,12 @@
         {
           "type": "minecraft:item",
           "name": "riftstrata:drowned_heart",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 2
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
         }
       ]
     },
@@ -30,11 +31,11 @@
         {
           "type": "minecraft:item",
           "name": "riftstrata:nameless_dagger",
-          "weight": 2
+          "weight": 3
         },
         {
           "type": "minecraft:empty",
-          "weight": 3
+          "weight": 2
         }
       ]
     }

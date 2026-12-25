@@ -16,11 +16,12 @@
         {
           "type": "minecraft:item",
           "name": "riftstrata:rift_featherbone",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 2
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
         }
       ]
     }

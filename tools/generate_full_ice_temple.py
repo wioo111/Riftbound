@@ -7,6 +7,7 @@ from collections import deque
 from itertools import product
 import gzip,io,json,zlib
 import generate_ancient as nb
+from exploration_reward_loot import new_table
 ROOT=Path(__file__).resolve().parents[1]/'src/main/resources/data/riftstrata'
 NAME='expansion_ice_temple'; SIZE=(19,12,23)
 def build(arm):
@@ -26,7 +27,7 @@ def build(arm):
         a.put(6,3,z,'lever',{'face':'wall','facing':'east','powered':'false'})
         a.put(5,2,z,'blue_ice')
     a.box((2,1,14),(4,3,14),'packed_ice')
-    a.put(3,1,18,'barrel',{'facing':'up','open':'false'},{'id':nb.T('minecraft:barrel'),'LootTable':nb.T('minecraft:chests/igloo_chest')})
+    a.put(3,1,18,'barrel',{'facing':'up','open':'false'},{'id':nb.T('minecraft:barrel'),'LootTable':nb.T('riftstrata:chests/wilderness/full_ice_temple')})
     return a
 
 def validate(a,arm):
@@ -51,7 +52,7 @@ def validate(a,arm):
             if 0<=u<19 and 0<=v<23 and (u,v)not in vis and name((u,1,v))==name((u,2,v))=='air' and name((u,0,v))!='air':
                 vis.add((u,v));q.append((u,v))
     assert target<=vis
-    assert a.blocks[3,1,18][2]['LootTable']==nb.T('minecraft:chests/igloo_chest')
+    assert a.blocks[3,1,18][2]['LootTable']==nb.T('riftstrata:chests/wilderness/full_ice_temple')
     # Doors are the only perimeter breaches. Both are exactly 3×3.
     front=entry[0]
     expected={(x,y,0)for x in range(front-1,front+2)for y in range(1,4)}|{(x,y,22)for x in range(8,11)for y in range(1,4)}
@@ -74,6 +75,7 @@ def files():
     out['worldgen/structure_set/full_ice_temple.json']=jsonb({'structures':[{'structure':f'riftstrata:{NAME}','weight':1}],'placement':{'type':'minecraft:random_spread','spacing':42,'separation':22,'salt':zlib.crc32(f'riftstrata:{NAME}'.encode())&0x7fffffff,'exclusion_zone':{'other_set':'riftstrata:shallow_ice_temple','chunk_count':8}}})
     out['worldgen/processor_list/full_ice_seam_guard.json']=jsonb({'processors':[{'processor_type':'riftstrata:full_ice_seam_guard'}]})
     out['tags/worldgen/biome/has_structure/full_ice_temple.json']=jsonb({'replace':False,'values':['minecraft:frozen_peaks','minecraft:snowy_slopes','minecraft:snowy_plains']})
+    out['loot_tables/chests/wilderness/full_ice_temple.json']=jsonb(new_table('wilderness/full_ice_temple'))
     return out
 if __name__=='__main__':
     p=ArgumentParser();p.add_argument('--write',action='store_true');p.add_argument('--check',action='store_true');a=p.parse_args()

@@ -16,11 +16,12 @@
         {
           "type": "minecraft:item",
           "name": "riftstrata:star_fragment",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 2
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
         }
       ]
     },

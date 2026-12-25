@@ -24,6 +24,16 @@
           "name": "minecraft:glass_bottle"
         }
       ]
+    },
+    {
+      "name": "riftstrata_exploration_facility_shallow_supply_air",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "riftstrata:abyss_fish_soup"
+        }
+      ]
     }
   ]
 }

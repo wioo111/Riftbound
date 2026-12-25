@@ -25,7 +25,7 @@ class AncientGeneratorTest(unittest.TestCase):
         script = self.root / "tools/generate_ancient.py"
         script.parent.mkdir()
         # The standalone generator now composes these reviewed helper modules.
-        for name in ("generate_ancient.py", "ancient_reading_nook.py",
+        for name in ("generate_ancient.py", "exploration_reward_loot.py", "ancient_reading_nook.py",
                      "generate_crafts_archaeology.py", "wild_dungeon_loot.py"):
             shutil.copyfile(REPO / "tools" / name, script.parent / name)
         self.script = script

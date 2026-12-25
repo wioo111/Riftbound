@@ -1,5 +1,6 @@
 """Reproduce the native underwater supply bell and its tiny vanilla starter provision."""
 import generate_ancient as n
+from exploration_reward_loot import with_bonus
 
 KEY="riftstrata:facility/shallow_supply"
 
@@ -41,8 +42,8 @@ def write():
              "exclusion_zone":{"other_set":"minecraft:ocean_monuments","chunk_count":7}}})
     n.j("tags/worldgen/biome/has_structure/facility/shallow_supply.json",{"replace":False,
          "values":["minecraft:ocean","minecraft:cold_ocean","minecraft:lukewarm_ocean"]})
-    n.j("loot_tables/chests/facility/shallow_supply.json",{"type":"minecraft:chest","pools":[{
+    n.j("loot_tables/chests/facility/shallow_supply.json",with_bonus("facility/shallow_supply",{"type":"minecraft:chest","pools":[{
          "rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:dried_kelp",
                               "functions":[{"function":"minecraft:set_count","count":4}]}]},
-         {"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:glass_bottle"}]}]})
+         {"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:glass_bottle"}]}]}))
 if __name__=="__main__": write()

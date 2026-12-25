@@ -3,6 +3,7 @@ from pathlib import Path
 import gzip
 import json
 from abyss import named, tagmap, strtag, seq, integer, byte
+from exploration_reward_loot import with_bonus
 
 ROOT=Path(__file__).resolve().parents[2]/"src/main/resources/data/riftstrata"
 KEY="riftstrata:facility/abandoned_farm"
@@ -97,9 +98,9 @@ def write(root=ROOT):
                      "exclusion_zone":{"other_set":"minecraft:villages","chunk_count":5}}})
     out("tags/worldgen/biome/has_structure/facility/abandoned_farm.json",{"replace":False,
         "values":["minecraft:plains","minecraft:sunflower_plains","minecraft:meadow","minecraft:savanna"]})
-    out("loot_tables/chests/facility/abandoned_farm.json",{"type":"minecraft:chest","pools":[
+    out("loot_tables/chests/facility/abandoned_farm.json",with_bonus("facility/abandoned_farm",{"type":"minecraft:chest","pools":[
         {"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:wheat_seeds",
                               "functions":[{"function":"minecraft:set_count","count":6}]}]},
         {"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:wooden_hoe",
-                              "functions":[{"function":"minecraft:set_damage","damage":.45}]}]}]})
+                              "functions":[{"function":"minecraft:set_damage","damage":.45}]}]}]}))
 if __name__=="__main__": write()
