@@ -73,7 +73,7 @@ public final class VillageWayfinding {
         if(!WayfindingTargets.isSurveyTarget(target))return Optional.empty();
         var r=Wayfinding.resolve(level,origin,target);
         if(r.status()!=Wayfinding.Status.AREA || r.surveyRoot()==null || !level.dimension().equals(r.dimension())
-                || !Wayfinding.knownSurvey(level,target,r.surveyRoot())) return Optional.empty();
+                || !Wayfinding.saleSurvey(level,target,r.surveyRoot())) return Optional.empty();
         var root=new net.minecraft.world.level.ChunkPos(r.surveyRoot());
         var site=new BlockPos(root.getMiddleBlockX(),64,root.getMiddleBlockZ());
         return Optional.of(new MerchantChart(ROUTES.get(target),site,r.surveyRoot()));
@@ -82,7 +82,7 @@ public final class VillageWayfinding {
     public static Optional<ItemStack> newMerchantExplorationMap(ServerLevel level, BlockPos origin, ResourceLocation target) {
         return merchantChart(level,origin,target).flatMap(c->{
             if(c.surveyRoot()==null)return newExplorationMap(level,origin,target);
-            if(!Wayfinding.knownSurvey(level,c.route().target(),c.surveyRoot()))return Optional.empty();
+            if(!Wayfinding.saleSurvey(level,c.route().target(),c.surveyRoot()))return Optional.empty();
             var map=createMap(level,new Chart(c.route(),c.anchor()));
             var proof=map.getOrCreateTagElement(MAP_TAG);
             proof.putString("kind","planned_structure");proof.putLong("root",c.surveyRoot());
@@ -151,6 +151,14 @@ public final class VillageWayfinding {
         if (target == null || proof == null || !proof.contains("anchor", net.minecraft.nbt.Tag.TAG_LONG)
             || !level.dimension().location().toString().equals(proof.getString("dimension"))) return false;
         return Wayfinding.isInvalidated(level, target, BlockPos.of(proof.getLong("anchor")));
+    }
+
+    /** New trades only: a historical planned map remains unchanged in inventories. */
+    public static boolean isOfferUnusableForSale(ServerLevel level,ItemStack map){
+        if(isOfferInvalidated(level,map))return true;
+        if(!isSurvey(map))return false;
+        var proof=map.getTagElement(MAP_TAG);
+        return !Wayfinding.saleSurvey(level,mapTarget(map),proof.getLong("root"));
     }
 
     public static ItemStack newClueBook(ServerLevel level, BlockPos origin, ResourceLocation target) {

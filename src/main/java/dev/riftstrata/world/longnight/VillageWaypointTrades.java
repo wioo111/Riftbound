@@ -258,7 +258,7 @@ public final class VillageWaypointTrades {
         }
 
         var offers = merchant.getOffers();
-        offers.removeIf(offer -> VillageWayfinding.isOfferInvalidated(level, offer.getResult()));
+        offers.removeIf(offer -> VillageWayfinding.isOfferUnusableForSale(level, offer.getResult()));
         var offered=offeredTargets(offers);
         appendReadyOffers(level,merchant,origin,tier,offers,offered,candidates,null);
         if (offered.isEmpty()) showAreaLead(event,level,origin,crystalCapable);

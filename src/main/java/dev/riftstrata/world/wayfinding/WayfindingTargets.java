@@ -182,8 +182,7 @@ final class WayfindingTargets {
         if (start == null || !start.isValid() || start.getPieces().size() > 8) return null;
         var center = start.getBoundingBox().getCenter();
         if (!level.getWorldBorder().isWithinBounds(center)) return null;
-        Long surveyRoot=surveyId(t)!=null && start.getPieces().size()==1
-                && (!storedOnlySurvey(t) || actualStoredRoot(level,t,start))
+        Long surveyRoot=surveyId(t)!=null && exactSurveyStart(level,t,start)
             ? start.getChunkPos().toLong():null;
         Wayfinding.Result best = new Wayfinding.Result(AREA,level.dimension(),center,"generated_structure_area",surveyRoot);
         for (var raw : start.getPieces()) {
@@ -712,8 +711,70 @@ final class WayfindingTargets {
         var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(get(target).structure());
         if(type==null)return false;
         var start=chunk.getStartForStructure(type);
-        return start!=null && start.isValid() && start.getChunkPos().equals(chunk.getPos()) && start.getPieces().size()==1
-                && (!storedOnlySurvey(get(target)) || actualStoredRoot(level,get(target),start));
+        return start!=null && start.isValid() && start.getChunkPos().equals(chunk.getPos())
+                && exactSurveyStart(level,get(target),start);
+    }
+
+    /** FULL exact loaded start absent is negative. Valid unsupported identities remain unknown;
+     * an older reader cannot permanently retire a modern native layout. */
+    @Nullable static Boolean surveyObservation(ServerLevel level,ResourceLocation target,LevelChunk chunk){
+        if(!isSurveyTarget(target))return null;
+        var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(get(target).structure());
+        if(type==null)return null;
+        var start=chunk.getStartForStructure(type);
+        if(start==null||!start.isValid())return false;
+        return hasSurveyRoot(level,target,chunk)?Boolean.TRUE:null;
+    }
+
+    private static boolean exactSurveyStart(ServerLevel level,Target target,StructureStart start){
+        if(storedOnlySurvey(target))return actualStoredRoot(level,target,start);
+        if(start.getPieces().size()!=1||!(start.getPieces().get(0) instanceof PoolElementStructurePiece piece))return false;
+        var registry=level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        if(!(registry.get(target.structure()) instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure))return false;
+        var ops=net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE,level.registryAccess());
+        var encoded=net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement.CODEC.encodeStart(ops,piece.getElement()).result();
+        if(encoded.isEmpty()||!(encoded.get() instanceof CompoundTag element))return false;
+        var box=piece.getBoundingBox();
+        return legacyGenericIdentity(level,start.getChunkPos(),target,piece.getPosition(),piece.getRotation(),
+                new int[]{box.minX(),box.minY(),box.minZ(),box.maxX(),box.maxY(),box.maxZ()},element);
+    }
+
+    /** Historical compact identities only. A new registered native subclass must
+     * supply its own exact roster matcher rather than broadening these dimensions. */
+    private static boolean legacyGenericIdentity(ServerLevel level,ChunkPos root,Target target,BlockPos pos,
+            net.minecraft.world.level.block.Rotation turn,int[] bounds,CompoundTag element){
+        if(pos.getX()!=root.getMinBlockX()||pos.getZ()!=root.getMinBlockZ()
+                ||!"minecraft:single_pool_element".equals(element.getString("element_type"))
+                ||!"rigid".equals(element.getString("projection")))return false;
+        String asset=element.getString("location"),processor=element.getString("processors");
+        int[][] dims;
+        switch(target.recipe()){
+            case "corruption" -> {
+                if(!Set.of("riftstrata:world/corruption/rift_0","riftstrata:world/corruption/rift_1").contains(asset)
+                        ||!"riftstrata:world/corruption/preserve".equals(processor))return false;
+                dims=new int[][]{{31,28,25}};
+            }
+            case "ring" -> {
+                if(!"riftstrata:far_rift/ruined_ring".equals(asset)||!"minecraft:empty".equals(processor))return false;
+                dims=new int[][]{{9,6,7}};
+            }
+            case "badlands" -> {
+                // Both documented historical dimensions and original pool variants.
+                if(!(asset.equals("riftstrata:wild_badlands/settlement_a")&&processor.equals("riftstrata:long_night/frame_anchor")
+                        ||asset.equals("riftstrata:wild_badlands/settlement_b")&&processor.equals("minecraft:empty")
+                        ||asset.equals("riftstrata:wild_badlands/settlement")
+                        &&Set.of("minecraft:empty","riftstrata:long_night/frame_anchor").contains(processor)))return false;
+                dims=new int[][]{{43,18,35},{59,21,51}};
+            }
+            default -> {return false;}
+        }
+        for(int[] size:dims){
+            var far=new BlockPos(size[0]-1,size[1]-1,size[2]-1).rotate(turn).offset(pos);
+            if(!level.isOutsideBuildHeight(pos)&&!level.isOutsideBuildHeight(far)
+                &&java.util.Arrays.equals(bounds,new int[]{Math.min(pos.getX(),far.getX()),pos.getY(),Math.min(pos.getZ(),far.getZ()),
+                        Math.max(pos.getX(),far.getX()),far.getY(),Math.max(pos.getZ(),far.getZ())}))return true;
+        }
+        return false;
     }
 
     private static boolean abyssSurvey(Target t){
@@ -816,8 +877,8 @@ final class WayfindingTargets {
         final long startedTick;
         java.util.concurrent.CompletableFuture<?> future;
         @Nullable CollectFields fields;
-        boolean nativeStarted, detached;
-        AbyssScan(ChunkPos candidate,long startedTick,java.util.concurrent.CompletableFuture<Boolean> preflight){
+        boolean nativeStarted, detached, unresolved=true;
+        AbyssScan(ChunkPos candidate,long startedTick,java.util.concurrent.CompletableFuture<RegionSlot> preflight){
             this.candidate=candidate;this.startedTick=startedTick;this.future=preflight;
         }
         long startedTick(){return startedTick;}
@@ -829,19 +890,27 @@ final class WayfindingTargets {
     /** The native RegionFileStorage scan may create absent files. Preflight only
      * the immutable path on Minecraft's I/O executor, not level or registry data.
      * No region header read or creation, and unknown/unreadable paths fail closed. */
-    private static boolean existingAbyssRegion(java.nio.file.Path file){
+    private enum RegionSlot { PRESENT, ABSENT, UNKNOWN }
+    private static RegionSlot existingAbyssRegion(java.nio.file.Path file,ChunkPos root){
         try{
+            if(java.nio.file.Files.notExists(file,java.nio.file.LinkOption.NOFOLLOW_LINKS))return RegionSlot.ABSENT;
             var attributes=java.nio.file.Files.readAttributes(file,java.nio.file.attribute.BasicFileAttributes.class,
                     java.nio.file.LinkOption.NOFOLLOW_LINKS);
-            return attributes.isRegularFile() && attributes.size()>=8192;
-        }catch(java.io.IOException|SecurityException unreadable){return false;}
+            if(!attributes.isRegularFile()||attributes.size()<8192)return RegionSlot.UNKNOWN;
+            try(var channel=java.nio.channels.FileChannel.open(file,java.nio.file.StandardOpenOption.READ)){
+                var header=java.nio.ByteBuffer.allocate(4);
+                long offset=4L*(Math.floorMod(root.x,32)+32*Math.floorMod(root.z,32));
+                while(header.hasRemaining())if(channel.read(header,offset+header.position())<=0)return RegionSlot.UNKNOWN;
+                header.flip();return header.getInt()==0?RegionSlot.ABSENT:RegionSlot.PRESENT;
+            }
+        }catch(java.io.IOException|SecurityException unreadable){return RegionSlot.UNKNOWN;}
     }
 
     @Nullable private static AbyssScan beginAbyssScan(ServerLevel level,Target t,ChunkPos candidate){
         var file=level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
                 .resolve("region").resolve("r."+Math.floorDiv(candidate.x,32)+"."+Math.floorDiv(candidate.z,32)+".mca");
         try{
-            var preflight=java.util.concurrent.CompletableFuture.supplyAsync(()->existingAbyssRegion(file),net.minecraft.Util.ioPool());
+            var preflight=java.util.concurrent.CompletableFuture.supplyAsync(()->existingAbyssRegion(file,candidate),net.minecraft.Util.ioPool());
             return new AbyssScan(candidate,level.getGameTime(),preflight);
         }catch(RuntimeException unavailable){return null;}
     }
@@ -853,7 +922,8 @@ final class WayfindingTargets {
         Object existing;
         try{existing=request.future().getNow(null);}
         catch(java.util.concurrent.CompletionException|java.util.concurrent.CancellationException unreadable){return false;}
-        if(!Boolean.TRUE.equals(existing))return false;
+        if(existing==RegionSlot.ABSENT){request.unresolved=false;return false;}
+        if(existing!=RegionSlot.PRESENT)return false;
         var candidate=request.candidate;
         if(!storedOnlySurvey(t)||!storedSurveyType(level,t)||!Wayfinding.surveyUsable(level,surveyId(t),candidate.toLong()))return false;
         var chunks=level.getChunkSource();
@@ -873,23 +943,36 @@ final class WayfindingTargets {
 
     @Nullable static Wayfinding.Result finishAbyssScan(ServerLevel level,Target t,BlockPos origin,AbyssScan scan){
         if(!scan.future().isDone())return null;
-        try{scan.future().getNow(null);}
-        catch(java.util.concurrent.CompletionException|java.util.concurrent.CancellationException unreadable){return null;}
         var candidate=scan.candidate;
-        if(!storedOnlySurvey(t)||!storedSurveyType(level,t)||!Wayfinding.surveyUsable(level,surveyId(t),candidate.toLong()))return null;
+        if(!storedOnlySurvey(t)||!storedSurveyType(level,t))return null;
         var chunks=level.getChunkSource();
         var loaded=chunks.getChunkNow(candidate.x,candidate.z);
         if(loaded!=null){
+            scan.unresolved=true; // live FULL supersedes earlier disk absence
             var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure());
-            return type==null?null:fromStart(level,t,loaded.getStartForStructure(type),origin);
+            var start=type==null?null:loaded.getStartForStructure(type);
+            if(type!=null&&(start==null||!start.isValid())){scan.unresolved=false;return null;}
+            if(!Wayfinding.surveyUsable(level,surveyId(t),candidate.toLong()))return null;
+            var lead=fromStart(level,t,start,origin);
+            if(lead!=null&&lead.surveyRoot()!=null&&lead.surveyRoot()==candidate.toLong()){scan.unresolved=false;return lead;}
+            return null;
         }
+        try{scan.future().getNow(null);}
+        catch(java.util.concurrent.CompletionException|java.util.concurrent.CancellationException unreadable){return null;}
+        if(!Wayfinding.surveyUsable(level,surveyId(t),candidate.toLong()))return null;
         if(!scan.nativeStarted||scan.fields==null||!(scan.fields.getResult() instanceof CompoundTag saved)
                 || !"minecraft:full".equals(saved.getString("Status"))
                 || !saved.contains("DataVersion",Tag.TAG_INT)
                 || saved.getInt("DataVersion")!=net.minecraft.SharedConstants.getCurrentVersion().getDataVersion().getVersion()
                 || !saved.contains("xPos",Tag.TAG_INT) || !saved.contains("zPos",Tag.TAG_INT)
                 || saved.getInt("xPos")!=candidate.x || saved.getInt("zPos")!=candidate.z)return null;
-        var start=saved.getCompound("structures").getCompound("starts").getCompound(t.structure().toString());
+        var structures=saved.getCompound("structures");
+        var starts=structures.getCompound("starts");
+        // A selective projection cannot distinguish absent/malformed parent/target; UNKNOWN.
+        if(!saved.contains("structures",Tag.TAG_COMPOUND)||!structures.contains("starts",Tag.TAG_COMPOUND)
+                ||!starts.contains(t.structure().toString(),Tag.TAG_COMPOUND))return null;
+        var start=starts.getCompound(t.structure().toString());
+        if("INVALID".equals(start.getString("id"))){scan.unresolved=false;return null;}
         if(!t.structure().toString().equals(start.getString("id"))
                 || !start.contains("ChunkX",Tag.TAG_INT) || !start.contains("ChunkZ",Tag.TAG_INT)
                 || start.getInt("ChunkX")!=candidate.x || start.getInt("ChunkZ")!=candidate.z)return null;
@@ -920,7 +1003,15 @@ final class WayfindingTargets {
         }
         if(level.isOutsideBuildHeight(site)||level.isOutsideBuildHeight(center)
                 || !level.getWorldBorder().isWithinBounds(site))return null;
+        scan.unresolved=false;
         return new Wayfinding.Result(AREA,level.dimension(),site,"stored_structure_site",candidate.toLong());
+    }
+
+    static boolean exactSaleEvidence(Target t,String evidence){
+        return "generated_structure_area".equals(evidence)||"detached_corruption_plan".equals(evidence)
+                ||"detached_structure_plan".equals(evidence)
+                ||"stored_verified_site".equals(evidence)
+                ||storedOnlySurvey(t)&&"stored_structure_site".equals(evidence);
     }
 
     static boolean genericSurvey(Target t){
@@ -1031,8 +1122,8 @@ final class WayfindingTargets {
                 var generator=chunks.getGenerator();
                 var start=structure.generate(level.registryAccess(),generator,generator.getBiomeSource(),chunks.randomState(),
                         level.getStructureManager(),level.getSeed(),candidate,0,level,structure.biomes()::contains);
-                if(!start.isValid() || !start.getChunkPos().equals(candidate) || start.getPieces().size()!=1
-                        || !(start.getPieces().get(0) instanceof PoolElementStructurePiece)) return null;
+                if(!start.isValid() || !start.getChunkPos().equals(candidate)
+                        || !exactSurveyStart(level,t,start)) return null;
                 var center=start.getBoundingBox().getCenter();
                 if(level.isOutsideBuildHeight(center)||!level.getWorldBorder().isWithinBounds(center))return null;
                 return new Wayfinding.Result(AREA,level.dimension(),site,survey.equals(id("corruption_ravine"))?"detached_corruption_plan":"detached_structure_plan",candidate.toLong());
