@@ -35,7 +35,7 @@ def edits(blob,patch):
         else:raise ValueError(t)
     t=u8();assert t==10;name();val(t,());assert stream.read()==b''and touched==set(patch);return bytes(out)
 def prepare(world,receipt,receipt_sha,rev,diagnostic=False,view="approach"):
-    assert view in ("approach","market")
+    assert view in ("approach","market","saloon-street","upper-walk")
     receipt=receipt.resolve(strict=True);assert digest(receipt)==receipt_sha and receipt.is_relative_to(WORK.resolve())and not world.exists()
     r=json.loads(receipt.read_bytes());assert r['bind']['source']==rev and r['mode']in('physical','cold')and (r['passed']or diagnostic) and r['clean']
     if not r['passed']:
@@ -46,12 +46,22 @@ def prepare(world,receipt,receipt_sha,rev,diagnostic=False,view="approach"):
     prefix=receipt.parent.name.rsplit('-',1)[0];assert prefix.endswith('fixed-seed') or prefix.split('-')[-1].isdigit();ar=receipt.parents[1]/(prefix+'-authored-world.json');art=json.loads(ar.read_bytes());desc=art['descriptor'];assert r['witnessSHA']==art['tsvSHA'] and r['digest']==desc['digest']
     ox,oy,oz=desc['origin'];rot=desc['rotation']
     src=WORK/('source-'+rev[:12])/'src/main/resources/data/riftstrata/badlands_production/integration.json';spec=json.loads(src.read_bytes());assert art['integrationSHA']==digest(src)and art['descriptor']['sourceCommit']==rev
-    if view=="market":
+    # Source artist's actual accessible lookout positions and sight lines. Open-sky
+    # assertion below prevents vanilla first join from lifting the player onto a roof.
+    aim=None
+    if view in ("saloon-street","upper-walk"):
+        feet,aim={"saloon-street":((96.5,35,151.5),(91.,44.,125.)),"upper-walk":((111.5,41,109.5),(133.,40.,105.))}[view]
+        a,b,c=map(math.floor,feet)
+    elif view=="market":
         support=spec['route_support_blocks']['west'][1]
         assert support==spec['route_support_blocks']['vault'][0] and support==spec['route_support_blocks']['ladder'][-1]
         a,b,c=support;b+=1
     else:a,b,c=map(math.floor,spec['approach_feet'])
     nx,nz,yaw={'NONE':(a,c,180.),'CLOCKWISE_90':(223-c,a,-90.),'CLOCKWISE_180':(223-a,223-c,0.),'COUNTERCLOCKWISE_90':(c,223-a,90.)}[rot]
+    if aim:
+        target_yaw=math.degrees(math.atan2(-(aim[0]-(a+.5)),aim[2]-(c+.5)))
+        rot_yaw={"NONE":0,"CLOCKWISE_90":90,"CLOCKWISE_180":180,"COUNTERCLOCKWISE_90":-90}[rot]
+        yaw=(target_yaw+rot_yaw+180)%360-180
     x,y,z=nx+ox,b+oy,nz+oz;ch=read_chunk(orig/'region',x//16,z//16);assert ch['Status']=='minecraft:full'
     sections={s['Y']:s.get('block_states')for s in ch['sections']}
     def state(h):
@@ -62,4 +72,4 @@ def prepare(world,receipt,receipt_sha,rev,diagnostic=False,view="approach"):
     patch={('Data','SpawnX'):(3,x),('Data','SpawnY'):(3,y),('Data','SpawnZ'):(3,z),('Data','SpawnAngle'):(5,yaw),('Data','GameRules','spawnRadius'):(8,'0')}
     new=edits(raw,patch);after=nbt_lite(new)['Data'];expect=dict(old,SpawnX=x,SpawnY=y,SpawnZ=z,SpawnAngle=yaw,GameRules={**old['GameRules'],'spawnRadius':'0'})
     assert after==expect;p.write_bytes(gzip.compress(new,mtime=0));snap=tree(world);assert {k for k in snap if snap[k]!=before[k]}=={'level.dat'}and tree(orig)==before
-    return dict(source=rev,originalSourceView=view,diagnosticOnly=bool(diagnostic),nativePhysicalPassed=bool(r['passed']),coldNativeReceipt=receipt_sha,nativeRoot=r['root'],expectedFeet=[x,y,z],yaw=yaw,actualSupport=state(y-1),clearSkyThroughY=319,changedCopyFiles=['level.dat'],unchangedOriginal=tree(orig)==before,scope='staged source-anchored view only; client default first join may override SpawnAngle. No general arrival or physical walking claim')
+    return dict(source=rev,originalSourceView=view,diagnosticOnly=bool(diagnostic),nativePhysicalPassed=bool(r['passed']),coldNativeReceipt=receipt_sha,nativeRoot=r['root'],expectedFeet=[x,y,z],expectedLocalLookAt=aim,yaw=yaw,actualSupport=state(y-1),clearSkyThroughY=319,changedCopyFiles=['level.dat'],unchangedOriginal=tree(orig)==before,scope='staged source-anchored view only; client default first join may override SpawnAngle. No general arrival or physical walking claim')
