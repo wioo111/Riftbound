@@ -89,7 +89,7 @@ public final class ArchaeologyLoot implements LootItemFunction {
             var source=BlockPos.containing(pos);
             if(actualBrushing(context,source)){
                 Optional<Wayfinding.Result> proof=site.exclude>0
-                        ?Wayfinding.otherEntrance(level,source,target,source,site.exclude)
+                        ?Wayfinding.archaeologyOtherEntrance(level,source,target,site.exclude)
                         :Optional.of(Wayfinding.resolve(level,source,target));
                 var map=proof.flatMap(r->VillageWayfinding.issueObserved(level,target,r));
                 if(map.isPresent())return map.get();

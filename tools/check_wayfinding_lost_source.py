@@ -107,6 +107,24 @@ def check(src, repo, blocked_baseline=False):
         assert path[-1]==start and dry(t)
         deposits_walk[str(t)]={'steps':len(path)-1,'deposit':hit,'path':list(reversed(path))}
     rot=lambda x,z:(143-z,x)
+    # A successful chart of this very village is NOT a new discovery. Both brush cells
+    # are beyond the original 96-block horizontal exclusion radius in all four rotations.
+    own_reader=(repo/'src/main/java/dev/riftstrata/world/wayfinding/WayfindingTargets.java').read_text()
+    local_test=own_reader.split('static boolean modernVillageOwnDeposit(',1)[1].split('private static final List<BlockPos> MINE_RECORDS',1)[0]
+    claimed={tuple(map(int,i)) for i in re.findall(r'new BlockPos\((\d+),(\d+),(\d+)\)',local_test)}
+    if deposits:assert claimed==deposits
+    cases=0
+    for x,y,z in deposits:
+        a,b=x,z;gx,gz=72,142
+        for n in range(4):
+            assert (a-gx)**2+(b-gz)**2>96**2
+            u,v=a,b
+            for _ in range((4-n)%4):u,v=rot(u,v)
+            assert (u,y,v) in claimed # exact own-root hit
+            # Move the *candidate native root* away; a coordinate belonging to a different
+            # site's root at the same local brush offset cannot be this player's excavation.
+            assert all((u+dx,y+dy,v+dz) not in claimed for dx,dy,dz in ((144,0,0),(-144,0,0),(0,0,144),(0,0,-144),(0,1,0),(0,-1,0)))
+            cases+=7;a,b=rot(a,b);gx,gz=rot(gx,gz)
     cells=set(fixed)|{(x,25,z)for x,z in route}|deposits|targets
     for x,y,z in cells:
         a,b=x,z
@@ -117,7 +135,7 @@ def check(src, repo, blocked_baseline=False):
     return dict(scope='independent serialized production source; no native, client, or unassisted survival claim',
                 tiles=81,originalMarkerKeys=15,physicalAnchorsWithBacking=16,entranceFloor=dict(floor),
                 entranceSteps=30,blockedOrMissingStepNegatives=90,forgeRoomClearColumns=36,wagonWalk=22,wagonObstructionCases=66,wagonSourceContainer=state(82,26,132),wagonSourceAbove=state(82,27,132),wagonCanOpen=usable,
-                archaeologySourceSpots=len(deposits),archaeologyBrushFaces=len(targets),strictDryReachable=len(walk),archaeologyPaths=deposits_walk,forgeNativeCage=state(108,30,66),naturalResidents=len(data['encounters']),sourceGridSHA=manifest['gridSHA'])
+                archaeologySourceSpots=len(deposits),archaeologyOwnRootCases=cases,archaeologyBrushFaces=len(targets),strictDryReachable=len(walk),archaeologyPaths=deposits_walk,forgeNativeCage=state(108,30,66),naturalResidents=len(data['encounters']),sourceGridSHA=manifest['gridSHA'])
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('source',nargs='?',type=Path,default=Path('.'));p.add_argument('--inspect-blocked-baseline',action='store_true');args=p.parse_args()
     print(json.dumps(check(args.source,Path(__file__).resolve().parents[1],args.inspect_blocked_baseline),indent=2))

@@ -173,6 +173,19 @@ public final class Wayfinding {
                 candidate -> checked.add(candidate.position())&&saleEntrance(level,target,candidate.position()));
     }
 
+    /** A brush record may point at another observed site. A large native town's own entrance can be
+     * beyond the historical local exclusion radius; compare against the door's actual source instance. */
+    public static java.util.Optional<Result> archaeologyOtherEntrance(ServerLevel level,BlockPos source,ResourceLocation target,int radius){
+        if(!level.getServer().isSameThread()||radius<0||radius>3072)return java.util.Optional.empty();
+        var type=WayfindingTargets.get(target);var state=LEVELS.get(level);
+        if(type==null||state==null||!type.dimension().equals(level.dimension()))return java.util.Optional.empty();
+        var checked=new HashSet<BlockPos>();
+        return firstUsableAlternative(
+                ()->state.directory.closest(level,target,source,source,(long)radius*radius,checked),
+                r->checked.add(r.position())&&saleEntrance(level,target,r.position())
+                    &&!WayfindingTargets.ownArchaeologyEntrance(level,type,source,r.position()));
+    }
+
     /** A transiently inaccessible nearest doorway must not hide the next independently verified doorway.
      * No chunk requests, no deletion, at most the other seven directory entries. */
     static java.util.Optional<Result> nextKnownEntrance(ServerLevel level,BlockPos origin,ResourceLocation target,BlockPos skipped){

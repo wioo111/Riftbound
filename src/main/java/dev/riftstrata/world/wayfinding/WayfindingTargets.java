@@ -924,6 +924,34 @@ final class WayfindingTargets {
         };
         return expected!=null&&id(expected).equals(net.minecraft.core.registries.BuiltInRegistries.STRUCTURE_TYPE.getKey(type.type()));
     }
+    /** Same actual root, not distance: both modern village excavations can be farther than 96
+     * blocks from their own door. No unknown target is promoted; legacy distance stays in caller. */
+    static boolean ownArchaeologyEntrance(ServerLevel l,Target t,BlockPos source,BlockPos door){
+        if(!lostSurvey(t)&&!"mine".equals(t.recipe()))return false;
+        var chunks=l.getChunkSource();var local=chunks.getChunkNow(door.getX()>>4,door.getZ()>>4);
+        if(local==null)return false;
+        if(lostSurvey(t)){
+            var v=LostVillageProductionStructure.loadedFinalInstance(l,local).filter(i->i.entryFeet().equals(door)).orElse(null);
+            if(v==null)return false;
+            return modernVillageOwnDeposit(v.local(source));
+        }
+        var type=l.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure());if(type==null)return false;
+        var refs=local.getReferencesForStructure(type);if(refs.size()>MAX_REFERENCES)return false;
+        var roots=new java.util.LinkedHashSet<Long>();roots.add(local.getPos().toLong());for(long key:refs)roots.add(key);
+        for(long key:roots){
+            var r=chunks.getChunkNow(ChunkPos.getX(key),ChunkPos.getZ(key));if(r==null)continue;
+            var st=r.getStartForStructure(type);if(st==null||!st.isValid()||!st.getChunkPos().equals(r.getPos()))continue;
+            var p=modernSurface(l,t,st);
+            if(p==null||!MineNetworkRoute.source(p.nativeFamily(),p.templateId())||!dev.riftstrata.world.reshape.MineNetworkWing.exact(p.mineWings(),p.nativeFamily().equals("mine_complex_w")?0:1))continue;
+            if((p.world(MineNetworkRoute.AREA_MARK).equals(door)||p.world(new BlockPos(50,17,-56)).equals(door))
+                    &&p.world(new BlockPos(12,1,8)).equals(source))return true;
+        }
+        return false;
+    }
+    static boolean modernVillageOwnDeposit(BlockPos local){
+        return local.equals(new BlockPos(70,32,17))||local.equals(new BlockPos(98,32,11));
+    }
+
     private static final List<BlockPos> MINE_RECORDS=List.of(new BlockPos(63,-23,66));
     private static final List<BlockPos> COURT_RECORDS=List.of(new BlockPos(16,20,86),new BlockPos(-51,-5,84),new BlockPos(68,-5,84));
     static boolean deepRecordSource(ServerLevel l,BlockPos at,ResourceLocation table){
