@@ -108,13 +108,13 @@ def checks():
         s = read(DATA / "worldgen/structure" / (name+".json"))
         ss = read(DATA / "worldgen/structure_set" / (name+".json"))
         assert s["biomes"] == "#riftstrata:has_structure/"+name
-        assert s["type"] == ("minecraft:jigsaw" if pool == "rift" else "riftstrata:crimson_nest")
+        assert s["type"] == ("riftstrata:adaptive_corruption_rift" if pool == "rift" else "riftstrata:crimson_nest")
         assert ss["structures"] == [{"structure":"riftstrata:"+name,"weight":1}]
         p=ss["placement"]
         assert tuple(p[k] for k in ("salt","spacing","separation")) == placement
         assert p["type"] == "minecraft:random_spread"
         if pool == "rift":
-            assert s["project_start_to_heightmap"] == "WORLD_SURFACE_WG"
+            assert s["start_pool"] == "riftstrata:world/corruption/rift"
         assert read(DATA / "tags/worldgen/biome/has_structure" / (name+".json"))["values"]
         rules=read(DATA / "worldgen/processor_list/world/corruption/preserve.json")["processors"]
         assert rules==[{"processor_type":"minecraft:protected_blocks","value":"#riftstrata:corruption_preserve"}]

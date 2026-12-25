@@ -86,4 +86,27 @@ for arm,x in [(0,2),(1,9)]:
   source={rot(u,z,r)for u,y,z in rows};outside={rot(u,z,r)for u in range(x-1,x+2)for z in range(-25,0)}
   assert not source&outside;cases+=3
  report.append({'asset':name,'rows':len(rows),'resident':0,'routes':1,'loot':sum('LootTable'in b.get('nbt',{})for b in a['blocks'])})
+for name,size,count,y,heads in [
+ ('rift_0',[31,28,25],7658,25,[(10,7,1,0),(20,16,-1,0)]),
+ ('rift_1',[31,28,25],7563,25,[(10,7,1,0),(20,16,-1,0)]),
+ ('nest_deep_0',[31,113,31],9235,110,[(14,4,0,1),(20,25,0,-1)]),
+ ('nest_deep_1',[31,113,31],9235,110,[(14,4,0,1),(20,25,0,-1)])]:
+ a=nbt_lite(gzip.decompress((D/'structures/world/corruption'/f'{name}.nbt').read_bytes()))
+ assert a['size']==size and len(a['blocks'])==count and not a['entities']
+ rows={tuple(b['pos']):a['palette'][b['state']]['Name']for b in a['blocks']};zones=[]
+ for x,z,dx,dz in heads:
+  assert rows[(x,y,z)]=='minecraft:ladder'
+  zone=set()
+  for n in range(1,32):
+   u,v=x+n*dx,z+n*dz
+   if not (0<=u<size[0] and 0<=v<size[2]):break
+   for side in (-1,0,1):
+    for yy in range(y,y+4):
+     q=(u-dz*side,yy,v+dx*side);assert rows.get(q,'minecraft:air')=='minecraft:air';zone.add(q)
+  zones.append(zone)
+ assert not zones[0]&zones[1]
+ for r in range(4):
+  for zone in zones:assert len({(*rot(x,z,r),y)for x,y,z in zone})==len(zone)
+  cases+=3
+ report.append({'asset':name,'rows':count,'resident':0,'routes':2,'loot':sum('LootTable'in b.get('nbt',{})for b in a['blocks'])})
 print(json.dumps({'scope':'static exact source and rotated exterior only','cases':cases,'assets':report},indent=2))

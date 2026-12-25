@@ -367,6 +367,10 @@ def main():
     biome_tag("corruption_rift", CULT)
     biome_tag("crimson_nest", CRIMSON)
     structure("corruption_rift", 23841041, 34, 12, -24, "rift")
+    purple=DATA / "worldgen/structure/corruption_rift.json"
+    obj=json.loads(purple.read_text());obj["type"]="riftstrata:adaptive_corruption_rift"
+    for key in ("size","start_height","project_start_to_heightmap","max_distance_from_center","use_expansion_hack"):obj.pop(key)
+    json_file(purple,obj)
     structure("crimson_nest", 23841043, 35, 13, -22 - NEST_DEPTH, "nest")
     json_file(DATA / "worldgen/processor_list/world/corruption/preserve.json",
               {"processors": [{"processor_type": M+"protected_blocks", "value": "#riftstrata:corruption_preserve"}]})
