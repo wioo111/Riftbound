@@ -75,7 +75,21 @@ public final class WildCreatures {
         return CUES.get("wild." + key.getPath() + "." + cue).get();
     }
 
+    // Settlement-local natural spawn rows use the same vanilla dark-ground
+    // contract. Merely registering placement does not add any biome spawn row.
+    private static <T extends Monster> void settlementGround(
+            net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event, EntityType<T> type) {
+        event.register(type,net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkMonsterSpawnRules,net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE);
+    }
+
     private static void placement(net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event) {
+        settlementGround(event, ASH_FEATHER_HUNTER.get());
+        settlementGround(event, BONE_STITCHER.get());
+        settlementGround(event, ACID_BEETLE.get());
+        settlementGround(event, SILENT_MINER.get());
+        settlementGround(event, LAMPLESS_WATCHMAN.get());
         event.register(CORPSE_DOG.get(),net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
                 net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 CorpseDogHabitat::canSpawn,net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE);

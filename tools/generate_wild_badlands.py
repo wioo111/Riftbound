@@ -10,7 +10,7 @@ from hashlib import sha256
 import generate_ancient as n
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources/data/riftstrata"
-SIZE = (43, 18, 35)
+SIZE = (59, 21, 51)
 GROUND = 6
 ROOF = 12
 BLOCK = "cut_red_sandstone"
@@ -197,15 +197,191 @@ def author():
     b.box((28,7,3),(28,8,18),"air")
     light(b,29,7,13)
     main_road_approaches(b)
+    outer_quarters(b)
     return b
 
+def outer_quarters(b):
+    """Connect a raised eastern watch station, southern market and sunken quarry.
+    Keep the historic core cells intact; only extend through previously unbuilt
+    ground on the south service walk and beyond the eastern approach.
+    """
+    def terrace(x,z,y=GROUND,material="coarse_dirt"):
+        b.box((x,max(0,y-4),z),(x,y-1,z),"terracotta")
+        b.put(x,y,z,material)
+        b.box((x,y+1,z),(x,y+3,z),"air")
+
+    # East approach drops to the original ramp's foot at x42 before climbing
+    # the opposite rock lip. Explicitly author support, actual stairs and air.
+    for x in range(43,49):
+        y=x-43
+        for z in range(17,20):
+            if y:
+                b.box((x,0,z),(x,y-1,z),RUBBLE)
+            if y==0:
+                b.put(x,y,z,RUBBLE)
+            else:
+                stairs(b,x,y,z,"east")
+            b.box((x,y+1,z),(x,GROUND+3,z),"air")
+    for z in range(4,44):
+        for x in range(49,52):
+            # x49 is the return landing above the old x42 ramp.
+            terrace(x,z,material=RUBBLE if z%4==0 else "coarse_dirt")
+    for z in range(32,45):
+        for x in range(33,36):
+            # z32..34 previously unbuilt. Connect the inn's rear service lane.
+            terrace(x,z,material=TIMBER if z<=35 else "coarse_dirt")
+    for x in range(5,56):
+        for z in range(38,41):
+            terrace(x,z,material=RUBBLE if (x+z)%3==0 else "coarse_dirt")
+    for z in range(44,51):
+        y=50-z
+        for x in range(33,36):
+            if y:
+                b.box((x,0,z),(x,y-1,z),RUBBLE)
+            if y in (0,GROUND):
+                b.put(x,y,z,RUBBLE)
+            else:
+                stairs(b,x,y,z,"north")
+            b.box((x,y+1,z),(x,GROUND+3,z),"air")
+    for x,z in ((32,36),(36,42),(48,22),(52,20),(28,37)):
+        light(b,x,7,z)
+        b.box((x,4,z),(x,6,z),RUBBLE)
+
+    # Open watch station: the lower ramp connects the street to a crenellated
+    # elevated overlook. Four real stair treads and a returnable deck, no
+    # isolated hollow cubes. The visible parapets shelter the supply barrel.
+    b.box((53,3,5),(58,6,15),"terracotta")
+    b.box((53,7,5),(58,13,15),"air")
+    for x in (53,58):
+        b.box((x,7,5),(x,10,15),BLOCK)
+    b.box((54,7,5),(57,10,5),BLOCK)
+    for z,y in ((15,7),(14,8),(13,9),(12,10)):
+        for x in (54,55):
+            b.box((x,6,z),(x,y-1,z),RUBBLE)
+            stairs(b,x,y,z,"south")
+            b.box((x,y+1,z),(x,y+3,z),"air")
+    b.box((54,10,6),(57,10,11),TIMBER)
+    b.box((54,11,6),(57,13,11),"air")
+    for x in (53,58):
+        b.box((x,11,5),(x,12,11),RUBBLE)
+    b.box((54,11,5),(57,12,5),RUBBLE)
+    for x,z in ((53,6),(58,6),(53,10),(58,10),(53,14),(58,14)):
+        b.put(x,13,z,"red_sandstone_wall")
+    b.box((52,6,15),(55,6,17),TIMBER)
+    b.box((52,7,15),(55,9,17),"air")
+    # Restore the lowest step and stair air after the entrance apron.
+    for x in (54,55):stairs(b,x,7,15,"south")
+    loot(b,57,11,7,"overlook")
+    light(b,56,11,6)
+
+    # A smithing terrace and partially fallen wagon shed share an open yard.
+    for x in range(53,58):
+        for z in range(23,34):
+            terrace(x,z,material=TIMBER if z<29 else RUBBLE)
+    for x,z in ((53,23),(57,23),(53,28),(57,28)):
+        b.box((x,7,z),(x,10,z),"dark_oak_log")
+    b.box((53,11,23),(57,11,28),"orange_wool")
+    b.box((57,7,29),(57,9,33),BLOCK)
+    b.put(54,7,24,"blast_furnace",{"facing":"west","lit":"false"})
+    b.put(56,7,24,"anvil",{"facing":"west"})
+    b.put(56,7,26,"grindstone",{"face":"floor","facing":"west"})
+    loot(b,54,7,31,"forge")
+    light(b,56,7,27)
+    for z in (24,30):
+        b.box((52,6,z),(53,6,z),TIMBER)
+        b.box((52,7,z),(53,9,z),"air")
+
+    # Southern market and pens: open stalls instead of repeated four-wall
+    # boxes. Main alley stays wide; old rails, salt-grizzled posts and a
+    # roofless pen give several natural movement/combat routes.
+    for x in range(17,30):
+        for z in range(35,49):
+            if z not in range(38,41):
+                terrace(x,z,material=RUBBLE if z in (35,48) else "coarse_dirt")
+    for x0,z0 in ((18,35),(24,43)):
+        for x,z in ((x0,z0),(x0+4,z0),(x0,z0+3),(x0+4,z0+3)):
+            b.box((x,7,z),(x,9,z),"dark_oak_log")
+        b.box((x0,10,z0),(x0+4,10,z0+3),"yellow_wool")
+        b.put(x0+1,7,z0+1,"crafting_table")
+        b.put(x0+3,7,z0+2,"hay_block",{"axis":"y"})
+    for x in range(18,22):
+        b.put(x,7,47,"dark_oak_fence")
+    for z in range(44,47):
+        b.put(18,7,z,"dark_oak_fence")
+    for p in ((20,7,45),(21,7,46),(28,7,48)):
+        b.put(*p,"bone_block",{"axis":"y"})
+    loot(b,27,7,44,"market")
+    light(b,23,7,42)
+    for x in (15,16):
+        for z in range(37,43):
+            terrace(x,z)
+
+    # Sunken quarry: rough cut in the landscape with two paths out. The
+    # exposed rails and tiered terraces lead to the lower work face.
+    b.box((5,0,43),(15,6,48),RUBBLE)
+    b.box((6,1,44),(14,6,47),"air")
+    b.box((6,0,44),(14,0,47),"terracotta")
+    for x in (5,15):
+        b.box((x,7,43),(x,8,48),"air")
+    for z,y in ((42,6),(43,5),(44,4),(45,3),(46,2),(47,1)):
+        for x in (8,9):
+            b.box((x,0,z),(x,y-1,z),RUBBLE)
+            stairs(b,x,y,z,"south")
+            b.box((x,y+1,z),(x,y+3,z),"air")
+    # East exit uses stairs in the opposite axis; it joins the market
+    # through the alley, retaining a 2-block lower working area.
+    for x,y in ((12,1),(13,2),(14,3),(15,4),(16,5),(17,6)):
+        for z in (45,46):
+            b.box((x,0,z),(x,y-1,z),RUBBLE)
+            stairs(b,x,y,z,"east")
+            b.box((x,y+1,z),(x,y+3,z),"air")
+    for x in (8,9):
+        terrace(x,41)
+    for x in (16,17):
+        for z in (43,44):
+            terrace(x,z)
+    b.put(10,1,44,"rail",{"shape":"north_south","waterlogged":"false"})
+    b.put(10,1,45,"rail",{"shape":"north_south","waterlogged":"false"})
+    b.put(11,1,44,"raw_copper_block")
+    loot(b,7,1,46,"quarry")
+    light(b,11,1,46)
+    # Distinct natural marker silhouette on the southern ridge; no new item.
+    for x in (15,27,40):
+        b.box((x,4,41),(x,6,41),RUBBLE)
+        b.put(x,7,41,"red_sandstone_wall")
+
+
+# Per-cache guaranteed practical roll and a second themed discovery roll.
+# The first nine table IDs and the separate 260 wrapper pools remain intact.
 TABLES = {
-    "tower": ("torch","bread","copper_ingot"),"camp": ("torch","bread","stick"),
-    "mine": ("rail","coal","iron_ingot"),"chapel": ("candle","bone","gold_nugget"),
-    "grave": ("bone","candle","iron_nugget"),"inn": ("bread","baked_potato","torch"),
-    "hunter": ("arrow","string","leather"),"wagon": ("wheat","leather","iron_nugget"),
-    "field": ("arrow","iron_nugget","coal"),
+    "tower": (("torch",8,16),("spyglass",1,1),("compass",1,1),("iron_ingot",2,5)),
+    "camp": (("torch",8,16),("bread",3,7),("iron_pickaxe",1,1),("coal",3,8)),
+    "mine": (("iron_ingot",3,8),("rail",8,20),("raw_gold",3,7),("diamond",1,2)),
+    "chapel": (("gold_ingot",1,3),("candle",3,7),("golden_apple",1,1),("experience_bottle",2,5)),
+    "grave": (("bone",4,8),("gold_ingot",1,3),("ender_pearl",1,2),("golden_apple",1,1)),
+    "inn": (("bread",4,8),("baked_potato",6,12),("cooked_beef",2,4),("leather",2,5)),
+    "hunter": (("arrow",12,24),("string",3,8),("bow",1,1),("iron_ingot",1,3)),
+    "wagon": (("wheat",5,12),("leather",2,5),("lead",1,2),("emerald",2,5)),
+    "field": (("arrow",10,20),("iron_ingot",2,5),("shield",1,1),("golden_apple",1,1)),
+    "overlook": (("torch",8,16),("spyglass",1,1),("arrow",10,18),("emerald",2,4)),
+    "forge": (("iron_ingot",3,8),("coal",4,9),("raw_gold",2,5),("diamond",1,1)),
+    "market": (("bread",4,8),("cooked_beef",3,6),("emerald",2,5),("golden_apple",1,1)),
+    "quarry": (("rail",8,16),("raw_copper",4,12),("iron_ingot",3,7),("diamond",1,1)),
 }
+
+# Native structure-local encounter mix, subject to the stock MONSTER mob cap,
+# darkness/ground/collision checks, peaceful and doMobSpawning rules. The
+# ordinary biome monster list and all other categories are left unchanged.
+RESIDENT_SPAWNS = (
+    ("riftstrata:bell_keeper", 10, 1, 1),
+    ("riftstrata:ash_feather_hunter", 16, 1, 2),
+    ("riftstrata:bone_stitcher", 16, 1, 2),
+    ("riftstrata:acid_beetle", 12, 1, 2),
+    ("riftstrata:silent_miner", 8, 1, 1),
+    ("riftstrata:lampless_watchman", 12, 1, 1),
+    ("minecraft:husk", 16, 1, 2),
+    ("minecraft:spider", 6, 1, 1),
+)
 
 def generated(b):
     name = "wild_badlands_settlement"
@@ -214,9 +390,10 @@ def generated(b):
     out = {
         f"worldgen/structure/{name}.json": {
             "type":"minecraft:jigsaw","biomes":"#riftstrata:has_structure/"+name,
-            "step":"surface_structures","spawn_overrides":{},"terrain_adaptation":"beard_thin",
+            "step":"surface_structures","spawn_overrides":{"monster":{"bounding_box":"piece","spawns":[
+                {"type":id,"weight":weight,"minCount":lo,"maxCount":hi} for id,weight,lo,hi in RESIDENT_SPAWNS]}},"terrain_adaptation":"beard_thin",
             "start_pool":"riftstrata:"+template,"size":1,"start_height":{"absolute":-6},
-            "project_start_to_heightmap":"WORLD_SURFACE_WG","max_distance_from_center":32,
+            "project_start_to_heightmap":"WORLD_SURFACE_WG","max_distance_from_center":48,
             "use_expansion_hack":False},
         f"worldgen/structure_set/{name}.json": {
             "structures":[{"structure":full,"weight":1}],
@@ -230,9 +407,17 @@ def generated(b):
                 "processors":"minecraft:empty","projection":"rigid"}}]},
     }
     for table, entries in TABLES.items():
+        def entry(item,low,high,weight=1):
+            value={"type":"minecraft:item","name":"minecraft:"+item,"weight":weight}
+            if (low,high)!=(1,1):
+                value["functions"]=[{"function":"minecraft:set_count","count":{"min":low,"max":high}}]
+            return value
+        primary=entry(*entries[0])
+        supplies=[entry(*entries[1],weight=3),entry(*entries[2],weight=2)]
+        special=entry(*entries[3],weight=1)
         out[f"loot_tables/chests/wild_badlands/{table}.json"] = {"type":"minecraft:chest","pools":[
-            {"rolls":{"min":2,"max":4},"entries":[{"type":"minecraft:item","name":"minecraft:"+item,
-                 "functions":[{"function":"minecraft:set_count","count":{"min":1,"max":4}}]} for item in entries]}
+            {"rolls":1,"entries":[primary]},
+            {"rolls":1,"entries":[*supplies,special,{"type":"minecraft:empty","weight":2}]}
         ]}
     out={k:(json.dumps(v,indent=2)+"\n").encode() for k,v in out.items()}
     fp=io.BytesIO()
@@ -266,6 +451,30 @@ def verify(b):
     assert all(clear((x,y,28)) for x in range(14,18) for y in (7,8,9))
     assert all(block((28,6,z))==TIMBER and clear((28,7,z)) and clear((28,8,z)) for z in range(20,32))
     assert all(block((x,6,31))==TIMBER and clear((x,7,31)) and clear((x,8,31)) for x in range(28,38))
+    # Outer quarter checks use explicit air (not absent void cells). These
+    # are geometric prerequisites; only a live generated site can establish
+    # real terrain/rotation passage and spawn/loot behavior.
+    assert b.size==SIZE
+    assert len(b.blocks)>10000
+    for x in range(43,49):
+        y=x-43
+        for z in range(17,20):
+            assert block((x,y,z))==(RUBBLE if y==0 else "red_sandstone_stairs")
+            assert all(b.blocks[(x,y+dy,z)][0]=="air" for dy in (1,2,3))
+    for z in range(32,51):
+        y=GROUND if z<44 else 50-z
+        assert block((34,y,z)) in {RUBBLE,TIMBER,"coarse_dirt","red_sandstone_stairs"}
+        assert all(b.blocks[(34,y+dy,z)][0]=="air" for dy in (1,2,3))
+    for z,y in ((15,7),(14,8),(13,9),(12,10)):
+        assert block((55,y,z))=="red_sandstone_stairs"
+        assert all(b.blocks[(55,y+dy,z)][0]=="air" for dy in (1,2,3))
+    for z,y in ((42,6),(43,5),(44,4),(45,3),(46,2),(47,1)):
+        assert block((9,y,z))=="red_sandstone_stairs"
+        assert all(b.blocks[(9,y+dy,z)][0]=="air" for dy in (1,2,3))
+    for x,y in ((12,1),(13,2),(14,3),(15,4),(16,5),(17,6)):
+        assert block((x,y,45))=="red_sandstone_stairs"
+        assert all(b.blocks[(x,y+dy,45)][0]=="air" for dy in (1,2,3))
+    assert all(block(p)=="barrel" for p in ((57,11,7),(54,7,31),(27,7,44),(7,1,46)))
     barrels = [v[2]["LootTable"][1].split("/")[-1] for v in b.blocks.values() if v[0]=="barrel"]
     assert set(barrels)==TABLES.keys() and len(barrels)==len(TABLES)
     assert b.entities==[] and not any(v[0] in {"jigsaw","command_block","spawner"} for v in b.blocks.values())
@@ -301,6 +510,6 @@ if __name__=="__main__":
             target.write_bytes(data)
         elif not write:
             assert same, rel
-    print(f"PASS static: {len(files)} reproducible assets, bell support, mine treads, dry-well exit, nine unique reward tables")
+    print(f"PASS static: {len(files)} reproducible assets, bell support, mine treads, dry-well exit, thirteen unique themed reward caches")
     print("template wire SHA256 "+sha256((ROOT/"structures/wild_badlands/settlement.nbt").read_bytes()).hexdigest())
 

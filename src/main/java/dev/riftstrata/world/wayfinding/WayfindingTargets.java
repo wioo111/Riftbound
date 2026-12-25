@@ -606,18 +606,25 @@ final class WayfindingTargets {
     }
 
     @Nullable private static BlockPos badlands(ServerLevel l, PoolElementStructurePiece p, BlockPos origin) {
-        BlockPos best = null;
-        for (int edge : new int[]{0, 42}) {
-            var at = rotate(p, new BlockPos(edge,1,18));
-            var tread = rotate(p, new BlockPos(edge == 0 ? 1 : 41,1,18));
-            if (!is(l, tread, Blocks.RED_SANDSTONE_STAIRS) || !air(l, at) || !air(l, at.above())
-                    || !footing(l, at.below())) continue;
-            var outside = rotate(p, new BlockPos(edge == 0 ? -1 : 43,1,18));
-            if (!footing(l,outside.below()) || !air(l,outside) || !air(l,outside.above())) continue;
-            if (best == null || Wayfinding.horizontalDistance(origin, at) < Wayfinding.horizontalDistance(origin,best))
-                best = at;
-        }
-        return best;
+        var bounds=p.getBoundingBox();
+        boolean extended=bounds.getYSpan()==21 && ((bounds.getXSpan()==59 && bounds.getZSpan()==51)
+                || (bounds.getXSpan()==51 && bounds.getZSpan()==59));
+        // Existing saves still use their original two ramps. In the extended
+        // village the old eastern ramp opens into an interior ravine; maps
+        // must indicate a real exterior entrance, not this internal threshold.
+        var west=badlandsGate(l,p,new BlockPos(0,1,18),new BlockPos(1,1,18),new BlockPos(-1,1,18));
+        var other=extended
+                ? badlandsGate(l,p,new BlockPos(34,1,50),new BlockPos(34,1,49),new BlockPos(34,1,51))
+                : badlandsGate(l,p,new BlockPos(42,1,18),new BlockPos(41,1,18),new BlockPos(43,1,18));
+        return nearest(origin,west,other);
+    }
+
+    @Nullable private static BlockPos badlandsGate(ServerLevel l, PoolElementStructurePiece p,
+                                                    BlockPos foot, BlockPos inner, BlockPos outer) {
+        var at=rotate(p,foot);
+        if (!is(l,rotate(p,inner),Blocks.RED_SANDSTONE_STAIRS) || !walkable(l,at)
+                || !walkable(l,rotate(p,outer))) return null;
+        return at;
     }
 
     /** The original entrance guaranteed these pieces. Closed doors and obstructed headroom are not demolition. */
