@@ -25,7 +25,7 @@ if __name__=='__main__':
     for name in NAMES:
       old,_=data(R/'district'/f'body_{name}.nbt');new,_=data(R/'district'/f'body_{name}_full.nbt')
       assert set(old)<=set(new) and all(new[p]==s for p,s in old.items()),name
-      core+=len(old);add+=len(new)-len(old);assert sum(s[1] is not None for s in old.values())==sum(s[1] is not None for s in new.values())
+      core+=len(old);add+=len(new)-len(old);assert sum(s[1] is not None for s in new.values())-sum(s[1] is not None for s in old.values())==3
     for path in sorted((R/'district').glob('*.nbt'))+sorted(R.glob('*_route.nbt')):
       rows,packed=data(path);total+=len(packed)
       for p,(x,y,z) in zip(packed,rows):

@@ -83,10 +83,12 @@ def prove(sign,root,full=False):
       for i,(x,z) in enumerate(g.FULL_C):
        a,b=((27,20),(6,27),(21,27),(27,6),(27,17))[i];p=(x*sign-12+a,17,z-12+b)
        assert world[p]=='air' and p in done,(root,sign,'outer refuge',i,p,world.get(p))
+       a,b=((4,27),(27,23),(27,4),(27,7),(6,27))[i];p=(x*sign-12+a,35,z-12+b)
+       assert world[p]=='air' and p in done,(root,sign,'high refuge',i,p,world.get(p))
       spans=(max(p[0] for p in world)-min(p[0] for p in world)+1,max(p[2] for p in world)-min(p[2] for p in world)+1)
       chunks={((8+x)//16,(8+z)//16) for x,y,z in world};assert min(spans)>=180 and len(chunks)>=65,(spans,len(chunks))
     else:spans=(0,0);chunks=set()
-    print(root,sign,'FULL' if full else 'legacy recovery','pieces',len(roster),'typed rows',len(world),'connected wet+air',len(done),'20 shaft tops and 10/15 dry refuges',spans,'actual typed chunks',len(chunks))
+    print(root,sign,'FULL' if full else 'legacy recovery','pieces',len(roster),'typed rows',len(world),'connected wet+air',len(done),'20 shaft tops and 10/20 dry refuges',spans,'actual typed chunks',len(chunks))
 if __name__=='__main__':
     for r in ('trench_living_route','thermal_living_route','trench_living_wreck_pocket_route'):
       for s in (-1,1):

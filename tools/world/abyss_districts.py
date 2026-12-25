@@ -122,21 +122,157 @@ def body(i):
 FULL_C=((0,27),(48,78),(88,0),(8,-78),(-88,-30))
 FULL_K=((48,27),(88,78),(88,-78),(-88,-78))
 FULL_LENGTHS=(18,24,26,32,35,56,58,62,64,74,80)
-def small_refuge(b,x,z,mat):
+def small_refuge(b,x,z,mat,base=3):
     for xx in range(x-2,x+3):
       for zz in range(z-2,z+3):
-       for y in range(3,10):
+       for y in range(base,base+7):
         edge=max(abs(xx-x),abs(zz-z))==2
-        state=mat if edge or y in (3,9) else W if y==4 else 'air'
-        if edge and y in (6,7) and (xx==x or zz==z):state='glass'
+        state=mat if edge or y in (base,base+6) else W if y==base+1 else 'air'
+        if edge and y in (base+3,base+4) and (xx==x or zz==z):state='glass'
         b.put(xx,y,zz,state)
     for xx in range(x-1,x+2):
-      for zz in range(z-1,z+2):b.put(xx,3,zz,W)
-    for xx in range(x-1,x+2):b.put(xx,4,z+1,mat)
-    b.put(x-1,5,z+1,L);b.put(x+1,5,z+1,S)
+      for zz in range(z-1,z+2):b.put(xx,base,zz,W)
+    for xx in range(x-1,x+2):b.put(xx,base+1,z+1,mat)
+    b.put(x-1,base+2,z+1,L);b.put(x+1,base+2,z+1,S)
     # Real flooded landing under lower lock; no new container/loot duplication.
     for xx in range(x-1,x+2):
-      for zz in range(z-1,z+2):b.put(xx,2,zz,W)
+      for zz in range(z-1,z+2):b.put(xx,base-1,zz,W)
+
+# Functional outer-wing levels. Each authored deck is (height, facing wing, along-start/end,
+# floor material, actual role station pair, optional native loot table). The old typed 25-square
+# court, every lower public mouth and every air refuge are excluded from ALL changes.
+# Fewer large layered rooms and different role-specific stations, not five interchangeable boxes.
+DISTRICT_DECKS=(
+ ((8,'E',3,7,'prismarine_bricks',('bookshelf','cartography_table'),'wreck'),(12,'E',9,16,'dark_prismarine',('bookshelf','bookshelf'),None),(18,'E',21,27,'prismarine_bricks',('bookshelf','cartography_table'),'city_v013'),(23,'S',7,17,'prismarine_bricks',('bookshelf','crafting_table'),None)),
+ ((8,'S',16,24,'dark_oak_planks',('barrel','crafting_table'),'supply'),(13,'S',9,17,'dark_oak_planks',('cartography_table','loom'),None),(18,'E',8,15,'dark_oak_planks',('barrel','crafting_table'),'city_v013'),(23,'S',20,28,'dark_oak_planks',('cartography_table','fletching_table'),None)),
+ ((8,'E',3,7,'polished_blackstone_bricks',('smithing_table','polished_basalt'),'thermal'),(13,'E',15,22,'blackstone',('smithing_table','stonecutter'),None),(18,'S',7,16,'polished_blackstone_bricks',('smithing_table','polished_basalt'),'thermal'),(23,'E',7,14,'polished_blackstone_bricks',('smithing_table','crafting_table'),None)),
+ ((8,'E',13,19,'calcite',('bone_block','chiseled_stone_bricks'),'wreck'),(13,'S',6,13,'prismarine_bricks',('bone_block','chiseled_stone_bricks'),None),(18,'S',18,26,'calcite',('bone_block','chiseled_stone_bricks'),'city_v013'),(23,'E',20,27,'prismarine_bricks',('bone_block','chiseled_stone_bricks'),None)),
+ ((8,'S',3,9,'prismarine',('cartography_table','copper_block'),'city_v013'),(13,'E',4,11,'prismarine_bricks',('cut_copper','cartography_table'),None),(18,'E',20,26,'dark_prismarine',('copper_block','redstone_block'),'supply'),(23,'S',15,23,'prismarine_bricks',('cartography_table','cut_copper'),None)))
+OUTER_REFUGES=((27,20),(6,27),(21,27),(27,6),(27,17))
+
+def deck_pos(wing,across,along):return (across,along) if wing=='E' else (along,across)
+def wet_barrel(b,x,y,z,kind):
+    b.put(x,y,z,'barrel',abyss.tagmap({'id':abyss.strtag('minecraft:barrel'),'LootTable':abyss.strtag('riftstrata:chests/abyss/'+kind)}),facing='up',open='false')
+
+def functional_decks(b,i,core):
+    rx,rz=OUTER_REFUGES[i]
+    refuge={(x,y,z) for x in range(rx-2,rx+3) for z in range(rz-2,rz+3) for y in range(2,10)}
+    fixed={**core,**{p:b.blocks[p] for p in refuge if p in b.blocks},**{p:v for p,v in b.blocks.items() if v[1] is not None}}
+    written=set()
+    def write(x,y,z,material,**props):
+      assert x>=25 or z>=25,(x,y,z);p=(x,y,z)
+      assert p not in fixed,(i,p,material)
+      b.put(x,y,z,material,**props);written.add(p)
+    for index,(y,wing,lo,hi,mat,objects,loot) in enumerate(DISTRICT_DECKS[i]):
+      # Exact two-wide swim riser from original wet ground, open through this deck's near edge.
+      candidates=sorted(range(lo,hi),key=lambda a:(abs((lo+hi)/2-(a+.5)),a))
+      a=next(a for a in candidates if all((x,h,z) not in fixed for n in(a,a+1) for across in(25,26) for x,z in [deck_pos(wing,across,n)] for h in range(2,y+4)))
+      well={deck_pos(wing,across,n) for n in(a,a+1) for across in(25,26)}
+      # The near edge is open water; outer rail/role work furniture lies at the back edge.
+      platform={deck_pos(wing,across,n) for across in range(26,30) for n in range(lo,hi+1)}-well
+      assert len(platform)>=18
+      for x,z in platform:
+       write(x,y,z,mat if (x+z)%6 else L)
+       for h in range(y+1,y+4):write(x,h,z,W)
+      for x,z in well:
+       for h in range(2,y+4):write(x,h,z,W)
+      # Two genuine bearing piers outside the platform and the public mouth. Keep all ground approaches.
+      for n in (lo,hi):
+       if 10<=n<=14:continue
+       x,z=deck_pos(wing,30,n)
+       for h in range(2,y+1):write(x,h,z,'stripped_dark_oak_log' if i==1 else 'polished_basalt' if i==2 else 'bone_block' if i==3 else D,**({'axis':'y'} if i in(1,2,3) else {}))
+       if y+4<=26:write(x,y+4,z,L)
+      # Actual functional items with two wet access rows, not floating shelves. Back-edge objects
+      # and reward occupy distinct positions; preserve the entire near-side navigation strip.
+      n1,n2=lo,hi
+      for n,kind in zip((n1,n2),objects):
+       x,z=deck_pos(wing,29,n)
+       if kind=='barrel':kind='dark_oak_planks' # rewards are the explicitly typed actual barrel below
+       write(x,y+1,z,kind,**({'axis':'y'} if kind in('bone_block','polished_basalt') else {}))
+      if loot:
+       n=lo+1 if lo+1!=a else hi-1;x,z=deck_pos(wing,29,n)
+       assert (x,y+1,z) not in fixed;wet_barrel(b,x,y+1,z,loot);written.add((x,y+1,z))
+      # Role-defining upper volumes above the actual use stations. These are not generic boxes:
+      # archive stacked book racks/ceiling strips, market awning, foundry hood and chimney,
+      # ossuary bone vault ribs, relay exposed copper signal mast. Two feet/head rows remain open.
+      if i==0:
+       for n in (lo,hi):
+        x,z=deck_pos(wing,29,n);write(x,y+2,z,'bookshelf')
+       for n in range(lo,hi+1,3):
+        for across in (28,29):
+         x,z=deck_pos(wing,across,n);write(x,y+3,z,P if across==28 else D)
+      elif i==1:
+       for n in (lo,hi):
+        x,z=deck_pos(wing,29,n);write(x,y+2,z,'stripped_dark_oak_log',axis='y')
+       for n in range(lo,hi+1):
+        for across in (27,28,29):
+         x,z=deck_pos(wing,across,n);write(x,y+3,z,'dark_oak_planks' if n%3 else 'stripped_dark_oak_log',**({'axis':'x' if wing=='E' else 'z'} if n%3==0 else {}))
+      elif i==2:
+       x,z=deck_pos(wing,29,hi);write(x,y+2,z,'polished_basalt',axis='y');write(x,y+3,z,'polished_basalt',axis='y')
+       for n in range(lo,min(lo+3,hi+1)):
+        for across in (28,29):
+         x,z=deck_pos(wing,across,n);write(x,y+3,z,'polished_blackstone_bricks' if n!=lo else L)
+      elif i==3:
+       for n in (lo,hi):
+        x,z=deck_pos(wing,29,n);write(x,y+2,z,'bone_block',axis='y')
+       for n in range(lo,hi+1,3):
+        for across in (27,28,29):
+         x,z=deck_pos(wing,across,n);write(x,y+3,z,'bone_block',axis='x' if wing=='E' else 'z')
+      else:
+       for n in (lo,hi):
+        x,z=deck_pos(wing,29,n);write(x,y+2,z,'cut_copper');write(x,y+3,z,L if n==hi else 'copper_block')
+       for n in range(lo+1,hi):
+        x,z=deck_pos(wing,29,n);write(x,y+3,z,'cut_copper')
+      # Front edge marked by actual material/light. The visible open well is left unchanged.
+      for n in (lo,hi):
+       x,z=deck_pos(wing,27,n)
+       if (x,z) in platform:write(x,y,z,L)
+    # One additional high refuge at the least-invasive genuinely available outer bay, to shorten
+    # the highest deck's oxygen return. Airlock mechanism is the existing small refuge, no new UI.
+    choices=[]
+    for wing in ('E','S'):
+     for n in range(3,28):
+      x,z=deck_pos(wing,27,n);shell={(xx,h,zz) for xx in range(x-2,x+3) for zz in range(z-2,z+3) for h in range(18,26)}
+      if shell&(written|fixed.keys()):continue
+      # Original lower public mouth must not be obstructed by high refuge bearing columns.
+      ends=[deck_pos(wing,30,t) for t in(n-2,n+2) if not 10<=t<=14]
+      if len(ends)!=2 or any((xx,h,zz) in written or (xx,h,zz) in fixed for xx,zz in ends for h in range(2,23)):continue
+      _,lastwing,lo,hi,*_=DISTRICT_DECKS[i][-1];tx,tz=deck_pos(lastwing,27,(lo+hi)//2)
+      choices.append((abs(x-tx)+abs(z-tz),wing,n,x,z,ends))
+    assert choices,('no safe high refuge',i)
+    _,wing,n,x,z,ends=min(choices);small_refuge(b,x,z,P,19)
+    for xx,zz in ends:
+     for h in range(2,23):write(xx,h,zz,D)
+     # Corbels meet the actual shell edge at y19 and higher.
+     for h in (19,22):
+      u,v=deck_pos(wing,29,zz if wing=='E' else xx);write(u,h,v,D)
+    # The retained five-wide source approach is never closed. A role-specific gateway stands
+    # above/alongside it in the new wing, visible along the old corridor. Real wall sign is
+    # backed by the left pier and waterlogged, so navigation is readable at ordinary approach.
+    gate_material=(D,'stripped_dark_oak_log','polished_basalt','bone_block','cut_copper')[i]
+    ridge_material=('bookshelf','dark_oak_planks','polished_blackstone_bricks','bone_block','copper_block')[i]
+    for x in (9,15):
+     for h in range(0,8):
+      p=(x,h,27)
+      if p not in written and p not in fixed:write(x,h,27,gate_material,**({'axis':'y'} if i in(1,2,3) else {}))
+     for h in (3,6):
+      if (x,h,27) not in fixed and b.blocks.get((x,h,27),((W,),None))[0][0]!='minecraft:water':write(x,h,27,S if i in(1,2) else L)
+    for x in range(10,15):
+     p=(x,7,27)
+     if p not in written and p not in fixed:write(x,7,27,L if x==12 else ridge_material,**({'axis':'x'} if i==3 else {}))
+    labels=(('档案区','ARCHIVE'),('商市','MARKET'),('铸造区','FOUNDRY'),('墓窟','OSSUARY'),('中继站','RELAY'))
+    sign=next((x,4,26) for x in (9,15) if (x,4,26) not in fixed and (x,4,26) not in written and b.blocks[(x,4,27)][0][0] not in ('minecraft:air','minecraft:water'))
+    b.sign(*sign,[labels[i][0],labels[i][1],'上游 ↑','Swim up ↑']);_,be=b.blocks[sign];b.put(*sign,'spruce_wall_sign',be,facing='north',waterlogged='true')
+    # Three formerly omitted edge bed cells under genuine outer columns need authored masonry
+    # contacts; never place a foot in a known water approach. Exact native y0 support writer roots them.
+    for xx in range(31):
+     for zz in range(31):
+      if xx!=30 and zz!=30:continue
+      v=b.blocks.get((xx,2,zz))
+      if v and v[0][0] in ('minecraft:'+D,'minecraft:stripped_dark_oak_log','minecraft:polished_basalt','minecraft:bone_block'):
+       for h in (0,1):
+        if (xx,h,zz) not in b.blocks:write(xx,h,zz,D)
+    assert all(b.blocks[k]==v for k,v in fixed.items())
 
 def full_body(i):
     b=body(i);prior=dict(b.blocks);abyss.SIZE=(31,27,31)
@@ -203,6 +339,7 @@ def full_body(i):
        if x in (10,11,12,13,14):continue
        b.put(x,13,28,P);b.put(x,14,28,L if x%3==0 else 'prismarine')
       small_refuge(b,27,17,'prismarine')
+    functional_decks(b,i,prior)
     # Old core byte-semantic rows, source BEs and all existing resident positions untouched.
     assert all(b.blocks[k]==v for k,v in prior.items())
     return b
