@@ -1458,5 +1458,37 @@
   "riftstrata.summon_sensing.court.sanctum": [
     "王座厅侧廊的祭器桶",
     "Offering barrel in the throne hall’s side aisle"
+  ],
+  "riftstrata.wayfinding.search.no_record": [
+    "这里尚无%1$s的勘查记录。%2$s",
+    "%1$s has not been surveyed here. %2$s"
+  ],
+  "riftstrata.wayfinding.search.seeking": [
+    "还在查找%1$s。%2$s",
+    "Still looking for %1$s. %2$s"
+  ],
+  "riftstrata.wayfinding.search.not_found": [
+    "这次没找到能标出的%1$s。%2$s",
+    "No %1$s could be marked on this pass. %2$s"
+  ],
+  "riftstrata.wayfinding.search.incomplete": [
+    "%1$s还没查完，先沿实物找。%2$s",
+    "The survey for %1$s is unfinished. %2$s"
+  ],
+  "riftstrata.wayfinding.search.unconfirmed": [
+    "暂时核实不了%1$s的入口。%2$s",
+    "The entrance to %1$s cannot be confirmed yet. %2$s"
+  ],
+  "riftstrata.wayfinding.field.rift_return": [
+    "这张图指向主世界。%s",
+    "This chart points to the Overworld. %s"
+  ],
+  "riftstrata.wayfinding.field.rift_unpaired": [
+    "这是主世界的图。持紫水晶碎片，潜行点异界的末地石可请求返回出生点。",
+    "This chart points to the Overworld. Sneak-use an amethyst shard on end stone here to return toward spawn."
+  ],
+  "riftstrata.wayfinding.field.nether_return": [
+    "这是主世界的图。先过下界传送门，回去再对照路标。",
+    "This chart points to the Overworld. Return through a Nether portal, then check the landmarks."
   ]
 }

@@ -1562,5 +1562,13 @@
   "riftstrata.summon_sensing.court.rotunda": "Offering barrel in the rotunda aisle",
   "riftstrata.summon_sensing.court.barracks": "Supply barrel by the western drill ground",
   "riftstrata.summon_sensing.court.archive": "Map barrel beside the archive shelves",
-  "riftstrata.summon_sensing.court.sanctum": "Offering barrel in the throne hall’s side aisle"
+  "riftstrata.summon_sensing.court.sanctum": "Offering barrel in the throne hall’s side aisle",
+  "riftstrata.wayfinding.search.no_record": "%1$s has not been surveyed here. %2$s",
+  "riftstrata.wayfinding.search.seeking": "Still looking for %1$s. %2$s",
+  "riftstrata.wayfinding.search.not_found": "No %1$s could be marked on this pass. %2$s",
+  "riftstrata.wayfinding.search.incomplete": "The survey for %1$s is unfinished. %2$s",
+  "riftstrata.wayfinding.search.unconfirmed": "The entrance to %1$s cannot be confirmed yet. %2$s",
+  "riftstrata.wayfinding.field.rift_return": "This chart points to the Overworld. %s",
+  "riftstrata.wayfinding.field.rift_unpaired": "This chart points to the Overworld. Sneak-use an amethyst shard on end stone here to return toward spawn.",
+  "riftstrata.wayfinding.field.nether_return": "This chart points to the Overworld. Return through a Nether portal, then check the landmarks."
 }

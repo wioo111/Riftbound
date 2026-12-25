@@ -1562,5 +1562,13 @@
   "riftstrata.summon_sensing.court.rotunda": "礼仪厅侧廊的供品桶",
   "riftstrata.summon_sensing.court.barracks": "西营操练场旁的军需桶",
   "riftstrata.summon_sensing.court.archive": "档案院书架旁的图档桶",
-  "riftstrata.summon_sensing.court.sanctum": "王座厅侧廊的祭器桶"
+  "riftstrata.summon_sensing.court.sanctum": "王座厅侧廊的祭器桶",
+  "riftstrata.wayfinding.search.no_record": "这里尚无%1$s的勘查记录。%2$s",
+  "riftstrata.wayfinding.search.seeking": "还在查找%1$s。%2$s",
+  "riftstrata.wayfinding.search.not_found": "这次没找到能标出的%1$s。%2$s",
+  "riftstrata.wayfinding.search.incomplete": "%1$s还没查完，先沿实物找。%2$s",
+  "riftstrata.wayfinding.search.unconfirmed": "暂时核实不了%1$s的入口。%2$s",
+  "riftstrata.wayfinding.field.rift_return": "这张图指向主世界。%s",
+  "riftstrata.wayfinding.field.rift_unpaired": "这是主世界的图。持紫水晶碎片，潜行点异界的末地石可请求返回出生点。",
+  "riftstrata.wayfinding.field.nether_return": "这是主世界的图。先过下界传送门，回去再对照路标。"
 }
