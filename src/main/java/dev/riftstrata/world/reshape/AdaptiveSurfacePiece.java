@@ -50,6 +50,8 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         DECK("far_rift_village","far_rift/sites/suspended_village","far_rift/sites/village_split/deck",17,14,19,0,false),
         DECK_COURTYARD("far_rift_village_courtyard","far_rift/sites/suspended_village","far_rift/sites/village_split/deck_courtyard",17,14,19,0,false),
         DECK_FULL("far_rift_village_full","far_rift/sites/suspended_village","far_rift/sites/suspended_village",17,14,19,0,false),
+        LIBRARY_W("library_w","shallow_library","ancient/library_courtyard_0",19,8,23,7,false),
+        LIBRARY_E("library_e","shallow_library","ancient/library_courtyard_1",19,8,23,7,false),
         PRISON_W("prison_w","expansion_prison","ancient/expansion_prison_extended_0",33,10,23,7,false),
         PRISON_E("prison_e","expansion_prison","ancient/expansion_prison_extended_1",33,10,23,7,false),
         ALTAR_W("altar_w","expansion_corrupt_altar","ancient/expansion_corrupt_altar_0",19,17,23,13,false),
@@ -64,9 +66,10 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         public static Optional<Family> floatingAsset(String structure,String asset){return Arrays.stream(values()).filter(f->f.floating()&&("riftstrata:"+f.id).equals(structure)&&f.templateId().equals(asset)).findFirst();}
         /** Only the originally certified natural-floor apron of floorless
          * shipyard/fossil needs newly supplied walking deck. */
-        boolean buried(){return this==PRISON_W||this==PRISON_E||this==ALTAR_W||this==ALTAR_E;}
-        int front(){return switch(this){case PRISON_W->9;case PRISON_E->14;case ALTAR_W->5;case ALTAR_E->13;default->throw new IllegalStateException();};}
-        BlockPos rootOrigin(ChunkPos r,Rotation turn){if(buried())return new BlockPos(r.getMiddleBlockX(),0,r.getMiddleBlockZ()).subtract(StructureTemplate.transform(new BlockPos(front(),0,-1),Mirror.NONE,turn,BlockPos.ZERO));return new BlockPos(village||this==GATE?r.getMinBlockX():r.getMiddleBlockX(),0,village||this==GATE?r.getMinBlockZ():r.getMiddleBlockZ());}
+        boolean buried(){return library()||this==PRISON_W||this==PRISON_E||this==ALTAR_W||this==ALTAR_E;}
+        boolean library(){return this==LIBRARY_W||this==LIBRARY_E;}
+        int front(){return switch(this){case LIBRARY_W,PRISON_W->9;case LIBRARY_E,PRISON_E->14;case ALTAR_W->5;case ALTAR_E->13;default->throw new IllegalStateException();};}
+        BlockPos rootOrigin(ChunkPos r,Rotation turn){if(library())return new BlockPos(r.getMinBlockX()-1,0,r.getMinBlockZ()+2);if(buried())return new BlockPos(r.getMiddleBlockX(),0,r.getMiddleBlockZ()).subtract(StructureTemplate.transform(new BlockPos(front(),0,-1),Mirror.NONE,turn,BlockPos.ZERO));return new BlockPos(village||this==GATE?r.getMinBlockX():r.getMiddleBlockX(),0,village||this==GATE?r.getMinBlockZ():r.getMiddleBlockZ());}
         boolean floorless(){return this==YARD||this==YARD_RUPTURED||this==WHALE||this==WHALE_FRACTURED;}
         boolean wideDeck(){return this==DECK||this==DECK_COURTYARD||this==DECK_FULL||this==YARD_FULL||this==WHALE_FULL||this==OBS_FULL;}
 
@@ -78,7 +81,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
             case PALACE,PALACE_GALLERY,OBS,OBS_SCREENED->List.of(new Port(new BlockPos(8,0,13),Direction.SOUTH));
             case YARD,YARD_RUPTURED,WHALE,WHALE_FRACTURED->List.of(new Port(new BlockPos(8,0,5),Direction.NORTH),new Port(new BlockPos(8,0,13),Direction.SOUTH));
             case YARD_FULL,OBS_FULL,WHALE_FULL,DECK,DECK_COURTYARD,DECK_FULL->List.of(new Port(new BlockPos(8,0,-1),Direction.NORTH),new Port(new BlockPos(8,0,19),Direction.SOUTH));
-            case PRISON_W,PRISON_E,ALTAR_W,ALTAR_E->List.of(new Port(new BlockPos(front(),deck,-1),Direction.NORTH));
+            case LIBRARY_W,LIBRARY_E,PRISON_W,PRISON_E,ALTAR_W,ALTAR_E->List.of(new Port(new BlockPos(front(),deck,-1),Direction.NORTH));
             case RELAY->List.of(new Port(new BlockPos(3,0,-1),Direction.NORTH),new Port(new BlockPos(3,0,7),Direction.SOUTH));
         };}
     }
@@ -157,10 +160,11 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
     }
     public String structureId(){return family==null?"":"riftstrata:"+family.id;}
     static int[] array(BoundingBox b){return new int[]{b.minX(),b.minY(),b.minZ(),b.maxX(),b.maxY(),b.maxZ()};}
+    private boolean mouthColumn(BlockPos local){return Math.abs(local.getX()-family.front())<=1&&local.getZ()>=0&&local.getZ()<=4;}
     private static BoundingBox whole(BoundingBox b,List<SurfaceRoute> routes,Family family){
         int x0=b.minX(),y0=b.minY(),z0=b.minZ(),x1=b.maxX(),y1=b.maxY(),z1=b.maxZ();
         for(var r:routes)for(var c:r.cells()){var p=c.pos();x0=Math.min(x0,p.getX());x1=Math.max(x1,p.getX());y0=Math.min(y0,p.getY());y1=Math.max(y1,p.getY());z0=Math.min(z0,p.getZ());z1=Math.max(z1,p.getZ());}
-        return new BoundingBox(x0,y0-(family.floating()?4:0),z0,x1,y1+(family.floating()?2:0),z1);
+        return new BoundingBox(x0,y0-(family.floating()?4:0),z0,x1,Math.max(y1+(family.floating()?2:0),family.buried()?b.minY()+family.deck+3:y1),z1);
     }
     private boolean identity(){
         if(family==null||routes.size()!=family.ports().size()||!getJunctions().isEmpty())return false;
@@ -218,6 +222,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
                 int lo=world(rows.get(0).local()).getY(),hi=world(rows.get(rows.size()-1).local()).getY();
                 int cut=Math.min(hi,Math.max(lo,getPosition().getY()+family.deck+1));
                 for(var row:rows)put(bits,world(row.local()).getY());
+                if(family.buried()&&mouthColumn(rows.get(0).local()))for(int y=getPosition().getY()+family.deck+1;y<=getPosition().getY()+family.deck+3;y++)put(bits,y);
                 if(!family.buried())for(int y=cut;y<=Math.min(max,Math.max(hi,top));y++)if(!col.getBlock(y).isAir())put(bits,y);
                 if(rows.get(0).local().getY()<=family.deck&&full(rows.get(0).state(),EmptyBlockGetter.INSTANCE,rows.get(0).local()))footing(bits,col,p,lo);
             }
@@ -351,6 +356,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
             var first=col.get(0);var p=world(first.local());if(!new ChunkPos(p).equals(chunk))continue;
             int lo=p.getY(),hi=world(col.get(col.size()-1).local()).getY(),deck=getPosition().getY()+family.deck;
             int bottom=Math.min(hi,Math.max(lo,deck+1));int top=family.floating()?Math.min(max,hi+2):Math.min(max,Math.max(hi,supplied.getHeight(Heightmap.Types.WORLD_SURFACE_WG,p.getX()&15,p.getZ()&15)));
+            if(family.buried()&&mouthColumn(first.local()))for(int y=deck+1;y<=deck+3;y++){var q=p.atY(y);if(expected.containsKey(q)||region.getBlockState(q).isAir())continue;if(!allowed.test(q)||!add(terrain,q,Blocks.AIR.defaultBlockState())){hold(chunk,"buried stair mouth headroom",q);return;}}
             if(!family.buried())for(int y=bottom;y<=top;y++){var q=p.atY(y);if(expected.containsKey(q)||forbidden.contains(q)||region.getBlockState(q).isAir())continue;
                 if(!allowed.test(q)||!add(terrain,q,Blocks.AIR.defaultBlockState())){hold(chunk,"protected source headroom",q);return;}}
             if(!family.floating()&&first.local().getY()<=family.deck&&full(first.state(),EmptyBlockGetter.INSTANCE,first.local())&&!support(region,p.below(),min,allowed,foreign,terrain,expected,stone,contacts)){
