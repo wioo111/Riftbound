@@ -98,6 +98,27 @@ def build(variant):
   # Subtle local readable rib lamps; unlike torches, never occupy the route's feet/head.
   for i,(x,z) in enumerate(main[1:-1]):
    if (x,z) in heights and (x,y+heights[x,z],z) not in old:assign(x,y+heights[x,z],z,'shroomlight')
+  # Source-view revision: reinforcement forms lit fissures in the tissue islands, not a
+  # uniform ceiling grid. A player can read the split paths and cache alcove in actual low light.
+  for cx,cz,rx,rz in islands:
+   for ox,oz in ((-rx,0),(rx,0),(0,-rz),(0,rz)):
+    # Select the first actual side-wall source cell nearest each intended valve face.
+    options=[]
+    for xx in range(cx+ox-2,cx+ox+3):
+     for zz in range(cz+oz-2,cz+oz+3):
+      p=(xx,y+2,zz);v=b.blocks.get(p)
+      if p not in old and v and v[0] in ('minecraft:red_terracotta','minecraft:crimson_hyphae') and any((xx+dx,zz+dz) in heights for dx,dz in ((1,0),(-1,0),(0,1),(0,-1))):options.append((abs(xx-cx-ox)+abs(zz-cz-oz),xx,zz))
+    if options:
+     _,xx,zz=min(options);assign(xx,y+2,zz,'shroomlight')
+  for xx,zz in (CACHE[y],(CACHE[y][0]+1,CACHE[y][1])):
+   h=heights.get((xx,zz))
+   if h is not None and (xx,y+h,zz) not in old:assign(xx,y+h,zz,'shroomlight')
+  # Hanging arch strips stay above two clear player cells. They actually frame changing
+  # ceiling sections and preserve every walk node, resident footprint and original state.
+  for i,(xx,zz) in enumerate(main[2:-2]):
+   for dx,dz in ((-1,0),(1,0),(0,-1),(0,1)):
+    q=(xx+dx,zz+dz);h=heights.get(q,0)
+    if h>=4 and (q[0],y+h-1,q[1]) not in old:assign(q[0],y+h-1,q[1],'red_mushroom_block')
   # Actual chest is in room footprint with cardinal approach, floor bearing and no forced encounter.
   x,z=CACHE[y];assert (x,z) in mask and (x+1,z) in mask
   assign(x,y,z,'chest',{'facing':'east','type':'single','waterlogged':'false'},{'id':'minecraft:chest','LootTable':'riftstrata:chests/crimson_'+('spine_supplies' if y in(37,69) else 'cache')})

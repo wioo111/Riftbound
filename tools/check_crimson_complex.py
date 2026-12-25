@@ -5,7 +5,7 @@ from itertools import product
 import re,math
 
 def actual(path):
- t=parse_spans(gzip.decompress(path.read_bytes()));assert tuple(map(number,t['size'][1]))==SIZE
+ t=parse_spans(gzip.decompress(path if isinstance(path,bytes) else path.read_bytes()));assert tuple(map(number,t['size'][1]))==SIZE
  assert all(re.fullmatch(r'[a-z0-9_.-]+:[a-z0-9/._-]+',e['Name'][1]) for e in t['palette'][1])
  pal=[(e['Name'][1],tuple(sorted((k,v[1]) for k,v in e.get('Properties',(0,{}))[1].items()))) for e in t['palette'][1]]
  return {tuple(map(number,e['pos'][1])):(*pal[number(e['state'][1])],{k:value(v) for k,v in e.get('nbt',(0,{}))[1].items()} or None) for e in t['blocks'][1]}
