@@ -35,13 +35,16 @@ public final class NativeRecovery {
     private CompletableFuture<Void> io;private Path regionFile;private WayfindingRegionRead.Absence absence;
     private final ChunkPos adjacent=new ChunkPos(far.x+1,far.z);
     private CompletableFuture<Void> ioOrphan;private Path orphan;private WayfindingRegionRead.Absence orphanProbe;
-    private boolean done;int age;
+    private boolean done,negativePassed;int age;private Path worldDir;
+    private final boolean chart=Boolean.getBoolean("qa.riftstrata.chart");
+    private ChunkPos expected;private Path targetRegion;private BlockPos origin;
+    private static final net.minecraft.resources.ResourceLocation TOWN=new net.minecraft.resources.ResourceLocation("riftstrata","wild_badlands_settlement");
     public NativeRecovery(){if(Boolean.getBoolean("qa.riftstrata.checkout"))MinecraftForge.EVENT_BUS.addListener(this::tick);}
     static void check(boolean pass,String why){if(!pass)throw new IllegalStateException(why);}
     static void log(String value){System.out.println("WAYFINDING_NATIVE "+value);}
     void init(TickEvent.ServerTickEvent e)throws Exception{
         w=e.getServer().overworld();var world=e.getServer().getWorldPath(LevelResource.ROOT).toRealPath();
-        check(world.getFileName().toString().equals("PrivateWayfindingCheckout")&&w.players().isEmpty()&&w.getForcedChunks().isEmpty()&&w.getSeed()==7105814753089342048L,"wrong world");
+        worldDir=world;check(world.getFileName().toString().equals("PrivateWayfindingCheckout")&&w.players().isEmpty()&&w.getForcedChunks().isEmpty()&&w.getSeed()==7105814753089342048L,"wrong world");
         check(Files.readString(world.resolveSibling("checkout-sentinel")).equals("private synthetic transaction QA"),"sentinel");
         check(WayfindingRegionRead.Installed.class.isAssignableFrom(RegionFileStorage.class),"native no-create hook absent");
         regionFile=world.resolve("region/r."+Math.floorDiv(far.x,32)+"."+Math.floorDiv(far.z,32)+".mca");
@@ -89,11 +92,51 @@ public final class NativeRecovery {
         m=new MerchantMenu(5,p.getInventory(),v);p.containerMenu=m;m.setSelectionHint(0);m.getSlot(0).set(new ItemStack(Items.EMERALD,2));m.getSlot(1).set(new ItemStack(Items.COMPASS));
         check(exhausted||!m.getSlot(2).getItem().isEmpty(),"no actual output");
     }
+    /** Additional opt-in: real production survey and genuine map, never uses a preinserted directory row. */
+    boolean realChart()throws Exception{
+        if(expected==null){
+            expected=new ChunkPos(Integer.parseInt(System.getProperty("qa.riftstrata.rx")),Integer.parseInt(System.getProperty("qa.riftstrata.rz")));
+            origin=new BlockPos(expected.getMiddleBlockX(),64,expected.getMiddleBlockZ());
+            targetRegion=worldDir.resolve("region/r."+Math.floorDiv(expected.x,32)+"."+Math.floorDiv(expected.z,32)+".mca");
+            check(w.getChunkSource().getChunkNow(expected.x,expected.z)==null&&Files.notExists(targetRegion),"target must start fully remote");
+            var requested=dev.riftstrata.world.wayfinding.Wayfinding.requestMerchant(w,origin,TOWN);
+            check("pending".equals(requested.evidence()),"fresh target already present "+requested.evidence());return false;
+        }
+        if(age%20!=0)return false;
+        check(w.getChunkSource().getChunkNow(expected.x,expected.z)==null&&Files.notExists(targetRegion)&&w.getForcedChunks().isEmpty(),"production survey generated target chunks");
+        var ready=VillageWayfinding.merchantChart(w,origin,TOWN);
+        if(ready.isEmpty()){
+            var state=dev.riftstrata.world.wayfinding.Wayfinding.resolve(w,origin,TOWN);
+            if(age%200==0)log("SURVEY_WAIT tick="+age+" state="+state.status()+" evidence="+state.evidence());
+            if(!"pending".equals(state.evidence())&&state.status()!=dev.riftstrata.world.wayfinding.Wayfinding.Status.AREA)
+                throw new IllegalStateException("no real survey for fixed eligible root: "+state.evidence());
+            return false;
+        }
+        var offer=ready.get();check(offer.surveyRoot()!=null&&offer.surveyRoot()==expected.toLong(),"different unselected root");
+        var result=VillageWayfinding.newMerchantExplorationMap(w,origin,TOWN).orElseThrow();var tag=result.getTagElement(VillageWayfinding.MAP_TAG);
+        check(result.is(Items.FILLED_MAP)&&VillageWayfinding.isSurvey(result)&&TOWN.equals(VillageWayfinding.mapTarget(result))&&MapItem.getSavedData(result,w)!=null
+            &&tag!=null&&tag.getBoolean("sourceAnchor")&&tag.getLong("root")==expected.toLong()&&tag.getLong("anchor")==offer.anchor().asLong()
+            &&!offer.anchor().equals(origin),"result not exact current source chart");
+        var decor=result.getOrCreateTag().getList("Decorations",net.minecraft.nbt.Tag.TAG_COMPOUND);
+        check(decor.size()==1&&decor.getCompound(0).getDouble("x")==offer.anchor().getX()&&decor.getCompound(0).getDouble("z")==offer.anchor().getZ(),"wrong vanilla marker");
+        for(var click:List.of(ClickType.PICKUP,ClickType.QUICK_MOVE)){
+            p.getInventory().clearContent();setup(result,false);m.clicked(2,0,click,p);
+            check(o.getUses()==1&&m.getSlot(0).getItem().isEmpty()&&m.getSlot(1).getItem().isEmpty(),"actual map charge not once");
+            ItemStack delivered=click==ClickType.PICKUP?m.getCarried():p.getInventory().items.stream().filter(i->i.is(Items.FILLED_MAP)).findFirst().orElseThrow();
+            check(delivered.getCount()==1&&Objects.equals(MapItem.getMapId(delivered),MapItem.getMapId(result))&&ItemStack.isSameItemSameTags(result,delivered),"map contents altered in delivery");
+        }
+        check(w.getChunkSource().getChunkNow(expected.x,expected.z)==null&&Files.notExists(targetRegion)&&w.getForcedChunks().isEmpty(),"checkout generated target");
+        log("PASS_REGISTERED_CHART exactRoot="+expected.x+","+expected.z+" actualMarker="+offer.anchor().toShortString()+" independentSourceSelection=true actualVanillaClicks=2 naturalMerchant=false generatedTarget=false");
+        return true;
+    }
     void tick(TickEvent.ServerTickEvent e){
         if(done||e.phase!=TickEvent.Phase.END)return;
-        try{if(w==null)init(e);if(++age>240)throw new IllegalStateException("pending native IO timeout");if(!io.isDone()||!ioOrphan.isDone())return;
+        try{if(w==null)init(e);if(++age>(chart?5000:240))throw new IllegalStateException("pending native work timeout");if(!negativePassed){
+            if(!io.isDone()||!ioOrphan.isDone())return;
             ioOrphan.join();check(!orphanProbe.provenAbsent()&&Arrays.equals(Files.readAllBytes(orphan),new byte[]{67,84,76})&&w.getChunkSource().getChunkNow(adjacent.x,adjacent.z)==null,"orphan was called virgin or mutated");
             io.join();check(absence.provenAbsent()&&Files.notExists(regionFile)&&w.getChunkSource().getChunkNow(far.x,far.z)==null,"native absence created file or loaded chunk");
+            negativePassed=true;}
+            if(chart&&!realChart())return;
             log("PASS_COMPLETE nativeMissingRegionNoCreate=true orphanExternalUnknownUnchanged=true controls=stale,soldout,full,pickup,quick priorOwnedMapUnchanged=true");
         }catch(Throwable failure){log("HOLD "+failure);failure.printStackTrace();}
         done=true;if(wire!=null)wire.finishAndReleaseAll();
