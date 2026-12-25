@@ -3,6 +3,7 @@ package dev.riftstrata.world.longnight;
 import dev.riftstrata.Riftstrata;
 import dev.riftstrata.world.wayfinding.VillageWayfinding;
 import dev.riftstrata.world.wayfinding.Wayfinding;
+import dev.riftstrata.world.wayfinding.WayfindingMerchantCheckout;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -79,7 +80,7 @@ public final class VillageWaypointTrades {
         final BlockPos origin;
         final int tier;
         final long clicked,expires;
-        int menuId=-1,reputation,hero=-1;
+        int menuId=-1,reputation,hero=-1,probe;
         List<MerchantOffer> prefix=List.of();
         OpenOffers(UUID merchant,BlockPos origin,int tier,long now){
             this.merchant=merchant;this.origin=origin.immutable();this.tier=tier;
@@ -258,10 +259,12 @@ public final class VillageWaypointTrades {
         }
 
         var offers = merchant.getOffers();
-        offers.removeIf(offer -> VillageWayfinding.isOfferUnusableForSale(level, offer.getResult()));
+        // Unproven rows are denied by checkout, never discarded and recreated at
+        // full stock. Repair only our result, keeping the vanilla offer economy.
+        if(plainRows(offers))repairOne(level,origin,offers,candidates,0,offers.size());
         var offered=offeredTargets(offers);
         appendReadyOffers(level,merchant,origin,tier,offers,offered,candidates,null);
-        if (offered.isEmpty()) showAreaLead(event,level,origin,crystalCapable);
+        if (candidates.isEmpty()||offered.isEmpty()) showAreaLead(event,level,origin,crystalCapable);
         else if (crystalCapable && !offered.contains(CRYSTAL)) showCrystalQuestion(event,level,origin);
     }
 
@@ -356,6 +359,33 @@ public final class VillageWaypointTrades {
         return !offers.isEmpty()&&offers.size()<MAX_NATIVE_ROWS&&offers.stream().allMatch(o->o.getClass()==MerchantOffer.class);
     }
 
+    private static boolean hasRouteRow(MerchantOffers rows){
+        for(var row:rows)if(VillageWayfinding.mapTarget(row.getResult())!=null)return true;
+        return false;
+    }
+
+    /** Replace at most one exact slot, under the same target and proof policy.
+     * Preserve native uses, maxUses, reputation, demand, prices, XP, and both
+     * payment stacks including custom NBT. Never edit the player's held maps. */
+    private static boolean repairOne(ServerLevel level,BlockPos origin,MerchantOffers rows,
+            List<VillageWayfinding.MerchantChart> ready,int first,int count){
+        if(rows.isEmpty()||ready.isEmpty())return false;
+        for(int i=0;i<Math.min(rows.size(),count);i++){
+            int n=Math.floorMod(first+i,rows.size());
+            var old=rows.get(n);
+            var oldMap=old.getResult();
+            var target=VillageWayfinding.mapTarget(oldMap);
+            if(target==null||ready.stream().noneMatch(c->c.route().target().equals(target))
+                    ||old.getClass()!=MerchantOffer.class||WayfindingMerchantCheckout.currentlySaleable(level,oldMap))continue;
+            var replacement=VillageWayfinding.newMerchantExplorationMap(level,origin,target);
+            if(replacement.isEmpty())continue;
+            var tag=old.createTag();
+            tag.put("sell",replacement.get().save(new net.minecraft.nbt.CompoundTag()));
+            rows.set(n,new MerchantOffer(tag));return true;
+        }
+        return false;
+    }
+
     private static boolean unchangedPrefix(MerchantOffers offers,List<MerchantOffer> prefix){
         if(offers.size()!=prefix.size())return false;
         for(int i=0;i<prefix.size();i++)if(offers.get(i)!=prefix.get(i))return false;
@@ -372,7 +402,7 @@ public final class VillageWaypointTrades {
                 ||!merchant.isAlive()||merchant.getTradingPlayer()!=player||!menu.stillValid(player)
                 ||merchantTier(merchant)!=watch.tier||!merchant.blockPosition().equals(watch.origin)
                 ||menu.getOffers()!=merchant.getOffers()||!plainRows(merchant.getOffers())
-                ||!roomForLateMap(merchant,watch.tier,offeredTargets(merchant.getOffers()))){
+                ||!roomForLateMap(merchant,watch.tier,offeredTargets(merchant.getOffers()))&&!hasRouteRow(merchant.getOffers())){
             clearOpenOffers(level,player.getUUID());return;
         }
         watch.menuId=menu.containerId;
@@ -409,13 +439,15 @@ public final class VillageWaypointTrades {
         // Same-object native uses/demand/price changes are left intact and sent.
         if(!plainRows(offers)||!unchangedPrefix(offers,watch.prefix))return;
         var offered=offeredTargets(offers);
-        if(!roomForLateMap(merchant,watch.tier,offered))return;
         if(idlePayments(menu)){
             int size=offers.size();
-            // No removal, replacement, selection hint, input movement or slot sync.
-            appendReadyOffers(level,merchant,watch.origin,watch.tier,offers,offered,
-                readyCharts(level,merchant,watch.origin,watch.tier),watch);
-            if(offers.size()>size){
+            var ready=readyCharts(level,merchant,watch.origin,watch.tier);
+            // Never change inputs, a selected result, row order, or any vanilla row.
+            // One native row per bounded turn; even a full route roster can recover.
+            boolean repaired=repairOne(level,watch.origin,offers,ready,watch.probe++,1);
+            if(roomForLateMap(merchant,watch.tier,offered))
+                appendReadyOffers(level,merchant,watch.origin,watch.tier,offers,offered,ready,watch);
+            if(repaired||offers.size()>size){
                 watch.prefix=List.copyOf(offers);
                 // Snapshot the list (native packet holds its argument by reference).
                 player.sendMerchantOffers(menu.containerId,new MerchantOffers(offers.createTag()),
@@ -423,7 +455,7 @@ public final class VillageWaypointTrades {
                     merchant.showProgressBar(),merchant.canRestock());
             }
         }
-        if(offers.size()<MAX_NATIVE_ROWS&&roomForLateMap(merchant,watch.tier,offered))queue.openOffers.put(visitor,watch);
+        if(offers.size()<MAX_NATIVE_ROWS&&(roomForLateMap(merchant,watch.tier,offered)||hasRouteRow(offers)))queue.openOffers.put(visitor,watch);
     }
 
     private static void showCrystalQuestion(PlayerInteractEvent.EntityInteract event, ServerLevel level, BlockPos origin) {

@@ -26,7 +26,10 @@ assert 'if(!scan.postPlanNative||scan.proposed==null||scan.presence==null||scan.
 assert 'SURVEY_EPOCH' in w and 'state.currentSaleRoots.clear()' in w
 assert 'state.currentSaleRoots.contains(new SaleRoot(target,root))' in w
 assert 'job.unresolvedSurvey|=scan.unresolved;' in w
-assert 'saleSurvey(level,target,r.surveyRoot())' in v and 'isOfferUnusableForSale' in merchant
+assert 'saleSurvey(level,target,r.surveyRoot())' in v and 'WayfindingMerchantCheckout.currentlySaleable(level,oldMap)' in merchant
+assert 'offers.removeIf' not in merchant and 'tag.put("sell",replacement.get().save(' in merchant
+assert 'rows.set(n,new MerchantOffer(tag))' in merchant and 'if(idlePayments(menu))' in merchant
+assert 'unchangedPrefix(offers,watch.prefix)' in merchant and 'wayfinding' in merchant
 assert 'AdaptiveStockSurfaceStructure.completeStart(start)' in t
 assert 'AdaptiveSurfacePiece.readStored(context,candidate,modernFamily(t),piece)' in t
 assert 'if(!route.external())return false;' in t and 'sameRouteState(actual,cell.state())' in t

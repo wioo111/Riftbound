@@ -12,8 +12,11 @@ import net.minecraft.world.item.MapItem;
 public final class WayfindingMerchantCheckout {
     private WayfindingMerchantCheckout(){}
     public static boolean mayPickup(ItemStack out,Player player){
+        return !(player.level() instanceof ServerLevel level)||currentlySaleable(level,out);
+    }
+    public static boolean currentlySaleable(ServerLevel level,ItemStack out){
         var proof=out.getTagElement(VillageWayfinding.MAP_TAG);
-        if(proof==null||!(player.level() instanceof ServerLevel level))return true;
+        if(proof==null)return true;
         var target=VillageWayfinding.mapTarget(out);
         if(target==null||VillageWayfinding.routes().stream().noneMatch(r->r.target().equals(target))
                 ||!proof.contains("anchor",Tag.TAG_LONG)||!level.dimension().location().toString().equals(proof.getString("dimension"))
