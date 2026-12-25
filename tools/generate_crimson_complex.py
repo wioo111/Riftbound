@@ -1,6 +1,6 @@
 """New full crimson aliases. Original native deep-nest assets are read, never regenerated."""
-import gzip,hashlib,math
-from generate_corruption import DATA,Layout
+import gzip,hashlib,math,struct
+from generate_corruption import DATA,Layout,tag,field
 from wild_dungeon_loot import parse_spans
 from generate_crafts_archaeology import number
 SIZE=(117,113,117); OFFSET=(43,0,43); LEVELS=(21,37,53,69,85)
@@ -45,6 +45,17 @@ LAYOUTS={
  37: ([(51,55),(38,67),(34,82),(49,91),(70,88),(83,74),(75,65),(65,65)],[(35,79,10,12),(49,91,10,7),(72,89,12,8),(83,74,8,7)],[(38,67),(22,77),(9,65),(12,53),(31,53),(51,55)],[(70,88),(95,97),(107,87),(100,73),(83,74)]),
  21: ([(51,55),(43,48),(28,50),(24,72),(43,79),(59,83),(79,65),(65,65)],[(24,54,13,11),(51,78,20,18)],[(28,50),(17,37),(24,19),(43,24),(43,48)],[(79,65),(93,55),(105,44),(99,24),(79,28),(79,65)])}
 CACHE={85:(29,24),69:(26,83),53:(82,48),37:(72,89),21:(51,78)}
+# Exact same finite native resident roster for both aliases. No new entity type or spawn loop.
+RESIDENTS={85:((23,18),(84,26)),69:((18,87),(86,79)),53:((49,27),(79,53)),37:((29,76),(78,86)),21:((19,55),(57,86))}
+
+def encode(b):
+    raw=gzip.decompress(b.encode());old=field('entities',[])+b'\0';assert raw.endswith(old)
+    entities=[]
+    for y,sites in RESIDENTS.items():
+     for (x,z),kind in zip(sites,('crimson_hunter','corpse_dog')):
+      entities.append(tag(9,'pos',b'\x06'+struct.pack('>i3d',3,x+.5,float(y),z+.5))+field('blockPos',[x,y,z])+field('nbt',{'id':'riftstrata:'+kind,'PersistenceRequired':True})+b'\0')
+    return gzip.compress(raw[:-len(old)]+tag(9,'entities',b'\x0a'+struct.pack('>i',len(entities))+b''.join(entities))+b'\0',compresslevel=9,mtime=0)
+
 
 def build(variant):
  old=original(variant);b=Layout(SIZE);b.blocks.update(old);edits=set();masks={}
@@ -94,4 +105,4 @@ def build(variant):
 
 if __name__=='__main__':
  for i in range(2):
-  b,old,edits,masks=build(i);p=OLD/f'nest_complex_{i}.nbt';p.write_bytes(b.encode());print(p.name,len(b.blocks),len(old),len(edits),hashlib.sha256(p.read_bytes()).hexdigest())
+  b,old,edits,masks=build(i);p=OLD/f'nest_complex_{i}.nbt';p.write_bytes(encode(b));print(p.name,len(b.blocks),len(old),len(edits),hashlib.sha256(p.read_bytes()).hexdigest())
