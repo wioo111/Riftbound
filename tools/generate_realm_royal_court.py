@@ -26,21 +26,28 @@ class Module(MineModule):
   for m,p in self.actors:
    q=tuple(v-a for v,a in zip(p,lo));b.entity('riftstrata:'+m,(q[0]+.5,q[1],q[2]+.5),q)
   raw=gzip.compress(b'\x0a\x00\x00'+value(10,b.to_data()),compresslevel=9,mtime=0)
-  return raw,dict(asset='riftstrata:reshape/royal_court/'+self.name,offset=lo,size=size,rows=len(self.cells),actors=[{'id':'riftstrata:'+m,'feet':p}for m,p in self.actors],caches=self.caches,nodes=self.nodes,sha256=sha256(raw).hexdigest())
+  return raw,dict(asset='riftstrata:reshape/royal_court/'+self.name,offset=lo,size=size,rows=len(self.cells),actors=[{'id':'riftstrata:'+m,'feet':p}for m,p in self.actors],caches=self.caches,nodes=self.nodes,sha256=sha256(raw).hexdigest(),rawSha256=sha256(gzip.decompress(raw)).hexdigest())
 def gate(x,y,z,dx,dz,width=5):
  return {(x-dz*b,y+h,z+dx*b)for b in range(-width//2+1,width//2+1)for h in (1,2,3,4)}
 def chamfer(x0,x1,z0,z1,r=5):
  return {(x,z)for x in range(x0,x1+1)for z in range(z0,z1+1)if min(x-x0,x1-x)+min(z-z0,z1-z)>=r}
 def shell(m,pts,bottom,roof,opens,wall,base,trim,curve=False):
+ edge={p for p in pts if any((p[0]+dx,p[1]+dz)not in pts for dx,dz in DIRS)}
+ depths={p:0 for p in edge};q=deque(edge)
+ while q:
+  p=q.popleft()
+  for dx,dz in DIRS:
+   n=p[0]+dx,p[1]+dz
+   if n in pts and n not in depths:depths[n]=depths[p]+1;q.append(n)
+ heights={p:roof-max(0,5-depths[p]//2) if curve else roof for p in pts}
  for x,z in pts:
-  dist=min(x-min(a for a,b in pts),max(a for a,b in pts)-x,z-min(b for a,b in pts),max(b for a,b in pts)-z) if False else 0
-  boundary=any((x+dx,z+dz)not in pts for dx,dz in DIRS)
-  # Explicit carved air, stepped roof where desired; no accidental hollow
-  # natural cells inside the original hand-authored spaces.
-  h=roof-(2 if curve and boundary else 0)
+  boundary=(x,z)in edge;h=heights[x,z]
+  # Real stepped stone vault: every higher roof shoulder closes down to
+  # adjacent lower roof, so ordinary natural water cannot enter by gaps.
+  shoulder=min([h,*[heights[(x+dx,z+dz)] for dx,dz in DIRS if (x+dx,z+dz)in heights]])
   for y in range(bottom,h+1):
    if y==bottom:n=base
-   elif y==h:n=trim
+   elif y>=shoulder:n=trim
    elif boundary and (x,y,z)not in opens:n=trim if y in (bottom+1,h-1)or (x+z)%9==0 else wall
    else:n='air'
    m.put(x,y,z,n)
@@ -83,7 +90,7 @@ def native(m,name,x,y,z):
  # cells later rather than inventing humanoid standard geometry.
  m.node('resident_'+name+str((x,z)),x,y,z)
 def rotunda():
- m=Module('processional_rotunda');pts=chamfer(-18,42,-52,-19,7)
+ m=Module('processional_rotunda');pts=chamfer(-18,42,-52,-19,11)
  opens=gate(12,31,-52,0,-1)|gate(12,31,-19,0,1)|gate(-18,31,-35,-1,0)|gate(42,31,-35,1,0)
  shell(m,pts,29,44,opens,'stone_bricks','polished_andesite','chiseled_stone_bricks',True)
  inner={(x,z)for x,z in pts if all((x+a,z+b)in pts for a,b in DIRS)}
@@ -106,7 +113,7 @@ def rotunda():
  m.node('north stair mouth',12,32,-52);m.node('south old tower',12,32,-19);m.node('west barracks',-18,32,-35);m.node('east archivum',42,32,-35)
  return m
 def barracks():
- m=Module('western_guard_quarters');pts=chamfer(-72,-29,-57,-7,6)
+ m=Module('western_guard_quarters');pts=chamfer(-72,-29,-57,-7,6);pts={p for p in pts if not(p[0]<=-67 and -35<=p[1]<=-29)and not(p[0]>=-34 and -51<=p[1]<=-44)}
  opens=gate(-29,31,-35,1,0)|gate(-50,31,-7,0,1)|gate(-50,31,-57,0,-1)
  shell(m,pts,29,39,opens,'mossy_stone_bricks','stone_bricks','cracked_stone_bricks')
  inner={(x,z)for x,z in pts if all((x+a,z+b)in pts for a,b in DIRS)};slab(m,inner,31,'stone_bricks');trim_floor(m,inner,31,'stone_bricks','polished_andesite',(-50,-35),8)
@@ -119,7 +126,7 @@ def barracks():
    for xx in range(x-3,x+4):
     for y in range(32,36):
      if xx!=x:m.put(xx,y,z,'cracked_stone_bricks')
-   m.put(x,32,z-2,'crafting_table');m.put(x+2,32,z-2,'barrel',BARREL)
+   m.put(x,32,z-2,'crafting_table');m.put(x+2,32,z-2,'dark_oak_planks')
  for x,z in ((-54,-43),(-46,-43),(-54,-23),(-46,-23)):
   pillar(m,x,z,32,37,'chiseled_stone_bricks','polished_andesite','stone_bricks');m.lamp(x+2,32,z)
  for x,z in ((-41,-30),(-38,-30),(-41,-27)):m.put(x,32,z,'smithing_table')
@@ -128,7 +135,7 @@ def barracks():
  m.node('outer watch road',-50,32,-57);m.node('drill lane',-50,32,-7);m.node('central court',-29,32,-35)
  return m
 def archive():
- m=Module('eastern_archivum');pts=chamfer(53,92,-58,-5,7)
+ m=Module('eastern_archivum');pts=chamfer(53,92,-58,-5,9);pts={p for p in pts if not(p[0]<=57 and -23<=p[1]<=-13)and not(p[0]>=88 and -50<=p[1]<=-42)}
  opens=gate(53,31,-35,-1,0)|gate(72,31,-5,0,1)|gate(72,31,-58,0,-1)
  shell(m,pts,28,43,opens,'stone_bricks','smooth_sandstone','cut_sandstone',True)
  inner={(x,z)for x,z in pts if all((x+a,z+b)in pts for a,b in DIRS)}
@@ -148,7 +155,7 @@ def archive():
  m.node('outer library landing',72,32,-58);m.node('archive balcony',72,37,-42);m.node('west procession',53,32,-35);m.node('tribunal route',72,32,-5)
  return m
 def forge():
- m=Module('western_foundry_aqueduct');pts=chamfer(-72,-30,5,42,5)
+ m=Module('western_foundry_aqueduct');pts=chamfer(-72,-30,5,42,5);pts={p for p in pts if not(p[0]<=-67 and 24<=p[1]<=29)and not(p[0]>=-34 and 6<=p[1]<=12)}
  opens=gate(-50,24,5,0,-1)|gate(-50,16,42,0,1)
  shell(m,pts,14,31,opens,'deepslate_bricks','polished_deepslate','chiseled_stone_bricks')
  inner={(x,z)for x,z in pts if all((x+a,z+b)in pts for a,b in DIRS)}
@@ -173,7 +180,7 @@ def forge():
  return m
 
 def tribunal():
- m=Module('eastern_tribunal');pts=chamfer(53,92,4,46,7);opens=gate(72,24,4,0,-1)|gate(72,16,46,0,1)
+ m=Module('eastern_tribunal');pts=chamfer(53,92,4,46,9);opens=gate(72,24,4,0,-1)|gate(72,16,46,0,1)
  shell(m,pts,14,32,opens,'smooth_sandstone','polished_deepslate','chiseled_stone_bricks',True)
  inner={(x,z)for x,z in pts if all((x+a,z+b)in pts for a,b in DIRS)}
  slab(m,inner,16,'smooth_sandstone');deck(m,65,79,5,11,24,'polished_andesite')
@@ -197,7 +204,7 @@ def tribunal():
  return m
 
 def sanctum():
- m=Module('southern_crowned_sanctum');pts=chamfer(-18,35,45,91,7)
+ m=Module('southern_crowned_sanctum');pts=chamfer(-18,35,45,91,10)
  opens=gate(12,26,45,0,-1)|gate(12,16,91,0,1)|gate(-18,16,70,-1,0)|gate(35,16,70,1,0)
  shell(m,pts,14,38,opens,'polished_blackstone_bricks','polished_deepslate','chiseled_polished_blackstone',True)
  inner={(x,z)for x,z in pts if all((x+a,z+b)in pts for a,b in DIRS)}
@@ -252,6 +259,22 @@ def crypt(name,x0,x1,z0,z1,west):
    pillar(m,x,z,1,23,'chiseled_stone_bricks','deepslate_bricks','polished_deepslate');m.put(x+2,1,z,'chiseled_deepslate')
  for x,z in ((cx-3,z1-8),(cx+3,z1-8)):
   m.put(x,-5,z,'chiseled_polished_blackstone');m.put(x,-4,z,'cut_copper')
+ if west:
+  # Three family memorial bays, actual separated recesses beside open
+  # processional bypass. Each uses upright memorial and plain stone plinth.
+  for z in (z0+11,z0+19,z0+27):
+   for x in (x0+5,x0+6,x0+7):
+    m.put(x,1,z,'chiseled_stone_bricks');m.put(x,1,z+1,'stone_bricks')
+   m.put(x0+6,2,z,'polished_deepslate')
+ else:
+  # Royal eastern chamber has a real four-pier ceremonial canopy and
+  # paired side paths; retain the complete clear lower entrance.
+  for x,z in ((cx-8,z1-16),(cx+8,z1-16),(cx-8,z1-6),(cx+8,z1-6)):
+   pillar(m,x,z,1,10,'chiseled_polished_blackstone','quartz_pillar','polished_blackstone_bricks')
+  for x in range(cx-8,cx+9):
+   m.put(x,10,z1-16,'polished_blackstone_bricks');m.put(x,10,z1-6,'polished_blackstone_bricks')
+  for z in range(z1-15,z1-6):
+   m.put(cx-8,10,z,'polished_blackstone_bricks');m.put(cx+8,10,z,'polished_blackstone_bricks')
  m.cache('upper burial offerings',cx-4,17,z0+3,'supplies')
  m.cache('lower royal burial',cx,-5,z1-7,'relic')
  native(m,'court_guard',cx+8,1,z1-12);native(m,'lost_sentinel',cx,1,z0+20)
@@ -319,6 +342,7 @@ def validate(mods):
    x,y,z=p;assert p in seen
    if name=='court_guard':
     for dx,dz,h in product(range(-1,2),range(-1,2),range(3)):assert free((x+dx,y+h,z+dz)),('guard AABB',m.name,p,(dx,dz,h))
+    assert all(rows.get((x+dx,y-1,z+dz)) in FLOORS for dx,dz in product(range(-1,2),repeat=2)),('guard bearing',m.name,p)
  for bridge,target in [('rotunda_barracks',(-50,32,-35)),('rotunda_archive',(72,32,-35))]:
   assert target in walk(frozenset(next(m.cells for m in mods if m.name==bridge))),(bridge,target)
  bounds=[[min(p[i]for p in authored),max(p[i]for p in authored)]for i in range(3)]

@@ -1,7 +1,7 @@
 {
   "scope": "source-only court precinct; native integration and survival pending",
   "stats": {
-    "typedRows": 328244,
+    "typedRows": 302576,
     "occupiedBounds": [
       [
         -72,
@@ -16,7 +16,7 @@
         91
       ]
     ],
-    "standing": 15505,
+    "standing": 14869,
     "newCaches": 16,
     "newNativeResidents": 16,
     "oldWeightedCombinations": 16
@@ -34,7 +34,7 @@
         16,
         34
       ],
-      "rows": 31076,
+      "rows": 25086,
       "actors": [
         {
           "id": "riftstrata:court_guard",
@@ -97,7 +97,8 @@
           -35
         ]
       },
-      "sha256": "72b26ed8b7e651642935b42b6ad2c6d77f27c3888f000b4b9bf7a3dfe2854c5a"
+      "sha256": "c4f7802cb16958fa91661978048cab21e0543ae0ba37c33c23c4d43a18971fdc",
+      "rawSha256": "760adf514ec00f6e3cd953542bff720e2806ac2d9b35a263013a607547aae75c"
     },
     {
       "asset": "riftstrata:reshape/royal_court/western_guard_quarters",
@@ -111,7 +112,7 @@
         11,
         51
       ],
-      "rows": 23760,
+      "rows": 22779,
       "actors": [
         {
           "id": "riftstrata:court_guard",
@@ -169,7 +170,8 @@
           -35
         ]
       },
-      "sha256": "d1e9f29eec2f40ab6705542f4abe01d0c3e71544c14de61f9c71f5c0c11f2821"
+      "sha256": "6f3f14407cce4bddb4086d672ef3041566b0476680f7cab4ed82b5ec4d3d1d1d",
+      "rawSha256": "1f6d1b9c7a1913d1f3574a3b9013d9107ebed387f1745cea49c27fc9931af48b"
     },
     {
       "asset": "riftstrata:reshape/royal_court/eastern_archivum",
@@ -183,7 +185,7 @@
         16,
         54
       ],
-      "rows": 32456,
+      "rows": 25964,
       "actors": [
         {
           "id": "riftstrata:lost_sentinel",
@@ -246,7 +248,8 @@
           -5
         ]
       },
-      "sha256": "ba4f5a39c06fd6c4ae510b3105fd897a3e004ef9ba63703c227611d5295238c8"
+      "sha256": "f1fb0e217e4f4e85bf3cb077a84aed4d09657f5580d2cc21334acbb78e2ae04a",
+      "rawSha256": "c7889eaee18e7c6e23f265ffbcfd72cd6cdf178a70aad450494e8d0ed652932c"
     },
     {
       "asset": "riftstrata:reshape/royal_court/western_foundry_aqueduct",
@@ -260,7 +263,7 @@
         18,
         38
       ],
-      "rows": 28332,
+      "rows": 27234,
       "actors": [
         {
           "id": "riftstrata:iron_mask_prisoner",
@@ -323,7 +326,8 @@
           42
         ]
       },
-      "sha256": "1ca4254fc0ed5c253e62e7a3507fc461496a26da34d314a5863363070dc2366d"
+      "sha256": "c485bb38adf1254d827c0df73c4fcfb4771e1043e458990d5553e1034ea6ec47",
+      "rawSha256": "6e5fd81d8b909ca419fad0612f5e56e07860c4a66ceb37aa574360886a43aa14"
     },
     {
       "asset": "riftstrata:reshape/royal_court/eastern_tribunal",
@@ -337,7 +341,7 @@
         19,
         43
       ],
-      "rows": 30284,
+      "rows": 25894,
       "actors": [
         {
           "id": "riftstrata:court_guard",
@@ -400,7 +404,8 @@
           46
         ]
       },
-      "sha256": "4f13024e74d9c5a46748fcb21c34454671679f98be986476181de18a2a8f79e0"
+      "sha256": "91e473305cc25d180e07750e3ca90555ca61778b63fc6a7c58380ee0c8320aee",
+      "rawSha256": "d8e4a9bd70f1f096ce151539f9fa5bedc68974755a437055fdb113416d621cb7"
     },
     {
       "asset": "riftstrata:reshape/royal_court/southern_crowned_sanctum",
@@ -414,7 +419,7 @@
         25,
         47
       ],
-      "rows": 60310,
+      "rows": 53593,
       "actors": [
         {
           "id": "riftstrata:court_guard",
@@ -482,7 +487,8 @@
           84
         ]
       },
-      "sha256": "f1fce1b166e93aed1c9e79699e6fd17104470a78896070259a71000d95b465a0"
+      "sha256": "fcb6fe4da8ceb298f40c40491b634b82de45c9025042748312987df12ec32d98",
+      "rawSha256": "86dab725dfa648881147e84635f8ab0bc84b0eb572ffd425cb72dc4860965636"
     },
     {
       "asset": "riftstrata:reshape/royal_court/western_memorial_catacombs",
@@ -559,7 +565,8 @@
           81
         ]
       },
-      "sha256": "320d427a02b6dacd1161d783103228a285cc38258f06725d1b33210e181de31b"
+      "sha256": "ee4a1d41661ebd4505127c6fcd5212bca174aa48418467bfb55ae9dad773f837",
+      "rawSha256": "d9eedb4bb9acefcd909c29310b7e00a9ad76f7aaee6f14b41af80bc5d0eae62c"
     },
     {
       "asset": "riftstrata:reshape/royal_court/eastern_royal_crypt",
@@ -636,7 +643,8 @@
           81
         ]
       },
-      "sha256": "7c8154429b8640aa7ec97702d19238f399d82c389502d142f596f2061e8852ff"
+      "sha256": "e591d3c044bf1543a105f1a7ddc23cb1ffabfe8c3d3ff6612127241eb9148ddc",
+      "rawSha256": "22d81e150c2f80f3a60eba4b97f58a8fddbd4b1a60854883ea5b2b5e2de14c35"
     },
     {
       "asset": "riftstrata:reshape/royal_court/old_north_procession",
@@ -665,7 +673,8 @@
           -18
         ]
       },
-      "sha256": "20bc870420bc3e262defaf25ed013dcc90b78c1bc241112aa3e6454fbc9c232d"
+      "sha256": "20bc870420bc3e262defaf25ed013dcc90b78c1bc241112aa3e6454fbc9c232d",
+      "rawSha256": "f09ae0f8d8927968f716efd50e000b7e321df7c7576a830ab74b6c19506faf56"
     },
     {
       "asset": "riftstrata:reshape/royal_court/old_south_court",
@@ -694,7 +703,8 @@
           44
         ]
       },
-      "sha256": "b512bd7a08f02657b250e19037ccbe245d900a98e84f288505a9d2cf6cdd9629"
+      "sha256": "b512bd7a08f02657b250e19037ccbe245d900a98e84f288505a9d2cf6cdd9629",
+      "rawSha256": "b85994077e328d357a7b5a8a33e504436a55b759f7adb57606a4c973334dbcf0"
     },
     {
       "asset": "riftstrata:reshape/royal_court/rotunda_barracks",
@@ -723,7 +733,8 @@
           -35
         ]
       },
-      "sha256": "2552b259927973af3d19708c616dc94247f8e8846df4a0d3f18be7862c2b81bf"
+      "sha256": "2552b259927973af3d19708c616dc94247f8e8846df4a0d3f18be7862c2b81bf",
+      "rawSha256": "c9fed29ba77777c9e81954969d6b8e2b6a165cc82ce98ec89bba0ec95a9f53d7"
     },
     {
       "asset": "riftstrata:reshape/royal_court/rotunda_archive",
@@ -752,7 +763,8 @@
           -35
         ]
       },
-      "sha256": "f6f3f65f79fa737786a08de2982e8eb31ed248f8f1ca3b866fd47c56755b8680"
+      "sha256": "f6f3f65f79fa737786a08de2982e8eb31ed248f8f1ca3b866fd47c56755b8680",
+      "rawSha256": "dd1d00332ff32dffa79ba253446590333b17246dde0629081485c96bbc6b193b"
     },
     {
       "asset": "riftstrata:reshape/royal_court/barracks_foundry",
@@ -781,7 +793,8 @@
           4
         ]
       },
-      "sha256": "6c2c93269b27d783c0de7133be21d2efb2898f818e72bc30728308bf8dcf30a4"
+      "sha256": "6c2c93269b27d783c0de7133be21d2efb2898f818e72bc30728308bf8dcf30a4",
+      "rawSha256": "63e35751051fc1691b6865f8bf05d2fe4f709b69ce2f5c41eb32574db06d7e43"
     },
     {
       "asset": "riftstrata:reshape/royal_court/archive_tribunal",
@@ -810,7 +823,8 @@
           3
         ]
       },
-      "sha256": "1bceb4bf150a48a2234cf3e226340b3390901e322d0e6b53e4a5ce7a84b180d6"
+      "sha256": "1bceb4bf150a48a2234cf3e226340b3390901e322d0e6b53e4a5ce7a84b180d6",
+      "rawSha256": "fa55f89d81f8fa49fcda9db9054ae746efd948b5aa1249e89d24177ef49ed0c0"
     },
     {
       "asset": "riftstrata:reshape/royal_court/foundry_memorial",
@@ -839,7 +853,8 @@
           51
         ]
       },
-      "sha256": "a239506505e9145b9e1a499669bcd4df59c6eb2297bede7e921a769321c05dfe"
+      "sha256": "a239506505e9145b9e1a499669bcd4df59c6eb2297bede7e921a769321c05dfe",
+      "rawSha256": "ffe1e85f66cfdaf66106d27fd1e10b7d7dc9eb6f0224558a5cbb4c79bac4f36a"
     },
     {
       "asset": "riftstrata:reshape/royal_court/tribunal_royal_crypt",
@@ -868,7 +883,8 @@
           54
         ]
       },
-      "sha256": "6db2ec75801b094fc2f6644514f22f6f00bd5f235fc8757e045e2994e83d6849"
+      "sha256": "6db2ec75801b094fc2f6644514f22f6f00bd5f235fc8757e045e2994e83d6849",
+      "rawSha256": "9513eb37ea4a8941586a78d8ad48535c852e46c3224b3e3102e8c9a23eac75ff"
     },
     {
       "asset": "riftstrata:reshape/royal_court/memorial_sanctum",
@@ -897,7 +913,8 @@
           70
         ]
       },
-      "sha256": "d6827e0bf99a0402e45a43a89fca16997b2cfc1afede9d45c033398f21bf26ae"
+      "sha256": "d6827e0bf99a0402e45a43a89fca16997b2cfc1afede9d45c033398f21bf26ae",
+      "rawSha256": "8c55701e1ab76da90c4a33d9f86d89a70f1d36c0ce23ab594d89f0e155ef998d"
     },
     {
       "asset": "riftstrata:reshape/royal_court/sanctum_royal_crypt",
@@ -926,7 +943,8 @@
           70
         ]
       },
-      "sha256": "323705186f7032c69ec85b19c3153713954204c8dcf1667942117ec7300edd04"
+      "sha256": "323705186f7032c69ec85b19c3153713954204c8dcf1667942117ec7300edd04",
+      "rawSha256": "b42b36a624643cec46946a4b3f0abc94f4355d9fdbe19772dc63c9439f08ee69"
     }
   ],
   "outerPorts": [
