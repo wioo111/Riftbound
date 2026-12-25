@@ -49,3 +49,49 @@ start; HOST_UNKNOWN is distinct from both.
 
 This source has not been compiled or run. It does not claim current
 native generation, physical safety, survival, performance, or coverage.
+
+## Standalone execution (cloud; explicit sole Java lease)
+
+The production build must already be complete. In this isolated observer
+checkout (no production edits), use:
+
+```bash
+bash tools/fixtures/recovery_structure_cohort/BUILD.sh \
+  --confirmed-sole-java-slot "$JAVA_BIN" "$MAPPED" "$MAPPED_SHA" \
+  "$COMPILE_CLASSPATH" "$RENAMER_DIR" "$NEW_OBSERVER_DIR" \
+  "$OFFICIAL_RECEIPT" "$OFFICIAL_RECEIPT_SHA"
+```
+
+The compiler verifies every ordered dependency byte against the actual
+official build receipt. The runner separately verifies the official
+production, mapped and Java bytes, fixture manifest and both Java sources.
+Use a unique absent runtime directory and loopback port per phase.
+
+With all required SHA arguments (see `run.py --help`), run index 0 for each
+of BADLANDS, LOST, COURT, MINE, WRECK, CITY, CRIMSON and FAR_RIFT first.
+Run detached, then physical for its exact root with the closed detached
+receipt and receipt SHA, then cold with the closed physical receipt and
+receipt SHA. A complete negative result is **exit 3**, and still has a
+valid evidence receipt. The same frozen root must proceed to physical/cold
+rather than choosing a new root. An incomplete or inconsistent phase is
+exit 2. Only the target-native outcome is exit 0 (detached still is not
+physical or survival acceptance). NO_HOST has no root to generate.
+
+The physical stage uses one disposable spectator and ordinary native
+player tickets, checks exact root structure membership, ordered piece
+NBT digest, real native references and every prior piece footprint chunk
+continuously FULL for 20 server ticks. This is controlled native
+generation, not ordinary survival traversal. The cold stage repeats the
+same observations on an independent saved-world clone with a fresh
+observer UUID. No source cell, mechanism, reward, air route, encounter,
+first-play or performance result is implied by these root/readback tests.
+Those must be tested with dedicated actual witnesses and player actions.
+
+Preserve each original closed world, raw log and receipt. The runner's
+dimension-specific region/entities/poi Anvil absence check is performed
+after detached stop and before/after independent physical clone; no old
+prebuilt target or hardlinks. Donor directories reject symlinks and are
+hashed before and after. The real cloud free disk must remain at least
+5 GiB. Launch also requires 128 MiB headroom plus actual clone size, and
+4.5 GiB available RAM. On a safety stop the receipt is incomplete, not a
+native acceptance. Schedule independently, one family at a time.
