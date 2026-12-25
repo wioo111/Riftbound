@@ -281,6 +281,11 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         // source top-pad calculation, then translates it into its embedded core.
         int sideX=family.complexCrimson()?31:family.size.getX(),sideZ=family.complexCrimson()?31:family.size.getZ();
         int offset=family.complexCrimson()?43:0;
+        // Both crimson ladder heads have no authored rows immediately above
+        // them in either original NBT. Reserve two real head-clearance cells
+        // in the same protected local pad; existing loaded old chunks are not rewritten.
+        if(!family.purple())for(var h:heads)for(int y=family.deck+1;y<=family.deck+2;y++)
+            out.put(world(new BlockPos(h[0]+offset,y,h[1]+offset)),Blocks.AIR.defaultBlockState());
         for(var h:heads)for(int n=1;n<=31;n++){
             int x=h[0]+n*h[2],z=h[1]+n*h[3];if(x<0||z<0||x>=sideX||z>=sideZ)break;
             for(int side=-1;side<=1;side++){int u=x-h[3]*side+offset,v=z+h[2]*side+offset;
