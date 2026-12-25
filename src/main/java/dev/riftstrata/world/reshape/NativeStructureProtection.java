@@ -127,6 +127,8 @@ public final class NativeStructureProtection {
             plan=((dev.riftstrata.world.dungeon.SurfaceCorruptAltarStructure)member).nativePlan(context,state);
         }else if(id.equals("riftstrata:shallow_library")&&member.getClass()==dev.riftstrata.world.dungeon.ShallowLibraryStructure.class){
             plan=((dev.riftstrata.world.dungeon.ShallowLibraryStructure)member).nativePlan(context,state);
+        }else if(id.equals("riftstrata:expansion_mine")&&member.getClass()==dev.riftstrata.world.dungeon.CaveMineStructure.class){
+            plan=((dev.riftstrata.world.dungeon.CaveMineStructure)member).nativePlan(context,state);
         }else return DirectedStart.unknown();
         return switch(plan.status()){
             case ABSENT -> DirectedStart.absent();
