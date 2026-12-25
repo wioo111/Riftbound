@@ -98,6 +98,12 @@ public final class NativeStructureProtection {
             return dev.riftstrata.world.abyss.AbyssTrench.nativePlan(context,state).directed(context);
         if(id.equals("riftstrata:expansion_sunken_palace")&&member.getClass()==dev.riftstrata.world.dungeon.SunkenPalaceStructure.class)
             return ((dev.riftstrata.world.dungeon.SunkenPalaceStructure)member).nativePlan(context,state).directed(context);
+        if(id.equals("riftstrata:facility/shallow_supply")&&member.getClass()==dev.riftstrata.world.facilities.ShallowSupplyStructure.class)
+            return ((dev.riftstrata.world.facilities.ShallowSupplyStructure)member).nativePlan(context,state).directed(context);
+        if(id.equals("riftstrata:facility/coastal_lighthouse")&&member.getClass()==dev.riftstrata.world.facilities.CoastalLighthouseStructure.class)
+            return ((dev.riftstrata.world.facilities.CoastalLighthouseStructure)member).nativePlan(context,state).directed(context);
+        if(id.equals("riftstrata:facility/water_lift_station")&&member.getClass()==dev.riftstrata.world.facilities.WaterLiftStationStructure.class)
+            return ((dev.riftstrata.world.facilities.WaterLiftStationStructure)member).nativePlan(context,state).directed(context);
         AdaptiveStockSurfaceStructure.Plan plan;
         if(member.getClass()==AdaptiveStockSurfaceStructure.class){
             var surface=(AdaptiveStockSurfaceStructure)member;String family=surface.nativeFamily();
