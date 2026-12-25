@@ -67,7 +67,7 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
     private static Receipt withActualProtection(ChunkAccess target,Receipt receipt){
         var bearings=new HashMap<Long,Bearing>();
         for(var row:receipt.initial().footings().entrySet()){
-            var bottom=row.getKey();int y=bottom.getY()-1;
+            var bottom=row.getKey();int y=row.getValue();
             for(;y>=target.getMinBuildHeight();y--)if(LostVillageProductionPiece.stable(target.getBlockState(bottom.atY(y)),bottom.atY(y)))break;
             need(y>=target.getMinBuildHeight(),"missing actual protected bearing "+bottom);
             bearings.put(column(bottom),new Bearing(y,bottom.getY()-1));
@@ -163,11 +163,14 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
             if(!in(bottom))return;
             need(oldFoot<bottom.getY()&&oldFoot>=chunk.getMinBuildHeight(),"invalid initial footing");
             int stableY=bottom.getY()-1;
-            var chain=new ArrayList<BlockPos>();
+            var chain=new ArrayList<BlockPos>();var guard=new ArrayList<BlockPos>();
             for(;stableY>=chunk.getMinBuildHeight();stableY--){
                 var q=bottom.atY(stableY);var old=chunk.getBlockState(q);checked++;
                 need(!LostVillageProductionPiece.protectedCell(chunk,q,receipt.foreign()),"protected footing "+q);
-                if(LostVillageProductionPiece.stable(old,q))break;
+                // The originally proven native contact is the lower bound, not
+                // the first authored fill cell immediately below the floor.
+                guard.add(q);
+                if(LostVillageProductionPiece.stable(old,q)){if(stableY<=oldFoot)break;else continue;}
                 need(natural(old),"non-native footing change "+q+" "+old);
                 chain.add(q);
             }
@@ -177,7 +180,7 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
             boolean gap=false;
             for(var q:chain)if(!(chunk.getBlockState(q).getBlock() instanceof FallingBlock))gap=true;
             if(!gap)return;
-            snapshot.put(bottom.atY(stableY),chunk.getBlockState(bottom.atY(stableY)));
+            for(var q:guard)snapshot.put(q,chunk.getBlockState(q));
             for(var q:chain){
                 var old=chunk.getBlockState(q);snapshot.put(q,old);
                 var l=receipt.initial().instance().local(q);BlockState target=LostVillageProductionPiece.STRATUM;
@@ -242,8 +245,9 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
             }
             for(var e:applied)need(chunk.getBlockState(e.pos()).equals(e.target()),"native late readback "+e.pos());
             if(!applied.isEmpty())need(plan(chunk,r,false,TOP_CAP).edits().isEmpty(),"late final source/footing still divergent");
+            var protectedReceipt=withActualProtection(chunk,r);
             LostVillageProductionWitness.noteLate(chunk,w);
-            var k=LostVillageProductionWitness.key(chunk);if(k!=null)completed.put(k,withActualProtection(chunk,r));
+            var k=LostVillageProductionWitness.key(chunk);if(k!=null)completed.put(k,protectedReceipt);
             LOG.info("RIFTSTRATA_LOST_VILLAGE_LATE_READBACK root={} chunk={} checked={} edits={}",w.instance().root(),center,p.checked(),applied.size());
             return !applied.isEmpty();
         }catch(Exception invalid){
