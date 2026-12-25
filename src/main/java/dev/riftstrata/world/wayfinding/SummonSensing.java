@@ -12,7 +12,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
@@ -182,16 +181,10 @@ public final class SummonSensing {
 
     /** Route cues name existing physical traces from the selected templates. No old-world block is edited. */
     public static boolean traceApproach(ServerPlayer player, String target, BlockPos at) {
-        var sound = switch (target) {
-            case "corruption_ravine" -> SoundEvents.DEEPSLATE_STEP;
-            case "crimson_nest" -> SoundEvents.WARDEN_HEARTBEAT;
-            case "ancient_waystation" -> SoundEvents.CHAIN_STEP;
-            case "expansion_mine" -> SoundEvents.BOOK_PAGE_TURN;
-            case "deep_sea_trench" -> SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT;
-            case "lost_village" -> SoundEvents.BELL_BLOCK;
-            default -> null;
-        };
-        if (sound == null) return false;
+        switch(target){
+            case "corruption_ravine","crimson_nest","ancient_waystation","expansion_mine","deep_sea_trench","lost_village" -> {}
+            default -> { return false; }
+        }
         var particle = switch (target) {
             case "corruption_ravine" -> ParticleTypes.REVERSE_PORTAL;
             case "crimson_nest" -> ParticleTypes.CRIMSON_SPORE;
@@ -201,10 +194,10 @@ public final class SummonSensing {
         };
         if(target.equals("ancient_waystation")||target.equals("expansion_mine")){
             var cue=WayfindingTargets.fieldDoorCue(player.serverLevel(),target,at,player.blockPosition());
-            if(cue!=null){DirectionCue.point(player,cue.position(),Component.translatable(TEXT+cue.key()),particle,sound);return true;}
+            if(cue!=null){DirectionCue.visibleTrace(player,cue.position(),Component.translatable(TEXT+cue.key()),particle);return true;}
             if(target.equals("expansion_mine"))return false; // old layouts did not promise either new workshop
         }
-        DirectionCue.point(player, at, Component.translatable(TEXT + "near." + target), particle, sound);
+        DirectionCue.visibleTrace(player,at,Component.translatable(TEXT+"near."+target),particle);
         return true;
     }
 

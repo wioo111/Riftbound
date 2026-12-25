@@ -28,6 +28,11 @@ public final class DirectionCue {
         point(player, target, instruction, particle, sound, true);
     }
 
+    /** A visible route mark is not a bell, creature or working machine; leave the actual world's soundscape intact. */
+    static void visibleTrace(ServerPlayer player,BlockPos target,Component instruction,ParticleOptions particle){
+        point(player,target,instruction,particle,null,true);
+    }
+
     public static void pointArea(ServerPlayer player, BlockPos target, Component instruction, ParticleOptions particle) {
         // A page turn is only a lead. Reserve the chime for verified precise positions,
         // and never let an area cue sound like a door or creature near the player.
@@ -35,7 +40,7 @@ public final class DirectionCue {
     }
 
     private static void point(ServerPlayer player, BlockPos target, Component instruction, ParticleOptions particle,
-            SoundEvent sound, boolean precise) {
+            @javax.annotation.Nullable SoundEvent sound, boolean precise) {
         if (player.connection == null || !player.connection.isAcceptingMessages()) return;
         Vec3 delta = Vec3.atCenterOf(target).subtract(player.position());
         String bearing = bearing(delta.x, delta.z);
@@ -52,7 +57,7 @@ public final class DirectionCue {
         // Never send success feedback for a target without a verified coordinate.
         Vec3 eye = player.getEyePosition();
         Vec3 at = eye.add(axis.scale(3));
-        player.connection.send(new ClientboundSoundPacket(Holder.direct(sound),
+        if(sound!=null)player.connection.send(new ClientboundSoundPacket(Holder.direct(sound),
             SoundSource.PLAYERS, at.x, at.y, at.z, .55f, .9f, player.getRandom().nextLong()));
         for (int step = 1; step <= 3; step++) {
             Vec3 point = eye.add(axis.scale(step * .8));
