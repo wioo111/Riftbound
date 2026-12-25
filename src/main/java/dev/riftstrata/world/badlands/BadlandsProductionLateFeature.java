@@ -50,6 +50,14 @@ public final class BadlandsProductionLateFeature extends Feature<NoneFeatureConf
         for(var e:c.getAllReferences().entrySet()){var rows=new HashSet<Long>();for(long v:e.getValue())rows.add(v);out.put(e.getKey(),Set.copyOf(rows));}
         return Map.copyOf(out);
     }
+    private static boolean sameRefs(ChunkAccess chunk,Map<Structure,Set<Long>> expected){
+        var actual=chunk.getAllReferences();if(actual.size()!=expected.size())return false;
+        for(var e:actual.entrySet()){
+            var wanted=expected.get(e.getKey());if(wanted==null||wanted.size()!=e.getValue().size())return false;
+            for(long root:e.getValue())if(!wanted.contains(root))return false;
+        }
+        return true;
+    }
     private static List<BoundingBox> copy(List<BoundingBox> rows){
         return rows.stream().map(b->new BoundingBox(b.minX(),b.minY(),b.minZ(),b.maxX(),b.maxY(),b.maxZ())).toList();
     }
@@ -219,13 +227,13 @@ public final class BadlandsProductionLateFeature extends Feature<NoneFeatureConf
                 if(!owned&&local.getY()<low){
                     var bottom=i.world(new BlockPos(local.getX(),low,local.getZ()));
                     var bearing=r.initial().footings().get(bottom);
-                    owned=bearing!=null&&pos.getY()>bearing&&pos.getY()<bottom.getY();
+                    owned=bearing!=null&&pos.getY()<bottom.getY()&&(pos.getY()>bearing||pos.getY()==bearing&&!BadlandsProductionPiece.stable(proposed,pos));
                 }
             }
         }else{
             owned=r.approachCells().contains(pos);
             if(!owned)for(var e:r.initial().footings().entrySet()){
-                var bottom=e.getKey();if(bottom.getX()==pos.getX()&&bottom.getZ()==pos.getZ()&&pos.getY()>e.getValue()&&pos.getY()<bottom.getY()){owned=true;break;}
+                var bottom=e.getKey();if(bottom.getX()==pos.getX()&&bottom.getZ()==pos.getZ()&&pos.getY()<bottom.getY()&&(pos.getY()>e.getValue()||pos.getY()==e.getValue()&&!BadlandsProductionPiece.stable(proposed,pos))){owned=true;break;}
             }
         }
         if(!owned)return false;
@@ -234,7 +242,7 @@ public final class BadlandsProductionLateFeature extends Feature<NoneFeatureConf
         var now=target.getBlockState(pos);
         if(!now.hasBlockEntity()&&now.equals(proposed))return false;
         if(r.foreign().stream().anyMatch(box->box.isInside(pos)))return false;
-        if(!refs(target).equals(r.references())||BadlandsProductionWitness.localWitness(level,target)
+        if(!sameRefs(target,r.references())||BadlandsProductionWitness.localWitness(level,target)
                 .filter(w->w.fresh()&&w.lateVerified()&&w.instance().equals(i)).isEmpty())return false;
         if(r.externalBlocked().incrementAndGet()==1)LOG.info("RIFTSTRATA_BADLANDS_EXTERNAL_GUARD root={} chunk={} first={}",i.root(),target.getPos(),pos);
         return true;
