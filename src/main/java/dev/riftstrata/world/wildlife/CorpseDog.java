@@ -23,6 +23,7 @@ import dev.riftstrata.world.underground.CrimsonHunter;
 import java.util.function.BiConsumer;
 import dev.riftstrata.world.stealth.InvestigateSoundGoal;
 import dev.riftstrata.world.stealth.SoundMemory;
+import dev.riftstrata.world.stealth.LoadedDynamicListener;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -57,7 +58,7 @@ public final class CorpseDog extends WildMonster {
     private long nextPant;
     private UUID lastCarrion;
     private final SoundMemory memory = new SoundMemory(this, SoundMemory.Category.FIGHT, SoundMemory.Category.BELL);
-    private final DynamicGameEventListener<SoundMemory> ears = new DynamicGameEventListener<>(memory);
+    private final LoadedDynamicListener<SoundMemory> ears = new LoadedDynamicListener<>(memory);
     public CorpseDog(EntityType<? extends Monster> type, Level level) {
         super(type, level);
         goalSelector.addGoal(3, new InvestigateSoundGoal(this, memory, 1.04, phase -> {
@@ -172,6 +173,12 @@ public final class CorpseDog extends WildMonster {
                 route.advance(); // At the final node this is vanilla Path.isDone().
             }
         };
+    }
+    @Override public void tick(){
+        super.tick();
+        if(level() instanceof ServerLevel server){
+            if(ears!=null)ears.refresh(server);
+        }
     }
     @Override public void updateDynamicGameEventListener(BiConsumer<DynamicGameEventListener<?>, ServerLevel> change) {
         if (ears != null && level() instanceof ServerLevel server) change.accept(ears, server);

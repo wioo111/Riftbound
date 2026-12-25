@@ -4,6 +4,7 @@ import java.util.EnumSet;
 import java.util.function.BiConsumer;
 import dev.riftstrata.world.stealth.InvestigateSoundGoal;
 import dev.riftstrata.world.stealth.SoundMemory;
+import dev.riftstrata.world.stealth.LoadedDynamicListener;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -21,8 +22,8 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 public final class LamplessWatchman extends WildMonster {
     private final SoundMemory memory = new SoundMemory(this, SoundMemory.Category.LIGHT);
     private final SoundMemory bellMemory = new SoundMemory(this,SoundMemory.Category.BELL);
-    private final DynamicGameEventListener<SoundMemory> bellEars = new DynamicGameEventListener<>(bellMemory);
-    private final DynamicGameEventListener<SoundMemory> ears = new DynamicGameEventListener<>(memory);
+    private final LoadedDynamicListener<SoundMemory> bellEars = new LoadedDynamicListener<>(bellMemory);
+    private final LoadedDynamicListener<SoundMemory> ears = new LoadedDynamicListener<>(memory);
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> ROUTE_POSE =
             net.minecraft.network.syncher.SynchedEntityData.defineId(LamplessWatchman.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
     private static final RawAnimation RAISE = RawAnimation.begin().thenPlayAndHold("raise_lamp");
@@ -64,6 +65,13 @@ public final class LamplessWatchman extends WildMonster {
     @Override public net.minecraft.world.entity.MobType getMobType() { return net.minecraft.world.entity.MobType.UNDEAD; }
     static AttributeSupplier.Builder attributes() { return basic(24, .23, 6, 9); }
     @Override protected void registerGoals() { commonGoals(true); visibleTargets(); addMelee(); }
+    @Override public void tick(){
+        super.tick();
+        if(level() instanceof ServerLevel server){
+            if(ears!=null)ears.refresh(server);
+            if(bellEars!=null)bellEars.refresh(server);
+        }
+    }
     @Override public void updateDynamicGameEventListener(BiConsumer<DynamicGameEventListener<?>, ServerLevel> change) {
         if (level() instanceof ServerLevel server){if(ears!=null)change.accept(ears,server);if(bellEars!=null)change.accept(bellEars,server);}
     }

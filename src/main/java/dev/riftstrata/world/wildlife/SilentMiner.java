@@ -15,6 +15,7 @@ import net.minecraft.world.phys.HitResult;
 import java.util.function.BiConsumer;
 import dev.riftstrata.world.stealth.InvestigateSoundGoal;
 import dev.riftstrata.world.stealth.SoundMemory;
+import dev.riftstrata.world.stealth.LoadedDynamicListener;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
@@ -34,7 +35,7 @@ public final class SilentMiner extends WildMonster {
     private static final RawAnimation WAIT = RawAnimation.begin().thenLoop("idle");
     private final SoundMemory memory = new SoundMemory(this, SoundMemory.Category.STEP, SoundMemory.Category.ACTION,
             SoundMemory.Category.IMPACT, SoundMemory.Category.BELL);
-    private final DynamicGameEventListener<SoundMemory> ears = new DynamicGameEventListener<>(memory);
+    private final LoadedDynamicListener<SoundMemory> ears = new LoadedDynamicListener<>(memory);
     private InvestigateSoundGoal investigate;
     private int visibleTarget = Integer.MIN_VALUE;
     private Vec3 lastVisiblePosition;
@@ -125,6 +126,12 @@ public final class SilentMiner extends WildMonster {
     }
     @Override RawAnimation resting() { return digging() ? DIG : WAIT; }
 
+    @Override public void tick(){
+        super.tick();
+        if(level() instanceof ServerLevel server){
+            if(ears!=null)ears.refresh(server);
+        }
+    }
     @Override public void updateDynamicGameEventListener(BiConsumer<DynamicGameEventListener<?>, ServerLevel> change) {
         if (ears != null && level() instanceof ServerLevel server) change.accept(ears, server);
     }

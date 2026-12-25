@@ -234,11 +234,18 @@ public final class AbyssStalker extends WaterAnimal implements Enemy, GeoEntity 
         private Vec3 side;
         private int elapsed;
         private int sinceLastClear;
+        private long nextProbe=Long.MIN_VALUE;
         Hunt() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
 
         @Override public boolean canUse() {
-            if (!isInWater() || level().getDifficulty() == Difficulty.PEACEFUL || tickCount < readyAt
-                || (tickCount + getId()) % 8 != 0) return false;
+            if (!isInWater() || level().getDifficulty() == Difficulty.PEACEFUL || tickCount < readyAt) return false;
+            // Native full goal admission can run on only one server-tick
+            // parity. An entity's tickCount has independent phase after
+            // load, so an even modulo gate can starve this hunt forever.
+            long now=level().getGameTime();
+            if(nextProbe==Long.MIN_VALUE)nextProbe=now+Math.floorMod(getId(),8);
+            if(now<nextProbe)return false;
+            nextProbe=now+8;
             prey = level().getNearestPlayer(getX(), getY(), getZ(), 11,
                 entity -> entity instanceof Player p && targetable(p));
             if (prey == null || !hasLineOfSight(prey) || !openWater(position()) || !openWater(prey.position()))
