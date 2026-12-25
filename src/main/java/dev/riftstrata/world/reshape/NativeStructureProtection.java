@@ -39,6 +39,48 @@ public final class NativeStructureProtection {
         }
         return List.copyOf(order);
     }
+    /** A directed higher-family plan may contain additional actual terrain
+     * writes outside its logical piece boxes. Retain its precise reverse
+     * relation for this traversal only; unknown never permits fallback. */
+    public record DirectedStart(Verdict verdict,List<BoundingBox> logical,Function<BoundingBox,Verdict> reverse){
+        public DirectedStart{
+            logical=List.copyOf(logical);
+            if(verdict==null||logical.size()>512||(verdict!=Verdict.CLEAR&&(!logical.isEmpty()||reverse!=null))
+                    ||(verdict==Verdict.CLEAR&&(logical.isEmpty()!=(reverse==null))))throw new IllegalArgumentException("directed native start");
+        }
+        public static DirectedStart absent(){return new DirectedStart(Verdict.CLEAR,List.of(),null);}
+        public static DirectedStart unknown(){return new DirectedStart(Verdict.UNKNOWN,List.of(),null);}
+        public static DirectedStart admitted(List<BoundingBox> logical,Function<BoundingBox,Verdict> reverse){
+            if(logical.isEmpty())throw new IllegalArgumentException("empty admitted source");
+            return new DirectedStart(Verdict.CLEAR,logical,Objects.requireNonNull(reverse));
+        }
+    }
+    @FunctionalInterface public interface DirectedProvider {
+        DirectedStart plan(Structure member,Structure.GenerationContext context,ChunkGeneratorStructureState state);
+    }
+    private static int rank(String set){return switch(set){
+        case "riftstrata:far_rift_gate","riftstrata:far_rift_relay" -> 0;
+        case "riftstrata:wild_badlands_settlement","riftstrata:far_rift_suspended_village" -> 1;
+        case "riftstrata:abyss_trench","riftstrata:far_rift_collapsed_palace" -> 2;
+        case "riftstrata:ancient_waystations","riftstrata:far_rift_starlit_observatory" -> 3;
+        case "riftstrata:corruption_rift","riftstrata:far_rift_whale_skeleton" -> 4;
+        case "riftstrata:crimson_nest","riftstrata:far_rift_lost_shipyard" -> 5;
+        case "riftstrata:expansion_mine" -> 6;
+        case "riftstrata:long_night_villages" -> 7;
+        case "riftstrata:ancient_watchtowers" -> 8;
+        case "riftstrata:expansion_dungeons_ocean" -> 9;
+        case "riftstrata:shallow_library" -> 10;
+        case "riftstrata:expansion_prison" -> 11;
+        case "riftstrata:full_ice_temple" -> 12;
+        case "riftstrata:shallow_ice_temple" -> 13;
+        case "riftstrata:expansion_corrupt_altar" -> 14;
+        case "riftstrata:abandoned_farm" -> 15;
+        case "riftstrata:shallow_supply" -> 16;
+        case "riftstrata:coastal_lighthouse" -> 17;
+        case "riftstrata:water_lift_station" -> 18;
+        default -> -1;
+    };}
+    private static boolean otherworld(String set){return set.startsWith("riftstrata:far_rift_")&&!set.equals("riftstrata:far_rift_gate");}
     public static Survey begin(Structure.GenerationContext context){return new Survey(context);}
     public static Survey begin(Structure.GenerationContext context,ChunkGeneratorStructureState confined){return new Survey(context,confined);}
     public static final class Survey {
@@ -109,6 +151,42 @@ public final class NativeStructureProtection {
                     for(var box:start.boxes()){
                         var result=Objects.requireNonNull(relation.apply(box));
                         if(result!=Verdict.CLEAR)return result;
+                    }
+                }
+                return Verdict.CLEAR;
+            }catch(RuntimeException unavailable){return Verdict.UNKNOWN;}
+        }
+        /** One-way actual ranked native admission, with two-way physical
+         * protection of local authored writer extents. The provider must
+         * prove the exact canonical registered member in the candidate context.
+         * A failed real native member may permit the next weighted draw; an
+         * undecidable provider must never become a fictitious absent start. */
+        public Verdict checkDirected(String caller,String target,BoundingBox search,int reach,List<BoundingBox> ownLogical,
+                Function<BoundingBox,Verdict> forward,DirectedProvider provider){
+            int a=rank(caller),b=rank(target);
+            if(a<0||b<0||a==b||ownLogical.isEmpty()||ownLogical.size()>512)return Verdict.UNKNOWN;
+            if(b>a)return Verdict.CLEAR; // lower families must avoid this caller
+            if(otherworld(caller)!=otherworld(target)&&!target.equals("riftstrata:far_rift_gate"))return Verdict.CLEAR;
+            if(target.equals("riftstrata:far_rift_gate"))reach=Math.max(reach,2);
+            if(target.equals("riftstrata:expansion_dungeons_ocean"))reach=Math.max(reach,8);
+            try{
+                var set=c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).get(new ResourceLocation(target));
+                if(set==null)return Verdict.UNKNOWN;
+                if(set.structures().stream().noneMatch(e->c.biomeSource().possibleBiomes().stream().anyMatch(e.structure().value().biomes()::contains)))
+                    return Verdict.CLEAR;
+                var candidates=roots(set,search,reach);if(candidates==null)return Verdict.UNKNOWN;
+                for(var root:candidates){
+                    for(var entry:nativeMemberOrder(set,state.getLevelSeed(),root)){
+                        if(++nativeAttempts>96)return Verdict.UNKNOWN;
+                        var member=entry.structure().value();
+                        var context=new Structure.GenerationContext(c.registryAccess(),c.chunkGenerator(),c.biomeSource(),c.randomState(),
+                            c.structureTemplateManager(),c.seed(),root,c.heightAccessor(),member.biomes()::contains);
+                        var plan=provider.plan(member,context,state);
+                        if(plan.verdict()!=Verdict.CLEAR)return plan.verdict();
+                        if(plan.logical().isEmpty())continue; // actual invalid native member only
+                        for(var box:plan.logical()){var hit=forward.apply(box);if(hit!=Verdict.CLEAR)return hit;}
+                        for(var box:ownLogical){var hit=plan.reverse().apply(box);if(hit!=Verdict.CLEAR)return hit;}
+                        break;
                     }
                 }
                 return Verdict.CLEAR;
