@@ -1,0 +1,183 @@
+package dev.riftstrata.world.badlands;
+
+import com.mojang.datafixers.util.Either;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.*;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
+
+/** Authored town owns its topography. Normal native spacing and biome select roots;
+ * surrounding height selects datum/approach, never a favorable seed or alternate root. */
+public final class BadlandsProductionTown extends Structure {
+    public static final int VERSION=2,SIZE=224,GROUND=34;
+    private static final Codec<BadlandsProductionTown> CODEC=RecordCodecBuilder.create(i->i.group(
+        settingsCodec(i)).apply(i,BadlandsProductionTown::new));
+    private static final DeferredRegister<StructureType<?>> TYPES=DeferredRegister.create(Registries.STRUCTURE_TYPE,"riftstrata");
+    private static final RegistryObject<StructureType<BadlandsProductionTown>> TYPE=TYPES.register("badlands_production_town",()->()->CODEC);
+    public BadlandsProductionTown(StructureSettings s){super(s);}
+    public static void register(IEventBus bus){TYPES.register(bus);}
+    @Override public StructureType<?> type(){return TYPE.get();}
+
+    public record Instance(ChunkPos root,BlockPos origin,Rotation rotation,int version,
+                           int adaptiveApproachEnd,int adaptiveApproachMode,int adaptiveApproachEndX) {
+        public Instance(ChunkPos root,BlockPos origin,Rotation rotation,int version){this(root,origin,rotation,version,GROUND,4,70);}
+        public BlockPos world(BlockPos p){
+            int x=p.getX(),z=p.getZ();
+            return switch(rotation){
+                case NONE -> origin.offset(x,p.getY(),z);
+                case CLOCKWISE_90 -> origin.offset(223-z,p.getY(),x);
+                case CLOCKWISE_180 -> origin.offset(223-x,p.getY(),223-z);
+                case COUNTERCLOCKWISE_90 -> origin.offset(z,p.getY(),223-x);
+            };
+        }
+        public BlockPos local(BlockPos p){
+            int x=p.getX()-origin.getX(),y=p.getY()-origin.getY(),z=p.getZ()-origin.getZ();
+            return switch(rotation){
+                case NONE -> new BlockPos(x,y,z);
+                case CLOCKWISE_90 -> new BlockPos(z,y,223-x);
+                case CLOCKWISE_180 -> new BlockPos(223-x,y,223-z);
+                case COUNTERCLOCKWISE_90 -> new BlockPos(223-z,y,x);
+            };
+        }
+        public Vec3 world(Vec3 p){
+            return switch(rotation){
+                case NONE -> new Vec3(origin.getX()+p.x,origin.getY()+p.y,origin.getZ()+p.z);
+                case CLOCKWISE_90 -> new Vec3(origin.getX()+224-p.z,origin.getY()+p.y,origin.getZ()+p.x);
+                case CLOCKWISE_180 -> new Vec3(origin.getX()+224-p.x,origin.getY()+p.y,origin.getZ()+224-p.z);
+                case COUNTERCLOCKWISE_90 -> new Vec3(origin.getX()+p.z,origin.getY()+p.y,origin.getZ()+224-p.x);
+            };
+        }
+        public Vec3 local(Vec3 p){
+            double x=p.x-origin.getX(),y=p.y-origin.getY(),z=p.z-origin.getZ();
+            return switch(rotation){
+                case NONE -> new Vec3(x,y,z);
+                case CLOCKWISE_90 -> new Vec3(z,y,224-x);
+                case CLOCKWISE_180 -> new Vec3(224-x,y,224-z);
+                case COUNTERCLOCKWISE_90 -> new Vec3(224-z,y,x);
+            };
+        }
+        public Direction world(Direction d){return rotation.rotate(d);}
+        public AABB world(AABB b){
+            Vec3 a=world(new Vec3(b.minX,b.minY,b.minZ)),z=world(new Vec3(b.maxX,b.maxY,b.maxZ));
+            return new AABB(Math.min(a.x,z.x),Math.min(a.y,z.y),Math.min(a.z,z.z),Math.max(a.x,z.x),Math.max(a.y,z.y),Math.max(a.z,z.z));
+        }
+        public BoundingBox worldBox(int x,int y,int z,int dx,int dy,int dz){
+            BlockPos a=world(new BlockPos(x,y,z)),b=world(new BlockPos(x+dx-1,y+dy-1,z+dz-1));
+            return new BoundingBox(Math.min(a.getX(),b.getX()),a.getY(),Math.min(a.getZ(),b.getZ()),
+                Math.max(a.getX(),b.getX()),b.getY(),Math.max(a.getZ(),b.getZ()));
+        }
+        public BlockPos entryFeet(){return world(new BlockPos(91,35,198));}
+        public Vec3 entryPoint(){return world(new Vec3(91.5,35,198.5));}
+        public Direction entryDirection(){return world(Direction.NORTH);}
+        public boolean valid(){
+            return version==VERSION&&origin.getX()==root.getMinBlockX()-112&&origin.getZ()==root.getMinBlockZ()-112
+                &&adaptiveApproachMode>=1&&adaptiveApproachMode<=4&&adaptiveApproachEndX>=66&&adaptiveApproachEndX<=77
+                &&adaptiveApproachEnd>=-384&&adaptiveApproachEnd<=384
+                &&(adaptiveApproachMode!=3||rotation==Rotation.NONE||rotation==Rotation.COUNTERCLOCKWISE_90)
+                &&(adaptiveApproachMode!=4||rotation==Rotation.CLOCKWISE_90||rotation==Rotation.CLOCKWISE_180);
+        }
+        CompoundTag save(){
+            var t=new CompoundTag();t.putInt("TownVersion",version);t.putInt("TownRootX",root.x);t.putInt("TownRootZ",root.z);
+            t.putLong("TownOrigin",origin.asLong());t.putString("TownTurn",rotation.name());
+            t.putInt("TownApproachEnd",adaptiveApproachEnd);t.putInt("TownApproachMode",adaptiveApproachMode);t.putInt("TownApproachEndX",adaptiveApproachEndX);return t;
+        }
+        static Optional<Instance> read(CompoundTag t){
+            if(!t.contains("TownVersion",Tag.TAG_INT)||!t.contains("TownRootX",Tag.TAG_INT)||!t.contains("TownRootZ",Tag.TAG_INT)
+                ||!t.contains("TownOrigin",Tag.TAG_LONG)||!t.contains("TownTurn",Tag.TAG_STRING)
+                ||!t.contains("TownApproachEnd",Tag.TAG_INT)||!t.contains("TownApproachMode",Tag.TAG_INT)||!t.contains("TownApproachEndX",Tag.TAG_INT))return Optional.empty();
+            try{
+                var v=new Instance(new ChunkPos(t.getInt("TownRootX"),t.getInt("TownRootZ")),BlockPos.of(t.getLong("TownOrigin")),
+                    Rotation.valueOf(t.getString("TownTurn")),t.getInt("TownVersion"),t.getInt("TownApproachEnd"),t.getInt("TownApproachMode"),t.getInt("TownApproachEndX"));
+                return v.valid()?Optional.of(v):Optional.empty();
+            }catch(IllegalArgumentException e){return Optional.empty();}
+        }
+    }
+    /** Detached terrain-only design. No mutable level, chunk tickets, or resources outside this source. */
+    public static Optional<Instance> preview(GenerationContext c){
+        final int lo=c.heightAccessor().getMinBuildHeight(),hi=c.heightAccessor().getMaxBuildHeight();
+        if(hi-lo<120)return Optional.empty();
+        int bx=c.chunkPos().getMinBlockX()-112,bz=c.chunkPos().getMinBlockZ()-112;
+        int[] h=new int[196];int k=0;
+        for(int x=8;x<224;x+=16)for(int z=8;z<224;z+=16)
+            h[k++]=c.chunkGenerator().getBaseHeight(bx+x,bz+z,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState())-1;
+        Arrays.sort(h);
+        int base=Math.max(lo+4,Math.min(hi-116,h[h.length/2]-GROUND));
+        BlockPos origin=new BlockPos(bx,base,bz);
+        Instance best=null;long score=Long.MAX_VALUE;
+        // Stable seed-dependent rotation ordering, never retry different native roots.
+        int first=Math.floorMod(Long.hashCode(c.seed()^c.chunkPos().toLong()),4);
+        for(int i=0;i<4;i++){
+            Rotation r=Rotation.values()[(first+i)&3];
+            boolean positive=r==Rotation.NONE||r==Rotation.COUNTERCLOCKWISE_90;
+            var plain=new Instance(c.chunkPos(),origin,r,VERSION,GROUND,positive?3:4,70);
+            for(int x=66;x<=77;x++){
+                BlockPos q=plain.world(new BlockPos(x,0,240));
+                int top=c.chunkGenerator().getBaseHeight(q.getX(),q.getZ(),Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState())-1;
+                if(top<lo+1||top+3>=hi)continue;
+                NoiseColumn col=c.chunkGenerator().getBaseColumn(q.getX(),q.getZ(),c.heightAccessor(),c.randomState());
+                var state=col.getBlock(top);int mode,end;
+                if(state.getFluidState().is(net.minecraft.tags.FluidTags.WATER)&&col.getBlock(top+1).isAir()){
+                    mode=2;end=top-base-1;
+                }else if(BadlandsProductionPiece.stable(state,q.atY(top))&&col.getBlock(top+1).isAir()&&col.getBlock(top+2).isAir()){
+                    mode=1;end=top-base;
+                }else continue;
+                var proposed=new Instance(c.chunkPos(),origin,r,VERSION,end,mode,x);
+                if(!BadlandsAdaptiveApproach.fits(proposed,lo,hi))continue;
+                long rank=Math.abs((long)end-GROUND)*16+Math.abs(x-70)+(mode==2?128:0);
+                if(rank<score){score=rank;best=proposed;}
+            }
+            int fallback= Math.max(lo+4,Math.min(hi-6, h[h.length/2]))-base;
+            var deck=new Instance(c.chunkPos(),origin,r,VERSION,fallback,positive?3:4,70);
+            if(best==null&&BadlandsAdaptiveApproach.fits(deck,lo,hi))best=deck;
+        }
+        return Optional.ofNullable(best);
+    }
+    public static Optional<Instance> nativeAdmission(GenerationContext c){return preview(c);}
+    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
+        var result=nativeAdmission(c);if(result.isEmpty())return Optional.empty();
+        var i=result.get();var builder=new StructurePiecesBuilder();
+        for(var p:BadlandsProductionSource.metadata().parts)builder.addPiece(new BadlandsProductionPiece(i,p.order()));
+        builder.addPiece(new BadlandsProductionPiece(i,127));
+        if(i.adaptiveApproachMode()==3)builder.addPiece(new BadlandsProductionPiece(i,128));
+        // Native Structure.generate performs the original biome host test on this actual root datum.
+        return Optional.of(new GenerationStub(new BlockPos(c.chunkPos().getMiddleBlockX(),i.origin().getY()+GROUND,c.chunkPos().getMiddleBlockZ()),Either.right(builder)));
+    }
+    public static Optional<Instance> fromStart(StructureStart start){
+        if(start==null||!start.isValid()||!(start.getStructure() instanceof BadlandsProductionTown))return Optional.empty();
+        var children=start.getPieces();if(children.isEmpty()||!(children.get(0) instanceof BadlandsProductionPiece first))return Optional.empty();
+        var i=first.instance();if(i==null||!i.valid()||!i.root().equals(start.getChunkPos()))return Optional.empty();
+        if(children.size()!=(i.adaptiveApproachMode()==3?129:128))return Optional.empty();
+        for(int n=0;n<children.size();n++){
+            if(!(children.get(n) instanceof BadlandsProductionPiece p)||p.order()!=n||!i.equals(p.instance())||!p.canonicalBounds())return Optional.empty();
+        }
+        return Optional.of(i);
+    }
+    public static Optional<Instance> fromStored(ChunkPos root,CompoundTag tag){
+        if(!tag.contains("Children",Tag.TAG_LIST))return Optional.empty();
+        var rows=tag.getList("Children",Tag.TAG_COMPOUND);if(rows.isEmpty())return Optional.empty();
+        var base=Instance.read(rows.getCompound(0));if(base.isEmpty())return base;var i=base.get();
+        if(!i.root().equals(root)||rows.size()!=(i.adaptiveApproachMode()==3?129:128))return Optional.empty();
+        for(int n=0;n<rows.size();n++){
+            var row=rows.getCompound(n);
+            if(!row.getString("id").equals("riftstrata:badlands_production_piece")||!row.contains("TownPart",Tag.TAG_INT)
+                ||row.getInt("TownPart")!=n||!Instance.read(row).filter(i::equals).isPresent()
+                ||!Arrays.equals(row.getIntArray("BB"),BadlandsProductionPiece.boundsArray(i,n)))return Optional.empty();
+        }
+        return base;
+    }
+}
