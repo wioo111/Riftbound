@@ -39,6 +39,12 @@ def main():
                         and all(m.get((10,y,-32))==('ladder',{'facing':'south','waterlogged':'false'})and get((10,y,-33))=='deepslate_bricks' for y in range(1,through+1))
                         and (through<16 or (get((10,17,-32))=='air' and get((10,18,-32))=='air')))
             assert verify(),[(q,get(q),get((q[0],q[1]-1,q[2])),get((q[0],q[1]+1,q[2])))for q in allwalk if get(q)!='air' or get((q[0],q[1]-1,q[2]))not in floors or get((q[0],q[1]+1,q[2]))!='air']
+            # A real ore sorter now occupies the old straight aisle. Moving the obstruction
+            # onto the usable bypass must suppress OPEN even when the rest of the route is intact.
+            if key=='SORT':
+                assert get((-35,9,-44))=='deepslate_bricks' and get((-35,10,-44))=='stripped_dark_oak_log'
+                assert (-34,9,-44) in allwalk and (-35,9,-44) not in allwalk
+                q=(-34,9,-44);saved=m[q];m[q]=m[(-35,9,-44)];assert not verify();m[q]=saved;neg+=1
             for pt,bad in [(allwalk[7],('stone',{})),((10,5,-32),('air',{})),((10,7,-33),('air',{})),(allwalk[-1],('gravel',{}))]:
                 saved=m[pt];m[pt]=bad;assert not verify();m[pt]=saved;neg+=1
             counts.append(len(allwalk))

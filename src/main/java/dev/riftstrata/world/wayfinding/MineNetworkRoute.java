@@ -14,7 +14,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 /** Actual north sorting/rail doors to the lift and original tunnel. No guessed doorway or remote chunk loads. */
 final class MineNetworkRoute {
     static final BlockPos AREA_MARK=new BlockPos(-35,9,-56);
-    static final int[][] SORT={{-35,-56},{-35,-37},{-19,-37},{-19,-27},{8,-27},{8,-31},{9,-31},{9,-32}};
+    static final int[][] SORT={{-35,-56},{-35,-46},{-34,-46},{-34,-39},{-35,-39},{-35,-37},{-19,-37},{-19,-27},{8,-27},{8,-31},{9,-31},{9,-32}};
     static final int[][] RAIL={{50,-56},{50,-54},{49,-54},{49,-28},{12,-28},{12,-31},{10,-31}};
     static final int[][] BASE_W={{10,-31},{10,-6},{8,-6},{8,1}},BASE_E={{10,-31},{10,-6},{12,-6},{12,1}};
     private final ServerLevel level;private final AdaptiveSurfacePiece piece;private final HashMap<Long,LevelChunk> chunks=new HashMap<>();
