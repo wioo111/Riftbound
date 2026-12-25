@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="Private QA only"
+[[mods]]
+modId="privateqa_footing"
+version="1"
+displayName="Riftstrata native footing parity"
