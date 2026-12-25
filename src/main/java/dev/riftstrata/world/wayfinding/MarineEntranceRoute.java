@@ -25,14 +25,7 @@ final class MarineEntranceRoute {
         if(!r.is(4,48,15,Blocks.STRIPPED_SPRUCE_LOG)||!r.is(2,52,14,Blocks.SEA_LANTERN)||!r.is(6,49,14,Blocks.RED_WOOL))return null;
         if(!r.air(4,top+1,8)||!r.air(4,top+2,8)||!r.swim(4,top,8))return null;
         // Ordinary ocean water must meet the shaft laterally; reject an isolated water-filled pinhole in stone.
-        boolean entry=false;for(var d:Direction.Plane.HORIZONTAL){int dx=d.getStepX(),dz=d.getStepZ();
-            for(int y=top;y>=Math.max(47,top-1);y--){boolean clear=true;
-                for(int n=1;n<=3;n++){int x=4+n*dx,z=8+n*dz;if(!r.swim(x,y,z)){clear=false;break;}
-                    if(n==3&&!r.air(x,y+1,z)&&!(r.swim(x,y+1,z)&&r.air(x,y+2,z))){clear=false;break;}}
-                if(clear)entry=true;
-            }
-        }
-        if(!entry||!r.is(4,36,8,Blocks.SOUL_SAND))return null;
+        if(r.approach(top)==null||!r.is(4,36,8,Blocks.SOUL_SAND))return null;
         for(int y=37;y<=47;y++){var bubble=r.get(4,y,8);
             if(bubble==null||!bubble.is(Blocks.BUBBLE_COLUMN)||bubble.getValue(BubbleColumnBlock.DRAG_DOWN)||!r.down(4,y,9))return null;
         }
@@ -60,12 +53,41 @@ final class MarineEntranceRoute {
         if(x==4&&z==8&&y>=37&&y<top-1)
             return new WayfindingTargets.FieldInteraction(r.rising(4,y,8)?"sea.rise":"sea.surface_swim",mark);
         if(Math.abs(x-4)<=1&&z>=8&&z<=10&&y>=top-2&&y<=top+1){
+            var approach=r.approach(top);if(approach!=null&&approach.dry())return new WayfindingTargets.FieldInteraction("sea.bank",approach.outside());
             var down=r.down(4,top,9)?r.at(4,top,9):r.at(4,top-1,9);
             return new WayfindingTargets.FieldInteraction("sea.descent",down);
         }
         if(x==4&&z==9&&y>39&&y<top)
             return new WayfindingTargets.FieldInteraction("sea.bottom_turn",r.at(4,37,13));
         return new WayfindingTargets.FieldInteraction(top<=49?"sea.buoy":"sea.high_surface",mark);
+    }
+    record Access(boolean dry,BlockPos outside){}
+    @Nullable private Access approach(int top){
+        Access dry=null;
+        for(var d:Direction.Plane.HORIZONTAL){
+            int dx=d.getStepX(),dz=d.getStepZ();
+            for(int y=top;y>=Math.max(47,top-1);y--){
+                for(int n=1;n<=3;n++){
+                    int x=4+n*dx,z=8+n*dz;
+                    if(!swim(x,y,z)){
+                        // n=2 or 3 is outside the generated 3×3 shaft. Accept an actual bank only after
+                        // a swimmer can surface in the cell next to it; a high rim is not an exit.
+                        if(n>=2&&air(x-dx,y+1,z-dz)&&air(x-dx,y+2,z-dz))
+                            for(int h=y;h<=y+1;h++)if(standing(x,h,z))dry=new Access(true,at(x,h,z));
+                        break;
+                    }
+                    if(n==3&&(air(x,y+1,z)||swim(x,y+1,z)&&air(x,y+2,z)))return new Access(false,at(x,y,z));
+                }
+            }
+        }
+        return dry;
+    }
+    private boolean standing(int x,int y,int z){
+        var q=at(x,y-1,z);var floor=get(x,y-1,z);
+        return floor!=null&&floor.getFluidState().isEmpty()&&!floor.is(Blocks.MAGMA_BLOCK)&&!floor.is(Blocks.CACTUS)
+                &&!floor.is(Blocks.CAMPFIRE)&&!floor.is(Blocks.SOUL_CAMPFIRE)
+                &&floor.isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE,q)
+                &&air(x,y,z)&&air(x,y+1,z);
     }
     private BlockPos at(int x,int y,int z){return p.getPosition().offset(x,y,z);}
     @Nullable private BlockState get(int x,int y,int z){
