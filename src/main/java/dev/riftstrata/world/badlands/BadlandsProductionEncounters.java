@@ -60,20 +60,30 @@ public final class BadlandsProductionEncounters {
         return UUID.nameUUIDFromBytes(("riftstrata:town_guard/"+l.dimension().location()+"/"+l.getSeed()+"/"+i.root().toLong()+"/"+
                 i.origin().asLong()+"/"+i.rotation()+"/"+i.version()+"/"+area+"/"+index).getBytes(StandardCharsets.UTF_8));
     }
+    private static boolean liveNear(ServerLevel l,BlockPos p,int radius){
+        return l.players().stream().anyMatch(a->a.isAlive()&&a.gameMode.getGameModeForPlayer()==net.minecraft.world.level.GameType.SURVIVAL
+                &&a.distanceToSqr(p.getX()+.5,p.getY()+.5,p.getZ()+.5)<=radius*radius);
+    }
+    private static boolean eligible(ServerLevel l,BlockPos p){
+        return l.getDifficulty()!=Difficulty.PEACEFUL&&l.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING)
+                &&liveNear(l,p,40);
+    }
     public static boolean awaitingEntityTicks(ServerLevel l,BadlandsProductionTown.Instance i,String area,int n){
         var sites=Source.SITES.get(area);
         if(sites==null||n<0||n>=sites.size()||!i.valid())return false;
         var p=i.world(sites.get(n).local());
-        return !l.isPositionEntityTicking(p)||!owns(l,i,p);
+        return eligible(l,p)&&(!l.isPositionEntityTicking(p)||!owns(l,i,p));
     }
     public static Attempt attempt(ServerLevel l,BadlandsProductionTown.Instance i,String area,int siteIndex){
         var sites=Source.SITES.get(area);if(sites==null||siteIndex<0||siteIndex>=sites.size()||!i.valid())return Attempt.SKIP;
         var site=sites.get(siteIndex);var p=i.world(site.local());UUID id=uuid(l,i,area,siteIndex);
         // Entity-ticking is required before consulting the native UUID index.
         // No tickets are ever requested. Retrying the same exact site is safe.
-        if(l.getDifficulty()==Difficulty.PEACEFUL||!l.isPositionEntityTicking(p)||!owns(l,i,p))return Attempt.RETRY_NOT_READY;
+        if(!eligible(l,p))return Attempt.SKIP;
+        if(!l.isPositionEntityTicking(p)||!owns(l,i,p))return Attempt.RETRY_NOT_READY;
         var old=l.getEntity(id);
         if(old!=null)return old.getType()==BuiltInRegistries.ENTITY_TYPE.get(site.type())?Attempt.SPAWNED:Attempt.SKIP;
+        if(liveNear(l,p,4))return Attempt.RETRY_OCCUPIED;
         var type=BuiltInRegistries.ENTITY_TYPE.getOptional(site.type()).orElse(null);
         if(type==null||!(type.create(l) instanceof Mob mob))return Attempt.SKIP;
         mob.setUUID(id);mob.setPersistenceRequired();
