@@ -1,8 +1,28 @@
 """Independent fixed region order, weighted member prefix, and terminal result audit."""
-import json,re,zipfile,sys
+import hashlib,json,re,zipfile
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'recovery_native_qa'))
-from selection import cohort,JavaRandom,sha
+D=Path(__file__).resolve().parent
+MANIFEST_SHA='8197f2102c1c4c198ea71ad720b0cb93f7ab5d6a0a946269d40385687df9658f'
+def sha(p):
+    with Path(p).open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def cohort(index):
+    path=D/'unbiased_cohort_v1.json';assert sha(path)==MANIFEST_SHA
+    m=json.loads(path.read_text());row=m['rows'][index]
+    dig=hashlib.sha256((m['domain']+'|'+str(index)).encode()).digest()
+    assert row==dict(index=index,sha256=dig.hex(),seed=int.from_bytes(dig[:8],'big',signed=True),placementRegionCenter=[int.from_bytes(dig[8:12],'big')%33-16,int.from_bytes(dig[12:16],'big')%33-16])
+    return row
+class JavaRandom:
+    def __init__(self,seed):self.seed=(seed^0x5deece66d)&((1<<48)-1)
+    def next(self,bits):self.seed=(self.seed*0x5deece66d+11)&((1<<48)-1);return self.seed>>(48-bits)
+    def below(self,n):
+        assert n>0
+        if n&(n-1)==0:return n*self.next(31)>>31
+        while True:
+            bits=self.next(31);v=bits%n
+            if bits-v+n-1<1<<31:return v
+    def long(self):
+        def signed(v):return v if v<1<<31 else v-(1<<32)
+        return (signed(self.next(32))<<32)+signed(self.next(32))
 FAMILIES={
  'BADLANDS':('wild_badlands_settlement','wild_badlands_settlement'),
  'LOST':('long_night_villages','long_night/lost_village'),

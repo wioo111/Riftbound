@@ -83,7 +83,7 @@ def main():
         before=tree(donor);assert before==prior['worldFiles'];foot=prior['selection']['footprint']
         if a.mode=='physical':assert absent(donor,dimension,foot)==prior['virgin'] and prior['virgin']['allAbsent']
     # Independent clone only; no hardlink or sharing mutable world files.
-    assert mem()>=int(4.5*1024**3) and shutil.disk_usage(W).free>=2*1024**3+(sum((donor/q).stat().st_size for q in before)if donor else 0)
+    assert mem()>=int(4.5*1024**3) and shutil.disk_usage(W).free>=5*1024**3+128*1024**2+(sum((donor/q).stat().st_size for q in before)if donor else 0)
     with socket.socket()as s:s.bind(('127.0.0.1',a.port))
     run.mkdir();world=run/'StructureCohortSynthetic'
     if donor:
@@ -116,7 +116,7 @@ def main():
                 try:proc.stdin.write(''.join(f'execute in {d} run forceload query\n' for d in sorted(DIMS))+'save-all flush\nstop\n');proc.stdin.flush()
                 except BrokenPipeError:pass
         while True:
-            if stop is None and (mem()<2*1024**3 or shutil.disk_usage(W).free<700*1024**2 or time.monotonic()-started>2400 or (run/'abort.flag').exists()):normal('safety')
+            if stop is None and (mem()<2*1024**3 or shutil.disk_usage(W).free<5*1024**3 or time.monotonic()-started>2400 or (run/'abort.flag').exists()):normal('safety')
             if stopAt is not None and proc.poll()is None and time.monotonic()-stopAt>120:
                 stop='graceful-timeout';proc.terminate()
                 try:proc.wait(timeout=15)
