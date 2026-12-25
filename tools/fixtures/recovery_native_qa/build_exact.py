@@ -3,17 +3,31 @@ from pathlib import Path
 import hashlib, json, os, re, shutil, subprocess, sys, zipfile
 from restore_toolchain import ROOT,WORK,GECKO,digest
 
-if len(sys.argv) not in(3,4) or (len(sys.argv)==4 and sys.argv[3]!='--omit-historical-media') or sys.argv[1]!='--sole-build-slot' or not re.fullmatch('[a-f0-9]{64}|[a-f0-9]{40}',sys.argv[2]):sys.exit('usage: build_exact.py --sole-build-slot FULL_GIT_SHA')
-if shutil.disk_usage(WORK).free<6*1024**3:raise ValueError('reserved 5 GiB floor plus 1 GiB for this detached Gradle build')
-sha=sys.argv[2];spec=Path(__file__).resolve().parent
-src=WORK/('source-'+sha[:12]);out=WORK/('actual-'+sha[:12]);out.mkdir(exist_ok=False)
-if src.exists():raise ValueError('want new detached checkout')
-if len(sys.argv)==4:
-    from lean_checkout import checkout
-    hist=out/'archival-media-checkout-manifest.json';thin=checkout(src,sha,hist);print('Archival-only media already held in immutable Git:',thin['count'],thin['bytes'],'bytes not duplicated in this new QA snapshot',flush=True)
+options=('--omit-historical-media','--prepare-lean','--resume-prepared-lean')
+if len(sys.argv) not in(3,4) or (len(sys.argv)==4 and sys.argv[3]not in options) or sys.argv[1]!='--sole-build-slot' or not re.fullmatch('[a-f0-9]{64}|[a-f0-9]{40}',sys.argv[2]):sys.exit('usage: build_exact.py --sole-build-slot FULL_GIT_SHA [--omit-historical-media|--prepare-lean|--resume-prepared-lean]')
+sha=sys.argv[2];spec=Path(__file__).resolve().parent;mode=sys.argv[3]if len(sys.argv)==4 else None
+# A fully materialized preflight has already spent its checkout budget. Preserve the same 5 GiB absolute reserve.
+reserve=5*1024**3+(640*1024**2 if mode=='--resume-prepared-lean'else 1024**3)
+if shutil.disk_usage(WORK).free<reserve:raise ValueError('reserved 5 GiB floor plus remaining detached build budget')
+src=WORK/('source-'+sha[:12]);out=WORK/('actual-'+sha[:12]);hist=out/'archival-media-checkout-manifest.json'if mode else None
+def head():return subprocess.check_output(['git','rev-parse','HEAD'],cwd=src,text=True).strip()
+def status():return subprocess.check_output(['git','status','--porcelain'],cwd=src)
+go=out/'prepared-source-only.json'
+if mode=='--resume-prepared-lean':
+    assert src.is_dir()and not src.is_symlink()and {p.name for p in out.iterdir()}=={hist.name,go.name}
+    assert not (src/'build').exists()and not status()
+    prepared=json.loads(go.read_bytes());assert prepared['source']==sha==head()and prepared['archivedMediaReceipt']==digest(hist)and not prepared['startedJVM']
 else:
-    hist=None;subprocess.run(['git','worktree','add','--detach',str(src),sha],check=True,cwd=ROOT,stdout=subprocess.DEVNULL)
-if subprocess.check_output(['git','rev-parse','HEAD'],cwd=src,text=True).strip()!=sha:raise ValueError('wrong revision')
+    if src.exists():raise ValueError('want new detached checkout')
+    out.mkdir(exist_ok=False)
+    if mode:
+        from lean_checkout import checkout
+        thin=checkout(src,sha,hist);print('Archival-only media already held in immutable Git:',thin['count'],thin['bytes'],'bytes not duplicated in this new QA snapshot',flush=True)
+    else:subprocess.run(['git','worktree','add','--detach',str(src),sha],check=True,cwd=ROOT,stdout=subprocess.DEVNULL)
+if head()!=sha:raise ValueError('wrong revision')
+if mode=='--prepare-lean':
+    assert not status();go.write_text(json.dumps(dict(source=sha,archivedMediaReceipt=digest(hist),startedJVM=False),indent=2)+'\n');print('NEW_SNAPSHOT_CHECKOUT_ONLY',sha,digest(go));raise SystemExit(0)
+if subprocess.run(['pgrep','-x','java'],stdout=subprocess.DEVNULL).returncode==0:raise RuntimeError('an active JVM still holds the single-use QA lease')
 java=Path(json.loads((WORK/'jdk-receipt.json').read_text())['java_home'])
 gecko=ROOT/'libs'/GECKO
 expected=json.loads((WORK/'gecko-receipt.json').read_text())['sha256']
