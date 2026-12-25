@@ -42,10 +42,10 @@ CACHES = (
     Cache("whale","far_rift/sites/whale_skeleton",("far_rift/sites/whale_skeleton","far_rift/sites/whale_skeleton_compact"),"minecraft:chests/shipwreck_supply","rift_featherbone"),
     Cache("court","far_rift/sites/collapsed_palace",("far_rift/sites/collapsed_palace",),"minecraft:chests/stronghold_corridor","old_king_seal",("ash_oath_sword",)),
     Cache("star","far_rift/sites/starlit_observatory",("far_rift/sites/starlit_observatory",),"minecraft:chests/shipwreck_map","star_fragment"),
-    Cache("grave","wild_badlands_settlement",("wild_badlands/settlement",),d("grave"),"ash_pocket_watch",("gravedigger_shovel",)),
-    Cache("hunter","wild_badlands_settlement",("wild_badlands/settlement",),d("hunter"),"hunter_finger",("pale_hunter_bow",)),
-    Cache("tower","wild_badlands_settlement",("wild_badlands/settlement",),d("tower"),"silent_copper_bell",("funeral_bell_axe","ringing_arrow")),
-    Cache("chapel","wild_badlands_settlement",("wild_badlands/settlement",),d("chapel"),"hollow_mask",("holy_salt_bottle",)),
+    Cache("grave","wild_badlands_settlement",("wild_badlands/settlement_compact",),d("grave"),"ash_pocket_watch",("gravedigger_shovel",)),
+    Cache("hunter","wild_badlands_settlement",("wild_badlands/settlement_compact",),d("hunter"),"hunter_finger",("pale_hunter_bow",)),
+    Cache("tower","wild_badlands_settlement",("wild_badlands/settlement_compact",),d("tower"),"silent_copper_bell",("funeral_bell_axe","ringing_arrow")),
+    Cache("chapel","wild_badlands_settlement",("wild_badlands/settlement_compact",),d("chapel"),"hollow_mask",("holy_salt_bottle",)),
 )
 # Same reward in either naturally selected observatory variant. Keep both items
 # that were fixed in the compact barrel; no vanilla table had been assigned.

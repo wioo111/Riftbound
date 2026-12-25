@@ -1,0 +1,24 @@
+{
+  "name": "riftstrata:wild_badlands/settlement_compact",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "riftstrata:wild_badlands/settlement_compact_a",
+        "processors": "riftstrata:long_night/frame_anchor",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "riftstrata:wild_badlands/settlement_compact_b",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

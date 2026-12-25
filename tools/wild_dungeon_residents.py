@@ -10,7 +10,7 @@ import wild_dungeon_loot as loot
 import immersion_bone_den as bone_den
 import wild_hunter_props as hunter
 
-D = "wild_badlands/settlement"
+D = "wild_badlands/settlement_compact"
 VILLAGES = (
     (("bell_keeper",(7,7,9)),("ash_feather_hunter",(6,7,12)),("corpse_dog",(24,7,29)),("bone_stitcher",(24,7,25)),
      ("silent_miner",(11,1,47)),("acid_beetle",(7,1,44)),("lampless_watchman",(23,7,39)),

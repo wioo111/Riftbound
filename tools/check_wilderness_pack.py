@@ -24,7 +24,19 @@ def check(jar):
         names = set(z.namelist())
         assert not any("Observer" in name or "/privateqa/" in name for name in names)
         main = "data/riftstrata/"
-        id = "wild_badlands/settlement"
+        official="wild_badlands/settlement"
+        published={"":"6fdb50c6f69f3b6aa627d687baf674042e7923080ef1b7ac1f53508a8e08659e",
+                   "_a":"c25dd0cbc2aff69e5b3619f66e2e939bbd024d3388253ee4e882954f4d768778",
+                   "_b":"23872658ddeac1eab5f93fd792451abc7d7a625308d36c56960dffe260291f15"}
+        source_root=Path(__file__).resolve().parents[1]/"src/main/resources/data/riftstrata"
+        for suffix,pin in published.items():
+            rel="structures/"+official+suffix+".nbt"
+            raw=(source_root/rel).read_bytes();assert hashlib.sha256(raw).hexdigest()==pin
+            current=z.read(main+rel);assert gzip.decompress(current)==gzip.decompress(raw)
+            doc,_=preview_layout(current);assert coords(doc["size"][1])==(43,18,35)
+        original_pool=json.loads(z.read(main+"worldgen/template_pool/"+official+".json"))
+        assert {r["element"]["location"]for r in original_pool["elements"]}=={"riftstrata:"+official+"_a","riftstrata:"+official+"_b"}
+        id = "wild_badlands/settlement_compact"
         pool = json.loads(z.read(main+"worldgen/template_pool/"+id+".json"))
         assert {row["element"]["location"] for row in pool["elements"]} == {f"riftstrata:{id}_a", f"riftstrata:{id}_b"}
         assert {row["element"]["location"]:row["element"]["processors"] for row in pool["elements"]} == {
