@@ -103,17 +103,18 @@ final class WayfindingDirectory extends SavedData {
                 || !spec.dimension().equals(level.dimension())) return null;
         // Only the remembered root itself may refute its presence; missing/unloaded is UNKNOWN.
         // Recheck at most the existing eight rows, and never request a chunk.
+        var uncertain=new java.util.HashSet<Long>();
         for (var item : List.copyOf(entries.getOrDefault(target,List.of()))) {
             if (item.landmarkRoot()==null) continue;
             long root=item.landmarkRoot();
             var chunk=level.getChunkSource().getChunkNow(ChunkPos.getX(root),ChunkPos.getZ(root));
-            if (chunk!=null) observeLandmarkRoot(target,root,
-                    WayfindingTargets.witnessedLandmarkCenter(level,target,chunk));
+            if(chunk!=null){var seen=WayfindingTargets.observeLandmark(level,target,chunk);
+                if(seen==null)uncertain.add(root);else observeLandmarkRoot(target,root,seen.at());}
         }
         Entry best = null;
         long distance = RANGE_SQUARED + 1;
         for (var item : entries.getOrDefault(target,List.of())) {
-            if (item.landmarkRoot() == null || !LANDMARK_EVIDENCE.equals(item.evidence()) || item.ruined()
+            if (item.landmarkRoot() == null || uncertain.contains(item.landmarkRoot()) || !LANDMARK_EVIDENCE.equals(item.evidence()) || item.ruined()
                     || item.demolished() || !level.getWorldBorder().isWithinBounds(item.at())) continue;
             long candidate = Wayfinding.horizontalDistance(origin,item.at());
             if (candidate < distance) { distance=candidate;best=item; }
