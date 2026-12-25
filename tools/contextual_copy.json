@@ -1506,5 +1506,21 @@
   "riftstrata.wayfinding.field.no_charge": [
     "未收款。%s",
     "No payment taken. %s"
+  ],
+  "riftstrata.summon_sensing.mine.sorting_gate": [
+    "分选厅的北门。绕过矿槽进车间。",
+    "The sorting hall’s north door. Skirt the ore bins to reach the workshop."
+  ],
+  "riftstrata.summon_sensing.mine.rail_gate": [
+    "装卸台的北门。沿站台走，记住来路。",
+    "The loading platform’s north door. Follow the platform and note the way back."
+  ],
+  "riftstrata.summon_sensing.mine.sorting_furnace": [
+    "矿槽旁有座高炉，可带燃料冶炼矿料。",
+    "A blast furnace stands beside the ore bins. Bring fuel to smelt ore."
+  ],
+  "riftstrata.summon_sensing.mine.rail_anvil": [
+    "装卸台下有铁砧，可用合适材料修装备。",
+    "An anvil stands below the loading platform. Bring matching material to repair your gear."
   ]
 }

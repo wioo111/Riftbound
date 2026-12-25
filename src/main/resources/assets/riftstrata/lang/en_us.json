@@ -1574,5 +1574,9 @@
   "riftstrata.wayfinding.field.at_threshold": "You’re at the entrance to %s. Note the way back before going in.",
   "riftstrata.wayfinding.field.at_water_threshold": "You’ve reached the buoy above %s. Follow the lights down to the first air bell.",
   "riftstrata.wayfinding.field.trade_refresh": "No payment taken. Clear the trade slots, then check the new chart.",
-  "riftstrata.wayfinding.field.no_charge": "No payment taken. %s"
+  "riftstrata.wayfinding.field.no_charge": "No payment taken. %s",
+  "riftstrata.summon_sensing.mine.sorting_gate": "The sorting hall’s north door. Skirt the ore bins to reach the workshop.",
+  "riftstrata.summon_sensing.mine.rail_gate": "The loading platform’s north door. Follow the platform and note the way back.",
+  "riftstrata.summon_sensing.mine.sorting_furnace": "A blast furnace stands beside the ore bins. Bring fuel to smelt ore.",
+  "riftstrata.summon_sensing.mine.rail_anvil": "An anvil stands below the loading platform. Bring matching material to repair your gear."
 }

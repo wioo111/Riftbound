@@ -1574,5 +1574,9 @@
   "riftstrata.wayfinding.field.at_threshold": "已到%s的入口。认住来路，再往里走。",
   "riftstrata.wayfinding.field.at_water_threshold": "已到%s的浮标。沿灯下潜，先找气室。",
   "riftstrata.wayfinding.field.trade_refresh": "旧图未收款。取回交易栏里的物品，再看新图。",
-  "riftstrata.wayfinding.field.no_charge": "未收款。%s"
+  "riftstrata.wayfinding.field.no_charge": "未收款。%s",
+  "riftstrata.summon_sensing.mine.sorting_gate": "分选厅的北门。绕过矿槽进车间。",
+  "riftstrata.summon_sensing.mine.rail_gate": "装卸台的北门。沿站台走，记住来路。",
+  "riftstrata.summon_sensing.mine.sorting_furnace": "矿槽旁有座高炉，可带燃料冶炼矿料。",
+  "riftstrata.summon_sensing.mine.rail_anvil": "装卸台下有铁砧，可用合适材料修装备。"
 }
