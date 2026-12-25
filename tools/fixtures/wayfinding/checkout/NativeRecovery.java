@@ -158,8 +158,13 @@ public final class NativeRecovery {
         public static void boxOpen(net.minecraftforge.event.entity.player.PlayerContainerEvent.Open e){
             if(!(e.getEntity() instanceof ServerPlayer p)||!enabled(p))return;
             var src=clicked.remove(p);if(src==null||p.serverLevel().getGameTime()-src.tick()>2||!(e.getContainer() instanceof ChestMenu m))return;
-            var at=src.at();var c=p.serverLevel().getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);if(c==null||m.getContainer()!=c.getBlockEntity(at))return;
-            var before=contents(m.getContainer());if(!records(before).isEmpty())boxes.put(p,new OpenBox(src,m.containerId,carried(p),before));
+            var at=src.at();var c=p.serverLevel().getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);
+            if(c==null||!(c.getBlockEntity(at) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity nativeBox)||m.getContainer()!=nativeBox)return;
+            // The observer must never be the first getter that unpacks the chest. Read only already materialized NBT.
+            var raw=nativeBox.saveWithoutMetadata();if(raw.contains("LootTable"))return;
+            var list=raw.getList("Items",net.minecraft.nbt.Tag.TAG_COMPOUND);var before=new ArrayList<ItemStack>();
+            for(int i=0;i<list.size();i++)before.add(ItemStack.of(list.getCompound(i)));
+            if(!records(before).isEmpty())boxes.put(p,new OpenBox(src,m.containerId,carried(p),before));
         }
         @net.minecraftforge.eventbus.api.SubscribeEvent
         public static void boxClose(net.minecraftforge.event.entity.player.PlayerContainerEvent.Close e){
@@ -179,9 +184,10 @@ public final class NativeRecovery {
             log("OBSERVED_NATURAL_ARCHAEOLOGY root="+b.root()+" pos="+b.at()+" actualBrushReward="+item.save(new CompoundTag())+" elapsedTicks="+(p.serverLevel().getGameTime()-b.tick()));
             brushes.remove(p);
         }
-        @net.minecraftforge.eventbus.api.SubscribeEvent
+        @net.minecraftforge.eventbus.api.SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.LOWEST,receiveCanceled=true)
         public static void read(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem e){
-            if(!(e.getEntity() instanceof ServerPlayer p)||!enabled(p)||!p.isShiftKeyDown())return;
+            if(!(e.getEntity() instanceof ServerPlayer p)||!enabled(p)||!p.isShiftKeyDown()
+                ||!e.isCanceled()||e.getCancellationResult()!=net.minecraft.world.InteractionResult.CONSUME)return;
             var item=e.getItemStack();var remembered=found.get(p);
             if(remembered==null||!ItemStack.isSameItemSameTags(remembered,item))return;
             var target=VillageWayfinding.fieldTarget(item);if(target==null)return;var prior=journeys.get(p);if(prior!=null&&prior.target.equals(target))return;
@@ -212,8 +218,13 @@ public final class NativeRecovery {
                 if(!p.onGround()&&!p.isInWater()&&!p.onClimbable())return;
                 // The exact resident source and optional chart root must identify this block as an entrance.
                 var actual=dev.riftstrata.world.wayfinding.Wayfinding.observedOverworldSite(l,j.target,at,j.chartRoot);
+                if((actual==null||actual.status()!=dev.riftstrata.world.wayfinding.Wayfinding.Status.ENTRANCE)&&(p.isInWater()||p.onClimbable())){
+                    actual=dev.riftstrata.world.wayfinding.Wayfinding.observedOverworldSite(l,j.target,at.above(),j.chartRoot);
+                    if(actual==null||actual.status()!=dev.riftstrata.world.wayfinding.Wayfinding.Status.ENTRANCE)
+                        actual=dev.riftstrata.world.wayfinding.Wayfinding.observedOverworldSite(l,j.target,at.below(),j.chartRoot);
+                }
                 if(actual!=null&&actual.status()==dev.riftstrata.world.wayfinding.Wayfinding.Status.ENTRANCE){
-                    j.door=at.immutable();log("OBSERVED_NATURAL_THRESHOLD target="+j.target+" door="+at+" from="+j.start+" chartRoot="+j.chartRoot+" sampledDiscontinuity="+j.discontinuous);
+                    j.door=actual.position().immutable();log("OBSERVED_NATURAL_THRESHOLD target="+j.target+" door="+actual.position()+" actualFeet="+at+" from="+j.start+" chartRoot="+j.chartRoot+" sampledDiscontinuity="+j.discontinuous);
                 }return;
             }
             if(j.farPoint==null&&at.distSqr(j.door)>400){j.farPoint=at.immutable();return;}
