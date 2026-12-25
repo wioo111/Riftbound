@@ -43,6 +43,27 @@ def check(src, repo):
     for x,z in route:
         for y,v in ((24,'air'),(25,'stone'),(26,'stone')):
             assert not travel(lambda a,b,c:v if(a,b,c)==(x,y,z) else state(a,b,c))
+    # Actual ordinary route to the wagon. The direct south approach is blocked by a structural member.
+    wagon=[(x,25,142) for x in range(72,83)]+[(82,25,z) for z in range(141,135,-1)]+[(82,26,z) for z in range(135,132,-1)]+[(81,26,133),(81,26,132)]
+    road=next(v for v in data['containers'] if v['key']=='road_supply')
+    assert road['table']=='riftstrata:chests/reshape/lost_village/road_supply' and tuple(road['block'])==(82,26,132)
+    mats={'coarse_dirt','packed_mud','grass_block','spruce_log','spruce_planks'}
+    def wagon_path(read):
+        for i,(x,y,z) in enumerate(wagon):
+            if read(x,y-1,z).split(':')[0] not in mats or read(x,y,z)!='air' or read(x,y+1,z)!='air':return False
+            if i:
+                a,b,c=wagon[i-1]
+                if abs(x-a)+abs(z-c)!=1 or abs(y-b)>1 or y!=b and (read(a,b+2,c)!='air' or read(x,y+2,z)!='air'):return False
+        return True
+    assert len(wagon)==22 and wagon_path(state)
+    assert state(81,27,134)=='spruce_log:axis=x' # actually obstructed direct south shortcut on the alternate board
+    for x,y,z in wagon:
+        for h,replacement in ((y-1,'air'),(y,'stone'),(y+1,'stone')):
+            assert not wagon_path(lambda a,b,c:replacement if (a,b,c)==(x,h,z) else state(a,b,c))
+    def usable_box(body,above):
+        return body.startswith('barrel:') or body.startswith('chest:') and above=='air'
+    assert not usable_box('chest:facing=east','dark_oak_log') and usable_box('barrel:facing=west','dark_oak_log')
+    usable=usable_box(state(82,26,132),state(82,27,132))
     rot=lambda x,z:(143-z,x)
     cells=set(fixed)|{(x,25,z)for x,z in route}
     for x,y,z in cells:
@@ -53,7 +74,7 @@ def check(src, repo):
     assert any(tuple(v['block'])==(58,28,89) for v in data['containers'])
     return dict(scope='independent serialized production source; no native, client, or unassisted survival claim',
                 tiles=81,originalMarkerKeys=15,physicalAnchorsWithBacking=16,entranceFloor=dict(floor),
-                entranceSteps=30,blockedOrMissingStepNegatives=90,forgeRoomClearColumns=36,
+                entranceSteps=30,blockedOrMissingStepNegatives=90,forgeRoomClearColumns=36,wagonWalk=22,wagonObstructionCases=66,wagonSourceContainer=state(82,26,132),wagonSourceAbove=state(82,27,132),wagonCanOpen=usable,
                 forgeNativeCage=state(108,30,66),naturalResidents=len(data['encounters']),sourceGridSHA=manifest['gridSHA'])
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('source',nargs='?',type=Path,default=Path('.'));args=p.parse_args()

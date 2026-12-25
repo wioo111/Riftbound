@@ -76,7 +76,7 @@ print('PASS 14 actual registered field-loot table filters, 10 existing navigable
 # An explicit directional reading may describe landmarks. It cannot manufacture world sounds, e.g.
 # ring the rural warning bell before the player actually touches it or imply a live creature in a cleared nest.
 trace=src('wayfinding/SummonSensing.java').split('public static boolean traceApproach(',1)[1].split('private static void accept(',1)[0]
-assert 'SoundEvents' not in trace and trace.count('DirectionCue.visibleTrace(')==2 and 'DirectionCue.point(' not in trace
+assert 'SoundEvents' not in trace and trace.count('DirectionCue.visibleTrace(')>=2 and 'DirectionCue.point(' not in trace
 cue=src('wayfinding/DirectionCue.java')
 assert 'point(player,target,instruction,particle,null,true)' in cue and 'if(sound!=null)player.connection.send(' in cue
 # Exact actual source dimensions and historical assets, not guessed layouts.

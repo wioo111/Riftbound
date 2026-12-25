@@ -192,6 +192,10 @@ public final class SummonSensing {
             case "deep_sea_trench" -> ParticleTypes.GLOW;
             default -> ParticleTypes.END_ROD;
         };
+        if(target.equals("lost_village")){
+            var wagon=LostVillageMapRoute.wagon(player.serverLevel(),at,player.blockPosition());
+            if(wagon!=null){DirectionCue.visibleTrace(player,wagon.position(),Component.translatable(TEXT+wagon.key()),particle);return true;}
+        }
         if(target.equals("ancient_waystation")||target.equals("expansion_mine")||target.equals("deep_sea_trench")){
             var cue=WayfindingTargets.fieldDoorCue(player.serverLevel(),target,at,player.blockPosition());
             if(cue!=null){DirectionCue.visibleTrace(player,cue.position(),Component.translatable(TEXT+cue.key()),particle);return true;}
