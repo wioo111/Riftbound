@@ -1,5 +1,9 @@
 package dev.riftstrata.world.dungeon;
 
+import dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure;
+import dev.riftstrata.world.reshape.AdaptiveBuriedSites;
+import dev.riftstrata.world.reshape.AdaptiveSurfacePiece;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.mojang.datafixers.util.Either;
