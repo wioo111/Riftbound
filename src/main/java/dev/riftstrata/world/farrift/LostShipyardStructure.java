@@ -212,7 +212,8 @@ public final class LostShipyardStructure extends Structure {
                 if(!props.getString("facing").equals("up")||!props.getString("open").equals("false"))return false;
                 var n=block.getCompound("nbt");
                 if(n.size()!=2||!n.getString("id").equals("minecraft:barrel")
-                    ||!n.getString("LootTable").equals("minecraft:chests/shipwreck_"+fields[1]))return false;
+                    ||(!n.getString("LootTable").equals("minecraft:chests/shipwreck_"+fields[1])
+                        &&!n.getString("LootTable").equals("riftstrata:chests/wilderness/shipyard_"+fields[1])))return false;
             }else if(block.contains("nbt"))return false;
         }
         return true;

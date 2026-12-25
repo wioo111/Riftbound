@@ -217,7 +217,10 @@ public final class FullIceTempleStructure extends Structure {
             if(expected.equals("redstone_lamp")&&!props.getString("lit").equals("false"))return false;
             if(expected.equals("barrel")){
                 var loot=rec.getCompound("nbt");
-                if(!loot.getString("id").equals("minecraft:barrel")||!loot.getString("LootTable").equals("minecraft:chests/igloo_chest")||loot.contains("Items"))return false;
+                if(!loot.getString("id").equals("minecraft:barrel")
+                    ||(!loot.getString("LootTable").equals("minecraft:chests/igloo_chest")
+                        &&!loot.getString("LootTable").equals("riftstrata:chests/wilderness/full_ice_temple"))
+                    ||loot.contains("Items"))return false;
             }else if(rec.contains("nbt"))return false;
         }
         return true;
