@@ -15,7 +15,7 @@ public final class OceanDistrictLayout {
     private static final int[][] C={{0,27},{40,67},{80,27},{40,-13},{80,-53}};
     private static final int[][] K={{40,27},{80,67},{80,-13},{40,-53}};
     private static final int[][] PORTS={{5,5},{19,5},{5,19},{19,19}};
-    private static final String[] BODY={"archive","market","foundry","ossuary","relay"};
+    private static final String[] BODY_NAMES={"archive","market","foundry","ossuary","relay"};
     public record Spec(MarineAdaptivePiece.Role role,ResourceLocation asset,BlockPos pos,Rotation rotation,int upper){}
     private static Spec at(MarineAdaptivePiece.Role r,String id,BlockPos c,int x,int y,int z,Rotation rot,int upper){return new Spec(r,new ResourceLocation("riftstrata",id),c.offset(x,y,z),rot,upper);}
     private static String face(int[] p,int[] k){return p[0]<k[0]?"w":p[0]>k[0]?"e":p[1]<k[1]?"n":"s";}
@@ -24,7 +24,7 @@ public final class OceanDistrictLayout {
         var out=new ArrayList<Spec>(62);out.add(at(ROOT,root,center,-15,0,-14,Rotation.NONE,upper));
         for(int i=0;i<5;i++){
             int x=C[i][0]*sign,z=C[i][1];
-            out.add(at(BODY,"abyss/district/body_"+BODY[i],center,x-12,12,z-12,Rotation.NONE,0));
+            out.add(at(BODY,"abyss/district/body_"+BODY_NAMES[i],center,x-12,12,z-12,Rotation.NONE,0));
             for(var p:PORTS)out.add(at(SHAFT,"abyss/district/shaft_"+(p[0]==5?"up":"down"),center,x-12+p[0]-2,23,z-12+p[1]-2,Rotation.NONE,0));
         }
         for(int i=0;i<4;i++){
