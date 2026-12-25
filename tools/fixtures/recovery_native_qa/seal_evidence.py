@@ -33,7 +33,7 @@ def main():
         if (d/'boot-receipt.json').is_file():
             i=json.loads((d/'boot-receipt.json').read_bytes());assert i['exitCode']==0 and i['cleanSave']
         else:
-            i=json.loads((d/'receipt.json').read_bytes());assert i.get('rc',i.get('exitCode',i.get('returnCode')))==0
+            i=json.loads((d/'receipt.json').read_bytes());assert i['javaExit']==0 and i['clean'] is True
         world=d/'OneJarSynthetic' if (d/'OneJarSynthetic').is_dir()else d/'World'
         if not world.is_dir():
             options=[q for q in d.iterdir() if q.is_dir() and (q/'level.dat').is_file()];assert len(options)==1;world=options[0]
