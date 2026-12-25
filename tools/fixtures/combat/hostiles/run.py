@@ -54,8 +54,8 @@ def main():
             attempts=[x for x in events if x['event']=='attempt'];hurt=sum(x['event']=='pre_armor'for x in events);blocked=sum(x['event']=='shield_native'for x in events)
             if len(attempts)>hurt+blocked:
                 for x in attempts:
-                    if (inv:=re.search(r'invTime=(\d+)',x['details']))and int(inv[1])>10:unmatched['possible_invulnerability_reject']+=1
-                    elif 'canceled=true'in x['details']:unmatched['explicit_cancel']+=1
+                    if 'canceled=true'in x['details']:unmatched['explicit_cancel']+=1
+                    elif (inv:=re.search(r'invTime=(\d+) nativeLastHurt=([0-9.]+) bypassCooldown=false',x['details']))and int(inv[1])>10 and 'blocking=false'in x['details']and (raw:=re.search(r'raw=([0-9.]+)',x['details']))and float(raw[1])<=float(inv[2]):unmatched['native_invulnerability_gate_conditions_observed']+=1
                     else:unmatched['unresolved_no_pre_armor']+=1
         got=Counter();counts=Counter({k:n-row['initialPlayerInventoryCounts'].get(k,0)for k,n in row['actualPlayerInventoryCounts'].items()});
         for v in row['actualOfferedLoot'].values():got[v['item']]+=v['count']
