@@ -21,7 +21,16 @@ def main():
             if a.profile_native:cmd+=['--profile-native']
             for name,(path,h)in pins.items():cmd+=['--'+name,path,'--'+name+'-sha',h]
             if prior:cmd+=['--prior',prior,'--prior-sha',digest(prior),'--witnesses',W,'--witnesses-sha',digest(W)]
-            call(cmd)
+            try:call(cmd)
+            except subprocess.CalledProcessError:
+                if mode=='physical' and R.is_file():
+                    fr=json.loads(R.read_bytes())
+                    if fr['clean']and not fr['passed'] and fr['witnessSHA']==digest(W)and fr['rawSHA']==digest(run/'native.log'):
+                        out=run/'failed-independent-cold-anvil.json'
+                        if not out.exists():
+                            tmp=subprocess.run([sys.executable,'-B',str(D/'cold_readback.py'),'--diagnose-failed','--receipt',str(R),'--receipt-sha',digest(R),'--witnesses',str(W),'--witness-sha',digest(W),'--out',str(out)])
+                            assert tmp.returncode==2 and out.exists()and json.loads(out.read_bytes())['passed']is False
+                raise
         rr=json.loads(R.read_bytes());assert rr['mode']==mode and rr['passed'] and rr['clean'] and all(rr['bind'][k]==v for k,v in bind.items()) and rr['rawSHA']==digest(run/'native.log')
         print('VERIFIED_NATIVE_STAGE',mode,digest(R),rr.get('root'),flush=True)
         if mode=='detached':
