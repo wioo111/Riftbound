@@ -42,7 +42,7 @@ def verify(root):
     if name=='cave_cascade':
         # The production biome modifier deliberately appends late with its own
         # pinned holder handoff; do not infer placement from Forge add_features.
-        assert modifier=={'type':'riftstrata:cave_cascade_late','feature':key,'badlands_feature':'riftstrata:badlands_production_late'},modifier
+        assert modifier=={'type':'riftstrata:cave_cascade_late','feature':key,'badlands_feature':'riftstrata:badlands_production_late','lost_village_feature':'riftstrata:lost_village_production_late'},modifier
     else:
         assert (modifier['type'],modifier['step'],modifier['features'])==('forge:add_features',stage,key),(name,modifier)
         assert isinstance(modifier['biomes'],(list,str)) and modifier['biomes'],(name,modifier)

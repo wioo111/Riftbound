@@ -1398,5 +1398,21 @@
   "riftstrata.summon_sensing.listening": [
     "回声还远。把它留在手中，听一会儿。",
     "Keep it in hand and listen. The echo is still distant."
+  ],
+  "riftstrata.lost_village.board.retreat": [
+    "撤离路线",
+    "Evacuation route"
+  ],
+  "riftstrata.lost_village.board.cellar": [
+    "避难地窖",
+    "Shelter cellar"
+  ],
+  "riftstrata.lost_village.board.bell_tower": [
+    "钟楼",
+    "Bell tower"
+  ],
+  "riftstrata.lost_village.board.old_well": [
+    "旧井",
+    "Old well"
   ]
 }

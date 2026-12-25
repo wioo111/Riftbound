@@ -1,5 +1,6 @@
 {
   "type": "riftstrata:cave_cascade_late",
   "feature": "riftstrata:cave_cascade",
-  "badlands_feature": "riftstrata:badlands_production_late"
+  "badlands_feature": "riftstrata:badlands_production_late",
+  "lost_village_feature": "riftstrata:lost_village_production_late"
 }

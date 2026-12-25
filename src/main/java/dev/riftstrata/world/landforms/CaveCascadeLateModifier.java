@@ -15,10 +15,11 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraftforge.common.world.BiomeModifier;
 import net.minecraftforge.common.world.ModifiableBiomeInfo;
 
-record CaveCascadeLateModifier(Holder<PlacedFeature> feature, Optional<Holder<PlacedFeature>> badlandsFeature) implements BiomeModifier {
+record CaveCascadeLateModifier(Holder<PlacedFeature> feature, Optional<Holder<PlacedFeature>> badlandsFeature, Optional<Holder<PlacedFeature>> lostVillageFeature) implements BiomeModifier {
     private static final Codec<CaveCascadeLateModifier> CODEC = RecordCodecBuilder.create(i->i.group(
         PlacedFeature.CODEC.fieldOf("feature").forGetter(CaveCascadeLateModifier::feature),
-        PlacedFeature.CODEC.optionalFieldOf("badlands_feature").forGetter(CaveCascadeLateModifier::badlandsFeature)
+        PlacedFeature.CODEC.optionalFieldOf("badlands_feature").forGetter(CaveCascadeLateModifier::badlandsFeature),
+        PlacedFeature.CODEC.optionalFieldOf("lost_village_feature").forGetter(CaveCascadeLateModifier::lostVillageFeature)
     ).apply(i,CaveCascadeLateModifier::new));
     private static final ResourceKey<PlacedFeature> STARFALL = ResourceKey.create(
         Registries.PLACED_FEATURE, new ResourceLocation("riftstrata", "starfall_crater"));
@@ -38,7 +39,10 @@ record CaveCascadeLateModifier(Holder<PlacedFeature> feature, Optional<Holder<Pl
         // Late exact authored source repair follows the preserved cascade edge.
         // No-op in all chunks without a fresh successful native source witness.
         if(biome.is(BiomeTags.IS_OVERWORLD)||biome.is(new ResourceLocation("riftstrata","corruption"))||biome.is(new ResourceLocation("riftstrata","crimson")))
-            badlandsFeature.ifPresent(f->settings.addFeature(STEP,f));
+            {
+                badlandsFeature.ifPresent(f->settings.addFeature(STEP,f));
+                lostVillageFeature.ifPresent(f->settings.addFeature(STEP,f));
+            }
     }
 
     @Override public Codec<? extends BiomeModifier> codec() { return CODEC; }

@@ -84,6 +84,14 @@ public final class NativeStructureProtection {
                 case CLEAR -> plan.instance().isPresent()?DirectedStart.admitted(plan.logicalBoxes(),plan.relation()):DirectedStart.unknown();
             };
         }
+        if(id.equals("riftstrata:long_night/lost_village")&&member.getClass()==dev.riftstrata.world.lostvillage.LostVillageProductionStructure.class){
+            var plan=dev.riftstrata.world.lostvillage.LostVillageProductionStructure.nativePlan(context,state);
+            return switch(plan.verdict()){
+                case CONFLICT -> DirectedStart.absent();
+                case UNKNOWN -> DirectedStart.unknown();
+                case CLEAR -> plan.instance().isPresent()?DirectedStart.admitted(plan.logicalBoxes(),plan.relation()):DirectedStart.unknown();
+            };
+        }
         if(id.equals("riftstrata:abyss_trench")&&member.getClass()==dev.riftstrata.world.abyss.AbyssTrench.class)
             return dev.riftstrata.world.abyss.AbyssTrench.nativePlan(context,state).directed(context);
         if(id.equals("riftstrata:expansion_sunken_palace")&&member.getClass()==dev.riftstrata.world.dungeon.SunkenPalaceStructure.class)

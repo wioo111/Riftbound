@@ -31,6 +31,7 @@ public final class WorldEvents {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)
                 || !Level.OVERWORLD.equals(level.dimension())) return;
         dev.riftstrata.world.badlands.BadlandsProductionLateFeature.tick(level);
+        dev.riftstrata.world.lostvillage.LostVillageProductionLateFeature.tick(level);
         dev.riftstrata.world.badlands.BadlandsProductionAtmosphere.tick(level);
         BloodNight.observeClock(level);
         long now = level.getGameTime();

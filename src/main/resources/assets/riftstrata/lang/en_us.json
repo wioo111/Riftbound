@@ -1547,5 +1547,9 @@
   "riftstrata.wayfinding.sign.mechanical_yard_outward": "Face open land",
   "riftstrata.badlands.deep_seal_title": "Notes from the deep mine",
   "riftstrata.badlands.deep_seal_clue": "The buried arch and seal bear the same ancient mark. Hold the Old King Seal, crouch and use it toward open air to survey an ancient waystation. If no lead returns, look for old rails, copperwork and a vent shaft.",
-  "riftstrata.summon_sensing.listening": "Keep it in hand and listen. The echo is still distant."
+  "riftstrata.summon_sensing.listening": "Keep it in hand and listen. The echo is still distant.",
+  "riftstrata.lost_village.board.retreat": "Evacuation route",
+  "riftstrata.lost_village.board.cellar": "Shelter cellar",
+  "riftstrata.lost_village.board.bell_tower": "Bell tower",
+  "riftstrata.lost_village.board.old_well": "Old well"
 }

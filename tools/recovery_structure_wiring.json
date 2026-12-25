@@ -1214,13 +1214,11 @@
       "type": "riftstrata:adaptive_stock_surface"
     },
     "long_night/lost_village": {
+      "type": "riftstrata:lost_village_production",
       "biomes": "#riftstrata:has_structure/long_night/lost_village",
-      "family": "lost_village",
-      "spawn_overrides": {},
-      "start_pool": "riftstrata:long_night/lost_village",
       "step": "surface_structures",
-      "terrain_adaptation": "none",
-      "type": "riftstrata:adaptive_stock_surface"
+      "spawn_overrides": {},
+      "terrain_adaptation": "none"
     },
     "shallow_ice_temple": {
       "biomes": "#riftstrata:has_structure/micro_ice_temple",

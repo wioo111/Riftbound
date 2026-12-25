@@ -1547,5 +1547,9 @@
   "riftstrata.wayfinding.sign.mechanical_yard_outward": "背井向野",
   "riftstrata.badlands.deep_seal_title": "矿井残篇",
   "riftstrata.badlands.deep_seal_clue": "矿脉深处的古拱与印纹出自同一文明。手持旧王印，潜行时朝空气使用，便可探查古代驿站。若四周仍无回响，先去找废轨、铜饰与通风井。",
-  "riftstrata.summon_sensing.listening": "回声还远。把它留在手中，听一会儿。"
+  "riftstrata.summon_sensing.listening": "回声还远。把它留在手中，听一会儿。",
+  "riftstrata.lost_village.board.retreat": "撤离路线",
+  "riftstrata.lost_village.board.cellar": "避难地窖",
+  "riftstrata.lost_village.board.bell_tower": "钟楼",
+  "riftstrata.lost_village.board.old_well": "旧井"
 }
