@@ -1,5 +1,5 @@
 """Explicit single cloud Java lease. Build a test-only Forge observer or run it against a verified frozen native world copy."""
-import argparse,contextlib,json,os,re,shutil,socket,subprocess,sys,zipfile
+import argparse,contextlib,gzip,json,os,re,shutil,socket,subprocess,sys,time,zipfile
 from pathlib import Path
 from types import SimpleNamespace as Ns
 import cold
@@ -40,25 +40,20 @@ def build(a):
                 "districtcombatqa" in z.read("META-INF/mods.toml").decode(),"invalid private observer")
     dump(o/"observer.json",{"sourceCommit":r["sourceCommit"],"production":r["production"],"mapped":r["mapped"],"observer":cold.digest(out),
          "source":cold.digest(D/"DistrictCombat.java"),"donorSource":cold.digest(D/"MarineDonor.java"),"metadata":cold.digest(D/"META-INF/mods.toml"),"officialReceipt":a.receipt_sha})
-def execute(a):
-    W,r,o=bind(a);need=cold.need;official=cold.digest(a.official_receipt)
-    for name in ("production","observer","observer_manifest","donor","native_receipt","forge"):
+def programs(a,W,r,extra=()):
+    need=cold.need
+    for name in ("production","observer","observer_manifest","forge",*extra):
         q=getattr(a,name).resolve(strict=True);need(q.is_relative_to(W),("outside cloud",name));setattr(a,name,q)
     bindrow=json.loads(a.observer_manifest.read_text())
     need(bindrow=={"sourceCommit":r["sourceCommit"],"production":r["production"],"mapped":r["mapped"],"observer":cold.digest(a.observer),
-         "source":cold.digest(D/"DistrictCombat.java"),"donorSource":cold.digest(D/"MarineDonor.java"),"metadata":cold.digest(D/"META-INF/mods.toml"),"officialReceipt":official},"wrong probe or classpath")
+         "source":cold.digest(D/"DistrictCombat.java"),"donorSource":cold.digest(D/"MarineDonor.java"),"metadata":cold.digest(D/"META-INF/mods.toml"),"officialReceipt":a.receipt_sha},"wrong probe or classpath")
     need(cold.digest(a.production)==r["production"],"wrong official production")
     with zipfile.ZipFile(a.production) as p:
-        need(p.testzip() is None and not any(n.startswith("privateqa/") for n in p.namelist()),"test classes in production")
-    n=json.loads(a.native_receipt.read_text());need(cold.digest(a.native_receipt)==a.native_receipt_sha and n.get("clean") and n.get("passed"),"need accepted natural physical/cold donor receipt")
-    need(n.get("mode") in ("physical","cold") and n.get("pieceCount")==62 and n.get("javaExit")==0 and isinstance(n.get("forces"),dict) and len(n["forces"])==4 and all(not forced for forced in n["forces"].values()) and n.get("donorUnchanged") is not False,"invalid physical donor: detached/legacy/forced/not clean")
-    need(cold.digest(a.native_receipt.parent/"native.log")==n["rawSHA"],"lost or changed native origin raw evidence")
-    nb=n["bind"]
-    need(nb["source"]==r["sourceCommit"] and nb["production"]==r["production"] and nb["mapped"]==r["mapped"] and nb["seed"]==a.seed and n["root"]==[a.rx,a.rz],"donor/revision-root mismatch")
-    with cold.stopped(a.donor):need(cold.manifest(a.donor)==n["worldFiles"],"original donor no longer matches independent native receipt")
-    w=o/("RiftResidentQA-"+a.case);pre=o/"before.json"
-    cold.prep(Ns(donor=a.donor,copy=w,receipt=pre,rx=a.rx,rz=a.rz,seed=a.seed,case=a.case));before=json.loads(pre.read_text())
-    need(before["manifest"]==n["worldFiles"],"source movement between snapshot and copy")
+        need(p.testzip() is None and not any(n.startswith("privateqa/")for n in p.namelist()),"test classes in production")
+    return bindrow
+
+def setup(a,o,world_name,seed):
+    need=cold.need
     need(1024<=a.port<=65535,"localhost port required")
     with socket.socket() as s:s.bind(("127.0.0.1",a.port))
     libs=a.forge/"libraries";args="libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt";need((a.forge/args).is_file(),"Forge 47.3.0")
@@ -68,7 +63,22 @@ def execute(a):
     eula=(a.forge/"eula.txt")
     need(eula.is_file() and re.search(r"(?im)^eula\s*=\s*true\s*$",eula.read_text()),"no EULA acceptance in approved private Forge installation")
     (o/"eula.txt").write_text("eula=true\n")
-    (o/"server.properties").write_text(f"level-name={w.name}\nlevel-seed={a.seed}\nserver-ip=127.0.0.1\nserver-port={a.port}\nonline-mode=false\nview-distance=5\nsimulation-distance=4\ndifficulty=normal\nspawn-protection=0\nmax-tick-time=300000\n")
+    (o/"server.properties").write_text(f"level-name={world_name}\nlevel-seed={seed}\nserver-ip=127.0.0.1\nserver-port={a.port}\nonline-mode=false\nview-distance=5\nsimulation-distance=4\ndifficulty=normal\nspawn-protection=0\nmax-tick-time=300000\n")
+    return args
+
+def execute(a):
+    W,r,o=bind(a);need=cold.need;official=cold.digest(a.official_receipt)
+    bindrow=programs(a,W,r,("donor","native_receipt"))
+    n=json.loads(a.native_receipt.read_text());need(cold.digest(a.native_receipt)==a.native_receipt_sha and n.get("clean") and n.get("passed"),"need accepted natural physical/cold donor receipt")
+    need(n.get("mode") in ("physical","cold") and n.get("pieceCount")==62 and n.get("javaExit")==0 and isinstance(n.get("forces"),dict) and len(n["forces"])==4 and all(not forced for forced in n["forces"].values()) and n.get("donorUnchanged") is not False,"invalid physical donor: detached/legacy/forced/not clean")
+    need(cold.digest(a.native_receipt.parent/"native.log")==n["rawSHA"],"lost or changed native origin raw evidence")
+    nb=n["bind"]
+    need(nb["source"]==r["sourceCommit"] and nb["production"]==r["production"] and nb["mapped"]==r["mapped"] and nb["seed"]==a.seed and n["root"]==[a.rx,a.rz],"donor/revision-root mismatch")
+    with cold.stopped(a.donor):need(cold.manifest(a.donor)==n["worldFiles"],"original donor no longer matches independent native receipt")
+    w=o/("RiftResidentQA-"+a.case);pre=o/"before.json"
+    cold.prep(Ns(donor=a.donor,copy=w,receipt=pre,rx=a.rx,rz=a.rz,seed=a.seed,case=a.case));before=json.loads(pre.read_text())
+    need(before["manifest"]==n["worldFiles"],"source movement between snapshot and copy")
+    args=setup(a,o,w.name,a.seed)
     cmd=[str(a.java),"-Xms256m","-Xmx1280m","-XX:ActiveProcessorCount=2","-Ddistrictcombat.receipt="+str(pre),"@"+args,"nogui"]
     dump(o/"input.json",dict(source=r["sourceCommit"],production=r["production"],observer=bindrow["observer"],origin=a.native_receipt_sha,java=r["java"],forgeArgs=cold.digest(a.forge/args),case=a.case))
     hot=pre.with_name(pre.name+".warm.json");rc=None
@@ -85,6 +95,37 @@ def execute(a):
     with (o/"cold.log").open("x") as log,contextlib.redirect_stdout(log):cold.verify(Ns(receipt=pre,hot=hot))
     dump(o/"accepted.json",dict(result="controlled native combat and independent cold read only",source=r["sourceCommit"],production=r["production"],
          raw=cold.digest(o/"native.log"),cold=cold.digest(o/"cold.log"),hot=cold.digest(hot),donorReceipt=a.native_receipt_sha,exit=rc,case=a.case))
+def generate_donor(a):
+    import donor_cold as dc
+    W,r,o=bind(a);need=cold.need;bd=programs(a,W,r);world=o/"RiftSeaDonor"
+    args=setup(a,o,world.name,dc.FIXED);need(not world.exists(),"preexisting seed/world forbidden")
+    (o/"marine-donor-authorized").write_text("new private fixed marine donor\n")
+    dump(o/"input.json",dict(source=r["sourceCommit"],production=r["production"],mapped=r["mapped"],observer=bd["observer"],java=r["java"],seed=dc.FIXED,root=list(dc.ROOT),origin="fresh empty folder; fixed R18 regression root; no alternate selected",forgeArgs=cold.digest(a.forge/args)))
+    tm=time.monotonic()
+    with (o/"native.log").open("x")as log:
+        proc=subprocess.Popen([str(a.java),"-Xms256m","-Xmx1280m","-XX:ActiveProcessorCount=2","-Ddistrictcombat.donor=true","@"+args,"nogui"],cwd=o,stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.PIPE,text=True)
+        try:rc=proc.wait(timeout=1800)
+        except subprocess.TimeoutExpired:
+            try:proc.stdin.write("stop\n");proc.stdin.flush();proc.wait(timeout=120)
+            except subprocess.TimeoutExpired:proc.terminate();proc.wait(timeout=60)
+            raise RuntimeError("controlled marine generation timed out; retain raw log")
+    lines=(o/"native.log").read_text(errors="replace");warm=o/"donor-warm.json"
+    need(rc==0 and warm.is_file() and "MARINE_DONOR WARM_ONLY " in lines and "MARINE_DONOR HOLD " not in lines and "All dimensions are saved" in lines,"native generation/return column HOLD; preserve log")
+    q=json.loads(warm.read_text());need(len(q["footprint"])==len(re.findall(r"MARINE_DONOR FULL ",lines)),"missing native FULL output")
+    with cold.stopped(world):
+        before=cold.manifest(world);forces={}
+        for dim in ("","DIM-1","DIM1","dimensions/riftstrata/far_rift"):
+            f=world/dim/"data/chunks.dat";forces[dim]=cold.nbt_lite(gzip.decompress(f.read_bytes())).get("data",{}).get("Forced",[])if f.exists() else []
+        need(all(not v for v in forces.values()),"saved forced chunks")
+        report=dc.audit(world,a.production,q);dump(o/"source-readback.json",report);need(cold.manifest(world)==before,"donor changed during native readback")
+    # Keep all failures as data. Never issue a passing receipt for writer holds in this exact natural start.
+    rootpat=r"root=\[-456, ?486\]";holds=[l for l in lines.splitlines()if "RIFTSTRATA_MARINE_HOLD"in l and re.search(rootpat,l)]
+    native=[l for l in lines.splitlines()if "RIFTSTRATA_MARINE_NATIVE"in l and re.search(rootpat,l)]
+    need(native,"no actual native writer rows from fixed start")
+    passed=report["passed"] and not holds
+    dump(o/"marine-native.json",dict(clean=True,passed=passed,mode="physical",bind=dict(source=r["sourceCommit"],production=r["production"],mapped=r["mapped"],seed=dc.FIXED,observer=bd["observer"]),root=list(dc.ROOT),pieceCount=q["startPieces"],footprint=q["footprint"],worldFiles=before,javaExit=rc,rawSHA=cold.digest(o/"native.log"),warmSHA=cold.digest(warm),readbackSHA=cold.digest(o/"source-readback.json"),forces=forces,donorUnchanged=True,elapsed=time.monotonic()-tm,writerRows=len(native),writerHolds=holds,scope="Fixed historical native sea start, controlled spectator chunk tickets, stopped source readback; no unaided gameplay, client or combat acceptance."))
+    need(passed,("physical HOLD",len(holds),report["errors"][:3]))
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--confirmed-sole-java-slot",action="store_true",required=True)
@@ -97,5 +138,8 @@ def main():
     for k in ("production","observer","observer-manifest","donor","native-receipt","forge"):q.add_argument("--"+k,type=Path,required=True)
     q.add_argument("--native-receipt-sha",required=True);q.add_argument("--case",choices=cold.CASES,required=True)
     for k in ("seed","rx","rz","port"):q.add_argument("--"+k,type=int,required=True)
+    q=sub.add_parser("donor");q.set_defaults(run=generate_donor)
+    for k in ("production","observer","observer-manifest","forge"):q.add_argument("--"+k,type=Path,required=True)
+    q.add_argument("--port",type=int,required=True)
     a=p.parse_args();a.run(a)
 if __name__=="__main__":main()
