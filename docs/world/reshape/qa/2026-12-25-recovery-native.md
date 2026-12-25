@@ -84,3 +84,14 @@ Raw 61-file log and world archive 20,382,319 bytes, SHA-256 `f44c1eb03a7128fab3b
 
 Before switching production to the scoped exact sampler, native Forge ran three predetermined seeds and 447 real columns. 35,193 arbitrary native block-state reads (including alternating corners and heights sharing interpolation regions) plus 6,258 original-predicate bearing samples all matched the stock native column reads. Independent reader: 41,451/41,451, no absent or extra rows, zero additional target chunk loads, all six paired timing checksums equal. Aggregate paired elapsed local bearing query improvement 10.871×; this is not end-to-end generation speed or actual memory improvement. Receipt SHA-256 `16dc21f74f42a8d29d3eb18d23ab290fff4f084a1ae2ec8765f5b3d6657e8a37`. Production integration is scoped to each relation, preserves the original path on unsupported generators or cache failures, and does not change placement/biome selection. The next frozen integration is required to pass same-root native generation and cold physical checks again.
 
+## 23:38 UTC: timed same-root production integration
+
+The exact official production candidate `dc1fc78d32bba87d36fcfaa9d1c6895abc05c5ebb7a9a32fe60aef92c9ae16eb` built 929 classes, 3,415 entries and 194 native structure assets (2,498 palette names without an invalid-format result). Complete JAR 11,718,610 bytes, SHA-256 `cac704f0c2c01b0beb47a12b38c0152a7eda99888ec416469c8e17cc29f14a86`; official build receipt `220dfb565390e8ceaee706a5abd11148024c064af7d2f3a7c837c81744af4442`. The 3b original full cold restart passed all 229,045 independently observed positions, with another independent Anvil scan after the second clean shutdown; native restart receipt `cee944922d97b9647ae01e812075e97526e108cfee466fbac00b2ca7905cdbef`.
+
+| Exact same fixed candidate order, root and native structure digest | 3b without scoped sampler | dc1 integrated scoped sampler | time ratio |
+|---|---:|---:|---:|
+| Detached actual Forge root evaluation | 33.251851184 s | 12.620206596 s | 2.635× |
+| Independent physical process root evaluation, real full placement follows | 37.649054733 s | 19.279546340 s | 1.953× |
+
+The root is unchanged, 128 valid pieces, 197 intended chunks, and all 591 far target save slots were still empty in the detached run. No favorable-seed substitution. This is actual integrated native root evaluation time in two controlled observations, not broad game FPS, entire town-generation time, memory reduction or isolated causal proof for one optimization. Complete dc1 physical persistence remains pending. New memory telemetry records actual PID RSS/HWM at READY, 1/32/64/96/128/160/197 FULL and 20 stable actual ticks; older 3b only has 5-second telemetry, so no aligned RSS inference is justified from it. A cache-only matched benchmark needs its own same-source paired build.
+
