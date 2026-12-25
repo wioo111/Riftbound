@@ -41,7 +41,7 @@ for w,c in itertools.product(works,city):
  cases+=12
 J=R/'src/main/java/dev/riftstrata/world/reshape'
 p=(J/'AdaptiveSurfacePiece.java').read_text();producer=(R/'src/main/java/dev/riftstrata/world/ancient/AncientWaystationStructure.java').read_text()
-assert all(x in p for x in ('WaystationChild.exact(children)','JigsawReplacementProcessor.INSTANCE','SurfaceChildren','appendGeometry(templates.get(i),child.size(),child.offset()','waystation source child refused'))
+assert all(x in p for x in ('WaystationChild.exact(children)','JigsawReplacementProcessor.INSTANCE','SurfaceChildren','sharedPart(templates.get(i),child.size(),child.offset()','waystation source child refused'))
 assert 'COMPOSITE_LIMIT=16' in p and 'WeakReference<StructureTemplate>' in p and 'WeakReference<Geometry>' in p
 assert 'root.get()!=nativeRoot' in p and 'sources.get(i).get()!=nativeChildren.get(i)' in p and 'roster.equals(exact)' in p
 assert 'parts.stream().sorted(Comparator.comparing(GeometryPart::asset))' in p
