@@ -140,9 +140,13 @@ final class WayfindingTargets {
         };
         return asset!=null&&asset.equals(source.templateId())?source.world(new BlockPos(31,12,32)):null;
     }
+    private static BlockPos surfaceArea(AdaptiveSurfacePiece source){
+        return PurpleComplexRoute.source(source.nativeFamily(),source.templateId())?
+                source.world(PurpleComplexRoute.AREA_MARK):source.authoredBox().getCenter();
+    }
     private static @Nullable LandmarkObservation surfaceLandmark(ServerLevel level,AdaptiveSurfacePiece source){
         var floor=districtDeck(source);
-        if(floor==null)return new LandmarkObservation(source.authoredBox().getCenter());
+        if(floor==null)return new LandmarkObservation(surfaceArea(source));
         var chunk=level.getChunkSource().getChunkNow(floor.getX()>>4,floor.getZ()>>4);
         if(chunk==null||!source.loadedWitness(level,chunk))return null;
         return chunk.getBlockState(floor).is(Blocks.SPRUCE_PLANKS)&&villageWalkable(level,floor.above())?
@@ -795,7 +799,7 @@ final class WayfindingTargets {
         if(townPieces(s)){var town=exactTown(level,t,s);return town==null?null:town.entryFeet();}
         if(marinePieces(s))return exactMarine(level,t,s)?((MarineAdaptivePiece)s.getPieces().get(0)).authoredBox().getCenter():null;
         var surface=modernSurface(level,t,s);
-        if(surface!=null)return surface.authoredBox().getCenter();
+        if(surface!=null)return surfaceArea(surface);
         if("ancient".equals(t.recipe()))return LegacyWaystation.live(level,s);
         return exactSurveyStart(level,t,s)?s.getBoundingBox().getCenter():null;
     }
@@ -941,6 +945,7 @@ final class WayfindingTargets {
      * A source or route chunk which did not finish its fresh writer cannot attest a route. */
     private static @Nullable BlockPos buriedMouth(ServerLevel l,AdaptiveSurfacePiece p,SurfaceRoute r){
         var fs=p.nativeFamily();
+        if(PurpleComplexRoute.source(fs,p.templateId()))return PurpleComplexRoute.mouth(l,p,r);
         boolean purple=fs.equals("purple_w")||fs.equals("purple_e"),
                 crimson=fs.equals("crimson_w")||fs.equals("crimson_e"),
                 micro=fs.equals("micro_ice_w")||fs.equals("micro_ice_e");
@@ -1445,7 +1450,7 @@ final class WayfindingTargets {
             // preserve UNKNOWN rather than extrapolating from an ungenerated root.
             if(start==null||!start.isValid()||!start.getChunkPos().equals(candidate)||!exactSurveyStart(level,t,start))return null;
             var surf=modernSurface(level,t,start);
-            var site=surf!=null?surf.authoredBox().getCenter():marinePieces(start)?((MarineAdaptivePiece)start.getPieces().get(0)).authoredBox().getCenter():start.getBoundingBox().getCenter();
+            var site=surf!=null?surfaceArea(surf):marinePieces(start)?((MarineAdaptivePiece)start.getPieces().get(0)).authoredBox().getCenter():start.getBoundingBox().getCenter();
             var center=start.getBoundingBox().getCenter();
             if(level.isOutsideBuildHeight(site)||level.isOutsideBuildHeight(center)
                     ||!level.getWorldBorder().isWithinBounds(site)||!level.getWorldBorder().isWithinBounds(center))return null;
@@ -1507,7 +1512,7 @@ final class WayfindingTargets {
             var context=net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext.fromLevel(level);
             if(AdaptiveSurfacePiece.readStored(context,candidate,identity.nativeFamily(),piece).isEmpty())return null;
             var site=new BlockPos(candidate.getMiddleBlockX(),64,candidate.getMiddleBlockZ());
-            var center=identity.authoredBox().getCenter();
+            var center=PurpleComplexRoute.source(identity.nativeFamily(),identity.templateId())?identity.world(PurpleComplexRoute.AREA_MARK):identity.authoredBox().getCenter();
             if(level.isOutsideBuildHeight(site)||level.isOutsideBuildHeight(center)
                     ||!level.getWorldBorder().isWithinBounds(site)||!level.getWorldBorder().isWithinBounds(center))return null;
             scan.unresolved=false;
