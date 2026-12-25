@@ -121,6 +121,12 @@ public final class NativeStructureProtection {
             plan=((dev.riftstrata.world.farrift.WhaleSkeletonStructure)member).nativePlan(context,state);
         }else if(id.equals("riftstrata:far_rift_relay")&&member.getClass()==dev.riftstrata.world.farrift.FarRiftRelay.class){
             plan=((dev.riftstrata.world.farrift.FarRiftRelay)member).nativePlan(context,state);
+        }else if(id.equals("riftstrata:expansion_prison")&&member.getClass()==dev.riftstrata.world.dungeon.ShallowPrisonStructure.class){
+            plan=((dev.riftstrata.world.dungeon.ShallowPrisonStructure)member).nativePlan(context,state);
+        }else if(id.equals("riftstrata:expansion_corrupt_altar")&&member.getClass()==dev.riftstrata.world.dungeon.SurfaceCorruptAltarStructure.class){
+            plan=((dev.riftstrata.world.dungeon.SurfaceCorruptAltarStructure)member).nativePlan(context,state);
+        }else if(id.equals("riftstrata:shallow_library")&&member.getClass()==dev.riftstrata.world.dungeon.ShallowLibraryStructure.class){
+            plan=((dev.riftstrata.world.dungeon.ShallowLibraryStructure)member).nativePlan(context,state);
         }else return DirectedStart.unknown();
         return switch(plan.status()){
             case ABSENT -> DirectedStart.absent();
