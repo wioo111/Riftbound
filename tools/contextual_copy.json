@@ -1546,5 +1546,13 @@
   "riftstrata.summon_sensing.sea.rise": [
     "随气泡上浮，浮标就在水面。",
     "Ride the bubbles back to the surface buoy."
+  ],
+  "riftstrata.summon_sensing.sea.surface_swim": [
+    "从水井向上游，头顶就是水面。",
+    "Swim up the shaft to open air."
+  ],
+  "riftstrata.summon_sensing.sea.high_surface": [
+    "顺水口下潜，留意旁边的回流。",
+    "Enter through the surface opening; keep the return current beside you."
   ]
 }
