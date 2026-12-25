@@ -146,7 +146,8 @@ final class WayfindingTargets {
         return PurpleComplexRoute.source(source.nativeFamily(),source.templateId())?
                 source.world(PurpleComplexRoute.AREA_MARK):CrimsonComplexRoute.source(source.nativeFamily(),source.templateId())?
                 source.world(CrimsonComplexRoute.AREA_MARK):MineNetworkRoute.source(source.nativeFamily(),source.templateId())?
-                source.world(MineNetworkRoute.AREA_MARK):source.authoredBox().getCenter();
+                source.world(MineNetworkRoute.AREA_MARK):RoyalCourtRoute.source(source.nativeFamily(),source.templateId())?
+                source.world(RoyalCourtRoute.AREA_MARK):source.authoredBox().getCenter();
     }
     private static @Nullable LandmarkObservation surfaceLandmark(ServerLevel level,AdaptiveSurfacePiece source){
         var floor=districtDeck(source);
@@ -1043,6 +1044,7 @@ final class WayfindingTargets {
     }
 
     private static @Nullable BlockPos waystationEntrance(ServerLevel l,AdaptiveSurfacePiece p,SurfaceRoute route){
+        if(RoyalCourtRoute.source(p.nativeFamily(),p.templateId()))return RoyalCourtRoute.mouth(l,p,route);
         if(!"waystation".equals(p.nativeFamily())||!dev.riftstrata.world.reshape.WaystationChild.exact(p.waystationChildren()))return null;
         boolean north=route.start().equals(p.world(new BlockPos(12,31,-1)));
         if(!north&&!route.start().equals(p.world(new BlockPos(12,26,15))))return null;
@@ -1051,7 +1053,7 @@ final class WayfindingTargets {
             if(!surfaceWitness(l,p,q))return false;seen.add(c);return true;};
         return railInterior(l,p::world,p.getRotation(),proof,north);
     }
-    private static @Nullable BlockPos railInterior(ServerLevel l,java.util.function.Function<BlockPos,BlockPos> transform,
+    static @Nullable BlockPos railInterior(ServerLevel l,java.util.function.Function<BlockPos,BlockPos> transform,
             net.minecraft.world.level.block.Rotation rotation,java.util.function.Predicate<BlockPos> proof,boolean north){
         var path=new ArrayList<BlockPos>();
         if(north){
@@ -1564,7 +1566,7 @@ final class WayfindingTargets {
             var context=net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext.fromLevel(level);
             if(AdaptiveSurfacePiece.readStored(context,candidate,identity.nativeFamily(),piece).isEmpty())return null;
             var site=new BlockPos(candidate.getMiddleBlockX(),64,candidate.getMiddleBlockZ());
-            var center=PurpleComplexRoute.source(identity.nativeFamily(),identity.templateId())?identity.world(PurpleComplexRoute.AREA_MARK):CrimsonComplexRoute.source(identity.nativeFamily(),identity.templateId())?identity.world(CrimsonComplexRoute.AREA_MARK):MineNetworkRoute.source(identity.nativeFamily(),identity.templateId())?identity.world(MineNetworkRoute.AREA_MARK):identity.authoredBox().getCenter();
+            var center=PurpleComplexRoute.source(identity.nativeFamily(),identity.templateId())?identity.world(PurpleComplexRoute.AREA_MARK):CrimsonComplexRoute.source(identity.nativeFamily(),identity.templateId())?identity.world(CrimsonComplexRoute.AREA_MARK):MineNetworkRoute.source(identity.nativeFamily(),identity.templateId())?identity.world(MineNetworkRoute.AREA_MARK):RoyalCourtRoute.source(identity.nativeFamily(),identity.templateId())?identity.world(RoyalCourtRoute.AREA_MARK):identity.authoredBox().getCenter();
             if(level.isOutsideBuildHeight(site)||level.isOutsideBuildHeight(center)
                     ||!level.getWorldBorder().isWithinBounds(site)||!level.getWorldBorder().isWithinBounds(center))return null;
             scan.unresolved=false;
