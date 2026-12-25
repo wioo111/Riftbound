@@ -31,7 +31,7 @@ assert 'offers.removeIf' not in merchant and 'tag.put("sell",replacement.get().s
 assert 'rows.set(n,new MerchantOffer(tag))' in merchant and 'if(idlePayments(menu))' in merchant
 assert 'unchangedPrefix(offers,watch.prefix)' in merchant and 'wayfinding' in merchant
 assert 'AdaptiveStockSurfaceStructure.completeStart(start)' in t
-assert 'AdaptiveSurfacePiece.readStored(context,candidate,modernFamily(t),piece)' in t
+assert 'AdaptiveSurfacePiece.readStored(context,candidate,identity.nativeFamily(),piece)' in t
 assert 'if(!route.external())return false;' in t and 'sameRouteState(actual,cell.state())' in t
 assert 'adaptive.loadedWitness(level,local)' in village
 assert 'modernSurfaceUncertain(level,t,at)' in w
