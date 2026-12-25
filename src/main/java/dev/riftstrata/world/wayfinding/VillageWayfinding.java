@@ -53,6 +53,7 @@ public final class VillageWayfinding {
     }
 
     public static List<Route> routes() { return List.copyOf(ROUTES.values()); }
+    static @javax.annotation.Nullable Route routeFor(ResourceLocation target){return ROUTES.get(target);}
 
     /** Pure server-thread cache read. AREA is deliberately never promoted to a saleable entrance. */
     public static Optional<Chart> chart(ServerLevel level, BlockPos origin, ResourceLocation target) {
