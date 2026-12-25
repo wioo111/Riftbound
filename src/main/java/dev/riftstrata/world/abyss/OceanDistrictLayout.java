@@ -66,4 +66,18 @@ public final class OceanDistrictLayout {
         }
         return false;
     }
+    public static boolean completeStored(ChunkPos root,net.minecraft.nbt.CompoundTag start){
+        if(!"riftstrata:abyss_trench".equals(start.getString("id"))||!start.contains("ChunkX",net.minecraft.nbt.Tag.TAG_INT)||!start.contains("ChunkZ",net.minecraft.nbt.Tag.TAG_INT)||start.getInt("ChunkX")!=root.x||start.getInt("ChunkZ")!=root.z)return false;
+        var children=start.getList("Children",net.minecraft.nbt.Tag.TAG_COMPOUND);if(children.size()!=62)return false;
+        var decoded=new ArrayList<MarineAdaptivePiece.Stored>(62);
+        for(int i=0;i<62;i++){var d=MarineAdaptivePiece.decodeStored(root,children.getCompound(i));if(d.isEmpty())return false;decoded.add(d.get());}
+        var first=decoded.get(0);if(first.role()!=ROOT||first.rotation()!=Rotation.NONE)return false;
+        var center=first.pos().offset(15,0,14);if(center.getX()!=root.getMiddleBlockX()||center.getZ()!=root.getMiddleBlockZ())return false;
+        for(int sign:new int[]{-1,1}){var expected=specs(center,first.asset().getPath(),sign,first.upper());boolean ok=true;
+            for(int i=0;i<62;i++){var a=decoded.get(i);var b=expected.get(i);if(a.role()!=b.role()||!a.asset().equals(b.asset())||!a.pos().equals(b.pos())||a.rotation()!=b.rotation()||(i==0&&a.upper()!=b.upper())){ok=false;break;}}
+            if(ok)return true;
+        }
+        return false;
+    }
+
 }

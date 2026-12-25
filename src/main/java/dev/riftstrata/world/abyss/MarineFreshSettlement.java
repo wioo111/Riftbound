@@ -91,6 +91,10 @@ public final class MarineFreshSettlement {
         if(wanted.getBlock()==actual.getBlock()&&!wanted.is(Blocks.BUBBLE_COLUMN)&&!wanted.is(Blocks.WATER))return false;
         return MarineAdaptivePiece.nativeTerrain(actual)||wanted.is(Blocks.BUBBLE_COLUMN)&&actual.is(Blocks.BUBBLE_COLUMN);
     }
+    private static boolean gravityAllowed(BlockState wanted,BlockState actual){
+        if(!sourceWet(wanted))return false;
+        return actual.is(Blocks.SAND)||actual.is(Blocks.RED_SAND)||actual.is(Blocks.GRAVEL)||wanted.is(Blocks.BUBBLE_COLUMN)&&(actual.is(Blocks.WATER)||actual.is(Blocks.BUBBLE_COLUMN));
+    }
     private static boolean base(ChunkAccess chunk,Int2ObjectOpenHashMap<BlockState> mask,int k,BlockState wanted){
         if(!wanted.is(Blocks.BUBBLE_COLUMN))return true;
         for(int i=k-256;i>=0;i-=256){
@@ -111,7 +115,7 @@ public final class MarineFreshSettlement {
             if(accepted(wanted,actual))continue;
             // Same non-fluid authored state can legitimately update neighbour-dependent properties.
             if(wanted.getBlock()==actual.getBlock()&&!wanted.is(Blocks.BUBBLE_COLUMN)&&!wanted.is(Blocks.WATER))continue;
-            if(edits.size()>=cap||chunk.getBlockEntity(p)!=null||!replaceable(wanted,actual)||!base(chunk,mask,e.getIntKey(),wanted)){LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD phase={} tile={} pos={} wanted={} actual={}",phase,chunk.getPos(),p,wanted,actual);return false;}
+            if(edits.size()>=cap||chunk.getBlockEntity(p)!=null||!replaceable(wanted,actual)||phase.equals("gravity_once")&&!gravityAllowed(wanted,actual)||!base(chunk,mask,e.getIntKey(),wanted)){LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD phase={} tile={} pos={} wanted={} actual={}",phase,chunk.getPos(),p,wanted,actual);return false;}
             edits.add(new Edit(p,actual,wanted));
         }
         edits.sort(Comparator.comparingInt(e->e.wanted().is(Blocks.BUBBLE_COLUMN)?2:e.wanted().getFluidState().isEmpty()&&!e.wanted().isAir()?0:1));
@@ -122,13 +126,15 @@ public final class MarineFreshSettlement {
     }
     private static void rollback(Setter setter,List<Edit> edits,int used){for(int i=used-1;i>=0;i--)setter.set(edits.get(i).pos(),edits.get(i).old());}
     private static Int2ObjectOpenHashMap<BlockState> exposed(Pending p){
-        var wet=new Int2ObjectOpenHashMap<BlockState>();var memo=new HashMap<Integer,Boolean>();
-        for(var e:p.cells.int2ObjectEntrySet()){
-            int k=e.getIntKey();if(!sourceWet(e.getValue()))continue;
-            int top=k;while(sourceWet(p.cells.get(top+256)))top+=256;
-            boolean open=memo.computeIfAbsent(top,q->p.cells.get(q+256)==null);if(!open)continue;
-            wet.put(k,e.getValue());
-            if(e.getValue().is(Blocks.BUBBLE_COLUMN))for(int q=k-256;q>=0;q-=256){var b=p.cells.get(q);if(b==null)break;if(b.is(Blocks.BUBBLE_COLUMN)){wet.put(q,b);continue;}if(b.is(Blocks.SOUL_SAND)||b.is(Blocks.MAGMA_BLOCK))wet.put(q,b);break;}
+        var wet=new Int2ObjectOpenHashMap<BlockState>();int[] keys=p.cells.keySet().toIntArray();java.util.Arrays.sort(keys);
+        boolean[] open=new boolean[256];int[] previous=new int[256];java.util.Arrays.fill(previous,Integer.MAX_VALUE);
+        for(int i=keys.length-1;i>=0;i--){
+            int k=keys[i],col=k&255;var state=p.cells.get(k);
+            if(!sourceWet(state))continue;
+            boolean exposed=previous[col]==k+256?open[col]:p.cells.get(k+256)==null;
+            previous[col]=k;open[col]=exposed;if(!exposed)continue;
+            wet.put(k,state);
+            if(state.is(Blocks.BUBBLE_COLUMN)){var below=p.cells.get(k-256);if(below!=null&&(below.is(Blocks.SOUL_SAND)||below.is(Blocks.MAGMA_BLOCK)))wet.put(k-256,below);}
             if(wet.size()>MAX_GRAVITY_LOCAL)return null;
         }
         return wet;
@@ -146,20 +152,22 @@ public final class MarineFreshSettlement {
     }
     private static boolean flight(ServerLevel level,Ready r){
         var c=r.identity.chunk();var bounds=new AABB(c.getMinBlockX(),level.getMinBuildHeight(),c.getMinBlockZ(),c.getMaxBlockX()+1,level.getMaxBuildHeight(),c.getMaxBlockZ()+1);
+        int[] lowest=new int[256];java.util.Arrays.fill(lowest,Integer.MAX_VALUE);
+        for(int k:r.wet.keySet())lowest[k&255]=Math.min(lowest[k&255],pos(c,k).getY());
         for(var e:level.getEntitiesOfClass(FallingBlockEntity.class,bounds)){
-            var p=e.blockPosition();int col=packed(p)&255;
-            for(int k:r.wet.keySet())if((k&255)==col&&p.getY()>=pos(c,k).getY())return true;
+            var p=e.blockPosition();if(p.getY()>=lowest[packed(p)&255])return true;
         }
         return false;
     }
     @SubscribeEvent public static synchronized void tick(TickEvent.LevelTickEvent e){
         if(e.phase!=TickEvent.Phase.END||!(e.level instanceof ServerLevel level))return;var q=READY.get(level);if(q==null)return;
-        int budget=Math.min(8,q.size());for(int i=0;i<budget;i++){
+        int budget=q.size(),due=0;for(int i=0;i<budget;i++){
             var r=q.removeFirst();var chunk=r.chunk.get();var c=r.identity.chunk();
-            if(chunk==null||r.section.get()!=key(chunk)||level.getChunkSource().getChunkNow(c.x,c.z)!=chunk||!exact(r.identity,level,chunk)||level.getGameTime()-r.born>MAX_AGE)continue;
+            if(chunk==null||r.section.get()!=key(chunk)||level.getChunkSource().getChunkNow(c.x,c.z)!=chunk||level.getGameTime()-r.born>MAX_AGE)continue;
             if(playerNear(level,c)){LOG.info("RIFTSTRATA_MARINE_SETTLE_SKIP_PLAYER phase=gravity tile={}",c);continue;}
-            if(level.isPositionEntityTicking(new BlockPos(c.getMiddleBlockX(),level.getSeaLevel(),c.getMiddleBlockZ())))r.quiet++;
-            if(r.quiet<QUIET){q.addLast(r);continue;}
+            if(level.isPositionEntityTicking(new BlockPos(c.getMiddleBlockX(),level.getSeaLevel(),c.getMiddleBlockZ())))r.quiet++;else r.quiet=0;
+            if(r.quiet<QUIET||due>=8){q.addLast(r);continue;}due++;
+            if(!exact(r.identity,level,chunk))continue;
             if(flight(level,r)){LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD phase=gravity falling in flight tile={}",c);continue;}
             repair(level,chunk,r.wet,MAX_GRAVITY_EDITS,"gravity_once");
         }
