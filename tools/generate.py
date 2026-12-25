@@ -35,4 +35,6 @@ subprocess.run([sys.executable,str(tools/'generate_dungeon_room_variants.py'),'-
 subprocess.run([sys.executable,str(tools/"exploration_reward_loot.py"),"--apply"],env=env,check=True)
 
 # Exact published Badlands production reward overlay.
+subprocess.run([sys.executable,str(tools/"generate_badlands_production.py")],env=env,check=True)
+subprocess.run([sys.executable,str(tools/"sync_badlands_production_sounds.py")],env=env,check=True)
 subprocess.run([sys.executable,str(tools/"generate_badlands_rewards.py")],env=env,check=True)
