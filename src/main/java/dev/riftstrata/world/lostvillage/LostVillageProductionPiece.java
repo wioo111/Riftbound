@@ -193,10 +193,10 @@ public final class LostVillageProductionPiece extends StructurePiece {
         BlockPos sign=instance.world(m.markers.get("sign"));
         if(new ChunkPos(sign).equals(supplied.getPos())){
             if(!(region.getBlockEntity(sign) instanceof SignBlockEntity be))return false;
-            var text=be.getFrontText().setMessage(0,Component.literal("撤离 / Retreat"))
-                .setMessage(1,Component.literal("避难地窖 / Cellar"))
-                .setMessage(2,Component.literal("钟楼 / Bell tower"))
-                .setMessage(3,Component.literal("旧井 / Old well"));
+            var text=be.getFrontText().setMessage(0,Component.translatable("riftstrata.lost_village.board.retreat"))
+                .setMessage(1,Component.translatable("riftstrata.lost_village.board.cellar"))
+                .setMessage(2,Component.translatable("riftstrata.lost_village.board.bell_tower"))
+                .setMessage(3,Component.translatable("riftstrata.lost_village.board.old_well"));
             be.setText(text,true);be.setChanged();
         }
         BlockPos cage=instance.world(m.markers.get("forge_cage"));
