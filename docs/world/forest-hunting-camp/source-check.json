@@ -1,0 +1,69 @@
+{
+  "scope": "source-only exact native authored blocks, conservative feet/head/support connectivity; no generated-world or player claim",
+  "sourceSHA": "2810e0268fe4fbc760d91f874ddd9ebd28d87cfbf3129718863eec3aaedbc5c1",
+  "size": [
+    21,
+    10,
+    23
+  ],
+  "typedRows": 1361,
+  "materialCells": 589,
+  "bearingConnected": 589,
+  "actualStockEntities": {
+    "(4, 2, 16)": {
+      "id": "minecraft:chest",
+      "LootTable": "riftstrata:chests/wilderness/hunter"
+    },
+    "(15, 2, 7)": {
+      "id": "minecraft:campfire"
+    }
+  },
+  "residentCount": 0,
+  "twoHighWalkCells": 180,
+  "nativeForestBiomes": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga"
+  ],
+  "fourRigidRotations": 4,
+  "nativeSpacingChunks": 34,
+  "nativeSeparationChunks": 14,
+  "nativeSalt": 137571963,
+  "routes": {
+    "north_south": 26,
+    "north_cache": 23,
+    "south_cache": 17,
+    "north_fire": 11,
+    "south_fire": 19,
+    "cache_when_east_blocked": 23,
+    "cache_when_north_blocked": 17,
+    "east_cabin_door": 8,
+    "north_cabin_door": 7
+  },
+  "positiveSourceMaterials": {
+    "cobblestone": 60,
+    "mossy_cobblestone": 16,
+    "dirt": 10,
+    "spruce_planks": 157,
+    "coarse_dirt": 119,
+    "podzol": 11,
+    "gravel": 14,
+    "spruce_log": 73,
+    "air": 772,
+    "crafting_table": 1,
+    "brown_wool": 1,
+    "brown_carpet": 2,
+    "stripped_spruce_log": 4,
+    "spruce_fence": 1,
+    "bone_block": 2,
+    "spruce_stairs": 85,
+    "chain": 1,
+    "spruce_slab": 30,
+    "chest": 1,
+    "campfire": 1
+  }
+}
