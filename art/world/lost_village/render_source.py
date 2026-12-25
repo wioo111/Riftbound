@@ -62,3 +62,51 @@ d.text((42,25),'LOST VILLAGE / SOURCE GRID AXONOMETRIC',font=font,fill=(235,223,
 d.text((42,1052),'Actual authored block heights and faces; palette approximation, no native lighting or client screenshot.',font=small,fill=(182,190,180))
 out.save(P/'source-axonometric.png')
 print('STATIC SOURCE RENDERS',P/'source-plan.png',P/'source-axonometric.png')
+
+# Four exact eye positions taken from the authored route, simple occupied-voxel
+# ray render (full-cell proxy of non-cube states, explicitly not native lighting).
+def camera(eye,target,w=680,h=410):
+    E=np.array(eye,dtype=float);forward=np.array(target,dtype=float)-E;forward/=np.linalg.norm(forward)
+    right=np.cross(forward,np.array([0.,1.,0.]));right/=np.linalg.norm(right);up=np.cross(right,forward)
+    xx,yy=np.meshgrid(np.linspace(-1,1,w),np.linspace(1,-1,h))
+    ray=forward+xx[:,:,None]*right*.84+yy[:,:,None]*up*.51
+    ray/=np.linalg.norm(ray,axis=2)[:,:,None];ray=ray.reshape(-1,3)
+    sky=np.zeros((h*w,3),dtype=np.uint8);sky[:]=[112,122,119]
+    out=sky.copy();alive=np.arange(h*w);previous=np.broadcast_to(np.floor(E).astype(int),(h*w,3)).copy()
+    for t in np.arange(.10,110,.18):
+      if not len(alive):break
+      q=np.floor(E+ray[alive]*t).astype(int);ok=(q[:,0]>=0)&(q[:,0]<144)&(q[:,2]>=0)&(q[:,2]<144)&(q[:,1]>=0)&(q[:,1]<64)
+      hit=np.zeros(len(alive),dtype=bool);valid=np.flatnonzero(ok)
+      if len(valid):
+        a,b,c=q[valid].T;m=s.V[a,c,b];take=m!=0
+        at=valid[take];hit[at]=True
+        face=q[at]-previous[alive[at]]
+        shade=np.where(face[:,1]!=0,.97,np.where(face[:,0]!=0,.77,.86))
+        base=colors[m[take]].astype(float)*shade[:,None]
+        # Simple ambient depth cue, no claim of real in-game lighting.
+        fog=min(.72,t/165);base=base*(1-fog)+np.array([91,100,96])*fog
+        out[alive[at]]=base.astype(np.uint8)
+      previous[alive]=q;alive=alive[ok&~hit]
+    return Image.fromarray(out.reshape(h,w,3))
+views=[('Arrival from southern lane',(72.5,26.62,141.5),(67.5,26,111.5)),
+       ('Village commons toward church',(74.5,29.62,79.5),(84.5,40,42.5)),
+       ('Refuge / actual ration corridor',(98.5,16.62,76.5),(92.5,16.62,62.5)),
+       ('East return stair from crypt',(99.5,16.62,43.5),(99.5,24,34.5))]
+board=Image.new('RGB',(1440,1010),(25,30,31));d=ImageDraw.Draw(board);d.text((32,20),'LOST VILLAGE / FOUR ACTUAL SOURCE ROUTE EYES',font=font,fill=(235,223,196))
+for i,(label,eye,target) in enumerate(views):
+ x=32+(i%2)*704;yy=62+(i//2)*456
+ board.paste(camera(eye,target),(x,yy));d.text((x,yy+414),label+'  '+str(eye),font=small,fill=(220,212,196))
+d.text((32,975),'Exact source occupancy, approximate full-voxel palette and depth shading; native stairs, glass, lighting and live encounter not simulated.',font=small,fill=(182,190,180))
+board.save(P/'source-route-eyes.png')
+# Longitudinal cuts through exact cellar and exit; no hidden rooms invented.
+cut=Image.new('RGB',(1530,880),(25,30,31));d=ImageDraw.Draw(cut)
+d.text((32,20),'LOST VILLAGE / SOURCE VERTICAL SECTIONS',font=font,fill=(235,223,196))
+for i,x in enumerate((92,98,99)):
+ y0=60+i*258
+ panel=Image.fromarray(colors[s.V[x,:,:]].transpose((1,0,2))[::-1]).resize((1152,240),Image.Resampling.NEAREST)
+ cut.paste(panel,(42,y0));d.text((1210,y0+25),f'Local X={x}',font=font,fill=(220,214,196))
+ for name in ('shelter_descent','refuge_to_crypt','east_crypt_return','well_escape'):
+    points=[(42+z*8+4,y0+(63-y)*240/64+2)for xx,y,z in s.routes[name]if xx==x]
+    if len(points)>1:d.line(points,fill=(255,181,76),width=3)
+d.text((42,850),'Actual cut planes along source Z; orange marks only route floor points intersecting the plane.',font=small,fill=(182,190,180))
+cut.save(P/'source-sections.png')
