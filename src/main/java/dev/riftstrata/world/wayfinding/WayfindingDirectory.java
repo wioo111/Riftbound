@@ -79,15 +79,15 @@ final class WayfindingDirectory extends SavedData {
     }
 
     @Nullable Wayfinding.Result closest(ServerLevel level, ResourceLocation target, BlockPos origin) {
-        return closest(level,target,origin,origin,-1L);
+        return closest(level,target,origin,origin,-1L,java.util.Set.of());
     }
 
     @Nullable Wayfinding.Result closest(ServerLevel level, ResourceLocation target, BlockPos origin,
-                                         BlockPos excludeCenter, long excludeSquared) {
+                                         BlockPos excludeCenter,long excludeSquared,java.util.Set<BlockPos> skipped) {
         Entry best = null;
         long dist = RANGE_SQUARED + 1;
         for (var item : entries.getOrDefault(target, List.of())) {
-            if (item.landmarkRoot() != null || item.ruined() || !matchesTargetEvidence(target,item.evidence())
+            if (skipped.contains(item.at()) || item.landmarkRoot() != null || item.ruined() || !matchesTargetEvidence(target,item.evidence())
                     || demolished(target,item.at()) || !level.getWorldBorder().isWithinBounds(item.at())
                     || Wayfinding.horizontalDistance(item.at(),excludeCenter) <= excludeSquared) continue;
             long current = Wayfinding.horizontalDistance(origin,item.at());

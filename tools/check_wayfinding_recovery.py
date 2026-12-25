@@ -43,6 +43,22 @@ lead=w.split('static Result currentLead(',1)[1].split('private static Result enq
 assert lead.index('saleEntrance(level,target,first.position())') < lead.index('cachedSaleArea(level,origin,target)') < lead.index('return r;')
 assert 'boolean staleEntrance=state.status()==Wayfinding.Status.ENTRANCE;' in merchant
 assert '&& (staleEntrance || state.status() == Wayfinding.Status.AREA' in merchant
+# Same proof must guard preview, both take paths, and actual map issuance. An UNKNOWN
+# near row may coexist with a further usable row and must not be retired just to reach it.
+assert 'candidate -> checked.add(candidate.position())&&saleEntrance(level,target,candidate.position())' in w
+assert 'skipped.contains(item.at())' in src('wayfinding/WayfindingDirectory.java')
+ct=src('crafts/ChartMaintenance.java')
+assert 'Wayfinding.saleEntrance(level,target,position)' in ct
+assert 'Wayfinding.isDemolished(level,target' in ct
+for statuses in product(('UNKNOWN','RUINED','CURRENT'),repeat=4):
+    before=tuple(statuses);expected=next((i for i,x in enumerate(statuses) if x=='CURRENT'),None)
+    candidates=[i for i,x in enumerate(statuses) if x!='RUINED'];seen=set();answer=None
+    for _ in range(8):
+        i=next((v for v in candidates if v not in seen),None)
+        if i is None:break
+        seen.add(i)
+        if statuses[i]=='CURRENT':answer=i;break
+    assert answer==expected and before==statuses
 # Exact actual source dimensions and historical assets, not guessed layouts.
 rows=[
  ('f4877325','wild_badlands/settlement_a',(59,21,51)),

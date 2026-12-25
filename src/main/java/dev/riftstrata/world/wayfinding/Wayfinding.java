@@ -166,13 +166,13 @@ public final class Wayfinding {
         var state = LEVELS.get(level);
         if (type == null || state == null || !level.dimension().equals(type.dimension()))
             return java.util.Optional.empty();
+        var checked=new HashSet<BlockPos>();
         return firstUsableAlternative(
-                () -> state.directory.closest(level,target,origin,excludeCenter,(long)exclusionRadius*exclusionRadius),
-                candidate -> !isInvalidated(level,target,candidate.position()));
+                () -> state.directory.closest(level,target,origin,excludeCenter,(long)exclusionRadius*exclusionRadius,checked),
+                candidate -> checked.add(candidate.position())&&saleEntrance(level,target,candidate.position()));
     }
 
-    // A failed live recheck records the invalidation in the directory, so the next
-    // closest() skips it. Bound the walk to the existing per-target directory cap.
+    // UNKNOWN may be temporary and must not demolish a map. Skip every tested candidate locally.
     static java.util.Optional<Result> firstUsableAlternative(java.util.function.Supplier<Result> closest,
                                                                java.util.function.Predicate<Result> usable) {
         for (int i = 0; i < WayfindingDirectory.PER_TARGET; i++) {
@@ -215,7 +215,7 @@ public final class Wayfinding {
 
     /** Payment rechecks the specific offered entrance, never the nearest replacement.
      * The saved chart in a player's inventory is never modified by this operation. */
-    static boolean saleEntrance(ServerLevel level,ResourceLocation target,BlockPos at){
+    public static boolean saleEntrance(ServerLevel level,ResourceLocation target,BlockPos at){
         var state=LEVELS.get(level);
         if(state==null||!surveyReady||!level.getServer().isSameThread()||state.surveyEpoch!=SURVEY_EPOCH.get()
                 ||!state.directory.positiveEntrance(target,at)||isInvalidated(level,target,at))return false;
