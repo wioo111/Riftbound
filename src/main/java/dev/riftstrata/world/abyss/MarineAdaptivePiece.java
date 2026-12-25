@@ -84,7 +84,7 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
             var rotation=Rotation.valueOf(tag.getString("rotation"));var pos=new BlockPos(tag.getInt("PosX"),tag.getInt("PosY"),tag.getInt("PosZ"));var d=dimensions(role,asset);
             var end=pos.offset(StructureTemplate.transform(new BlockPos(d[0]-1,d[1]-1,d[2]-1),Mirror.NONE,rotation,BlockPos.ZERO));
             var authored=BoundingBox.fromCorners(pos,end);int top=tag.getInt("MarineUpper"),a=tag.getInt("MarineAccessA"),b=tag.getInt("MarineAccessB");
-            boolean facility=FacilityAccessPlan.facility(role);if(facility!=tag.contains("MarineAccessA",Tag.TAG_INT)||facility!=tag.contains("MarineAccessB",Tag.TAG_INT))return Optional.empty();
+            boolean facility=FacilityAccessPlan.facility(role);if(facility?(!tag.contains("MarineAccessA",Tag.TAG_INT)||!tag.contains("MarineAccessB",Tag.TAG_INT)):(tag.contains("MarineAccessA")||tag.contains("MarineAccessB")))return Optional.empty();
             var full=facility?facilityExtent(role,pos,rotation,authored,a,b):extent(authored,top);
             if((facility?top!=full.maxY():!upperValid(role,authored,top))||!within(root,full)||!Arrays.equals(tag.getIntArray("BB"),new int[]{full.minX(),full.minY(),full.minZ(),full.maxX(),full.maxY(),full.maxZ()}))return Optional.empty();
             return Optional.of(new Stored(role,asset,pos,rotation,root.toLong(),top,authored,a,b));
@@ -108,7 +108,8 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
         return pos.equals(middle);
     }
     public static boolean completeFacility(StructureStart start){
-        return start!=null&&start.isValid()&&start.getPieces().size()==1&&start.getPieces().get(0) instanceof MarineAdaptivePiece p&&p.valid&&FacilityAccessPlan.facility(p.role)&&p.rootKey==start.getChunkPos().toLong()&&facilityAnchor(p.role,start.getChunkPos(),p.getPosition(),p.getRotation());
+        if(start==null||!start.isValid()||start.getPieces().size()!=1||!(start.getPieces().get(0) instanceof MarineAdaptivePiece p)||!p.valid||!FacilityAccessPlan.facility(p.role)||p.rootKey!=start.getChunkPos().toLong()||!facilityAnchor(p.role,start.getChunkPos(),p.getPosition(),p.getRotation()))return false;
+        return switch(p.role){case SUPPLY->start.getStructure().getClass()==dev.riftstrata.world.facilities.ShallowSupplyStructure.class;case LIGHTHOUSE->start.getStructure().getClass()==dev.riftstrata.world.facilities.CoastalLighthouseStructure.class;case LIFT->start.getStructure().getClass()==dev.riftstrata.world.facilities.WaterLiftStationStructure.class;default->false;};
     }
     public static boolean completeStoredFacility(ChunkPos root,CompoundTag start){
         if(!start.contains("ChunkX",Tag.TAG_INT)||!start.contains("ChunkZ",Tag.TAG_INT)||start.getInt("ChunkX")!=root.x||start.getInt("ChunkZ")!=root.z)return false;
@@ -117,7 +118,7 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
     }
     public static boolean completeAbyss(StructureStart start){return OceanDistrictLayout.complete(start);}
     public static boolean completePalace(StructureStart start){
-        if(start==null||!start.isValid()||start.getPieces().size()!=2||!(start.getPieces().get(0) instanceof MarineAdaptivePiece a)||!(start.getPieces().get(1) instanceof MarineAdaptivePiece b)||!a.valid||!b.valid||a.role!=Role.PALACE||b.role!=Role.RETURN||a.rootKey!=start.getChunkPos().toLong()||b.rootKey!=a.rootKey||a.getRotation()!=b.getRotation())return false;
+        if(start==null||!start.isValid()||start.getStructure().getClass()!=dev.riftstrata.world.dungeon.SunkenPalaceStructure.class||start.getPieces().size()!=2||!(start.getPieces().get(0) instanceof MarineAdaptivePiece a)||!(start.getPieces().get(1) instanceof MarineAdaptivePiece b)||!a.valid||!b.valid||a.role!=Role.PALACE||b.role!=Role.RETURN||a.rootKey!=start.getChunkPos().toLong()||b.rootKey!=a.rootKey||a.getRotation()!=b.getRotation())return false;
         int front=a.asset.getPath().endsWith("_0")?5:13;
         return palaceAnchor(start.getChunkPos(),a.getPosition())&&b.getPosition().equals(a.local(front-2,2,-9));
     }

@@ -75,7 +75,7 @@ public final class OceanDistrictLayout {
         return Optional.of(List.copyOf(pieces));
     }
     public static boolean complete(StructureStart start){
-        if(start==null||!start.isValid()||start.getPieces().size()!=62||!(start.getPieces().get(0) instanceof MarineAdaptivePiece first)||!first.validMarine()||first.role()!=ROOT||first.rootKey()!=start.getChunkPos().toLong())return false;
+        if(start==null||!start.isValid()||start.getStructure().getClass()!=AbyssTrench.class||start.getPieces().size()!=62||!(start.getPieces().get(0) instanceof MarineAdaptivePiece first)||!first.validMarine()||first.role()!=ROOT||first.rootKey()!=start.getChunkPos().toLong())return false;
         ChunkPos root=start.getChunkPos();BlockPos center=first.getPosition().offset(15,0,14);
         if(center.getX()!=root.getMiddleBlockX()||center.getZ()!=root.getMiddleBlockZ()||first.getRotation()!=Rotation.NONE)return false;
         for(int sign:new int[]{-1,1})for(boolean full:new boolean[]{true,false}){

@@ -4,7 +4,7 @@ No saved world reads and no adaptation from observed terrain. A detached native 
 supplies only the accepted instance transform and exact adaptive approach descriptor."""
 from pathlib import Path
 from collections import deque,Counter
-import argparse,gzip,hashlib,json,re,sys
+import argparse,gzip,hashlib,json,re,sys,subprocess
 import numpy as np
 from check_badlands_adaptive_approach import geometry
 R=Path(__file__).resolve().parents[1]
@@ -12,7 +12,7 @@ A=R/'art/world/badlands';O=R/'src/main/resources/data/riftstrata/badlands_produc
 sha=lambda b:hashlib.sha256(b).hexdigest()
 def file_sha(p):return sha(p.read_bytes())
 def write_new(p,data):
-    p=Path(p);assert not p.exists();p.parent.mkdir(parents=True,exist_ok=True)
+    p=Path(p).resolve();assert not p.exists();p.parent.mkdir(parents=True,exist_ok=True)
     with p.open('xb')as f:f.write(data)
 M=json.loads((O/'source-manifest.json').read_text());raw=(A/'grid.bin').read_bytes()
 assert sha(raw)==M['gridSHA'] and sha((O/'integration.json').read_bytes())==M['integrationSHA']
@@ -170,7 +170,17 @@ def main():
     if aa.receipt:
         assert aa.receipt_sha and file_sha(aa.receipt)==aa.receipt_sha and aa.native_log
         r=json.loads(aa.receipt.read_text());assert r['clean']and r['passed']and r['mode']=='detached'
+        donor=(aa.receipt.resolve().parent/'RecoveryBadlandsSynthetic').resolve()
+        assert not aa.out.resolve().is_relative_to(donor)and not aa.manifest.resolve().is_relative_to(donor)
         assert file_sha(aa.native_log)==r['rawSHA']
+        # A newer test-only generator is allowed, but it cannot read different
+        # production geometry/source assets from a neighboring code revision.
+        source=r['bind']['source'];assert re.fullmatch('[0-9a-f]{40,64}',source)
+        runtime_paths=[R/'src/main/java/dev/riftstrata/world/badlands'/n for n in ('BadlandsProductionTown.java','BadlandsAdaptiveApproach.java','BadlandsProductionSource.java','BadlandsProductionPiece.java')]
+        runtime_paths += [O/n for n in ('source-manifest.json','integration.json','palette.txt','parts.tsv','column-mask.bin.gz')]
+        for path in runtime_paths:
+            frozen=subprocess.check_output(['git','show',source+':'+path.relative_to(R).as_posix()],cwd=R)
+            assert frozen==path.read_bytes(),('runtime source differs from actual receipt',path)
         logs=aa.native_log.read_text(errors='strict').splitlines()
         layouts=[m for l in logs if (m:=re.search(r'RECOVERY_QA LAYOUT origin=(-?\d+),(-?\d+),(-?\d+) turn=(NONE|CLOCKWISE_90|CLOCKWISE_180|COUNTERCLOCKWISE_90) version=2 approachEnd=(-?\d+) approachMode=([1-4]) approachEndX=(\d+)$',l))]
         assert len(layouts)==1,'actual detached observer must emit exact approach descriptor'
@@ -183,13 +193,13 @@ def main():
         rows=emit(transform,(end,mode,endx))
         footprint={tuple(q)for q in r['footprint']}
         assert all((x//16,z//16)in footprint for _,x,y,z,_,_ in rows)
-        desc=dict(receiptSHA=aa.receipt_sha,nativeLogSHA=r['rawSHA'],root=root,digest=r['digest'],origin=[ox,oy,oz],rotation=turn,approachEnd=end,approachMode=mode,approachEndX=endx)
+        desc=dict(receiptSHA=aa.receipt_sha,nativeLogSHA=r['rawSHA'],sourceCommit=source,artifactPins=r['bind'],runtimePaths={path.relative_to(R).as_posix():file_sha(path)for path in runtime_paths},root=root,digest=r['digest'],origin=[ox,oy,oz],rotation=turn,approachEnd=end,approachMode=mode,approachEndX=endx)
     else:
         assert aa.receipt_sha is None and aa.native_log is None
         rows=emit(lambda q:q)
     text='# '+('WORLD coordinates pinned to native detached receipt'if desc else 'LOCAL design coordinates only; DO NOT use as actual world coordinates')+'\n'
     text+='\n'.join('\t'.join(map(str,row))for row in rows)+'\n';encoded=text.encode()
-    info=dict(scope='Design-source witnesses only; no native physical or survival claim.',gridSHA=M['gridSHA'],columnMaskSHA=M['columnMaskSHA'],integrationSHA=M['integrationSHA'],descriptor=desc,tsvSHA=sha(encoded),witnesses=len(rows),kinds=dict(Counter(row[4]for row in rows)),sourceParts=part_counts,hiddenOnlyParts=[k for k,v in part_counts.items()if not v],routes=routes,sourceEntry=dict(forward=[xyz(q)for q in entry_forward],reverse=[xyz(q)for q in entry_reverse]),mechanisms=mechanisms,all26Loot=[dict(block=q,table=t)for q,(_,t) in sorted(lootrows.items())],foundationAnchorCount=224*224,footingNote='Lowest retained source cell exact, actual underlying geology chain must be verified separately by native initial/late footing receipts; no invented native material.')
+    info=dict(scope='Design-source witnesses only; no native physical or survival claim.',generatorSHA=file_sha(Path(__file__)),gridSHA=M['gridSHA'],columnMaskSHA=M['columnMaskSHA'],integrationSHA=M['integrationSHA'],descriptor=desc,tsvSHA=sha(encoded),witnesses=len(rows),kinds=dict(Counter(row[4]for row in rows)),sourceParts=part_counts,hiddenOnlyParts=[k for k,v in part_counts.items()if not v],routes=routes,sourceEntry=dict(forward=[xyz(q)for q in entry_forward],reverse=[xyz(q)for q in entry_reverse]),mechanisms=mechanisms,all26Loot=[dict(block=q,table=t)for q,(_,t) in sorted(lootrows.items())],foundationAnchorCount=224*224,footingNote='Lowest retained source cell exact, actual underlying geology chain must be verified separately by native initial/late footing receipts; no invented native material.')
     write_new(aa.out,encoded);write_new(aa.manifest,(json.dumps(info,indent=2)+'\n').encode())
     print('BADLANDS_DESIGN_WITNESSES',len(rows),info['kinds'],sha(encoded),file_sha(aa.manifest))
 if __name__=='__main__':main()
