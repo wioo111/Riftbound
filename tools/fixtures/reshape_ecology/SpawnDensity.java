@@ -106,7 +106,8 @@ public final class SpawnDensity {
         count(attempts,layer(e.getPos())+"/"+id(e.getEntityType()));
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public void finalizeMob(MobSpawnEvent.FinalizeSpawn e){
-        if(!measuring||e.getLevel()!=w||e.getSpawnType()!=MobSpawnType.NATURAL||e.isSpawnCancelled()||!(e.getEntity() instanceof Mob m)
+        Mob m=e.getEntity();
+        if(!measuring||e.getLevel()!=w||e.getSpawnType()!=MobSpawnType.NATURAL||e.isSpawnCancelled()
                 ||m.getType().getCategory()!=MobCategory.MONSTER||!nearby(m.blockPosition()))return;
         if(pending.size()>=2048){hold(new IllegalStateException("observer pending overflow"));return;}
         pending.put(m.getUUID(),new Birth(id(m.getType()),layer(m.blockPosition()),w.getGameTime()));
