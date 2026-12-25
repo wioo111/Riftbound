@@ -1,5 +1,7 @@
 package dev.riftstrata.world.ancient;
 
+import dev.riftstrata.world.reshape.*;
+
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -8,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.EmptyBlockGetter;
@@ -20,6 +23,7 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
 import net.minecraft.util.RandomSource;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
@@ -69,32 +73,36 @@ public final class AncientWaystationStructure extends Structure {
     }
 
     @Override
-    protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
-        var original = JigsawPlacement.addPieces(
-            context, startPool, Optional.empty(), 1,
-            new BlockPos(context.chunkPos().getMinBlockX(), START_Y_OFFSET, context.chunkPos().getMinBlockZ()),
-            false, Optional.of(Heightmap.Types.WORLD_SURFACE_WG), MAX_FROM_CENTER);
-        if (original.isEmpty()) return Optional.empty();
-
-        var stub = original.get();
-        BlockPos center = stub.position().above(SUBFLOOR);
-        var biome = context.chunkGenerator().getBiomeSource().getNoiseBiome(
-            QuartPos.fromBlock(center.getX()), QuartPos.fromBlock(center.getY()),
-            QuartPos.fromBlock(center.getZ()), context.randomState().sampler());
-        if (!context.validBiome().test(biome)) return Optional.empty();
-        var builder = stub.getPiecesBuilder();
-        var pieces = builder.build().pieces();
-        if (pieces.isEmpty() || !(pieces.get(0) instanceof PoolElementStructurePiece root)
-                || !(approach(context, root, 15, 16, 17 + SUBFLOOR) || approach(context, root, -1, -2, 22 + SUBFLOOR))
-                || !suitableSubgrade(context, root) || !hasConnectedLivingRooms(root, pieces)
-                || !suitableLivingRooms(context, root)) {
-            return Optional.empty();
+    protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){return AdaptiveStockSurfaceStructure.stub(nativePlan(c,null));}
+    public AdaptiveStockSurfaceStructure.Plan nativePlan(GenerationContext context,ChunkGeneratorStructureState confined){
+        if(startPool.unwrapKey().filter(k->k.location().toString().equals("riftstrata:ancient/start")).isEmpty()||startPool.value().size()!=1)return AdaptiveStockSurfaceStructure.Plan.unknown();
+        var original=JigsawPlacement.addPieces(context,startPool,Optional.empty(),1,
+            new BlockPos(context.chunkPos().getMinBlockX(),START_Y_OFFSET,context.chunkPos().getMinBlockZ()),false,Optional.of(Heightmap.Types.WORLD_SURFACE_WG),MAX_FROM_CENTER);
+        if(original.isEmpty())return AdaptiveStockSurfaceStructure.Plan.unknown();
+        var stub=original.get();var center=stub.position().above(SUBFLOOR);
+        var biome=context.chunkGenerator().getBiomeSource().getNoiseBiome(QuartPos.fromBlock(center.getX()),QuartPos.fromBlock(center.getY()),QuartPos.fromBlock(center.getZ()),context.randomState().sampler());
+        if(!context.validBiome().test(biome))return AdaptiveStockSurfaceStructure.Plan.absent();
+        var pieces=stub.getPiecesBuilder().build().pieces();
+        if(pieces.size()!=6||!(pieces.get(0) instanceof PoolElementStructurePiece root)||!hasConnectedLivingRooms(root,pieces))return AdaptiveStockSurfaceStructure.Plan.unknown();
+        var ops=net.minecraft.resources.RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE,context.registryAccess());
+        var children=new ArrayList<WaystationChild>();
+        for(var raw:pieces){
+            if(!(raw instanceof PoolElementStructurePiece p)||!(p.getElement() instanceof SinglePoolElement element)||p.getRotation()!=root.getRotation())return AdaptiveStockSurfaceStructure.Plan.unknown();
+            var encoded=SinglePoolElement.CODEC.encodeStart(ops,element).result();if(encoded.isEmpty()||!encoded.get().isJsonObject())return AdaptiveStockSurfaceStructure.Plan.unknown();
+            var data=encoded.get().getAsJsonObject();if(!data.get("processors").getAsString().equals("minecraft:empty")||!data.get("projection").getAsString().equals("rigid"))return AdaptiveStockSurfaceStructure.Plan.unknown();
+            String asset=data.get("location").getAsString();
+            if(p==root){if(!asset.equals("riftstrata:ancient/waystation_living_railway"))return AdaptiveStockSurfaceStructure.Plan.unknown();continue;}
+            var child=WaystationChild.of(asset);if(child.isEmpty()||asset.equals("riftstrata:ancient/mechanical_yard")||!p.getPosition().equals(world(root,child.get().offset().getX(),child.get().offset().getY(),child.get().offset().getZ())))return AdaptiveStockSurfaceStructure.Plan.unknown();
+            var expected=child.get().bounds(root.getPosition(),root.getRotation());var box=p.getBoundingBox();
+            if(expected.minX()!=box.minX()||expected.minY()!=box.minY()||expected.minZ()!=box.minZ()||expected.maxX()!=box.maxX()||expected.maxY()!=box.maxY()||expected.maxZ()!=box.maxZ())return AdaptiveStockSurfaceStructure.Plan.unknown();
+            children.add(child.get());
         }
-
-        appendOptionalYard(context,root,builder,pieces,center);
-
-        // The original stub could rebuild the piece list and advance RNG again.
-        return Optional.of(new GenerationStub(center, Either.right(builder)));
+        var yard=context.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL).getHolder(YARD_POOL);
+        if(yard.isEmpty()||yard.get().value().size()!=1||!(yard.get().value().getRandomTemplate(RandomSource.create(0L)) instanceof SinglePoolElement element))return AdaptiveStockSurfaceStructure.Plan.unknown();
+        var encoded=SinglePoolElement.CODEC.encodeStart(ops,element).result();if(encoded.isEmpty()||!encoded.get().isJsonObject())return AdaptiveStockSurfaceStructure.Plan.unknown();
+        var data=encoded.get().getAsJsonObject();if(!data.get("location").getAsString().equals("riftstrata:ancient/mechanical_yard")||!data.get("processors").getAsString().equals("minecraft:empty")||!data.get("projection").getAsString().equals("rigid"))return AdaptiveStockSurfaceStructure.Plan.unknown();
+        children.add(WaystationChild.of("riftstrata:ancient/mechanical_yard").orElseThrow());
+        return AdaptiveBuriedSites.waystation(context,center,root,children,confined);
     }
 
     private static boolean suitableSubgrade(GenerationContext c, PoolElementStructurePiece root) {

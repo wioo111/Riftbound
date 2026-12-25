@@ -82,6 +82,9 @@ for arm,x in [(0,2),(1,9)]:
    if (u,z)!=(x,3):assert (u,5,z)not in rows
    assert all((u,y,z)not in rows for y in (6,7,8))
  back=(x-1,4,3) if arm==0 else (x,4,2);assert back not in rows
+ if arm==1:
+  assert rows[(x,1,2)]['Name']==rows[(x,2,2)]['Name']=='minecraft:air'
+  assert 'new BlockPos(x,1,2)' in piece and 'new BlockPos(x,2,2)' in piece
  for r in range(4):
   source={rot(u,z,r)for u,y,z in rows};outside={rot(u,z,r)for u in range(x-1,x+2)for z in range(-25,0)}
   assert not source&outside;cases+=3
