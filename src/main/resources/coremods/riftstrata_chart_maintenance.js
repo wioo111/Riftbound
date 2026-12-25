@@ -11,6 +11,7 @@ function initializeCoreMod() {
     var Field = Java.type('org.objectweb.asm.tree.FieldInsnNode');
     var M = Java.type('org.objectweb.asm.tree.MethodInsnNode');
     var Method = Java.type('org.objectweb.asm.tree.MethodNode');
+    var TypeInsn = Java.type('org.objectweb.asm.tree.TypeInsnNode');
     var S = 'Lnet/minecraft/world/item/ItemStack;';
     var P = 'Lnet/minecraft/world/entity/player/Player;';
     var W = 'Lnet/minecraft/world/level/Level;';
@@ -29,6 +30,28 @@ function initializeCoreMod() {
         list.add(new Frame(O.F_SAME,0,null,0,null));
     }
     return {
+        // Atomic installation marker: if this transform is unavailable, Java
+        // never submits an absence visitor to vanilla's create-on-read scan.
+        riftstrataVirginSurvey: {target:{type:'CLASS',name:'net.minecraft.world.level.chunk.storage.RegionFileStorage'},transformer:function(node){
+            var owner='net/minecraft/world/level/chunk/storage/RegionFileStorage';
+            var helper='dev/riftstrata/world/wayfinding/WayfindingRegionRead',probe=helper+'$Absence';
+            var cp='Lnet/minecraft/world/level/ChunkPos;',dir='Ljava/nio/file/Path;';
+            var cache='Lit/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap;';
+            var name=API.mapMethod('m_196956_'),desc='('+cp+'Lnet/minecraft/nbt/StreamTagVisitor;)V';
+            for(var i=0;i<node.methods.size();i++){
+                var m=node.methods.get(i);if(m.name!==name||m.desc!==desc)continue;
+                var l=new L(), vanilla=new Label();
+                l.add(new V(O.ALOAD,2));l.add(new TypeInsn(O.INSTANCEOF,probe));l.add(new J(O.IFEQ,vanilla));
+                l.add(new V(O.ALOAD,2));l.add(new TypeInsn(O.CHECKCAST,probe));l.add(new V(O.ALOAD,1));
+                l.add(new V(O.ALOAD,0));l.add(new Field(O.GETFIELD,owner,API.mapField('f_63700_'),dir));
+                l.add(new V(O.ALOAD,0));l.add(new Field(O.GETFIELD,owner,API.mapField('f_63699_'),cache));
+                l.add(new M(O.INVOKESTATIC,helper,'examine','(L'+probe+';'+cp+dir+cache+')V',false));
+                l.add(new I(O.RETURN));l.add(vanilla);l.add(new Frame(O.F_SAME,0,null,0,null));
+                m.instructions.insert(l);m.maxStack=Math.max(m.maxStack,4);
+                node.interfaces.add(helper+'$Installed');return node;
+            }
+            throw new Error('missing exact region scan target');
+        }},
         // MerchantResultSlot inherits Slot.mayPickup in Forge 47.3.0. Preserve the
         // parent predicate and add the tagged-chart check before ordinary pickup.
         riftstrataSurveyTradePickup: {target:{type:'CLASS',name:'net.minecraft.world.inventory.MerchantResultSlot'},transformer:function(node){

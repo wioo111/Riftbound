@@ -721,19 +721,6 @@ final class WayfindingTargets {
                 ? lead(l,origin,"feature_cave_range") : null;
     }
 
-    /** Raw vanilla header presence only (four bytes), no chunk data or creation.
-     *  An absent slot must independently agree with the native pending-write scanner.
-     *  Existing or unreadable slots never become detached predictions. */
-    private static final class RootPresence extends net.minecraft.nbt.visitors.CollectToTag {
-        boolean seen;
-        @Override public net.minecraft.nbt.StreamTagVisitor.ValueResult visitRootEntry(net.minecraft.nbt.TagType<?> type) {
-            seen=true;return net.minecraft.nbt.StreamTagVisitor.ValueResult.HALT;
-        }
-        @Override public net.minecraft.nbt.StreamTagVisitor.ValueResult visitEnd() {
-            seen=true;return net.minecraft.nbt.StreamTagVisitor.ValueResult.HALT;
-        }
-    }
-
     static boolean hasSurveyRoot(ServerLevel level,ResourceLocation target, LevelChunk chunk) {
         if(!isSurveyTarget(target))return false;
         var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(get(target).structure());
@@ -1071,7 +1058,7 @@ final class WayfindingTargets {
         final java.nio.file.Path file;
         java.util.concurrent.CompletableFuture<?> future;
         @Nullable CollectFields fields;
-        @Nullable RootPresence presence;
+        @Nullable WayfindingRegionRead.Absence presence;
         @Nullable DetachedSurveyInputs inputs;
         @Nullable DetachedPlan proposed;
         boolean nativeStarted, planningStarted, postPlanPreflight, postPlanNative, detached, unresolved=true;
@@ -1087,7 +1074,7 @@ final class WayfindingTargets {
     /** The native RegionFileStorage scan may create absent files. Preflight only
      * the immutable path on Minecraft's I/O executor, not level or registry data.
      * Only existing regular region headers are read; unknown paths fail closed. */
-    private enum RegionSlot { PRESENT, EMPTY_EXISTING_FILE, UNKNOWN }
+    private enum RegionSlot { PRESENT, EMPTY_EXISTING_FILE, MISSING_FILE, UNKNOWN }
     // The world generation APIs already accept detached registry/random/height inputs.
     // One actual worker, no queued backlog and no retained ServerLevel or ChunkAccess.
     private static final java.util.concurrent.ThreadPoolExecutor NATIVE_PLAN_WORKER=
@@ -1135,7 +1122,7 @@ final class WayfindingTargets {
     }
     private static RegionSlot existingAbyssRegion(java.nio.file.Path file,ChunkPos root){
         try{
-            if(java.nio.file.Files.notExists(file,java.nio.file.LinkOption.NOFOLLOW_LINKS))return RegionSlot.UNKNOWN;
+            if(java.nio.file.Files.notExists(file,java.nio.file.LinkOption.NOFOLLOW_LINKS))return RegionSlot.MISSING_FILE;
             var attributes=java.nio.file.Files.readAttributes(file,java.nio.file.attribute.BasicFileAttributes.class,
                     java.nio.file.LinkOption.NOFOLLOW_LINKS);
             if(!attributes.isRegularFile()||attributes.size()<8192)return RegionSlot.UNKNOWN;
@@ -1181,23 +1168,25 @@ final class WayfindingTargets {
                             ()->existingAbyssRegion(file,candidate),net.minecraft.Util.ioPool());
                     request.postPlanPreflight=true;return true;
                 }
-                if(result!=RegionSlot.EMPTY_EXISTING_FILE)return false;
-                var witness=new RootPresence();
+                if(result!=RegionSlot.EMPTY_EXISTING_FILE&&result!=RegionSlot.MISSING_FILE)return false;
+                if(!WayfindingRegionRead.Installed.class.isAssignableFrom(net.minecraft.world.level.chunk.storage.RegionFileStorage.class))return false;
+                var witness=new WayfindingRegionRead.Absence(candidate,request.file);
                 request.future=chunks.chunkScanner().scanChunk(candidate,witness);
                 request.presence=witness;request.postPlanNative=true;return true;
             }
             if(request.nativeStarted){
                 // Only the exact existing-file empty slot plus native pending-write
                 // absence can authorize a detached preview. Never create a missing file.
-                if(request.presence==null||request.presence.seen)return false;
+                if(request.presence==null||request.presence.seen||!request.presence.absent)return false;
                 if(storedOnlySurvey(t)){request.unresolved=false;return false;}
                 var inputs=DetachedSurveyInputs.capture(level,t,candidate);
                 if(inputs==null)return false;
                 request.future=java.util.concurrent.CompletableFuture.supplyAsync(inputs::plan,NATIVE_PLAN_WORKER);
                 request.inputs=inputs;request.planningStarted=true;return true;
             }
-            if(result==RegionSlot.EMPTY_EXISTING_FILE){
-                var witness=new RootPresence();
+            if(result==RegionSlot.EMPTY_EXISTING_FILE||result==RegionSlot.MISSING_FILE){
+                if(!WayfindingRegionRead.Installed.class.isAssignableFrom(net.minecraft.world.level.chunk.storage.RegionFileStorage.class))return false;
+                var witness=new WayfindingRegionRead.Absence(candidate,request.file);
                 request.future=chunks.chunkScanner().scanChunk(candidate,witness);
                 request.presence=witness;request.nativeStarted=true;return true;
             }
@@ -1233,7 +1222,7 @@ final class WayfindingTargets {
         if(!Wayfinding.surveyUsable(level,surveyId(t),candidate.toLong()))return null;
         if(scan.planningStarted){
             if(scan.inputs==null||!scan.inputs.current(level,t))return null;
-            if(!scan.postPlanNative||scan.proposed==null||scan.presence==null||scan.presence.seen)return null;
+            if(!scan.postPlanNative||scan.proposed==null||scan.presence==null||scan.presence.seen||!scan.presence.absent)return null;
             var start=scan.proposed.start();
             // A rejected modern structure may represent unresolved native protection;
             // preserve UNKNOWN rather than extrapolating from an ungenerated root.
