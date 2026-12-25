@@ -227,7 +227,8 @@ public final class BadlandsProductionLateFeature extends Feature<NoneFeatureConf
      * No live LevelChunk or old saved chunk, no acquiring another chunk. */
     public static boolean protectsExternalWrite(ServerLevel level,ChunkAccess target,BlockPos pos,BlockState proposed){
         if(target==null||target.getClass()!=ProtoChunk.class||target.isUpgrading()||target.isOldNoiseGeneration()
-                ||!target.getStatus().isOrAfter(ChunkStatus.FEATURES)||!target.getPos().equals(new ChunkPos(pos)))return false;
+                ||!target.getStatus().isOrAfter(ChunkStatus.FEATURES)||target.getStatus().isOrAfter(ChunkStatus.FULL)
+                ||pos.getY()<target.getMinBuildHeight()||pos.getY()>=target.getMaxBuildHeight()||!target.getPos().equals(new ChunkPos(pos)))return false;
         var k=BadlandsProductionWitness.key(target);var r=k==null?null:completed.get(k);if(r==null)return false;
         var i=r.initial().instance();var local=i.local(pos);boolean owned=false;
         if(local.getX()>=0&&local.getX()<224&&local.getZ()>=0&&local.getZ()<224){
