@@ -88,17 +88,21 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
         }catch(RuntimeException malformed){return Optional.empty();}
     }
     public static boolean completeStoredAbyss(ChunkPos root,CompoundTag start){return OceanDistrictLayout.completeStored(root,start);}
+    private static boolean palaceAnchor(ChunkPos root,BlockPos p){
+        long dx=(long)p.getX()-root.getMiddleBlockX(),dz=(long)p.getZ()-root.getMiddleBlockZ();
+        return Math.abs(dx)<=96&&Math.abs(dz)<=96&&dx%16==0&&dz%16==0&&(dx==0||dz==0||Math.abs(dx)==Math.abs(dz));
+    }
     public static boolean completeStoredPalace(ChunkPos root,CompoundTag start){
-        var children=start.getList("Children",Tag.TAG_COMPOUND);if(children.size()!=2||!"riftstrata:expansion_sunken_palace".equals(start.getString("id"))||start.getInt("ChunkX")!=root.x||start.getInt("ChunkZ")!=root.z)return false;
+        var children=start.getList("Children",Tag.TAG_COMPOUND);if(children.size()!=2||!"riftstrata:expansion_sunken_palace".equals(start.getString("id"))||!start.contains("ChunkX",Tag.TAG_INT)||!start.contains("ChunkZ",Tag.TAG_INT)||start.getInt("ChunkX")!=root.x||start.getInt("ChunkZ")!=root.z)return false;
         var x=decodeStored(root,children.getCompound(0));var y=decodeStored(root,children.getCompound(1));if(x.isEmpty()||y.isEmpty())return false;
         var a=x.get();var b=y.get();int front=a.asset().getPath().endsWith("_0")?5:13;
-        return a.role()==Role.PALACE&&b.role()==Role.RETURN&&a.rotation()==b.rotation()&&b.pos().equals(a.pos().offset(StructureTemplate.transform(new BlockPos(front-2,2,-9),Mirror.NONE,a.rotation(),BlockPos.ZERO)));
+        return a.role()==Role.PALACE&&b.role()==Role.RETURN&&palaceAnchor(root,a.pos())&&a.rotation()==b.rotation()&&b.pos().equals(a.pos().offset(StructureTemplate.transform(new BlockPos(front-2,2,-9),Mirror.NONE,a.rotation(),BlockPos.ZERO)));
     }
     public static boolean completeAbyss(StructureStart start){return OceanDistrictLayout.complete(start);}
     public static boolean completePalace(StructureStart start){
         if(start==null||!start.isValid()||start.getPieces().size()!=2||!(start.getPieces().get(0) instanceof MarineAdaptivePiece a)||!(start.getPieces().get(1) instanceof MarineAdaptivePiece b)||!a.valid||!b.valid||a.role!=Role.PALACE||b.role!=Role.RETURN||a.rootKey!=start.getChunkPos().toLong()||b.rootKey!=a.rootKey||a.getRotation()!=b.getRotation())return false;
         int front=a.asset.getPath().endsWith("_0")?5:13;
-        return b.getPosition().equals(a.local(front-2,2,-9));
+        return palaceAnchor(start.getChunkPos(),a.getPosition())&&b.getPosition().equals(a.local(front-2,2,-9));
     }
     public Role role(){return role;}
     public ResourceLocation asset(){return asset;}
@@ -129,7 +133,7 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
     private static boolean equalsBox(BoundingBox a,BoundingBox b){return a.minX()==b.minX()&&a.minY()==b.minY()&&a.minZ()==b.minZ()&&a.maxX()==b.maxX()&&a.maxY()==b.maxY()&&a.maxZ()==b.maxZ();}
     private static BoundingBox extent(BoundingBox b,int top){return new BoundingBox(b.minX(),b.minY(),b.minZ(),b.maxX(),Math.max(b.maxY(),top),b.maxZ());}
     private static boolean within(ChunkPos root,BoundingBox b){return Math.abs((long)(b.minX()>>4)-root.x)<=8&&Math.abs((long)(b.maxX()>>4)-root.x)<=8&&Math.abs((long)(b.minZ()>>4)-root.z)<=8&&Math.abs((long)(b.maxZ()>>4)-root.z)<=8;}
-    private static boolean upperValid(Role role,BoundingBox b,int top){return role==Role.ROOT||role==Role.RETURN?top>=b.minY()&&top<=b.minY()+383:top==b.maxY();}
+    private static boolean upperValid(Role role,BoundingBox b,int top){return role==Role.ROOT||role==Role.RETURN?top>=b.maxY()&&top<=b.minY()+383:top==b.maxY();}
     private static Optional<StructurePoolElement> element(Structure.GenerationContext c,ResourceLocation id){
         JsonObject j=new JsonObject();j.addProperty("element_type","minecraft:single_pool_element");j.addProperty("location",id.toString());
         j.addProperty("processors","minecraft:empty");j.addProperty("projection","rigid");
