@@ -2,6 +2,7 @@
 import argparse,datetime,gzip,hashlib,json,os,queue,re,shutil,socket,subprocess,sys,threading,time,zipfile
 from pathlib import Path
 from selection import sha,cohort,verify_prefix
+from witness_stream import expected_count,compare
 D=Path(__file__).resolve().parent
 sys.path.insert(0,str(D.parents[1]/'world'))
 from check_abyss import nbt_lite
@@ -45,9 +46,9 @@ def main():
     version=subprocess.run([str(a.java),'-version'],capture_output=True,text=True,check=True);assert re.search(r'version "17\.',version.stderr)
     forge=a.forge.resolve(strict=True);assert forge.is_relative_to(W)
     args=forge/'libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt';assert args.is_file()
-    assert mem()>=3670016 and shutil.disk_usage(W).free>=1024**3
+    assert mem()>=3670016 and shutil.disk_usage(W).free>=5*1024**3
     row=cohort(a.index);seed=row['seed'];bind=dict(source=a.source_sha,production=a.production_sha,mapped=a.mapped_sha,observer=a.observer_sha,index=a.index,seed=seed)
-    prior=None;donor=None;donorBefore=None;digest='';witnesses=[]
+    prior=None;donor=None;donorBefore=None;digest='';wcount=0;watched=None
     if a.mode=='detached':assert a.prior is None and a.witnesses is None and a.prior_sha is None and a.witnesses_sha is None
     else:
         assert a.prior and a.witnesses and sha(a.prior)==a.prior_sha and sha(a.witnesses)==a.witnesses_sha
@@ -56,19 +57,17 @@ def main():
         digest=prior['digest'];assert re.fullmatch('[a-f0-9]{64}',digest)
         donor=(a.prior.parent/'RecoveryBadlandsSynthetic').resolve(strict=True);assert not run.is_relative_to(donor)
         donorBefore=tree(donor);assert donorBefore==prior['worldFiles'] and sha(a.prior.parent/'native.log')==prior['rawSHA']
-        rows=[l.split('\t')for l in a.witnesses.read_text().splitlines()if l and not l.startswith('#')]
-        for r in rows:assert len(r)==6 and re.fullmatch(r'[a-zA-Z0-9_.:-]+',r[0])and r[4]in ('block','air','support','loot')
-        assert len(rows)==len(set(r[0]for r in rows))<=250000
-        witnesses=[(r[0],tuple(map(int,r[1:4])),r[4],r[5])for r in rows]
+        wcount=expected_count(a.witnesses)
         if a.mode=='physical':assert absent(donor,prior['footprint'])['allAbsent']
-        else:assert prior['witnessSHA']==a.witnesses_sha and witnesses
+        else:assert prior['witnessSHA']==a.witnesses_sha and wcount>0
     with socket.socket()as s:s.bind(('127.0.0.1',a.port))
     run.mkdir();world=run/'RecoveryBadlandsSynthetic'
     if a.mode=='cold':shutil.copytree(donor,world,ignore=shutil.ignore_patterns('session.lock'))
     (run/'mods').mkdir();(run/'mods/Production.jar').symlink_to(a.production);(run/'mods/Observer.jar').symlink_to(a.observer);(run/'libraries').symlink_to(forge/'libraries')
     (run/'config').mkdir();(run/'config/fml.toml').write_text('versionCheck=false\n')
     (run/'eula.txt').write_text('eula=true\n');(run/'recovery-native-private').write_text('private recovery native QA\n')
-    (run/'witnesses.tsv').write_text(a.witnesses.read_text()if a.witnesses else '')
+    if a.witnesses:shutil.copyfile(a.witnesses,run/'witnesses.tsv');assert sha(run/'witnesses.tsv')==a.witnesses_sha
+    else:(run/'witnesses.tsv').write_bytes(b'')
     (run/'server.properties').write_text(f'level-name={world.name}\nlevel-seed={seed}\nserver-ip=127.0.0.1\nserver-port={a.port}\nonline-mode=false\nview-distance=6\nsimulation-distance=4\ndifficulty=normal\nspawn-protection=0\nmax-tick-time=300000\n')
     cmd=[str(a.java),'-Xms256m',f'-Xmx{a.heap_mib}m','-XX:ActiveProcessorCount=2',f'-Drecovery.index={a.index}',f'-Drecovery.mode={a.mode}',f'-Drecovery.digest={digest}']
     if a.mode=='cold':cmd += [f'-Drecovery.cx={prior["root"][0]}',f'-Drecovery.cz={prior["root"][1]}']
@@ -117,9 +116,11 @@ def main():
             try:l=q.get(timeout=.5)
             except queue.Empty:continue
             if l is None:eof=True;break
-            out.write(l);out.flush()
+            out.write(l)
+            if 'RECOVERY_QA WITNESS 'not in l:out.flush()
             if m:=re.search(r'No force loaded chunks were found in ([a-z_]+:[a-z_]+)$',l.rstrip()):force.add(m[1])
             if m:=re.search(r"Saving chunks for level '[^']*'/([a-z_]+:[a-z_]+)",l):dims.add(m[1])
+            if 'RECOVERY_QA WITNESS 'in l:continue  # full untouched row remains on disk in native.log
             if 'RECOVERY_QA 'in l:
                 lines.append(l.strip());print(l,end='',flush=True)
                 if 'RECOVERY_QA STOP_NOW'in l:normal_stop('observer')
@@ -139,11 +140,9 @@ def main():
     else:
         actual=[m for l in lines if(m:=re.search(r'ACTUAL_ROOT root=(-?\d+),(-?\d+) digest=([a-f0-9]{64}) pieces=(\d+)$',l))]
         full=[tuple(map(int,m.groups()))for l in lines if(m:=re.search(r'RECOVERY_QA FULL chunk=(-?\d+),(-?\d+)$',l))]
-        actualWitness=[(m[1],tuple(map(int,m.groups()[1:4])),m[5],m[6],m[7])for l in lines if(m:=re.search(r'WITNESS id=(\S+) pos=(-?\d+),(-?\d+),(-?\d+) kind=(\S+) actual=(\S+) exact=(true|false)$',l))]
-        expectedWitness={(i,pos,k)for i,pos,k,v in witnesses}
-        observed={(i,pos,k)for i,pos,k,v,exact in actualWitness if exact=='true'}
-        passed=clean and not hold and len(actual)==1 and list(map(int,actual[0].groups()[:2]))==prior['root'] and actual[0][3]==prior['digest'] and str(actual[0][4])==str(prior['pieceCount']) and foot==sorted(map(tuple,prior['footprint'])) and sorted(full)==foot and len(actualWitness)==len(witnesses)==len(observed) and observed==expectedWitness and len(witnesses)>0 and any('NATIVE_FOOTPRINT_COMPLETE' in l for l in lines)
+        watched=compare(run/'witnesses.tsv',raw,wcount)
+        passed=clean and not hold and len(actual)==1 and list(map(int,actual[0].groups()[:2]))==prior['root'] and actual[0][3]==prior['digest'] and str(actual[0][4])==str(prior['pieceCount']) and foot==sorted(map(tuple,prior['footprint'])) and sorted(full)==foot and watched['passed'] and wcount>0 and any('NATIVE_FOOTPRINT_COMPLETE' in l for l in lines)
         if a.mode=='physical':passed=passed and bool(prefix and prefix['exact'] and prefix['selected']==root)
-    receipt=dict(bind=bind,mode=a.mode,clean=clean,passed=bool(passed),root=root,digest=digest,pieceCount=int(det[0][3])if len(det)==1 else prior.get('pieceCount')if prior else None,footprint=foot,selection=prefix,virgin=virgin,witnessSHA=a.witnesses_sha,priorSHA=a.prior_sha,worldFiles=tree(world),donorUnchanged=unchanged,javaExit=rc,eof=eof,forces=forces,dimensionQueries=sorted(force),dimensions=sorted(dims),rawSHA=sha(raw),wallTimeSeconds=wall,memory=dict(scope='Owned headless physical diagnostic; no client or matched performance claim',samples=samples,observedPeakHWMKiB=max((r['VmHWMKiB']for r in samples if 'VmHWMKiB'in r),default=None)),scope='Native detached or controlled spectator footprint and explicit reviewed witnesses only; no survival or full source coverage claim.')
+    receipt=dict(bind=bind,mode=a.mode,clean=clean,passed=bool(passed),root=root,digest=digest,pieceCount=int(det[0][3])if len(det)==1 else prior.get('pieceCount')if prior else None,footprint=foot,selection=prefix,virgin=virgin,witnessSHA=a.witnesses_sha,witnessAudit=watched,priorSHA=a.prior_sha,worldFiles=tree(world),donorUnchanged=unchanged,javaExit=rc,eof=eof,forces=forces,dimensionQueries=sorted(force),dimensions=sorted(dims),rawSHA=sha(raw),wallTimeSeconds=wall,memory=dict(scope='Owned headless physical diagnostic; no client or matched performance claim',samples=samples,observedPeakHWMKiB=max((r['VmHWMKiB']for r in samples if 'VmHWMKiB'in r),default=None)),scope='Native detached or controlled spectator footprint and explicit reviewed witnesses only; no survival or full source coverage claim.')
     (run/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print('RECOVERY_RECEIPT',receipt['passed'],receipt['clean'],receipt['root'],sha(run/'receipt.json'));return 0 if passed else 2
 if __name__=='__main__':raise SystemExit(main())
