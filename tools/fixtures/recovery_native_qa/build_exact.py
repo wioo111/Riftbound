@@ -3,12 +3,16 @@ from pathlib import Path
 import hashlib, json, os, re, shutil, subprocess, sys, zipfile
 from restore_toolchain import ROOT,WORK,GECKO,digest
 
-if len(sys.argv)!=3 or sys.argv[1]!='--sole-build-slot' or not re.fullmatch('[a-f0-9]{64}|[a-f0-9]{40}',sys.argv[2]):sys.exit('usage: build_exact.py --sole-build-slot FULL_GIT_SHA')
+if len(sys.argv) not in(3,4) or (len(sys.argv)==4 and sys.argv[3]!='--omit-historical-media') or sys.argv[1]!='--sole-build-slot' or not re.fullmatch('[a-f0-9]{64}|[a-f0-9]{40}',sys.argv[2]):sys.exit('usage: build_exact.py --sole-build-slot FULL_GIT_SHA')
 if shutil.disk_usage(WORK).free<6*1024**3:raise ValueError('reserved 5 GiB floor plus 1 GiB for this detached Gradle build')
 sha=sys.argv[2];spec=Path(__file__).resolve().parent
 src=WORK/('source-'+sha[:12]);out=WORK/('actual-'+sha[:12]);out.mkdir(exist_ok=False)
 if src.exists():raise ValueError('want new detached checkout')
-subprocess.run(['git','worktree','add','--detach',str(src),sha],check=True,cwd=ROOT,stdout=subprocess.DEVNULL)
+if len(sys.argv)==4:
+    from lean_checkout import checkout
+    hist=out/'archival-media-checkout-manifest.json';thin=checkout(src,sha,hist);print('Archival-only media already held in immutable Git:',thin['count'],thin['bytes'],'bytes not duplicated in this new QA snapshot',flush=True)
+else:
+    hist=None;subprocess.run(['git','worktree','add','--detach',str(src),sha],check=True,cwd=ROOT,stdout=subprocess.DEVNULL)
 if subprocess.check_output(['git','rev-parse','HEAD'],cwd=src,text=True).strip()!=sha:raise ValueError('wrong revision')
 java=Path(json.loads((WORK/'jdk-receipt.json').read_text())['java_home'])
 gecko=ROOT/'libs'/GECKO
@@ -31,5 +35,5 @@ with zipfile.ZipFile(outjar) as z:
     if z.testzip() is not None or len(z.namelist())!=len(set(z.namelist())):raise ValueError('bad single JAR')
     ns=z.namelist();classes=sum(n.endswith('.class') for n in ns)
 if subprocess.check_output(['git','status','--short'],cwd=src).strip():raise ValueError('source changed during build')
-receipt={'ship':False,'sourceCommit':sha,'version':v,'production':digest(outjar),'mapped':digest(pre),'rawReobf':digest(raw),'entries':len(ns),'classes':classes,'size':outjar.stat().st_size,'buildLog':digest(log),'gradleWrapper':digest(src/'gradle/wrapper/gradle-wrapper.jar'),'args':args,'java':digest(java/'bin/java'),'actualCompileClasspath':[{'name':Path(f).name,'sha256':digest(Path(f))} for f in cp],'scope':'official compile, reobf and single package only; no game tests and no release'}
+receipt={'buildCheckoutArchivedMedia':digest(hist)if hist else None,'ship':False,'sourceCommit':sha,'version':v,'production':digest(outjar),'mapped':digest(pre),'rawReobf':digest(raw),'entries':len(ns),'classes':classes,'size':outjar.stat().st_size,'buildLog':digest(log),'gradleWrapper':digest(src/'gradle/wrapper/gradle-wrapper.jar'),'args':args,'java':digest(java/'bin/java'),'actualCompileClasspath':[{'name':Path(f).name,'sha256':digest(Path(f))} for f in cp],'scope':'official compile, reobf and single package only; no game tests and no release'}
 (out/'official-receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n');print('OFFICIAL_PRIVATE',sha,outjar,digest(outjar),'mapped',digest(pre),'receipt',digest(out/'official-receipt.json'))
