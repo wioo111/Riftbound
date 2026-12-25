@@ -23,6 +23,7 @@ public final class VillageFrameAnchor extends StructureProcessor {
         TYPES.register("long_night_frame_anchor", () -> (StructureProcessorType<VillageFrameAnchor>) () -> CODEC);
 
     public static void register(IEventBus bus) { TYPES.register(bus); }
+    public static StructureProcessor stockProcessor(){return INSTANCE;}
     private VillageFrameAnchor() {}
     @Override protected StructureProcessorType<?> getType() { return TYPE.get(); }
 

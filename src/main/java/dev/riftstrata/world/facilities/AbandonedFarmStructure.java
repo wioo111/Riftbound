@@ -22,7 +22,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
-/** Uses the authored, single-piece farmhouse only at a bounded, gently walkable dry slope. */
+/** Original farmhouse and native pool; typed exterior and local source footing adapt ordinary terrain. */
 public final class AbandonedFarmStructure extends Structure {
     private static final Codec<AbandonedFarmStructure> CODEC = RecordCodecBuilder.create(i -> i.group(
         settingsCodec(i), StructureTemplatePool.CODEC.fieldOf("start_pool").forGetter(s -> s.startPool)
@@ -40,48 +40,22 @@ public final class AbandonedFarmStructure extends Structure {
     public static void register(IEventBus bus) { TYPES.register(bus); }
     @Override public StructureType<?> type() { return TYPE.get(); }
 
-    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
-        // Origin is the center-chunk project seed, not the corner of the region grid.
-        // Stock single-pool pieces subtract one GroundLevelDelta after surface projection.
-        // With deck feet at local y=2, startY=-1 places them at stock first-free height.
-        var start = new BlockPos(c.chunkPos().getMiddleBlockX(), -1, c.chunkPos().getMiddleBlockZ());
-        // Forge 1.20.1 only inserts the root into the output builder for positive depth.
-        // These authored roots contain no jigsaw connector blocks, so depth one still places one piece.
-        var result = JigsawPlacement.addPieces(c, startPool, Optional.empty(), 1, start, false,
-            Optional.of(Heightmap.Types.WORLD_SURFACE_WG), 32);
-        if (result.isEmpty()) return Optional.empty();
-
-        var stub = result.get();
-        var builder = stub.getPiecesBuilder();
-        var pieces = builder.build().pieces();
-        if (pieces.size() != 1 || !(pieces.get(0) instanceof PoolElementStructurePiece root)) return Optional.empty();
-        int y = root.getPosition().getY();
-        if (y < c.heightAccessor().getMinBuildHeight() + 8 || y + 9 >= c.heightAccessor().getMaxBuildHeight())
-            return Optional.empty();
-
-        // Nine pre-carver columns: reject liquid near the deck, steep ridges and unsupported farms.
-        for (int x : new int[]{2, 8, 14}) for (int z : new int[]{2, 9, 16}) {
-            var p = world(root,x,0,z);
-            var column = column(c,p);
-            boolean under = false;
-            for (int i = -2; i <= 1; i++) {
-                var s = column.getBlock(y+i);
-                if (!s.getFluidState().isEmpty()) return Optional.empty();
-                if (!s.isAir()) under = true;
-            }
-            if (!under || !column.getBlock(y+2).isAir() || !column.getBlock(y+3).isAir()) return Optional.empty();
-        }
-        // This sparse template places a cobble deck at local y=1 but does not carve
-        // its headroom. Trace one uninterrupted lane across it before choosing a seam.
-        int deckFeet = y + 2;
-        if (!walkwayClear(z -> column(c, world(root, 8, 0, z)), deckFeet))
-            return Optional.empty();
-        if (!approachable(c, root, 0, -1, -2, deckFeet)
-            && !approachable(c, root, 18, 19, 20, deckFeet))
-            return Optional.empty();
-        return Optional.of(new GenerationStub(stub.position(), Either.right(builder)));
+    public dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan nativePlan(GenerationContext c,net.minecraft.world.level.chunk.ChunkGeneratorStructureState confined){
+        var kind=dev.riftstrata.world.reshape.AdaptiveSurfacePiece.Family.FARM;
+        if(!(c.chunkGenerator() instanceof net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator n)||!n.stable(net.minecraft.world.level.levelgen.NoiseGeneratorSettings.OVERWORLD)
+                ||startPool.value().size()!=1||startPool.unwrapKey().filter(k->k.location().toString().equals("riftstrata:facility/abandoned_farm")).isEmpty())
+            return new dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan(dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Status.UNKNOWN,null,null,null);
+        var start=new BlockPos(c.chunkPos().getMiddleBlockX(),-1,c.chunkPos().getMiddleBlockZ());
+        var result=JigsawPlacement.addPieces(c,startPool,Optional.empty(),1,start,false,Optional.of(Heightmap.Types.WORLD_SURFACE_WG),32);
+        return dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.reserve(c,
+                dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.adapt(c,result,kind),confined);
+    }
+    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
+        return dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.stub(nativePlan(c,null));
     }
 
+    // Retained historical diagnostic helpers only; native admission no longer
+    // calls these terrain-fit predicates.
     static boolean walkwayClear(java.util.function.IntFunction<NoiseColumn> columns, int deckFeet) {
         for (int z=0; z<19; z++) {
             // The nine-column footprint probe already checks these three center cells

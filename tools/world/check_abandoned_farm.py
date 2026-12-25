@@ -109,6 +109,9 @@ with TemporaryDirectory() as temp:
     assert sets["placement"]["exclusion_zone"]=={"other_set":"minecraft:villages","chunk_count":5}
 java=ROOT.parents[2]/"java/dev/riftstrata/world/facilities/AbandonedFarmStructure.java"
 src=java.read_text()
-assert "Optional.empty(), 1, start" in src and "pieces.size() != 1" in src
-assert "getBaseColumn" in src and "getChunkNow" not in src and "getChunk(" not in src
+assert "Optional.empty(),1,start" in src and "AdaptiveStockSurfaceStructure.adapt(c,result,kind)" in src
+shared=java.parents[1]/"reshape/AdaptiveStockSurfaceStructure.java"
+ss=shared.read_text()
+assert "pieces.size()!=1" in ss and "SurfaceRoute.adapt" in ss and "nativePlan(c,null)" in src
+assert "getChunkNow" not in src and "getChunk(" not in src
 print("PASS abandoned farm: 3×19 open main path, both entrances reach both empty basins and well, sealed renewable 3-water well and two empty plot sites, >=80 irrigable blocks, connector-free positive-depth root, deterministic NBT/data.")
