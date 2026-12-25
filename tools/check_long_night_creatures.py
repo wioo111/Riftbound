@@ -19,7 +19,8 @@ for id,props in gen.MODELS.items():
     anim=gen.ASSET/f"animations/{id}.animation.json"
     spawn=gen.DATA/f"forge/biome_modifier/long_night_{id}.json"
     loot=gen.DATA/f"loot_tables/entities/{id}.json"
-    assert load(spawn)["spawners"]["type"]==f"riftstrata:{id}" and load(spawn)["spawners"]["maxCount"]==1
+    weight, minimum, maximum = gen.SPAWNS[id]
+    assert load(spawn)["spawners"]=={"type":f"riftstrata:{id}","weight":weight,"minCount":minimum,"maxCount":maximum}
     assert load(loot)["pools"][0]["entries"][0]["name"].startswith("minecraft:")
     model=load(geo)["minecraft:geometry"][0]
     im=Image.open(skin)
@@ -68,6 +69,13 @@ for id,props in gen.MODELS.items():
         if "--decode" in sys.argv:
             subprocess.run(["ffmpeg","-v","error","-i",str(f),"-f","null","-"],check=True)
         files.append(f); stats["audio"]+=1
+surface=gen.DATA/"forge/biome_modifier/long_night_wraith_surface.json"
+surface_tag=gen.DATA/"tags/worldgen/biome/long_night_wraith_surface.json"
+assert load(surface)["biomes"]=="#riftstrata:long_night_wraith_surface"
+assert list(load(surface)["spawners"][k] for k in ("weight","minCount","maxCount"))==list(gen.WRAITH_SURFACE_SPAWN)
+assert load(surface_tag)=={"replace":False,"values":["minecraft:"+b for b in gen.WRAITH_SURFACE_BIOMES]}
+assert not set(load(surface_tag)["values"]) & set(load(gen.DATA/"forge/biome_modifier/long_night_wraith.json")["biomes"])
+files.extend((surface,surface_tag))
 assert len({hashlib.sha256(f.read_bytes()).digest() for f in files if f.suffix==".ogg"})==stats["audio"]
 before={p:p.read_bytes() for p in files}
 gen.generate()

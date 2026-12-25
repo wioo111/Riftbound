@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#riftstrata:long_night_wraith_surface",
+  "spawners": {
+    "type": "riftstrata:wraith",
+    "weight": 144,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

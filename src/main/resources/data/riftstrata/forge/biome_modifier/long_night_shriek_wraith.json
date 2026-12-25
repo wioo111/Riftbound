@@ -7,7 +7,7 @@
   ],
   "spawners": {
     "type": "riftstrata:shriek_wraith",
-    "weight": 2,
+    "weight": 56,
     "minCount": 1,
     "maxCount": 1
   }

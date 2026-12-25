@@ -1,5 +1,5 @@
 {
   "type": "forge:add_spawns",
   "biomes": "riftstrata:crimson",
-  "spawners": { "type": "riftstrata:crimson_hunter", "weight": 6, "minCount": 1, "maxCount": 1 }
+  "spawners": { "type": "riftstrata:crimson_hunter", "weight": 108, "minCount": 1, "maxCount": 1 }
 }

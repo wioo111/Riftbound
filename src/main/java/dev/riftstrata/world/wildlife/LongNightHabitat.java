@@ -2,15 +2,21 @@ package dev.riftstrata.world.wildlife;
 
 import dev.riftstrata.world.longnight.LongNightVillages;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /** Fixed loaded samples; no structure locate, radius scan or new chunk requests. */
 final class LongNightHabitat {
     private static final int[][] AROUND = {{4,0},{-4,0},{0,4},{0,-4},{3,3},{-3,3},{3,-3},{-3,-3}};
+    private static final TagKey<Biome> WRAITH_SURFACE = TagKey.create(
+            Registries.BIOME, new ResourceLocation("riftstrata","long_night_wraith_surface"));
     private LongNightHabitat() {}
     static boolean matches(String id, ServerLevel level, BlockPos pos) {
         if (!level.hasChunkAt(pos)) return false;
@@ -18,7 +24,9 @@ final class LongNightHabitat {
         return switch (id) {
             case "wendigo" -> sky && treeEdge(level,pos);
             case "werewolf" -> sky && level.getMoonPhase() == 0 && treeEdge(level,pos);
-            case "wraith" -> sky || pos.getY() >= 25;
+            // Additional ordinary biomes are exclusively surface encounters.
+            // Retain the old higher-cave habitat in the original four biomes.
+            case "wraith" -> sky || pos.getY() >= 25 && !level.getBiome(pos).is(WRAITH_SURFACE);
             case "coffin_revenant" -> village(level,pos);
             case "night_hag" -> village(level,pos) || NightHagImmersion.woodedRuin(level,pos);
             // The mimic retains its village habitat and can also naturally appear at loaded wooded clearings.

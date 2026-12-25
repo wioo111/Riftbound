@@ -1,5 +1,5 @@
 {
   "type": "forge:add_spawns",
   "biomes": "riftstrata:crimson",
-  "spawners": { "type": "riftstrata:blood_sac_crawler", "weight": 10, "minCount": 1, "maxCount": 1 }
+  "spawners": { "type": "riftstrata:blood_sac_crawler", "weight": 42, "minCount": 1, "maxCount": 1 }
 }
