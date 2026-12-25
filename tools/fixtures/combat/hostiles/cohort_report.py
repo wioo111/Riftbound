@@ -14,7 +14,7 @@ def digest(p):
 def require(x,why):
     if not x:raise ValueError(why)
 
-def load(path,plan,roster):
+def load(path,plan,roster,roles):
     inp=json.loads((path/'input.json').read_text());raw=path/'native.log';jsonl=path/'case-observed.jsonl'
     require(inp['source']==plan['productionSource']and inp['production']==plan['productionSHA']and inp['official']==plan['officialReceiptSHA']and inp['levelSeed']==plan['seed']and inp['mode']=='iron'and inp['difficulty']==plan['difficulty']and inp['fixedDayTime']==plan['dayTime'],'unexpected native controlled package or settings')
     require(inp['javaSource']==plan['observerJavaSHA'] and inp['sourceCatalog']==plan['sourceCatalogSHA'],'different actual native frozen observer/source catalog')
@@ -45,17 +45,22 @@ def load(path,plan,roster):
         elif meta['disposition']=='passive':status='PASSIVE_NO_HIT_OBSERVED_IN_CONTROL'
         elif meta['disposition']=='conditional':status='CONDITIONAL_NO_HIT_IN_WINDOW_REQUIRES_TRIGGER_REVIEW'
         else:status='ACTIVE_NO_HIT_IN_WINDOW_REQUIRES_DIAGNOSIS'
-        return dict(id=k,status=status,sourceDisposition=meta['disposition'],sourceTrigger=meta['actual_trigger'],actualStartPlayer=row['actualPlayerStart'],actualStartMob=row['actualCreatureStart'],elapsedGameTicks=row['elapsed'],actualOwnHpLoss=row['actualOwnHpLoss'],unrelatedHpLoss=row['unrelatedHpLoss'],actualHPHits=events,actualAttemptEvents=row['attemptEvents'],actualHurtEvents=row['hurtEvents'],actualPostArmorEvents=row['postArmorEvents'],actualShieldEvents=row['shieldEvents'],actualArmorWear=row['armorWear'],actualEndArmorValue=row['armor'],actualNativeAwarenessTicks=row['nativeAwarenessTicks'],actualNearTicks=row['within3_2Ticks'],actualSightTicks=row['visibleTicks'],actualAirRemaining=row['airRemaining'],nativeSourceGateCounts=counts,observedSourcePhases=[e for e in row['timeline']if e['event']=='source_phase'],nativeSoundEvents=[e for e in row['timeline']if e['event']=='native_sound'],actualEventChains=chains,rawSHA=rawDigest,finalizedCohortReceipt=complete,caseUUID=row['victimUUID'])
+        role=roles[k];band=role['initial_band_actual_HP'];match=re.match(r'([24])–([47])',band)
+        if not events or not match:targetReview='UNMEASURED_DIRECT_HP_BAND'
+        else:
+            lo,hi=map(float,match.groups());fits=[lo-.001<=r['hpLoss']<=hi+.001 for r in events]
+            targetReview='OBSERVED_HP_IN_INITIAL_ROLE_BAND'if all(fits)else'OBSERVED_HP_OUTSIDE_INITIAL_ROLE_BAND_REVIEW'
+        return dict(id=k,status=status,sourceRole=role,actualInitialHPBandReview=targetReview,sourceDisposition=meta['disposition'],sourceTrigger=meta['actual_trigger'],actualStartPlayer=row['actualPlayerStart'],actualStartMob=row['actualCreatureStart'],elapsedGameTicks=row['elapsed'],actualOwnHpLoss=row['actualOwnHpLoss'],unrelatedHpLoss=row['unrelatedHpLoss'],actualHPHits=events,actualAttemptEvents=row['attemptEvents'],actualHurtEvents=row['hurtEvents'],actualPostArmorEvents=row['postArmorEvents'],actualShieldEvents=row['shieldEvents'],actualArmorWear=row['armorWear'],actualEndArmorValue=row['armor'],actualNativeAwarenessTicks=row['nativeAwarenessTicks'],actualNearTicks=row['within3_2Ticks'],actualSightTicks=row['visibleTicks'],actualAirRemaining=row['airRemaining'],nativeSourceGateCounts=counts,observedSourcePhases=[e for e in row['timeline']if e['event']=='source_phase'],nativeSoundEvents=[e for e in row['timeline']if e['event']=='native_sound'],actualEventChains=chains,rawSHA=rawDigest,finalizedCohortReceipt=complete,caseUUID=row['victimUUID'])
     return {'path':str(path),'cohort':inp['cohort'],'observer':inp['observer'],'allocation':inp.get('qaAllocation'),'rawSHA':rawDigest,'complete':complete,'retainedHold':[l for l in native.splitlines()if 'HOSTILE_QA HOLD 'in l],'rows':[case(r)for r in rows]}
 
 def report(paths):
     plan=json.loads((D/'dc1-iron-predeclared.json').read_text());roster={r['id']:r for r in csv.DictReader((D/'source-35.csv').open())}
     require(digest(D/'source-35.csv')==plan['sourceCatalogSHA'] and set(roster)==set().union(*(set(r)for r in plan['cohorts'].values())),'35 exact source roster mismatch')
-    native=[load(p,plan,roster)for p in paths];observed={k:[]for k in roster}
+    roles={r['entity']:r for r in csv.DictReader((D/'attack-role-source.csv').open())};require(set(roles)==set(roster),'complete independent source role roster');native=[load(p,plan,roster,roles)for p in paths];observed={k:[]for k in roster}
     for run in native:
         for row in run['rows']:observed[row['id']].append(row)
     missing=[k for k,v in observed.items()if not v];duplicate=[k for k,v in observed.items()if len(v)>1];held=[{k:v for k,v in r.items()if k!='rows'}for r in native if not r['complete']]
     counts=Counter(row['status']for rows in observed.values()for row in rows)
-    return dict(scope='Controlled actual native normal iron cohort. No attack from passive or one untriggered conditional window does not establish natural behavior; no native kill/pickup or graphics claims.',production=plan['productionSHA'],planned=35,observedUnique=35-len(missing),unobserved=missing,duplicateControlledObservations=duplicate,heldCohorts=held,statusCounts=dict(counts),rows=observed,overall='CONTROLLED_COHORT_OBSERVED_REVIEW_NOT_COMPLETE_BALANCE'if not missing and not held and not duplicate else 'PARTIAL_RETAIN_UNOBSERVED_AND_HOLDS')
+    return dict(scope='Controlled actual native normal iron cohort. No attack from passive or one untriggered conditional window does not establish natural behavior; no native kill/pickup or graphics claims.',production=plan['productionSHA'],planned=35,observedUnique=35-len(missing),unobserved=missing,duplicateControlledObservations=duplicate,heldCohorts=held,statusCounts=dict(counts),sourceRoleSHA=digest(D/'attack-role-source.csv'),initialBandCounts=dict(Counter(row['actualInitialHPBandReview']for values in observed.values()for row in values)),rows=observed,overall='CONTROLLED_COHORT_OBSERVED_REVIEW_NOT_COMPLETE_BALANCE'if not missing and not held and not duplicate else 'PARTIAL_RETAIN_UNOBSERVED_AND_HOLDS')
 if __name__=='__main__':
     a=argparse.ArgumentParser(description=__doc__);a.add_argument('run',nargs='+',type=Path);a.add_argument('--out',type=Path,required=True);p=a.parse_args();require(not p.out.exists(),'write to new independent report');r=report(p.run);p.out.write_text(json.dumps(r,indent=2));print(r['overall'],r['observedUnique'],r['statusCounts'])
