@@ -96,6 +96,7 @@ public final class EquipmentAudit {
         var lance=new ItemStack(item(ROOT+"prism_lance"));for(String e:List.of("mana_efficiency","mana_echo","mana_power"))need(enchant(ROOT+e).canEnchant(lance)==!Boolean.getBoolean("equipmentqa.legacyPrism"),"ordinary Prism Lance enchant path "+e);
         need(!enchant(ROOT+"mana_leech").canEnchant(lance),"Prism uses no bolt leech");
         Files.writeString(dir.resolve("runtime-registry.json"),new GsonBuilder().setPrettyPrinting().create().toJson(entries),StandardOpenOption.CREATE_NEW);
+        var special=new JsonObject();for(var type:List.of("enchantment","potion")){var rows=new JsonArray();var keys=type.equals("enchantment")?ForgeRegistries.ENCHANTMENTS.getKeys():ForgeRegistries.POTIONS.getKeys();for(var k:keys.stream().filter(x->x.getNamespace().equals("riftstrata")).sorted().toList())rows.add(k.toString());special.add(type,rows);}Files.writeString(dir.resolve("runtime-effects.json"),new Gson().toJson(special),StandardOpenOption.CREATE_NEW);
     }
     void start(ServerStartedEvent e){try{
         var srv=e.getServer();w=srv.overworld();var world=srv.getWorldPath(LevelResource.ROOT).toRealPath();dir=world.getParent();need(world.getFileName().toString().equals("RiftEquipmentQA")&&Files.readString(dir.resolve("equipment-private-marker")).equals("new private F334 fixture\n")&&!Files.exists(dir.resolve("warm-results.json")),"private new world only");
