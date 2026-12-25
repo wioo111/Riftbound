@@ -1586,5 +1586,6 @@
   "riftstrata.summon_sensing.sea.return_current": "换足气，沿原横道回到上升水流。",
   "riftstrata.summon_sensing.sea.rise": "随气泡上浮，浮标就在水面。",
   "riftstrata.summon_sensing.sea.surface_swim": "从水井向上游，头顶就是水面。",
-  "riftstrata.summon_sensing.sea.high_surface": "顺水口下潜，留意旁边的回流。"
+  "riftstrata.summon_sensing.sea.high_surface": "顺水口下潜，留意旁边的回流。",
+  "riftstrata.summon_sensing.lost.road_supply": "绕到破车侧面，车板上还有补给。"
 }

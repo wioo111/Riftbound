@@ -1554,5 +1554,9 @@
   "riftstrata.summon_sensing.sea.high_surface": [
     "顺水口下潜，留意旁边的回流。",
     "Enter through the surface opening; keep the return current beside you."
+  ],
+  "riftstrata.summon_sensing.lost.road_supply": [
+    "绕到破车侧面，车板上还有补给。",
+    "Go round the broken cart for the supplies on its bed."
   ]
 }
