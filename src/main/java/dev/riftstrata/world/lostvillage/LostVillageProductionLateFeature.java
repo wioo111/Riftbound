@@ -201,11 +201,16 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
     @SubscribeEvent public static void freshLoad(ChunkEvent.Load e){
         if(!e.isNewChunk()||!(e.getLevel() instanceof ServerLevel level)||!(e.getChunk() instanceof LevelChunk chunk))return;
         var k=LostVillageProductionWitness.key(chunk);if(k==null)return;var r=completed.remove(k);if(r==null)return;
-        if(playersNear(level,chunk.getPos())||!refs(chunk).equals(r.references())||LostVillageProductionWitness.localWitness(level,chunk).filter(w->w.instance().equals(r.initial().instance())&&w.lateVerified()).isEmpty()){
-            LOG.info("RIFTSTRATA_LOST_VILLAGE_FIRST_LOAD_SKIPPED root={} chunk={} reason=exposure_or_identity",r.initial().instance().root(),chunk.getPos());return;
+        boolean near=playersNear(level,chunk.getPos()),sameRefs=refs(chunk).equals(r.references());
+        boolean sameWitness=LostVillageProductionWitness.localWitness(level,chunk).filter(w->w.instance().equals(r.initial().instance())&&w.lateVerified()).isPresent();
+        if(near||!sameRefs||!sameWitness){
+            LOG.info("RIFTSTRATA_LOST_VILLAGE_FIRST_LOAD_SKIPPED root={} chunk={} reason=exposure_or_identity near={} sameRefs={} sameWitness={}",r.initial().instance().root(),chunk.getPos(),near,sameRefs,sameWitness);return;
         }
         try{
-            var p=plan(chunk,r,true,LOAD_CAP);if(p.edits().isEmpty())return;
+            // Native adjacent ore and cave features can reach past a two-block
+            // border. Recheck the complete exact authored mask of this still
+            // fresh unexposed chunk, not merely its rim.
+            var p=plan(chunk,r,false,LOAD_CAP);if(p.edits().isEmpty())return;
             synchronized(pending){
                 var q=pending.computeIfAbsent(level,v->new ArrayDeque<>());
                 if(q.size()>=MAX_PENDING){LOG.warn("RIFTSTRATA_LOST_VILLAGE_FIRST_LOAD_HOLD chunk={} pending cap",chunk.getPos());return;}
