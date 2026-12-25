@@ -42,17 +42,23 @@ public final class SpawnDensity {
     private final int duration=Integer.getInteger("density.ticks",2400);
     private static final UUID ACTOR=UUID.fromString("20261225-2220-4000-8000-000000000329");
     private static final Set<String> FOUR=Set.of("minecraft:zombie","minecraft:skeleton","minecraft:spider","minecraft:creeper");
-    record Birth(String type,String layer,boolean sky,long at){}
-    private final Map<UUID,Birth> pending=new HashMap<>(),joined=new HashMap<>();
+    record Birth(String type,String layer,boolean sky,long at,boolean inWindow){}
+    private final Map<UUID,Birth> pending=new HashMap<>(),joined=new HashMap<>(),confirmedNatural=new HashMap<>();
     private final Map<String,Long> attempts=new TreeMap<>(),placementAllowed=new TreeMap<>(),skyExposureBirths=new TreeMap<>(),successful=new TreeMap<>(),visible=new TreeMap<>(),stock=new TreeMap<>(),engaged=new TreeMap<>();
+    // Separate sampled stock of all origins from UUIDs whose native NATURAL
+    // finalization and actual live join were observed since the anchor warmup.
+    private final Map<String,Long> naturalStock=new TreeMap<>(),naturalVisible=new TreeMap<>(),naturalEngaged=new TreeMap<>();
+    private final Map<String,Set<UUID>> seenVisible=new TreeMap<>(),seenEngaged=new TreeMap<>(),seenNaturalVisible=new TreeMap<>(),seenNaturalEngaged=new TreeMap<>();
     private ServerLevel w;private ServerPlayer actor;private EmbeddedChannel wire;private Connection connection;private BlockPos anchor;
-    private int age,measure,drifts,samples,quiet,longestQuiet,unmatched,stable,readiness,pendingExpired;private boolean running,measuring,anchored;
+    private int age,measure,drifts,samples,quiet,longestQuiet,unmatched,stable,readiness,pendingExpired,quietMod,longestQuietMod,warmupNatural,warmupUnmatched;private boolean running,measuring,anchored;
     private long beginTick;
     public SpawnDensity(){MinecraftForge.EVENT_BUS.register(this);}
     static void need(boolean b,String why){if(!b)throw new IllegalStateException(why);}
     static void log(String line){System.out.println("RESHAPE_ECOLOGY "+line);}
     static void count(Map<String,Long> m,String key){m.merge(key,1L,Long::sum);}
     static String id(EntityType<?> t){return BuiltInRegistries.ENTITY_TYPE.getKey(t).toString();}
+    private static void witness(Map<String,Set<UUID>> registry,String key,UUID who){registry.computeIfAbsent(key,k->new HashSet<>()).add(who);}
+    private static Map<String,Integer> distinct(Map<String,Set<UUID>> set){var out=new TreeMap<String,Integer>();set.forEach((k,v)->out.put(k,v.size()));return out;}
     private boolean loaded(BlockPos p){return w.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4)!=null;}
     private String layer(BlockPos p){
         if(!loaded(p))return "unknown";
@@ -115,13 +121,16 @@ public final class SpawnDensity {
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public void finalizeMob(MobSpawnEvent.FinalizeSpawn e){
         Mob m=e.getEntity();
-        if(!measuring||e.getLevel()!=w||e.getSpawnType()!=MobSpawnType.NATURAL||e.isSpawnCancelled()
+        // The actual player has entered the fixed anchor before this starts;
+        // include the real warmup natural UUIDs in future stock provenance,
+        // but never add warmup births to the measured time-window count.
+        if(!running||!anchored||e.getLevel()!=w||e.getSpawnType()!=MobSpawnType.NATURAL||e.isSpawnCancelled()
                 ||m.getType().getCategory()!=MobCategory.MONSTER||!nearby(m.blockPosition()))return;
         if(pending.size()>=2048){hold(new IllegalStateException("observer pending overflow"));return;}
-        pending.put(m.getUUID(),new Birth(id(m.getType()),layer(m.blockPosition()),loaded(m.blockPosition())&&w.canSeeSky(m.blockPosition()),w.getGameTime()));
+        pending.put(m.getUUID(),new Birth(id(m.getType()),layer(m.blockPosition()),loaded(m.blockPosition())&&w.canSeeSky(m.blockPosition()),w.getGameTime(),measuring));
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public void joined(EntityJoinLevelEvent e){
-        if(!measuring||e.getLevel()!=w||e.loadedFromDisk())return;
+        if(!running||!anchored||e.getLevel()!=w||e.loadedFromDisk())return;
         var b=pending.remove(e.getEntity().getUUID());if(b!=null)joined.put(e.getEntity().getUUID(),b);
     }
     private void pump(){
@@ -131,19 +140,53 @@ public final class SpawnDensity {
             if(n instanceof ClientboundPlayerPositionPacket a)actor.connection.handleAcceptTeleportPacket(new ServerboundAcceptTeleportationPacket(a.getId()));
         }finally{ReferenceCountUtil.release(n);}
     }
-    private void sample(){
-        int present=0;
-        for(var m:w.getEntitiesOfClass(Mob.class,new AABB(anchor).inflate(128),m->m.isAlive()&&m.getType().getCategory()==MobCategory.MONSTER&&nearby(m.blockPosition()))){
-            String k=layer(m.blockPosition())+"/"+id(m.getType());count(stock,k);
-            if(m.distanceToSqr(actor)<=32*32&&actor.hasLineOfSight(m)){count(visible,k);present++;}
-            if(m.getTarget()==actor)count(engaged,k);
+    private void finishNaturalJoins(){
+        Iterator<Map.Entry<UUID,Birth>> it=joined.entrySet().iterator();
+        while(it.hasNext()){
+            var row=it.next();var b=row.getValue();var live=w.getEntity(row.getKey());
+            if(live!=null&&!live.isRemoved()&&id(live.getType()).equals(b.type())){
+                // Actual UUID joined AND survived native addition. Transforms
+                // with another ID cannot masquerade as this natural species.
+                if(confirmedNatural.size()>=32768&&!confirmedNatural.containsKey(row.getKey()))
+                    throw new IllegalStateException("observer natural identity cap");
+                if(confirmedNatural.putIfAbsent(row.getKey(),b)==null){
+                    if(b.inWindow()){
+                        count(successful,b.layer()+"/"+b.type());
+                        count(skyExposureBirths,b.layer()+"/"+(b.sky()?"openSky":"covered")+"/"+b.type());
+                    }else warmupNatural++;
+                }
+                it.remove();
+            }else if(w.getGameTime()-b.at()>10){if(b.inWindow())unmatched++;else warmupUnmatched++;it.remove();}
         }
+        var noJoin=pending.entrySet().iterator();while(noJoin.hasNext()){
+            var b=noJoin.next().getValue();if(w.getGameTime()-b.at()<=10)continue;
+            if(b.inWindow())pendingExpired++;noJoin.remove();
+        }
+    }
+    private void sample(){
+        int present=0,presentMod=0;
+        for(var m:w.getEntitiesOfClass(Mob.class,new AABB(anchor).inflate(128),m->m.isAlive()&&m.getType().getCategory()==MobCategory.MONSTER&&nearby(m.blockPosition()))){
+            var name=id(m.getType());String k=layer(m.blockPosition())+"/"+name;UUID who=m.getUUID();count(stock,k);
+            var birth=confirmedNatural.get(who);boolean natural=birth!=null&&birth.type().equals(name);
+            if(natural)count(naturalStock,k);
+            // LOS at fixed observer and <=32 blocks is an actual potential
+            // sightline, not an on-screen or genuine player discovery claim.
+            if(m.distanceToSqr(actor)<=32*32&&actor.hasLineOfSight(m)){
+                count(visible,k);witness(seenVisible,k,who);present++;if(name.startsWith("riftstrata:"))presentMod++;
+                if(natural){count(naturalVisible,k);witness(seenNaturalVisible,k,who);}
+            }
+            if(m.getTarget()==actor){count(engaged,k);witness(seenEngaged,k,who);if(natural){count(naturalEngaged,k);witness(seenNaturalEngaged,k,who);}}
+        }
+        for(var seen:List.of(seenVisible,seenEngaged,seenNaturalVisible,seenNaturalEngaged))
+            if(seen.values().stream().mapToInt(Set::size).sum()>32768)throw new IllegalStateException("observer distinct count cap");
         samples++;quiet=present==0?quiet+100:0;longestQuiet=Math.max(longestQuiet,quiet);
+        quietMod=presentMod==0?quietMod+100:0;longestQuietMod=Math.max(longestQuietMod,quietMod);
     }
     @SubscribeEvent public void tick(TickEvent.ServerTickEvent e){
         if(e.phase!=TickEvent.Phase.END||!running)return;
         try{
             pump();age++;
+            if(anchored)finishNaturalJoins();
             if(age%20==0){
                 actor.connection.handleMovePlayer(new ServerboundMovePlayerPacket.Pos(actor.getX(),actor.getY(),actor.getZ(),actor.onGround()));
                 w.getChunkSource().move(actor);
@@ -169,15 +212,20 @@ public final class SpawnDensity {
             if(actor.blockPosition().distSqr(anchor)>16){
                 drifts++;actor.teleportTo(w,anchor.getX()+.5,anchor.getY(),anchor.getZ()+.5,Set.of(),0,0);
             }
-            Iterator<Map.Entry<UUID,Birth>> it=joined.entrySet().iterator();
-            while(it.hasNext()){var row=it.next();var live=w.getEntity(row.getKey());if(live!=null&&!live.isRemoved()){var b=row.getValue();count(successful,b.layer()+"/"+b.type());count(skyExposureBirths,b.layer()+"/"+(b.sky()?"openSky":"covered")+"/"+b.type());it.remove();}else if(w.getGameTime()-row.getValue().at()>10){unmatched++;it.remove();}}
-            int before=pending.size();pending.entrySet().removeIf(row->w.getGameTime()-row.getValue().at()>10);pendingExpired+=before-pending.size();
             if(measure%100==0)sample();
             if(measure>=duration){
                 long elapsed=w.getGameTime()-beginTick;need(elapsed>=duration-1&&samples>0,"actual tick window");
                 for(var l:w.getServer().getAllLevels())need(l.getForcedChunks().isEmpty(),"no forced chunks");
-                log("WINDOW actualTicks="+elapsed+" samples="+samples+" driftResets="+drifts+" unmatchedJoin="+unmatched+" finalizedWithoutJoin="+pendingExpired+" longestNoVisibleSampleTicks="+longestQuiet);
+                // Preserve the final observer boundary. Nothing still pending
+                // may be quietly labelled a real live measured birth.
+                for(var b:joined.values())if(b.inWindow())unmatched++;else warmupUnmatched++;
+                for(var b:pending.values())if(b.inWindow())pendingExpired++;
+                log("WINDOW actualTicks="+elapsed+" samples="+samples+" driftResets="+drifts+" unmatchedJoin="+unmatched+" finalizedWithoutJoin="+pendingExpired+" longestNoVisibleSampleTicks="+longestQuiet
+                    +" longestNoVisibleModSampleTicks="+longestQuietMod+" warmupNativeNatural="+warmupNatural+" unresolvedWarmupJoin="+warmupUnmatched+" confirmedNaturalIdentityCount="+confirmedNatural.size());
                 log("PLACEMENT_ATTEMPTS "+attempts);log("PLACEMENT_ALLOWED "+placementAllowed);log("LIVE_NATURAL_BIRTHS "+successful);log("BIRTH_SKY_EXPOSURE "+skyExposureBirths);log("STOCK_SAMPLE_SUM "+stock);log("VISIBLE_32_SAMPLE_SUM "+visible);log("TARGETING_ACTOR_SAMPLE_SUM "+engaged);
+                log("NATIVE_NATURAL_STOCK_SAMPLE_SUM "+naturalStock);log("NATIVE_NATURAL_VISIBLE_32_SAMPLE_SUM "+naturalVisible);log("NATIVE_NATURAL_TARGETING_ACTOR_SAMPLE_SUM "+naturalEngaged);
+                log("DISTINCT_VISIBLE_LOS "+distinct(seenVisible));log("DISTINCT_TARGETING_ACTOR "+distinct(seenEngaged));
+                log("DISTINCT_NATURAL_VISIBLE_LOS "+distinct(seenNaturalVisible));log("DISTINCT_NATURAL_TARGETING_ACTOR "+distinct(seenNaturalEngaged));
                 log("DONE controlled stationary survival observer; no real human route; compare matched windows, not weights");
                 running=false;measuring=false;w.getServer().halt(false);
             }
