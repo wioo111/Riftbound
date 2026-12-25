@@ -79,7 +79,7 @@ public final class EquipmentAudit {
         for(String n:List.of("minecraft:bow",ROOT+"pale_hunter_bow"))for(int range:new int[]{6,14,22})for(int charge:new int[]{8,20})for(boolean moving:new boolean[]{false,true})
             caseOf(n,"bow","iron",range,charge,"minecraft:power", "minecraft:arrow",moving);
         for(String n:List.of("minecraft:crossbow",ROOT+"nightwatch_crossbow"))for(String en:List.of("minecraft:multishot","minecraft:piercing","minecraft:quick_charge"))caseOf(n,"crossbow","iron",9,20,en,"minecraft:arrow",false);
-        for(String n:List.of(ROOT+"amethyst_staff",ROOT+"starlight_staff",ROOT+"prism_lance"))caseOf(n,"cast","iron",8,0,ROOT+"mana_power","minecraft:arrow",false);
+        for(String n:List.of(ROOT+"amethyst_staff",ROOT+"starlight_staff",ROOT+"prism_lance")){if(n.endsWith("prism_lance")&&Boolean.getBoolean("equipmentqa.legacyPrism"))continue;caseOf(n,"cast","iron",8,0,ROOT+"mana_power","minecraft:arrow",false);}
     }
     void caseOf(String n,String mode,String armor,double dist,int charge,String e,String ammo,boolean moving){
         String id="c"+plan.size()+"_"+n+"_"+mode+"_"+armor;int duration=profile.equals("long")?600:mode.equals("crossbow")?100:mode.equals("bottle")?65:mode.equals("bow")?80:50;
@@ -93,7 +93,7 @@ public final class EquipmentAudit {
             var attrs=new JsonObject();for(var slot:EquipmentSlot.values()){var a=new JsonObject();for(var entry:s.getAttributeModifiers(slot).entries())a.addProperty(ForgeRegistries.ATTRIBUTES.getKey(entry.getKey())+":"+entry.getValue().getOperation().name(),entry.getValue().getAmount());if(a.size()>0)attrs.add(slot.getName(),a);}j.add("slotAttrs",attrs);
             var compatible=new JsonArray();for(var e:ForgeRegistries.ENCHANTMENTS.getValues())if(e.canEnchant(s))compatible.add(String.valueOf(ForgeRegistries.ENCHANTMENTS.getKey(e)));j.add("ordinaryEnchantments",compatible);entries.add(j);
         }
-        var lance=new ItemStack(item(ROOT+"prism_lance"));for(String e:List.of("mana_efficiency","mana_echo","mana_power"))need(enchant(ROOT+e).canEnchant(lance),"ordinary Prism Lance enchant path "+e);
+        var lance=new ItemStack(item(ROOT+"prism_lance"));for(String e:List.of("mana_efficiency","mana_echo","mana_power"))need(enchant(ROOT+e).canEnchant(lance)==!Boolean.getBoolean("equipmentqa.legacyPrism"),"ordinary Prism Lance enchant path "+e);
         need(!enchant(ROOT+"mana_leech").canEnchant(lance),"Prism uses no bolt leech");
         Files.writeString(dir.resolve("runtime-registry.json"),new GsonBuilder().setPrettyPrinting().create().toJson(entries),StandardOpenOption.CREATE_NEW);
     }
@@ -119,7 +119,7 @@ public final class EquipmentAudit {
     static int armorWear(LivingEntity e){int n=0;for(var s:e.getArmorSlots())n+=s.getDamageValue();return n;}
     void next(){clear();if(++index>=plan.size()){finish();return;}current=plan.get(index);defense=Set.of("incoming","relic","ward").contains(current.mode());sampling=false;age=0;startWait=22;attacks=used=wear=netHit=0;releaseAt=-1;firstHit=killTime=-1;ten=thirty=0;liveLoss.clear();shotData.clear();hitVictim.clear();impacted.clear();pending.clear();manaSpent=0;castCount=0;
         p.teleportTo(w,at.x,at.y,at.z,90,0);p.setDeltaMovement(Vec3.ZERO);p.getFoodData().setFoodLevel(20);p.getFoodData().setSaturation(5);PlayerProgression.restoreMana(p,200);currentItem=item(current.weapon());var held=new ItemStack(currentItem);
-        if(!current.enchant().equals("none")){var e=enchant(current.enchant());need(e.canEnchant(held),"fixture requested unsupported enchantment "+current.id());held.enchant(e,2);}
+        if(!current.enchant().equals("none")){var e=enchant(current.enchant());need(e.canEnchant(held),"fixture requested unsupported enchantment "+current.id());held.enchant(e,Math.min(2,e.getMaxLevel()));}
         p.setItemSlot(EquipmentSlot.MAINHAND,held);p.getCooldowns().removeCooldown(currentItem);p.getInventory().setItem(0,held);p.getInventory().selected=0;
         if(!current.offhand().equals("none"))p.setItemSlot(EquipmentSlot.OFFHAND,new ItemStack(item(current.offhand())));
         armor(p,defense?current.armor():"none");p.getInventory().setItem(8,new ItemStack(item(current.ammo()),64));
@@ -151,7 +151,7 @@ public final class EquipmentAudit {
     void tick(TickEvent.ServerTickEvent e){if(!active||e.phase!=TickEvent.Phase.END)return;try{pump();need(w.getForcedChunks().isEmpty(),"forced chunk contamination");if(++tick>180000)throw new IllegalStateException("fixed max 2.5-hour game time");
         if(index==-1){if(--startWait<=0){room();next();}return;}
         if(startWait>0){if(--startWait>0)return;need(victim.isAlive()&&p.isAlive()&&victim.hasLineOfSight(p)&&p.hasLineOfSight(victim),"native setup target");p.getCooldowns().removeCooldown(currentItem);before=lastHp=(defense?p:victim).getHealth();initialMana=PlayerProgression.getMana(p);initialArrows=countAmmo();initialArmorWear=armorWear(defense?p:victim);sampling=true;return;}
-        age++;var measured=defense?p:victim;float hp=measured.getHealth();if(hp<lastHp){float loss=lastHp-hp;need(!pending.isEmpty(),"unsolicited actual damage");var sum=0F;for(var x:pending)sum+=x.proposed();need(Math.abs(loss-Math.min(lastHp,sum))<.08,"actual HP mismatch "+loss+" / "+sum);pending.clear();netHit++;liveLoss.add(loss);if(firstHit<0)firstHit=age;}
+        age++;var measured=defense?p:victim;float hp=measured.getHealth();need(p.isAlive()&&!p.isCreative()&&!p.isSpectator(),"actor state changed");if(hp<lastHp){float loss=lastHp-hp;need(!pending.isEmpty(),"unsolicited actual damage");var sum=0F;for(var x:pending)sum+=x.proposed();need(Math.abs(loss-Math.min(lastHp,sum))<.08,"actual HP mismatch "+loss+" / "+sum);pending.clear();netHit++;liveLoss.add(loss);if(firstHit<0)firstHit=age;}
         else if(!pending.isEmpty()){float total=0;for(var x:pending)total+=x.proposed();need(total<.001,"event damage without actual HP loss");pending.clear();}
         lastHp=hp;if(age<=200)ten=before-hp;if(age<=600)thirty=before-hp;
         if(hp<=0&&killTime<0)killTime=age;
