@@ -1101,8 +1101,8 @@ final class WayfindingTargets {
     }
 
     /** A lost village shares a native weighted placement with two alternatives.
-     * The set must remain exactly this stock trio; only a genuine saved Lost
-     * start is accepted. Never plan the isolated Lost member on virgin terrain. */
+     * Keep all three actual candidates, their loaded order and native rejection behavior.
+     * Never plan the isolated Lost member on virgin terrain. */
     private static boolean lostSurveyType(ServerLevel level,Target t,Structure structure){
         if(!lostSurvey(t)||!(structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure)
                 &&!currentSurfaceType(level,t))return false;
@@ -1111,8 +1111,11 @@ final class WayfindingTargets {
         if(set==null||set.structures().size()!=3||!(set.placement() instanceof RandomSpreadStructurePlacement))return false;
         Set<ResourceLocation> found=new HashSet<>();
         for(var row:set.structures()){
-            var key=types.getKey(row.structure().value());
+            var member=row.structure().value();var key=types.getKey(member);
             if(key==null||row.weight()!=1||!found.add(key))return false;
+            if(member instanceof AdaptiveStockSurfaceStructure p){
+                if(!key.equals(id("long_night/"+p.nativeFamily())))return false;
+            }else if(member.getClass()!=net.minecraft.world.level.levelgen.structure.structures.JigsawStructure.class)return false;
         }
         return structure==types.get(t.structure())&&found.equals(Set.of(id("long_night/declining_village"),
                 id("long_night/lost_village"),id("long_night/cursed_village")));
@@ -1239,9 +1242,9 @@ final class WayfindingTargets {
             var registry=level.registryAccess();var chunks=level.getChunkSource();
             var structure=registry.registryOrThrow(Registries.STRUCTURE).get(target.structure());
             var set=registry.registryOrThrow(Registries.STRUCTURE_SET).get(target.set());
-            if(structure==null||set==null||set.structures().size()!=1
-                    ||set.structures().get(0).structure().value()!=structure
-                    ||!(set.placement() instanceof RandomSpreadStructurePlacement))return null;
+            if(structure==null||set==null||!(set.placement() instanceof RandomSpreadStructurePlacement))return null;
+            if(lostSurvey(target)){if(!lostSurveyType(level,target,structure))return null;}
+            else if(set.structures().size()!=1||set.structures().get(0).structure().value()!=structure)return null;
             return new DetachedSurveyInputs(registry,chunks.getGenerator(),chunks.randomState(),
                     level.getStructureManager(),level.getSeed(),
                     new DetachedHeight(level.getMinBuildHeight(),level.getHeight()),structure,set,root);
@@ -1258,10 +1261,28 @@ final class WayfindingTargets {
         DetachedPlan plan(){
             var state=net.minecraft.world.level.chunk.ChunkGeneratorStructureState.createForNormal(random,seed,
                     generator.getBiomeSource(),registry.registryOrThrow(Registries.STRUCTURE_SET).asLookup());
-            if(!set.placement().isStructureChunk(state,root.x,root.z))return new DetachedPlan(false,null);
-            var start=structure.generate(registry,generator,generator.getBiomeSource(),random,templates,seed,root,0,
-                    height,structure.biomes()::contains);
-            return new DetachedPlan(true,start);
+            if(state.possibleStructureSets().stream().noneMatch(h->h.value()==set)
+                    ||!set.placement().isStructureChunk(state,root.x,root.z))return new DetachedPlan(false,null);
+            if(set.structures().size()==1)return new DetachedPlan(true,generate(structure));
+            // Only the previously validated three-member settlement set enters here. Use the exact
+            // native generator's first-success sequence; even a valid Lost layout loses to an earlier
+            // successful Declining/Cursed draw. Per-structure generate owns its separate placement RNG.
+            var rows=new ArrayList<>(set.structures());
+            var draw=new net.minecraft.world.level.levelgen.WorldgenRandom(new net.minecraft.world.level.levelgen.LegacyRandomSource(0L));
+            draw.setLargeFeatureSeed(seed,root.x,root.z);
+            int total=rows.stream().mapToInt(row->row.weight()).sum();
+            while(!rows.isEmpty()){
+                int ticket=draw.nextInt(total),ix=0;
+                for(;ix<rows.size();ix++){ticket-=rows.get(ix).weight();if(ticket<0)break;}
+                var chosen=rows.remove(ix);var member=chosen.structure().value();var start=generate(member);
+                if(start.isValid())return member==structure?new DetachedPlan(true,start):new DetachedPlan(false,null);
+                total-=chosen.weight();
+            }
+            return new DetachedPlan(false,null);
+        }
+        private StructureStart generate(Structure selected){
+            return selected.generate(registry,generator,generator.getBiomeSource(),random,templates,seed,root,0,
+                    height,selected.biomes()::contains);
         }
     }
     private static RegionSlot existingAbyssRegion(java.nio.file.Path file,ChunkPos root){
@@ -1547,8 +1568,8 @@ final class WayfindingTargets {
                 if(genericSurvey(t)&&Wayfinding.skipGenericSurveyMetadata(best,origin,site))return null;
                 var scan=beginAbyssScan(level,t,candidate);
                 if(scan!=null){
-                    // The outer 24 Abyss slots remain read-only. Weighted villages cannot prospect a single member.
-                    scan.canPlanVirgin=!lostSurvey(t)&&(!abyssSurvey(t)||Math.max(Math.abs(dx),Math.abs(dz))<=2);
+                    // Inner 25 use the complete native set draw. Outer 24 remain disk-only for marine and village targets.
+                    scan.canPlanVirgin=!storedOnlySurvey(t)||Math.max(Math.abs(dx),Math.abs(dz))<=2;
                     defer.accept(scan);
                 }
                 return null;

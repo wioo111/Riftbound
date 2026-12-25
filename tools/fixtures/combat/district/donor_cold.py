@@ -4,6 +4,7 @@ from pathlib import Path
 import gzip, hashlib, json, sys, zipfile
 import cold
 from cold import need
+import full_layout
 sys.path.insert(0,str(cold.ROOT/'tools/fixtures/far_rift_life'))
 from collect_saved_population import read_chunk,palette
 FIXED=7105814753089342048;ROOT=(-456,486);RID='riftstrata:abyss_trench'
@@ -44,6 +45,7 @@ def require_roster(pieces):
     cx,cy,cz=root['PosX']+15,root['PosY'],root['PosZ']+14;need((cx,cz)==(ROOT[0]*16+8,ROOT[1]*16+8),'root not centered in native origin')
     actual=[(p['MarineRole'],p['MarineAsset'].split(':')[1],p['rotation'],p['PosX']-cx,p['PosY']-cy,p['PosZ']-cz)for p in pieces]
     for sign in (-1,1):
+        if actual==full_layout.expected(u,sign):return sign
         exp=[('ROOT',u,'NONE',-15,0,-14)];cs=[(0,27),(40*sign,67),(80*sign,27),(40*sign,-13),(80*sign,-53)];ks=[(40*sign,27),(80*sign,67),(80*sign,-13),(40*sign,-53)]
         def add(role,name,x,y,z,rot='NONE'):exp.append((role,'abyss/district/'+name,rot,x,y,z))
         for (x,z),name in zip(cs,('archive','market','foundry','ossuary','relay')):
@@ -63,7 +65,7 @@ def require_roster(pieces):
     raise ValueError('serialized start diverges from both 62-part native layouts')
 
 def exact_geometry(jar,pieces):
-    out={};feet=set();hist=Counter();asset_hashes={};tables={};bbs=[];require_roster(pieces)
+    out={};feet=set();hist=Counter();asset_hashes={};tables={};bbs=[];require_roster(pieces);full=pieces[1]['MarineAsset'].endswith('_full')
     for piece in pieces:
         role=piece['MarineRole'];asset=piece['MarineAsset'];need(asset.startswith('riftstrata:abyss/'),'foreign template')
         k=asset.split(':',1)[1]
@@ -82,13 +84,17 @@ def exact_geometry(jar,pieces):
                 for x in range(3,6):
                     for z in range(7,10):
                         q=transformed(piece,(x,y,z));need(q not in out,('root extension overlaps source',q));out[q]=({'Name':'minecraft:water'},None);hist['EXTRA']+=1
-    need(hist['BODY']>40000 and hist['ROOT']>8000 and hist['SHAFT']==20*675 and hist['GALLERY']==8*625 and hist['TURN']==4*125 and hist['MARKER']==24*4 and len(feet)>150,'insufficient authored source')
+    need(hist['BODY']>(75000 if full else 40000) and hist['ROOT']>8000 and hist['SHAFT']==20*675 and hist['TURN']==4*(343 if full else 125) and hist['MARKER']==24*(8 if full else 4) and len(feet)>150,'insufficient authored source')
+    if full:need(hist['GALLERY']==49*sum(int(p['MarineAsset'].rsplit('_',1)[1])for p in pieces if p['MarineRole']=='GALLERY') and sum(hist.values())>=121000,'full city galleries / footprint')
+    else:need(hist['GALLERY']==8*625,'legacy compact galleries')
     footprint={(cx,cz) for x,y,z,X,Y,Z in bbs for cx in range(x//16,X//16+1)for cz in range(z//16,Z//16+1)}
+    if full:need(max(q[0]for q in out)-min(q[0]for q in out)+1>=180 and max(q[2]for q in out)-min(q[2]for q in out)+1>=180 and len(footprint)>=78,'full actual footprint not covered')
     return out,feet,hist,asset_hashes,footprint
 
 def audit(world,jarpath,warm):
     need(warm['seed']==FIXED and warm['startPieces']==62,'unexpected donor');raw=read_chunk(world/'region',*ROOT);need(raw is not None,'no natural fixed root');cold.start_ref(world,FIXED,ROOT)
     st=raw['structures']['starts'][RID];need(warm['origin']==[st['Children'][0][k]for k in ('PosX','PosY','PosZ')],'source moved')
+    layout='full' if st['Children'][1]['MarineAsset'].endswith('_full')else'compact';need(warm['layout']==layout,'native layout differs from requested proof')
     with zipfile.ZipFile(jarpath) as jar:authored,feet,hist,assets,foot=exact_geometry(jar,st['Children'])
     need(foot==set(map(tuple,warm['footprint'])) and warm['checked']==len(foot)==len(warm['footprint']),'incomplete observer footprint')
     packed=(ROOT[0]&0xffffffff)|((ROOT[1]&0xffffffff)<<32);chunks={};bes={};errors=[];diffs=Counter();nbe=0;support=0;beds=Counter()
@@ -120,4 +126,4 @@ def audit(world,jarpath,warm):
             break
         else:diffs['unrooted']+=1;errors.append(('unrooted',(x,start,z)))
     roster=cold.immutable_snap(world,FIXED,ROOT)
-    return dict(passed=not errors and len(roster)==15 and len(feet)==sum(beds.values()),fixedRoot=list(ROOT),seed=FIXED,full=len(foot),authoredOrExtendedChecks=len(authored),typedBlockEntityChecks=nbe,sourceRowsByRole=dict(hist),foundations=len(feet),shaftFillChecks=support,bedContacts=dict(beds),legalOrInvalidChanges=dict(diffs),residents=len(roster),errors=errors,assets=assets)
+    return dict(layout=layout,passed=not errors and len(roster)==15 and len(feet)==sum(beds.values()),fixedRoot=list(ROOT),seed=FIXED,full=len(foot),authoredOrExtendedChecks=len(authored),typedBlockEntityChecks=nbe,sourceRowsByRole=dict(hist),foundations=len(feet),shaftFillChecks=support,bedContacts=dict(beds),legalOrInvalidChanges=dict(diffs),residents=len(roster),errors=errors,assets=assets)
