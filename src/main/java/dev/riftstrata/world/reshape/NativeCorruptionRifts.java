@@ -53,16 +53,20 @@ public final class NativeCorruptionRifts extends Structure {
             // Use the original Jigsaw-selected source, rotation, host and weight.
             // Only new starts get the expanded shell; the original templates and
             // serialized adaptive-piece family names remain valid for old worlds.
-            if(purple){
-                family=family==AdaptiveSurfacePiece.Family.PURPLE_W?AdaptiveSurfacePiece.Family.PURPLE_COMPLEX_W:AdaptiveSurfacePiece.Family.PURPLE_COMPLEX_E;
-                data.addProperty("location",family.templateId());
-                var alias=SinglePoolElement.CODEC.parse(RegistryOps.create(JsonOps.INSTANCE,c.registryAccess()),data).result();
-                if(alias.isEmpty())return AdaptiveStockSurfaceStructure.Plan.unknown();
-                var turn=source.getRotation();
-                var origin=source.getPosition().subtract(StructureTemplate.transform(new BlockPos(45,8,48),Mirror.NONE,turn,BlockPos.ZERO));
-                var box=alias.get().getBoundingBox(c.structureTemplateManager(),origin,turn);
-                source=new PoolElementStructurePiece(c.structureTemplateManager(),alias.get(),origin,source.getGroundLevelDelta(),turn,box);
-            }
+            family=switch(family){
+                case PURPLE_W -> AdaptiveSurfacePiece.Family.PURPLE_COMPLEX_W;
+                case PURPLE_E -> AdaptiveSurfacePiece.Family.PURPLE_COMPLEX_E;
+                case CRIMSON_W -> AdaptiveSurfacePiece.Family.CRIMSON_COMPLEX_W;
+                case CRIMSON_E -> AdaptiveSurfacePiece.Family.CRIMSON_COMPLEX_E;
+                default -> throw new IllegalStateException("unexpected native corruption family");
+            };
+            data.addProperty("location",family.templateId());
+            var alias=SinglePoolElement.CODEC.parse(RegistryOps.create(JsonOps.INSTANCE,c.registryAccess()),data).result();
+            if(alias.isEmpty())return AdaptiveStockSurfaceStructure.Plan.unknown();
+            var turn=source.getRotation();var offset=purple?new BlockPos(45,8,48):new BlockPos(43,0,43);
+            var origin=source.getPosition().subtract(StructureTemplate.transform(offset,Mirror.NONE,turn,BlockPos.ZERO));
+            var box=alias.get().getBoundingBox(c.structureTemplateManager(),origin,turn);
+            source=new PoolElementStructurePiece(c.structureTemplateManager(),alias.get(),origin,source.getGroundLevelDelta(),turn,box);
             return AdaptiveBuriedSites.corruption(c,stub,source,family,confined);
         }catch(RuntimeException unavailable){return AdaptiveStockSurfaceStructure.Plan.unknown();}
     }
