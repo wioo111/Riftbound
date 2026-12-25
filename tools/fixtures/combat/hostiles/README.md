@@ -23,3 +23,5 @@ and validates both settings in the native server before actor creation. It does
 not establish natural world generation, authentic natural creature encounters,
 old-save compatibility, or a player survival pass. Aquatic hostiles retain the
 normal explicit environment; no flat aquatic substitute is accepted.
+
+Long controlled iron rosters retain the same fixed native night (day-time 18000, native RULE_DAYLIGHT false), verified at genuine mob creation and descriptor readback. Difficulty and actual day-time are recorded for every case. The old single Wraith actual receipt is unchanged; it must not be silently combined with a new long-run observer. A new `--case-ids` selector allows an explicit exact remaining roster when one native case ends in a retained HOLD, while checking the full source 35 ID catalog and original append-only results. The parent must retain the original expected case list, failure evidence and any incomplete IDs; this is a continuation option, never permission to drop a failed creature from acceptance.
