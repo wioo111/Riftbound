@@ -12,6 +12,24 @@
       "type": "minecraft:item_frame"
     }
   ],
+  "archaeology": [
+    {
+      "block": [
+        70,
+        32,
+        17
+      ],
+      "table": "riftstrata:archaeology/village"
+    },
+    {
+      "block": [
+        98,
+        32,
+        11
+      ],
+      "table": "riftstrata:archaeology/village"
+    }
+  ],
   "areas": {
     "arrival": {
       "bounds": [
@@ -1302,7 +1320,7 @@
         64,
         16
       ],
-      "solids": 8513
+      "solids": 8515
     },
     {
       "order": 38,
@@ -1540,7 +1558,7 @@
         64,
         16
       ],
-      "solids": 8188
+      "solids": 8190
     },
     {
       "order": 55,

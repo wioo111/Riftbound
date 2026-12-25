@@ -81,6 +81,18 @@ def check():
             assert (81,26,132) in seen and s.g(x,y+2,z)=='air'
             assert all(full(s.g(83,h,132)) for h in range(25,30))
         if c['key']=='crypt_relic':assert not near(c['block'],seen),'key bypass'
+    assert s.archaeology==[dict(block=[70,32,17],table='riftstrata:archaeology/village'),
+                           dict(block=[98,32,11],table='riftstrata:archaeology/village')]
+    for row in s.archaeology:
+        x,y,z=row['block']
+        assert s.g(x,y,z)=='suspicious_gravel' and s.g(x,y-1,z)=='mossy_cobblestone'
+        assert s.g(x+1,y,z)=='gravel' and s.g(x,y+1,z)=='air'
+        assert s.g(x+1,y-1,z)=='coarse_dirt'
+        # Separate, real ordinary standing sides; neither block relies on a
+        # hidden inaccessible wall or an event/forced room transition.
+        assert (x-1,y,z) in seen and (x,y,z+1) in seen and (x,y,z-1) in seen
+        assert all(s.g(a,y,b)==s.g(a,y+1,b)=='air' for a,b in ((x-1,z),(x,z-1),(x,z+1)))
+        assert tuple(row['block']) not in {tuple(c['block']) for c in s.caches}
     for a in s.encounters:
         assert tuple(a['block'])in seen,a
         x,y,z=a['block'];need=4 if a['type'].endswith('wendigo') else 2

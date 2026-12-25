@@ -3,7 +3,7 @@
     {
       "entries": [
         {
-          "name": "riftstrata:chests/long_night/crypt",
+          "name": "riftstrata:chests/crafts/lost_village_crypt",
           "type": "minecraft:loot_table"
         }
       ],

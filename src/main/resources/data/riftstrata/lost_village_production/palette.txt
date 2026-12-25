@@ -91,6 +91,8 @@ bell:attachment=ceiling,facing=south
 dark_oak_planks
 cobblestone_slab
 cobblestone_wall
+suspicious_gravel
+gravel
 cobblestone_stairs:facing=south
 iron_door:half=lower,facing=west,open=false
 iron_door:half=upper,facing=west,open=false

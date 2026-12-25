@@ -38,7 +38,7 @@ for x in range(144):
 out['column-mask.bin.gz']=gzip.compress(mask,9,mtime=0)
 out['palette.txt']=('\n'.join(s.palette)+'\n').encode()
 out['parts.tsv']=('# order\tx\ty\tz\tdx\tdy\tdz\n'+'\n'.join('\t'.join(map(str,[p['order'],*p['origin'],*p['size']]))for p in parts)+'\n').encode()
-index=dict(size=[144,64,144],version=1,parts=parts,areas=s.roles,route_support_blocks=s.routes,containers=s.caches,encounters=s.encounters,actors=s.actors,markers=s.markers)
+index=dict(size=[144,64,144],version=1,parts=parts,areas=s.roles,route_support_blocks=s.routes,containers=s.caches,archaeology=s.archaeology,encounters=s.encounters,actors=s.actors,markers=s.markers)
 out['integration.json']=js(index)
 out['source-manifest.json']=js(dict(gridSHA=sha(raw),paletteSHA=sha(out['palette.txt']),integrationSHA=sha(out['integration.json']),sourceSolids=proof['sourceSolids'],hiddenBasalSolidRows=trim,visibleOrTypedSolids=proof['sourceSolids']-trim,columnMaskSHA=sha(mask),parts=len(parts),partsSHA={n:sha(v)for n,v in out.items()if n.startswith('parts/')}))
 # Existing registered items and existing native loot tables; one key opens the
@@ -66,7 +66,7 @@ rewards={
 'shelter_supplies':[pool(item(r+'ward_candle',1,2)),pool(item('cooked_porkchop',3,5))],
 'refuge_rations':[pool(item('golden_apple'),item('cooked_beef',4,6)),pool(item(r+'holy_salt_bottle'))],
 'refuge_keepsake':[pool(item(r+'grave_key')),pool(item(r+'iron_coffin_nail'))],
-'crypt_relic':[pool(nested(old+'crypt')),pool(item(r+'blood_rosary'))],
+'crypt_relic':[pool(nested(r+'chests/crafts/lost_village_crypt')),pool(item(r+'blood_rosary'))],
 'cemetery_ward':[pool(item(r+'ward_candle')),pool(item('bone',3,6))],
 'evacuation_luggage':[pool(item(r+'hollow_mask')),pool(item('bread',2,4),item('emerald',1,2))]}
 assert set(rewards)=={c['key']for c in s.caches}
