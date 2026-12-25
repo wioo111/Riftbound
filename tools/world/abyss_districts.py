@@ -117,6 +117,123 @@ def body(i):
       b.put(8,1,21,D);b.put(8,2,21,'barrel',abyss.tagmap({'id':abyss.strtag('minecraft:barrel'),'LootTable':abyss.strtag('riftstrata:chests/abyss/wreck')}),facing='up',open='false')
     return b
 
+# Full recovery city: explicitly retain the exact first 25×27×25 court, then add
+# the east/south wings and larger public gateways. No proxy cube or empty footprint.
+FULL_C=((0,27),(48,78),(88,0),(8,-78),(-88,-30))
+FULL_K=((48,27),(88,78),(88,-78),(-88,-78))
+FULL_LENGTHS=(18,24,26,32,35,56,58,62,64,74,80)
+def small_refuge(b,x,z,mat):
+    for xx in range(x-2,x+3):
+      for zz in range(z-2,z+3):
+       for y in range(3,10):
+        edge=max(abs(xx-x),abs(zz-z))==2
+        state=mat if edge or y in (3,9) else W if y==4 else 'air'
+        if edge and y in (6,7) and (xx==x or zz==z):state='glass'
+        b.put(xx,y,zz,state)
+    for xx in range(x-1,x+2):
+      for zz in range(z-1,z+2):b.put(xx,3,zz,W)
+    for xx in range(x-1,x+2):b.put(xx,4,z+1,mat)
+    b.put(x-1,5,z+1,L);b.put(x+1,5,z+1,S)
+    # Real flooded landing under lower lock; no new container/loot duplication.
+    for xx in range(x-1,x+2):
+      for zz in range(z-1,z+2):b.put(xx,2,zz,W)
+
+def full_body(i):
+    b=body(i);prior=dict(b.blocks);abyss.SIZE=(31,27,31)
+    for x in range(31):
+      for z in range(31):
+       if x<25 and z<25:continue
+       # Each outer wing follows a different plan: archive rectilinear, market quay,
+       # thermal taper, ossuary curved ribs, relay open ring. Main five-wide routes stay exact.
+       main=(x>=25 and abs(z-12)<=2) or (z>=25 and abs(x-12)<=2)
+       if i==0:inside=(x>=25 and 1<=z<=27) or (z>=25 and 3<=x<=28);ceiling=24-(abs(z-12)//8)
+       elif i==1:inside=(z>=25 and 1<=x<=30) or (x>=25 and 3<=z<=24);ceiling=23+int(z>=27)*3
+       elif i==2:inside=(x>=25 and 2<=z<=28 and abs(z-15)+x-25<=17) or (z>=25 and 3<=x<=26);ceiling=25-(abs(z-12)//12)
+       elif i==3:inside=(z>=25 and abs(x-15)+z-25<=18) or (x>=25 and 2<=z<=28);ceiling=26-(abs(x-15)//9)
+       else:inside=(x>=25 and 1<=z<=29) or (z>=25 and 1<=x<=29);ceiling=24+int((x+z)%4==0)
+       if not main and not inside:continue
+       b.put(x,0,z,D);b.put(x,1,z,P if (x+z)%6 else L)
+       for y in range(2,ceiling+1):b.put(x,y,z,W)
+    # Explicit continuation of old five-wide public east/south mouths.
+    for d in range(25,31):
+      for lane in range(10,15):
+       for x,z in ((d,lane),(lane,d)):
+        b.put(x,0,z,D);b.put(x,1,z,P)
+        for y in range(2,7):b.put(x,y,z,W)
+    # The new external workspaces are individually legible and have genuine lower wet access.
+    if i==0:
+      for z in (2,8,16,22,28):
+       for x in (25,30):
+        for y in range(2,18):b.put(x,y,z,D)
+       for x in range(25,31):b.put(x,18,z,P if x%2 else L)
+      for z in (3,4,5,6,7):
+       for x in range(25,31):b.put(x,11,z,D)
+       b.put(30,12,z,'bookshelf');b.put(30,13,z,'bookshelf')
+      small_refuge(b,27,20,P)
+    elif i==1:
+      for x in (2,8,16,22,28):
+       for z in (25,30):
+        for y in range(2,11+(x%3)):b.put(x,y,z,'stripped_dark_oak_log',axis='y')
+       for z in range(25,31):b.put(x,11+(x%3),z,'dark_oak_planks' if z%2 else D)
+      for x in range(25,31):
+       for z in (3,4,5,6,7):b.put(x,7,z,'dark_oak_planks')
+      small_refuge(b,6,27,D)
+    elif i==2:
+      for x,z,h in ((26,3,23),(28,8,19),(26,18,25),(28,23,16)):
+       for y in range(2,h):b.put(x,y,z,'polished_basalt',axis='y')
+       b.put(x,h,z,L);b.put(x+1,1,z,'blackstone')
+      for x in range(25,31):
+       for z in (4,5,19,20):b.put(x,9,z,'polished_blackstone_bricks')
+      small_refuge(b,21,27,'polished_blackstone_bricks')
+    elif i==3:
+      for x in (3,8,16,22,27):
+       for z in (25,30):
+        for y in range(2,17):b.put(x,y,z,'bone_block',axis='y')
+       for z in range(26,30):b.put(x,17,z,'bone_block',axis='z')
+       b.put(x,18,27,L)
+      for z in (4,18,23):
+       for x in range(25,31):b.put(x,14,z,'calcite' if x%2 else 'bone_block',**({'axis':'x'} if x%2==0 else {}))
+      small_refuge(b,27,6,P)
+    else:
+      for z in (3,8,17,22,27):
+       for x in (25,30):
+        for y in range(2,20):b.put(x,y,z,D)
+       for x in range(25,31):b.put(x,20,z,'prismarine' if x%2 else L)
+      for x in range(2,29):
+       if x in (10,11,12,13,14):continue
+       b.put(x,13,28,P);b.put(x,14,28,L if x%3==0 else 'prismarine')
+      small_refuge(b,27,17,'prismarine')
+    # Old core byte-semantic rows, source BEs and all existing resident positions untouched.
+    assert all(b.blocks[k]==v for k,v in prior.items())
+    return b
+
+def full_gallery(length):
+    assert length in FULL_LENGTHS
+    b=build((7,7,length))
+    for z in range(length):
+      for x in range(7):
+       for y in range(7):
+        mat=D if y==0 else (L if z%8==0 and x in (0,6) else P) if y==6 or x in (0,6) else W
+        # Deep recessed windows and repeated authentic rib construction, not a closed featureless tube.
+        if x in (0,6) and y in (2,3,4) and z%8 in (3,4,5):mat='glass'
+        b.put(x,y,z,mat)
+    return b
+
+def full_turn(faces):
+    b=build((7,7,7))
+    for x in range(7):
+      for z in range(7):
+       for y in range(7):
+        edge=x in (0,6) or z in (0,6)
+        mouth=1<=z<=5 and ((x==0 and 'w' in faces) or (x==6 and 'e' in faces)) or 1<=x<=5 and ((z==0 and 'n' in faces) or (z==6 and 's' in faces))
+        b.put(x,y,z,D if y==0 else L if y==6 and (x,z)==(3,3) else P if y==6 or edge and not mouth else W)
+    return b
+
+def full_marker():
+    b=build((1,8,1))
+    for y in range(8):b.put(0,y,0,D if y==0 else P if y<6 else 'chiseled_stone_bricks' if y==6 else S)
+    return b
+
 def shaft(up):
     b=build((5,27,5));mat=S if up else L
     for y in range(27):
@@ -172,6 +289,9 @@ def root_alias(root_id):
     keys=[key(p) for p in pal];extra=[];added=[];changes=[];changed=set()
     path={(x,y,z):abyss.state(W) for x in range(14,17) for y in range(36,39) for z in range(14,29)}
     path.update({(x,y,z):abyss.state(W) for x in range(3,17) for y in (36,37) for z in (13,14,15)})
+    # Exact existing lift-to-bell and raft shoreline omissions; no old source cell replaced.
+    path.update({(x,37,z):abyss.state(W) for x in range(3,6) for z in range(10,13)})
+    path.update({(4,48,z):abyss.state(W) for z in range(9,12)})
     # Restored local paired down/up source lane at historical old root (14/16,z21).
     # Only explicit original natural rock at the three-high lower crossover is converted.
     cut={(x,y,z) for x,z in ((16,20),(16,19),(14,19),(14,20)) for y in range(17,20)}
@@ -210,6 +330,10 @@ def number_to_bytes(i):return i.to_bytes(4,'big',signed=True)
 if __name__=='__main__':
     for i in range(5):
       b=body(i); write(b,'body_'+NAMES[i])
+    for i in range(5):write(full_body(i),'body_'+NAMES[i]+'_full')
+    for n in FULL_LENGTHS:write(full_gallery(n),'gallery_'+str(n))
+    for f in ('ws','wn','sw','se','es','en','ne','nw'):write(full_turn(f),'turn_'+f+'_full')
+    write(full_marker(),'marker_full')
     for up in (True,False):write(shaft(up),'shaft_up' if up else 'shaft_down')
     write(gallery(),'gallery')
     for f in ('ws','wn','sw','se','es','en','ne','nw'):write(turn(f),'turn_'+f)
