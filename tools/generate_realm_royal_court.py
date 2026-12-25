@@ -197,7 +197,7 @@ def archive():
    if -38<=z<=-32 or z in (-44,-24,-17):continue
    for y in (32,33,34):m.put(x,y,z,'bookshelf')
  deck(m,68,76,-48,-39,36,'dark_oak_planks');ramp(m,(69,-38),(69,-44),31,36,3,'dark_oak_stairs')
- for x,z in ((70,-46),(74,-46),(70,-42),(74,-42)):m.put(x,37,z,'lectern',{'facing':'south','has_book':'false','powered':'false'})
+ for x,z in ((70,-46),(74,-46),(76,-42),(74,-42)):m.put(x,37,z,'lectern',{'facing':'south','has_book':'false','powered':'false'})
  for x,z in ((58,-36),(87,-36),(72,-20),(72,-51)):m.lamp(x,32,z)
  m.cache('chart store',60,32,-35,'archive');m.cache('upper royal records',72,37,-46,'archive')
  native(m,'lost_sentinel',72,32,-30);native(m,'lampless_watchman',76,32,-13)

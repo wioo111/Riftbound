@@ -27,6 +27,11 @@ for m in C['modules']:
   actors[p]=e['nbt']['id']
  assert {tuple(e['feet'])for e in m['actors']}=={p for p in actors if p in source}
 assert len(actors)==16 and len(caches)==16 and len(data)==C['stats']['typedRows']
+# All source lecterns are real physically rooted reading stands; the
+# previously floating arch-level lectern must not reappear over stair air.
+for (x,y,z),(n,tag) in data.items():
+ if n=='minecraft:lectern':assert data[(x,y-1,z)][0].split(':')[1]in FLOORS,(x,y,z)
+
 # Native independent saved roster binds ordered canonical assets, dimensions,
 # all exact source entities and legacy 6-child identity. Reject altered,
 # missing or reordered saved wing tags in actual producer.
