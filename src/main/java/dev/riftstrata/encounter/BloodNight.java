@@ -195,7 +195,7 @@ public final class BloodNight {
         // Overlapping players share the same local count, including survivors from earlier pulses.
         AABB area;
         if (site.isPresent()) {
-            var box=site.get().piece().getBoundingBox();
+            var box=site.get().bounds();
             // Every player inside the same authored village shares its actual structure extent.
             area=new AABB(box.minX()-28,box.minY()-16,box.minZ()-28,
                     box.maxX()+29,box.maxY()+17,box.maxZ()+29);

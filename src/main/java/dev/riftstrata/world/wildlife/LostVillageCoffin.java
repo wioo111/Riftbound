@@ -24,8 +24,6 @@ import net.minecraftforge.fml.common.Mod;
 /** Add the existing rare coffin revenant only to an intact natural lost village missing it. */
 @Mod.EventBusSubscriber(modid=Riftstrata.ID)
 public final class LostVillageCoffin {
-    private static final BlockPos SMITH_ANVIL=new BlockPos(15,6,14);
-    private static final BlockPos CHURCH_BELL=new BlockPos(4,6,12);
     private LostVillageCoffin() {}
 
     private static final class NativeRow {
@@ -43,18 +41,7 @@ public final class LostVillageCoffin {
 
     private static LongNightVillages.Site actualSite(ServerLevel level,BlockPos pos) {
         var site=LongNightVillages.lostSiteAt(level,pos).orElse(null);
-        if (site==null) return null;
-        // Both coordinates and their full stone supports are authored in the lost village.
-        // A cleared old site must not gain the extra candidate from stale start metadata.
-        var anvil=site.anchor(SMITH_ANVIL);
-        var bell=site.anchor(CHURCH_BELL);
-        var ac=level.getChunkSource().getChunkNow(anvil.getX()>>4,anvil.getZ()>>4);
-        var bc=level.getChunkSource().getChunkNow(bell.getX()>>4,bell.getZ()>>4);
-        if (ac==null || bc==null || !ac.getBlockState(anvil).is(BlockTags.ANVIL)
-                || !bc.getBlockState(bell).is(Blocks.BELL)) return null;
-        if (!ac.getBlockState(anvil.below()).is(Blocks.MOSSY_COBBLESTONE)
-                || !bc.getBlockState(bell.below()).is(Blocks.MOSSY_COBBLESTONE)) return null;
-        return site;
+        return site!=null&&site.intactForge(level)?site:null;
     }
 
     @SubscribeEvent(priority=EventPriority.LOWEST)
@@ -80,7 +67,7 @@ public final class LostVillageCoffin {
             if (row.type==coffin) return;
         var site=actualSite(level,pos);
         if (site==null) return;
-        var b=site.piece().getBoundingBox();
+        var b=site.bounds();
         var area=new AABB(b.minX(),b.minY(),b.minZ(),b.maxX()+1,b.maxY()+1,b.maxZ()+1);
         // Only the new local ordinary candidate is capped. The existing event scheduler
         // neither receives this NATURAL callback nor contributes its tagged mobs.

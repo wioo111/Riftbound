@@ -32,8 +32,6 @@ public final class LostForgeEncounter {
     private static final String MARK="RiftstrataLostForgeCage";
     private static final String SPENT="RiftstrataLostForgeSpent";
     private static final BlockPos CAGE=new BlockPos(13,6,15);
-    private static final BlockPos SMITH_ANVIL=new BlockPos(15,6,14);
-    private static final BlockPos CHURCH_BELL=new BlockPos(4,6,12);
     // Server thread only; one transient entry per deferred insertion check.
     private static final Set<BaseSpawner> PENDING=Collections.newSetFromMap(new WeakHashMap<>());
     private LostForgeEncounter() {}
@@ -53,14 +51,7 @@ public final class LostForgeEncounter {
         return site!=null && site.anchor(CAGE).equals(at) ? site : null;
     }
     private static boolean intact(ServerLevel level,LongNightVillages.Site site) {
-        var anvil=site.anchor(SMITH_ANVIL);
-        var bell=site.anchor(CHURCH_BELL);
-        var ac=level.getChunkSource().getChunkNow(anvil.getX()>>4,anvil.getZ()>>4);
-        var bc=level.getChunkSource().getChunkNow(bell.getX()>>4,bell.getZ()>>4);
-        return ac!=null && bc!=null && ac.getBlockState(anvil).is(BlockTags.ANVIL)
-            && bc.getBlockState(bell).is(Blocks.BELL)
-            && ac.getBlockState(anvil.below()).is(Blocks.MOSSY_COBBLESTONE)
-            && bc.getBlockState(bell.below()).is(Blocks.MOSSY_COBBLESTONE);
+        return site.intactForge(level);
     }
     private static AABB room(LongNightVillages.Site site) {
         var a=site.anchor(new BlockPos(10,6,11));
@@ -105,7 +96,7 @@ public final class LostForgeEncounter {
             && insideFeet(room,p.blockPosition()) && p.distanceToSqr(Vec3.atCenterOf(cage))<=16).isEmpty();
     }
     private static boolean clearCoffins(ServerLevel level,LongNightVillages.Site site) {
-        var b=site.piece().getBoundingBox();
+        var b=site.bounds();
         var area=new AABB(b.minX(),b.minY(),b.minZ(),b.maxX()+1,b.maxY()+1,b.maxZ()+1).inflate(4);
         return level.getEntitiesOfClass(LongNightBeast.Coffin.class,area,m -> m.isAlive()&&!m.isRemoved()).isEmpty();
     }

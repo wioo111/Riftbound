@@ -18,6 +18,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -34,6 +37,7 @@ public final class LongNightVillages {
     public static final BlockPos LECTERN = new BlockPos(22,6,14);
     public static final BlockPos FRAME = new BlockPos(18,7,15);
     public static final BlockPos CARTOGRAPHER_CACHE = new BlockPos(19,6,12);
+    private static final BlockPos SMITH_ANVIL=new BlockPos(15,6,14),CHURCH_BELL=new BlockPos(4,6,12);
     public static final BlockPos GRAVE_GATE = new BlockPos(7,2,17);
     private static final List<ResourceLocation> TYPES = List.of(DECLINING,LOST,CURSED);
     private static final List<ResourceLocation> LOST_ONLY = List.of(LOST);
@@ -54,6 +58,18 @@ public final class LongNightVillages {
     }
 
     public record Site(ResourceLocation id,PoolElementStructurePiece piece) {
+        public BoundingBox bounds(){return piece.getBoundingBox();}
+        public Rotation rotation(){return piece.getRotation();}
+        /** Spawn attempts, local caps and the one-shot encounter share this actual physical source check. */
+        public boolean intactForge(ServerLevel level){
+            if(!LOST.equals(id))return false;
+            var anvil=anchor(SMITH_ANVIL);var bell=anchor(CHURCH_BELL);
+            var ac=level.getChunkSource().getChunkNow(anvil.getX()>>4,anvil.getZ()>>4);
+            var bc=level.getChunkSource().getChunkNow(bell.getX()>>4,bell.getZ()>>4);
+            return ac!=null&&bc!=null&&ac.getBlockState(anvil).is(BlockTags.ANVIL)&&bc.getBlockState(bell).is(Blocks.BELL)
+                    &&ac.getBlockState(anvil.below()).is(Blocks.MOSSY_COBBLESTONE)
+                    &&bc.getBlockState(bell.below()).is(Blocks.MOSSY_COBBLESTONE);
+        }
         public BlockPos anchor(BlockPos local) {
             return piece.getPosition().offset(StructureTemplate.transform(local,Mirror.NONE,piece.getRotation(),BlockPos.ZERO));
         }
@@ -104,7 +120,7 @@ public final class LongNightVillages {
         if (chunk==null || !chunk.getBlockState(lower.below()).is(Blocks.CHISELED_STONE_BRICKS)) return false;
         var bottom=chunk.getBlockState(lower);
         var top=chunk.getBlockState(lower.above());
-        var facing=site.piece().getRotation().rotate(Direction.WEST);
+        var facing=site.rotation().rotate(Direction.WEST);
         if (!bottom.is(Blocks.IRON_DOOR) || !top.is(Blocks.IRON_DOOR)
                 || bottom.getValue(DoorBlock.HALF)!=DoubleBlockHalf.LOWER || top.getValue(DoorBlock.HALF)!=DoubleBlockHalf.UPPER
                 || bottom.getValue(DoorBlock.FACING)!=facing || top.getValue(DoorBlock.FACING)!=facing
