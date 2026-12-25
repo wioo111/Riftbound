@@ -356,7 +356,7 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
             var s=rowState(r,i);body.add(new Cell(p,s,r.blockEntities().get(i)));expected.put(p,s);
         }
         for(var e:extra(r).entrySet())if(inChunk(chunk,e.getKey())){if(expected.putIfAbsent(e.getKey(),e.getValue())!=null){hold(chunk,"extra overlap",e.getKey());return;}prep.put(e.getKey(),e.getValue());}
-        if(expected.isEmpty())return;
+        if(expected.isEmpty()){MarinePlacementWitness.note(region,proto,this);return;}
         for(var e:expected.entrySet()){
             var p=e.getKey();var old=proto.getBlockState(p);
             if(!writable.isInside(p)||protectedAt(protection,p)||old.hasBlockEntity()||proto.getBlockEntity(p)!=null||(!old.equals(e.getValue())&&!nativeTerrain(old))){hold(chunk,"protected authored cell",p);return;}
@@ -389,7 +389,8 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
             for(var c:body)if(!beMatches(region,c)){hold(chunk,"block entity readback",c.pos());return;}
         }catch(RuntimeException invalid){hold(chunk,"source readback",getPosition());return;}
         if(role==Role.BODY&&!AbyssDistrictResidents.populate(region,proto,new ChunkPos(rootKey),asset,getPosition(),getRotation())){hold(chunk,"district residents",getPosition());return;}
-        MarineFreshSettlement.capture(region,proto,rootKey,expected);
+        if(!MarineFreshSettlement.capture(region,proto,rootKey,expected)){hold(chunk,"late source mask",getPosition());return;}
+        MarinePlacementWitness.note(region,proto,this);
         LOG.info("RIFTSTRATA_MARINE_NATIVE root={} tile={} role={} asset={} authored={} supports={} expected={}",new ChunkPos(rootKey),chunk,role,asset,body.size(),supports,expected.size());
     }
 }

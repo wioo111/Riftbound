@@ -19,7 +19,8 @@ public final class WayfindingRegionRead {
     public static final class Absence extends CollectToTag {
         final ChunkPos expected; final Path path;
         boolean seen,absent;
-        Absence(ChunkPos expected,Path path){this.expected=expected;this.path=path.toAbsolutePath().normalize();}
+        public Absence(ChunkPos expected,Path path){this.expected=expected;this.path=path.toAbsolutePath().normalize();}
+        public boolean provenAbsent(){return !seen&&absent;}
         @Override public ValueResult visitRootEntry(TagType<?> t){seen=true;return ValueResult.HALT;}
         @Override public ValueResult visitEnd(){seen=true;return ValueResult.HALT;}
     }

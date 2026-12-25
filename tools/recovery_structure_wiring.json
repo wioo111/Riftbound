@@ -1,0 +1,1220 @@
+{
+  "format": 1,
+  "legacy": {
+    "corruption_rift": {
+      "biomes": "#riftstrata:has_structure/corruption_rift",
+      "max_distance_from_center": 48,
+      "project_start_to_heightmap": "WORLD_SURFACE_WG",
+      "size": 1,
+      "spawn_overrides": {},
+      "start_height": {
+        "absolute": -24
+      },
+      "start_pool": "riftstrata:world/corruption/rift",
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "minecraft:jigsaw",
+      "use_expansion_hack": false
+    },
+    "far_rift_gate": {
+      "biomes": "#riftstrata:has_structure/far_rift_gate",
+      "max_distance_from_center": 16,
+      "project_start_to_heightmap": "WORLD_SURFACE_WG",
+      "size": 1,
+      "spawn_overrides": {},
+      "start_height": {
+        "absolute": 0
+      },
+      "start_pool": "riftstrata:far_rift/ruined_ring",
+      "step": "surface_structures",
+      "terrain_adaptation": "beard_thin",
+      "type": "minecraft:jigsaw",
+      "use_expansion_hack": false
+    },
+    "long_night/cursed_village": {
+      "biomes": "#riftstrata:has_structure/long_night/cursed_village",
+      "max_distance_from_center": 48,
+      "project_start_to_heightmap": "WORLD_SURFACE_WG",
+      "size": 1,
+      "spawn_overrides": {},
+      "start_height": {
+        "absolute": -5
+      },
+      "start_pool": "riftstrata:long_night/cursed_village",
+      "step": "surface_structures",
+      "terrain_adaptation": "beard_thin",
+      "type": "minecraft:jigsaw",
+      "use_expansion_hack": false
+    },
+    "long_night/declining_village": {
+      "biomes": "#riftstrata:has_structure/long_night/declining_village",
+      "max_distance_from_center": 48,
+      "project_start_to_heightmap": "WORLD_SURFACE_WG",
+      "size": 1,
+      "spawn_overrides": {},
+      "start_height": {
+        "absolute": -5
+      },
+      "start_pool": "riftstrata:long_night/declining_village",
+      "step": "surface_structures",
+      "terrain_adaptation": "beard_thin",
+      "type": "minecraft:jigsaw",
+      "use_expansion_hack": false
+    },
+    "long_night/lost_village": {
+      "biomes": "#riftstrata:has_structure/long_night/lost_village",
+      "max_distance_from_center": 48,
+      "project_start_to_heightmap": "WORLD_SURFACE_WG",
+      "size": 1,
+      "spawn_overrides": {},
+      "start_height": {
+        "absolute": -5
+      },
+      "start_pool": "riftstrata:long_night/lost_village",
+      "step": "surface_structures",
+      "terrain_adaptation": "beard_thin",
+      "type": "minecraft:jigsaw",
+      "use_expansion_hack": false
+    }
+  },
+  "pools": {
+    "ancient/city": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/library",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 2
+        },
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/tomb",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 3
+        },
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/lower_court_cache",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 3
+        },
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/library_reading_nook",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/city"
+    },
+    "ancient/expansion_corrupt_altar_0": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/expansion_corrupt_altar_0",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/expansion_corrupt_altar_0"
+    },
+    "ancient/expansion_corrupt_altar_1": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/expansion_corrupt_altar_1",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/expansion_corrupt_altar_1"
+    },
+    "ancient/expansion_ice_temple_0": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/expansion_ice_temple_0",
+            "processors": "riftstrata:full_ice_seam_guard",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/expansion_ice_temple_0"
+    },
+    "ancient/expansion_ice_temple_1": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/expansion_ice_temple_1",
+            "processors": "riftstrata:full_ice_seam_guard",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/expansion_ice_temple_1"
+    },
+    "ancient/expansion_mine": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/expansion_mine_0",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        },
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/expansion_mine_1",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/expansion_mine"
+    },
+    "ancient/expansion_prison_0": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/expansion_prison_0",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/expansion_prison_0"
+    },
+    "ancient/expansion_prison_1": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/expansion_prison_1",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/expansion_prison_1"
+    },
+    "ancient/expansion_prison_extended_0": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/expansion_prison_extended_0",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/expansion_prison_extended_0"
+    },
+    "ancient/expansion_prison_extended_1": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/expansion_prison_extended_1",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/expansion_prison_extended_1"
+    },
+    "ancient/library_courtyard": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/library_courtyard_0",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        },
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/library_courtyard_1",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/library_courtyard"
+    },
+    "ancient/living_power": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/living_power",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/living_power"
+    },
+    "ancient/living_quarters": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/living_quarters",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/living_quarters"
+    },
+    "ancient/living_storage": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/living_storage",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/living_storage"
+    },
+    "ancient/mechanical_yard": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/mechanical_yard",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/mechanical_yard"
+    },
+    "ancient/micro_ice_temple": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/micro_ice_temple_0",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        },
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/micro_ice_temple_1",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/micro_ice_temple"
+    },
+    "ancient/start": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/waystation_living_railway",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/start"
+    },
+    "ancient/watchtower": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/watchtower",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/watchtower"
+    },
+    "ancient/works": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/rail_station",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        },
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/mechanical_forge",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        },
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/cells",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        },
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:ancient/facility_warehouse_works",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:ancient/works"
+    },
+    "facility/abandoned_farm": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:facility/abandoned_farm",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:facility/abandoned_farm"
+    },
+    "far_rift/relay": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:far_rift/relay",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:far_rift/relay"
+    },
+    "far_rift/ruined_ring": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:far_rift/ruined_ring",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:far_rift/ruined_ring"
+    },
+    "far_rift/sites/collapsed_palace": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:far_rift/sites/collapsed_palace",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 2
+        },
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:far_rift/sites/collapsed_palace_gallery",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:far_rift/sites/collapsed_palace"
+    },
+    "far_rift/sites/lost_shipyard": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:far_rift/sites/lost_shipyard_compact",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 2
+        },
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:far_rift/sites/lost_shipyard_ruptured",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:far_rift/sites/lost_shipyard"
+    },
+    "far_rift/sites/starlit_observatory": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:far_rift/sites/starlit_observatory_compact",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 2
+        },
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:far_rift/sites/starlit_observatory_screened",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:far_rift/sites/starlit_observatory"
+    },
+    "far_rift/sites/suspended_village": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:far_rift/sites/village_split/deck",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 2
+        },
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:far_rift/sites/village_split/deck_courtyard",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:far_rift/sites/suspended_village"
+    },
+    "far_rift/sites/whale_skeleton": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:far_rift/sites/whale_skeleton_compact",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 2
+        },
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:far_rift/sites/whale_skeleton_fractured",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:far_rift/sites/whale_skeleton"
+    },
+    "long_night/cursed_village": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:long_night/cursed_village",
+            "processors": "riftstrata:long_night/frame_anchor",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:long_night/cursed_village"
+    },
+    "long_night/declining_village": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:long_night/declining_village",
+            "processors": "riftstrata:long_night/frame_anchor",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:long_night/declining_village"
+    },
+    "long_night/lost_village": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:long_night/lost_village",
+            "processors": "riftstrata:long_night/frame_anchor",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:long_night/lost_village"
+    },
+    "world/corruption/nest": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:world/corruption/nest_deep_0",
+            "processors": "riftstrata:world/corruption/preserve",
+            "projection": "rigid"
+          },
+          "weight": 1
+        },
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:world/corruption/nest_deep_1",
+            "processors": "riftstrata:world/corruption/preserve",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:world/corruption/nest"
+    },
+    "world/corruption/rift": {
+      "elements": [
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:world/corruption/rift_0",
+            "processors": "riftstrata:world/corruption/preserve",
+            "projection": "rigid"
+          },
+          "weight": 1
+        },
+        {
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:world/corruption/rift_1",
+            "processors": "riftstrata:world/corruption/preserve",
+            "projection": "rigid"
+          },
+          "weight": 1
+        }
+      ],
+      "fallback": "minecraft:empty",
+      "name": "riftstrata:world/corruption/rift"
+    }
+  },
+  "scope": "exact reviewed adaptive structure dispatch and native source rosters; legacy rows are the only allowed generated rewiring",
+  "sets": {
+    "abandoned_farm": {
+      "placement": {
+        "salt": 116660166,
+        "separation": 12,
+        "spacing": 26,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:facility/abandoned_farm",
+          "weight": 1
+        }
+      ]
+    },
+    "ancient_watchtowers": {
+      "placement": {
+        "salt": 23841027,
+        "separation": 12,
+        "spacing": 30,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:ancient_watchtower",
+          "weight": 1
+        }
+      ]
+    },
+    "ancient_waystations": {
+      "placement": {
+        "salt": 23841021,
+        "separation": 14,
+        "spacing": 38,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:ancient_waystation",
+          "weight": 1
+        }
+      ]
+    },
+    "corruption_rift": {
+      "placement": {
+        "salt": 23841041,
+        "separation": 12,
+        "spacing": 34,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:corruption_rift",
+          "weight": 1
+        }
+      ]
+    },
+    "crimson_nest": {
+      "placement": {
+        "salt": 23841043,
+        "separation": 13,
+        "spacing": 35,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:crimson_nest",
+          "weight": 1
+        }
+      ]
+    },
+    "expansion_corrupt_altar": {
+      "placement": {
+        "salt": 17452085,
+        "separation": 23,
+        "spacing": 46,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:expansion_corrupt_altar",
+          "weight": 1
+        }
+      ]
+    },
+    "expansion_mine": {
+      "placement": {
+        "salt": 80361509,
+        "separation": 22,
+        "spacing": 42,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:expansion_mine",
+          "weight": 1
+        }
+      ]
+    },
+    "expansion_prison": {
+      "placement": {
+        "salt": 1104661428,
+        "separation": 24,
+        "spacing": 48,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:expansion_prison",
+          "weight": 1
+        }
+      ]
+    },
+    "far_rift_collapsed_palace": {
+      "placement": {
+        "salt": 116630107,
+        "separation": 9,
+        "spacing": 22,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:far_rift/sites/collapsed_palace",
+          "weight": 1
+        }
+      ]
+    },
+    "far_rift_gate": {
+      "placement": {
+        "salt": 18076291,
+        "separation": 18,
+        "spacing": 46,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:far_rift_gate",
+          "weight": 1
+        }
+      ]
+    },
+    "far_rift_lost_shipyard": {
+      "placement": {
+        "salt": 116630201,
+        "separation": 16,
+        "spacing": 38,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:far_rift/sites/lost_shipyard",
+          "weight": 1
+        }
+      ]
+    },
+    "far_rift_relay": {
+      "placement": {
+        "salt": 127384133,
+        "separation": 14,
+        "spacing": 37,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:far_rift_relay",
+          "weight": 1
+        }
+      ]
+    },
+    "far_rift_starlit_observatory": {
+      "placement": {
+        "salt": 116630149,
+        "separation": 12,
+        "spacing": 30,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:far_rift/sites/starlit_observatory",
+          "weight": 1
+        }
+      ]
+    },
+    "far_rift_suspended_village": {
+      "placement": {
+        "salt": 116630233,
+        "separation": 18,
+        "spacing": 42,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:far_rift/sites/suspended_village",
+          "weight": 1
+        }
+      ]
+    },
+    "far_rift_whale_skeleton": {
+      "placement": {
+        "salt": 116630173,
+        "separation": 14,
+        "spacing": 34,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:far_rift/sites/whale_skeleton",
+          "weight": 1
+        }
+      ]
+    },
+    "full_ice_temple": {
+      "placement": {
+        "salt": 1044695602,
+        "separation": 22,
+        "spacing": 42,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:expansion_ice_temple",
+          "weight": 1
+        }
+      ]
+    },
+    "long_night_villages": {
+      "placement": {
+        "salt": 27320261,
+        "separation": 20,
+        "spacing": 48,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:long_night/declining_village",
+          "weight": 1
+        },
+        {
+          "structure": "riftstrata:long_night/lost_village",
+          "weight": 1
+        },
+        {
+          "structure": "riftstrata:long_night/cursed_village",
+          "weight": 1
+        }
+      ]
+    },
+    "shallow_ice_temple": {
+      "placement": {
+        "salt": 80362486,
+        "separation": 22,
+        "spacing": 42,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:shallow_ice_temple",
+          "weight": 1
+        }
+      ]
+    },
+    "shallow_library": {
+      "placement": {
+        "salt": 80361523,
+        "separation": 22,
+        "spacing": 42,
+        "type": "minecraft:random_spread"
+      },
+      "structures": [
+        {
+          "structure": "riftstrata:shallow_library",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "sourceRawSHA256": {
+    "ancient/cells": "d1407ec0917a33e205fdf7b6930540a9a516fb40233b10faa3366b188a9b5730",
+    "ancient/expansion_corrupt_altar_0": "ffd4163a2a1778467d45acf09e611f3008bfd137c2adb6b8d5240e53909ea0df",
+    "ancient/expansion_corrupt_altar_1": "d5712e0d87cafa9d059faddd9aa29b06e883e70c03f8fee2665ce1448b2ef647",
+    "ancient/expansion_ice_temple_0": "60572995df287f9b7b3ad03048cbf0decf1b70ed76b72eec321cf220b2b46fcf",
+    "ancient/expansion_ice_temple_1": "c982e153833d5bcc6848351852e9bb5d28b3d22d2b3863d791322678db5e4a92",
+    "ancient/expansion_mine_0": "8bc517c6a1e96555d870ded545f36d286ef41e7c410e68100264648d2910b476",
+    "ancient/expansion_mine_1": "6e6171da2629e7b4067cdb3299cbc66218950bf6ecab091478b97af206819fc6",
+    "ancient/expansion_prison_0": "85a31f39393f8ab8f26059fbb67039b6c9226ee0bcf031bfabd91745575e9fac",
+    "ancient/expansion_prison_1": "e43dc2211922812b1e5ece68e8201f23144c079798336bd256cc6eff1d72669b",
+    "ancient/expansion_prison_extended_0": "372153c9f593ce963c4e7e27739f6fda16e0af9efdd0987a34a9337c4ddcccf7",
+    "ancient/expansion_prison_extended_1": "fa4ac78f2946d14fb46a3bfac00cafa670b467e3e3cb55d106170b743502022a",
+    "ancient/facility_warehouse_works": "61653978271a1b52725b37564caeda83c2ff283ce59927a7a8e488685a834b6d",
+    "ancient/library": "af96be152ea076168c16be0a9448b970503191d879b46932a6c4ba14347c4b10",
+    "ancient/library_courtyard_0": "c97e76444529e84060ca7bdd18ba3bf1e3bc86126be19cec81921fa6a337121f",
+    "ancient/library_courtyard_1": "8edb6d642d7e2751c4823d456a7cef566de1ed8a96bcd3cd8a6dd74e0d4bde4f",
+    "ancient/library_reading_nook": "8d2dd1e3ba6751cd0b60b703f4bcc6a0ca69517b3b3b169a849e33fd4b8cec20",
+    "ancient/living_power": "7a72d1728988d73089475677ab351af133911947621e1efd3655f5d4cf42bc78",
+    "ancient/living_quarters": "ba8f0efab3a7d56b2be19bed5518035216fac7f0b3ded19388850cf89cde034c",
+    "ancient/living_storage": "f181752a7b24ef177346ac9897127fddb0184ef33b314ff1598498abb6450d87",
+    "ancient/lower_court_cache": "2c52a58e3ae3521d939455aae23fdcf351183f4b15b86328e48fd937aa773e13",
+    "ancient/mechanical_forge": "e0b6199c9b11d4f1f587d1fc05b9240e7586b931d43f0276aeca34ee8f0ea68f",
+    "ancient/mechanical_yard": "1c49fbd401708eb91a6844e08b98eab66ff74e7094d25ad77db643e6a2e08223",
+    "ancient/micro_ice_temple_0": "723d7104e055e3c25a565dc674250a77c1194f03a67ea25b5bbb2e48d510d8bd",
+    "ancient/micro_ice_temple_1": "8bfa0e2cc60d4bd19ead921498d29802d36a2ff69b87d8407c51284d64035693",
+    "ancient/rail_station": "058882a6f2d370f8f26647f9a87052aab4ae99b0bd6f9b4e59cae1af829bbc60",
+    "ancient/tomb": "538a1eef8523bd0f8c4f9aca4edf76aae5221bfb338d47253e11fe281f945a6a",
+    "ancient/watchtower": "7105a6c6f848163ea84e233d51fbfdcb74081d1790b2ecdf6673cf41cde6161d",
+    "ancient/waystation_living_railway": "6f3921adad444be2f0863f7c574eb787472ed25f6f0a3042b00f306833040334",
+    "facility/abandoned_farm": "0e346bca91ce4cda9ca94fa64b7477853b832b30d3acf772d4471d881ab43b63",
+    "far_rift/relay": "4b84425bf5aee18113a3878f2199e66cf93612f807112bee0d3b5e70c1f7bdc5",
+    "far_rift/ruined_ring": "334d7f443a0c7bc6c6a2485f9d2f87153dbaa362cf263aaff900e57c6b1b8675",
+    "far_rift/sites/collapsed_palace": "cf1044ee3297c0a5dc79158ec2986f7319584925eec73553a2332dfdb85f0fa8",
+    "far_rift/sites/collapsed_palace_gallery": "64012a1e3dfb6c12b267ec6191536f9535348887585ba7b3238b4b2b76d6a05a",
+    "far_rift/sites/lost_shipyard_compact": "7f39499831806c00929ecbadf322d6127176fa2977de90402db8c82f43d75b29",
+    "far_rift/sites/lost_shipyard_ruptured": "d73e5293f4f853409a9f3e3ea0ee113b8ab3a078dfd8edceafa52e79d56b3d8a",
+    "far_rift/sites/starlit_observatory_compact": "e26ffd26a73a0ccf75e36903b9a4461d1d8b9452bcbaccec86c7871daff1fc38",
+    "far_rift/sites/starlit_observatory_screened": "0d7ef354486beb8403386086a6fcb3580e515b936ed89def899a3e2844426a83",
+    "far_rift/sites/village_split/deck": "96c2eb9968063426e3fb1dc2426ee3e54580e881799cd3bb7a1f5608592b35f3",
+    "far_rift/sites/village_split/deck_courtyard": "40cf2e52ce69b3750923c390c0ec268bb1f397f0137f29befa249b757e4e2fcc",
+    "far_rift/sites/whale_skeleton_compact": "46d9a868a8bd70d0b8d6b20fe449aef1beef7a056512f712aa3893e3c9df9d14",
+    "far_rift/sites/whale_skeleton_fractured": "e3ba35c4634640b4188d7a96313f4b3581493fbb155373a613576050effb3566",
+    "long_night/cursed_village": "fe1d904bf4ae44b4e6f82df6dcc9ec5e7b46ce896048fb4aad6aa37ce4241665",
+    "long_night/declining_village": "bf8c0b4ea7a16605e8b113e93a18fbdd4948e2b8d1e051b71193d6b6fd6ec65e",
+    "long_night/lost_village": "afd0ba443118a465d7c9305ca46b6318d4e8a2e0ac659f702114d10fb1e5cfd3",
+    "world/corruption/nest_deep_0": "c9ff0f961adbf1c5d6801dbe62d2f7423765db54b4ac0584b93655248d97c221",
+    "world/corruption/nest_deep_1": "5e765868ab9763978df610ce024cb65b9c9f30f2c30e7f44578ca060cbd07bad",
+    "world/corruption/rift_0": "83bcbfefce827ffa78c03ab539a7218aafd9e1603f25fbd21bf9fc036b8f169b",
+    "world/corruption/rift_1": "d45f9eb4a288e8a581345ce1b7ef191861e55484b43c55683c132ee683ec4060"
+  },
+  "structures": {
+    "ancient_watchtower": {
+      "biomes": "#riftstrata:has_structure/ancient_watchtower",
+      "spawn_overrides": {},
+      "start_pool": "riftstrata:ancient/watchtower",
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:ancient_watchtower"
+    },
+    "ancient_waystation": {
+      "biomes": "#riftstrata:has_structure/ancient_waystation",
+      "spawn_overrides": {},
+      "start_pool": "riftstrata:ancient/start",
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:ancient_waystation"
+    },
+    "corruption_rift": {
+      "biomes": "#riftstrata:has_structure/corruption_rift",
+      "spawn_overrides": {},
+      "start_pool": "riftstrata:world/corruption/rift",
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:adaptive_corruption_rift"
+    },
+    "crimson_nest": {
+      "biomes": "#riftstrata:has_structure/crimson_nest",
+      "spawn_overrides": {},
+      "start_pool": "riftstrata:world/corruption/nest",
+      "start_y_offset": -110,
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:crimson_nest"
+    },
+    "expansion_corrupt_altar": {
+      "biomes": "#riftstrata:has_structure/expansion_corrupt_altar",
+      "east_pool": "riftstrata:ancient/expansion_corrupt_altar_1",
+      "spawn_overrides": {},
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:surface_corrupt_altar",
+      "west_pool": "riftstrata:ancient/expansion_corrupt_altar_0"
+    },
+    "expansion_ice_temple": {
+      "biomes": "#riftstrata:has_structure/full_ice_temple",
+      "east_pool": "riftstrata:ancient/expansion_ice_temple_1",
+      "spawn_overrides": {},
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:full_ice_temple",
+      "west_pool": "riftstrata:ancient/expansion_ice_temple_0"
+    },
+    "expansion_mine": {
+      "biomes": "#riftstrata:has_structure/expansion_dungeons",
+      "spawn_overrides": {},
+      "start_height": {
+        "max_inclusive": {
+          "absolute": -12
+        },
+        "min_inclusive": {
+          "absolute": -29
+        },
+        "type": "minecraft:uniform"
+      },
+      "start_pool": "riftstrata:ancient/expansion_mine",
+      "step": "top_layer_modification",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:cave_mine"
+    },
+    "expansion_prison": {
+      "biomes": "#riftstrata:has_structure/expansion_prison",
+      "east_pool": "riftstrata:ancient/expansion_prison_1",
+      "spawn_overrides": {},
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:shallow_prison",
+      "west_pool": "riftstrata:ancient/expansion_prison_0"
+    },
+    "facility/abandoned_farm": {
+      "biomes": "#riftstrata:has_structure/facility/abandoned_farm",
+      "spawn_overrides": {},
+      "start_pool": "riftstrata:facility/abandoned_farm",
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:abandoned_farm"
+    },
+    "far_rift/sites/collapsed_palace": {
+      "biomes": "#riftstrata:has_structure/far_rift/sites/collapsed_palace",
+      "spawn_overrides": {},
+      "start_pool": "riftstrata:far_rift/sites/collapsed_palace",
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:collapsed_palace"
+    },
+    "far_rift/sites/lost_shipyard": {
+      "biomes": "#riftstrata:has_structure/far_rift/sites/lost_shipyard",
+      "spawn_overrides": {},
+      "start_pool": "riftstrata:far_rift/sites/lost_shipyard",
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:lost_shipyard"
+    },
+    "far_rift/sites/starlit_observatory": {
+      "biomes": "#riftstrata:has_structure/far_rift/sites/starlit_observatory",
+      "spawn_overrides": {},
+      "start_pool": "riftstrata:far_rift/sites/starlit_observatory",
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:starlit_observatory"
+    },
+    "far_rift/sites/suspended_village": {
+      "biomes": "#riftstrata:has_structure/far_rift/sites/suspended_village",
+      "spawn_overrides": {},
+      "start_pool": "riftstrata:far_rift/sites/suspended_village",
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:suspended_village"
+    },
+    "far_rift/sites/whale_skeleton": {
+      "biomes": "#riftstrata:has_structure/far_rift/sites/whale_skeleton",
+      "spawn_overrides": {},
+      "start_pool": "riftstrata:far_rift/sites/whale_skeleton",
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:whale_skeleton"
+    },
+    "far_rift_gate": {
+      "biomes": "#riftstrata:has_structure/far_rift_gate",
+      "family": "far_rift_gate",
+      "spawn_overrides": {},
+      "start_pool": "riftstrata:far_rift/ruined_ring",
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:adaptive_stock_surface"
+    },
+    "far_rift_relay": {
+      "biomes": "#riftstrata:has_structure/far_rift_relay",
+      "spawn_overrides": {},
+      "start_pool": "riftstrata:far_rift/relay",
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:far_rift_relay"
+    },
+    "long_night/cursed_village": {
+      "biomes": "#riftstrata:has_structure/long_night/cursed_village",
+      "family": "cursed_village",
+      "spawn_overrides": {},
+      "start_pool": "riftstrata:long_night/cursed_village",
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:adaptive_stock_surface"
+    },
+    "long_night/declining_village": {
+      "biomes": "#riftstrata:has_structure/long_night/declining_village",
+      "family": "declining_village",
+      "spawn_overrides": {},
+      "start_pool": "riftstrata:long_night/declining_village",
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:adaptive_stock_surface"
+    },
+    "long_night/lost_village": {
+      "biomes": "#riftstrata:has_structure/long_night/lost_village",
+      "family": "lost_village",
+      "spawn_overrides": {},
+      "start_pool": "riftstrata:long_night/lost_village",
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:adaptive_stock_surface"
+    },
+    "shallow_ice_temple": {
+      "biomes": "#riftstrata:has_structure/micro_ice_temple",
+      "spawn_overrides": {},
+      "start_pool": "riftstrata:ancient/micro_ice_temple",
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:micro_ice_temple"
+    },
+    "shallow_library": {
+      "biomes": "#riftstrata:has_structure/shallow_library",
+      "spawn_overrides": {},
+      "start_pool": "riftstrata:ancient/library_courtyard",
+      "step": "surface_structures",
+      "terrain_adaptation": "none",
+      "type": "riftstrata:shallow_library"
+    }
+  }
+}

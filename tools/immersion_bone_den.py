@@ -6,8 +6,8 @@ from wild_old_dungeon_cues import mark,read_int
 from wild_dungeon_loot import parse_spans
 ROOT=Path(__file__).resolve().parents[1]/'src/main/resources/data/riftstrata/structures/wild_badlands'
 MARKS={
-    'settlement_a.nbt': [('minecraft:coarse_dirt',(24,6,23)),('minecraft:red_sandstone',(25,6,24))],
-    'settlement_b.nbt': [('minecraft:terracotta',(11,1,29)),('minecraft:terracotta',(11,1,30))],
+    'settlement_compact_a.nbt': [('minecraft:coarse_dirt',(24,6,23)),('minecraft:red_sandstone',(25,6,24))],
+    'settlement_compact_b.nbt': [('minecraft:terracotta',(11,1,29)),('minecraft:terracotta',(11,1,30))],
 }
 def mapping(data):
     d=parse_spans(gzip.decompress(data));p=d['palette'][1]

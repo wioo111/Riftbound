@@ -385,7 +385,7 @@ RESIDENT_SPAWNS = (
 
 def generated(b):
     name = "wild_badlands_settlement"
-    template = "wild_badlands/settlement"
+    template = "wild_badlands/settlement_compact"
     full = "riftstrata:"+name
     out = {
         f"worldgen/structure/{name}.json": {
@@ -510,5 +510,5 @@ if __name__=="__main__":
         elif not write:
             assert same, rel
     print(f"PASS static: {len(files)} reproducible assets, bell support, mine treads, dry-well exit, thirteen unique themed reward caches")
-    print("template wire SHA256 "+sha256((ROOT/"structures/wild_badlands/settlement.nbt").read_bytes()).hexdigest())
+    print("template wire SHA256 "+sha256((ROOT/"structures/wild_badlands/settlement_compact.nbt").read_bytes()).hexdigest())
 

@@ -82,9 +82,11 @@ public final class ProgressionContent {
 
     private static final EnchantmentCategory CASTING = EnchantmentCategory.create("riftstrata_casting",
         item -> item instanceof SpellItem || item instanceof dev.riftstrata.Rimeblade || item instanceof dev.riftstrata.wyrm.AbyssalFocus
-            || dev.riftstrata.world.wildweapons.WildWeapons.isUtilityStaff(item));
+            || dev.riftstrata.world.wildweapons.WildWeapons.isUtilityStaff(item)
+            || dev.riftstrata.DestroyerContent.isPrismLance(item));
     private static final EnchantmentCategory MAGIC_DAMAGE = EnchantmentCategory.create("riftstrata_magic_damage",
-        item -> item instanceof dev.riftstrata.Rimeblade || item instanceof SpellItem spell && spell.damages());
+        item -> item instanceof dev.riftstrata.Rimeblade || item instanceof SpellItem spell && spell.damages()
+            || dev.riftstrata.DestroyerContent.isPrismLance(item));
     private static final EnchantmentCategory MAGIC_BOLT = EnchantmentCategory.create("riftstrata_magic_bolt",
         item -> item instanceof SpellItem spell && spell.damages());
 

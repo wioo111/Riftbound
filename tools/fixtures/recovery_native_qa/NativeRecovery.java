@@ -52,6 +52,31 @@ public final class NativeRecovery {
         if(t instanceof ListTag l){var b=new StringBuilder("[");for(var v:l)b.append(canonical(v)).append(';');return b.append(']').toString();}
         return t.toString();
     }
+    static final Set<String> FOUR=Set.of("minecraft:zombie","minecraft:skeleton","minecraft:spider","minecraft:creeper");
+    static final Set<String> SPECIALS=Set.of("minecraft:enderman","minecraft:witch","minecraft:slime","minecraft:drowned","minecraft:husk","minecraft:stray","minecraft:cave_spider");
+    static Map<String,List<String>> weightRows(net.minecraft.world.level.biome.MobSpawnSettings settings,boolean expected,boolean modified){
+        var out=new TreeMap<String,List<String>>();
+        for(var row:settings.getMobs(net.minecraft.world.entity.MobCategory.MONSTER).unwrap()){
+            String id=BuiltInRegistries.ENTITY_TYPE.getKey(row.type).toString();
+            if(!FOUR.contains(id)&&!SPECIALS.contains(id))continue;
+            int w=row.getWeight().asInt();if(expected&&modified&&FOUR.contains(id))w=w==0?0:Math.max(1,(int)((3L*w+5)/10));
+            out.computeIfAbsent(id,k->new ArrayList<>()).add(w+"@"+row.minCount+":"+row.maxCount);
+        }
+        out.values().forEach(Collections::sort);return out;
+    }
+    void inspectLoadedSpawns(){
+        var registry=w.registryAccess().registryOrThrow(Registries.BIOME);int examined=0,effected=0,originalRows=0;var four=new HashSet<String>();var mismatches=new ArrayList<String>();
+        for(var key:registry.registryKeySet()){
+            var h=registry.getHolderOrThrow(key);var b=h.value();boolean target=h.is(net.minecraft.tags.BiomeTags.IS_OVERWORLD)||key.location().toString().equals("riftstrata:corruption")||key.location().toString().equals("riftstrata:crimson");
+            var original=b.modifiableBiomeInfo().getOriginalBiomeInfo().mobSpawnSettings();var old=weightRows(original,false,target);var expect=weightRows(original,true,target);var live=weightRows(b.getMobSettings(),false,target);
+            if(!expect.equals(live))mismatches.add(key.location()+" expected="+expect+" actual="+live);
+            if(target&&!old.equals(expect))effected++;examined++;
+            for(String type:FOUR)if(target&&old.containsKey(type)){four.add(type);originalRows+=old.get(type).size();}
+            log("REGISTRY_SPAWN biome="+key.location()+" inScope="+target+" original="+old+" actual="+live);
+        }
+        log("REGISTRY_SPAWN_TOTAL biomes="+examined+" changed="+effected+" fourRows="+originalRows+" seen="+new TreeSet<>(four)+" mismatches="+mismatches);
+        need(examined>0&&effected>0&&originalRows>0&&four.equals(FOUR)&&mismatches.isEmpty(),"actual registered group weights/specials differ; see spawn rows (no density claim)");
+    }
     public NativeRecovery(){if(Set.of("detached","physical","cold").contains(mode)){var bus=MinecraftForge.EVENT_BUS;bus.addListener(this::start);bus.addListener(this::tick);}}
     boolean noForce(){for(var l:w.getServer().getAllLevels())if(!l.getForcedChunks().isEmpty())return false;return true;}
     void start(ServerStartedEvent e){try{
@@ -67,6 +92,9 @@ public final class NativeRecovery {
         structure=w.registryAccess().registryOrThrow(Registries.STRUCTURE).get(id);
         var set=w.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).get(id);
         need(structure!=null&&set!=null&&set.structures().size()==1&&set.structures().get(0).weight()==1&&set.structures().get(0).structure().value()==structure&&set.placement() instanceof RandomSpreadStructurePlacement,"exact actual native singleton");
+        var raw=net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity.class.getDeclaredMethod("riftstrata$nativeUnpackLoot",net.minecraft.world.entity.player.Player.class);
+        need(raw.getReturnType()==void.class,"original loot unpack transform absent");log("CHEST_UNPACK_TRANSFORM installed=true method="+raw.getName());
+        inspectLoadedSpawns();
         spread=(RandomSpreadStructurePlacement)set.placement();need(spread.spacing()==48,"exact native spacing");
         for(int d=0;d<=8;d++)for(int x=-d;x<=d;x++)for(int z=-d;z<=d;z++)if(Math.max(Math.abs(x),Math.abs(z))==d)candidates.add(spread.getPotentialStructureChunk(w.getSeed(),(CENTERS[index][0]+x)*48,(CENTERS[index][1]+z)*48));
         need(candidates.size()==289&&new HashSet<>(candidates).size()==289,"exact candidate roster");
@@ -101,6 +129,9 @@ public final class NativeRecovery {
         need(chunks.getChunkNow(root.x,root.z)==null,"detached no native target load");
         if(!actual.isValid()){log("SELECTED_HOLD root="+root.x+","+root.z+" reason=invalidNativeStart");finish();return;}
         String digest=identity(actual);var footprint=footprint(actual);
+        var descriptor=actual.getPieces().get(0).createTag(StructurePieceSerializationContext.fromLevel(w));
+        need(descriptor.contains("TownOrigin",Tag.TAG_LONG)&&descriptor.contains("TownTurn",Tag.TAG_STRING),"missing actual native town layout descriptor");
+        log("LAYOUT origin="+xyz(BlockPos.of(descriptor.getLong("TownOrigin")))+" turn="+descriptor.getString("TownTurn")+" version="+descriptor.getInt("TownVersion"));
         need(footprint.stream().allMatch(c->chunks.getChunkNow(c.x,c.z)==null),"target footprint all unloaded");
         emitFootprint(footprint);log("DETACHED root="+root.x+","+root.z+" pieces="+actual.getPieces().size()+" bbox="+box(actual.getBoundingBox())+" digest="+digest);
         if(mode.equals("detached")){finish();return;}

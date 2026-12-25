@@ -1,0 +1,95 @@
+package privateqa.wayfindingcheckout;
+
+import com.mojang.authlib.GameProfile;
+import dev.riftstrata.world.wayfinding.VillageWayfinding;
+import dev.riftstrata.world.wayfinding.WayfindingRegionRead;
+import io.netty.channel.embedded.EmbeddedChannel;
+import java.nio.file.*;
+import java.util.*;
+import java.util.concurrent.CompletableFuture;
+import net.minecraft.core.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.*;
+import net.minecraft.server.level.*;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.npc.*;
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.trading.*;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.chunk.storage.RegionFileStorage;
+import net.minecraft.world.level.storage.LevelResource;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.fml.common.Mod;
+
+/** Controlled native server transactions. No natural merchant, client, or real-world/player save is claimed. */
+@Mod("privateqa_recoverynative")
+public final class NativeRecovery {
+    private ServerLevel w;private ServerPlayer p;private Villager v;private EmbeddedChannel wire;
+    private MerchantMenu m;private MerchantOffer o;private int cues;
+    private final ChunkPos far=new ChunkPos(320514,-321733);
+    private CompletableFuture<Void> io;private Path regionFile;private WayfindingRegionRead.Absence absence;
+    private boolean done;int age;
+    public NativeRecovery(){if(Boolean.getBoolean("qa.riftstrata.checkout"))MinecraftForge.EVENT_BUS.addListener(this::tick);}
+    static void check(boolean pass,String why){if(!pass)throw new IllegalStateException(why);}
+    static void log(String value){System.out.println("WAYFINDING_NATIVE "+value);}
+    void init(TickEvent.ServerTickEvent e)throws Exception{
+        w=e.getServer().overworld();var world=e.getServer().getWorldPath(LevelResource.ROOT).toRealPath();
+        check(world.getFileName().toString().equals("PrivateWayfindingCheckout")&&w.players().isEmpty()&&w.getForcedChunks().isEmpty()&&w.getSeed()==7105814753089342048L,"wrong world");
+        check(Files.readString(world.resolveSibling("checkout-sentinel")).equals("private synthetic transaction QA"),"sentinel");
+        check(WayfindingRegionRead.Installed.class.isAssignableFrom(RegionFileStorage.class),"native no-create hook absent");
+        regionFile=world.resolve("region/r."+Math.floorDiv(far.x,32)+"."+Math.floorDiv(far.z,32)+".mca");
+        check(Files.isDirectory(regionFile.getParent())&&Files.notExists(regionFile)&&w.getChunkSource().getChunkNow(far.x,far.z)==null,"region precondition");
+        absence=new WayfindingRegionRead.Absence(far,regionFile);io=w.getChunkSource().chunkScanner().scanChunk(far,absence);
+        p=new ServerPlayer(e.getServer(),w,new GameProfile(UUID.fromString("510a0000-0000-4000-8000-000000002330"),"CheckoutProbe")){
+            @Override public void displayClientMessage(Component msg,boolean overlay){if(overlay)cues++;}
+        };
+        var net=new Connection(PacketFlow.SERVERBOUND){
+            @Override public void send(Packet<?> pkt){} @Override public void send(Packet<?> pkt,PacketSendListener cb){}
+        };wire=new EmbeddedChannel(net);p.connection=new ServerGamePacketListenerImpl(e.getServer(),net,p);p.moveTo(w.getSharedSpawnPos().getX()+.5,w.getSharedSpawnPos().getY(),w.getSharedSpawnPos().getZ()+.5,0,0);
+        v=EntityType.VILLAGER.create(w);check(v!=null,"villager creation");
+        v.setVillagerData(v.getVillagerData().setProfession(VillagerProfession.CARTOGRAPHER).setLevel(3));v.moveTo(p.position());v.setTradingPlayer(p);
+        // Synthesize invalid CURRENT inventory row; do not record it as a real located site.
+        var stale=MapItem.create(w,far.getMiddleBlockX(),far.getMiddleBlockZ(),(byte)2,true,true);
+        var proof=stale.getOrCreateTagElement(VillageWayfinding.MAP_TAG);proof.putString("target","riftstrata:corruption_ravine");
+        proof.putString("dimension","minecraft:overworld");proof.putLong("anchor",new BlockPos(far.getMiddleBlockX(),64,far.getMiddleBlockZ()).asLong());
+        proof.putString("kind","planned_structure");proof.putLong("root",far.toLong());proof.putBoolean("sourceAnchor",true);
+        var historical=stale.copy();p.getInventory().setItem(5,historical);var before=historical.save(new CompoundTag());
+        for(var click:List.of(ClickType.PICKUP,ClickType.QUICK_MOVE)){
+            setup(stale,false);var price0=m.getSlot(0).getItem().save(new CompoundTag());var price1=m.getSlot(1).getItem().save(new CompoundTag());
+            var row=o.createTag();var expected=m.getSlot(2).getItem().save(new CompoundTag());int maps=p.getInventory().countItem(Items.FILLED_MAP);
+            if(click==ClickType.QUICK_MOVE)check(m.quickMoveStack(p,2).isEmpty(),"direct quick transfer");
+            m.clicked(2,0,click,p);
+            check(o.createTag().equals(row)&&m.getSlot(0).getItem().save(new CompoundTag()).equals(price0)&&m.getSlot(1).getItem().save(new CompoundTag()).equals(price1)
+              &&m.getSlot(2).getItem().save(new CompoundTag()).equals(expected)&&m.getCarried().isEmpty()&&p.getInventory().countItem(Items.FILLED_MAP)==maps,"stale transaction mutated "+click);
+        }
+        check(cues==1&&p.getInventory().getItem(5).save(new CompoundTag()).equals(before),"held map or cooldown");log("PASS stale pickup/double quick no movement/charge oldMapPreserved true");
+        // Depleted merchant and full pockets are distinct vanilla cases; do not reject a normal cursor pickup merely because pockets are full.
+        setup(new ItemStack(Items.PAPER),true);check(m.getSlot(2).getItem().isEmpty(),"sold-out result");m.clicked(2,0,ClickType.PICKUP,p);
+        check(m.getCarried().isEmpty()&&o.getUses()==o.getMaxUses()&&m.getSlot(0).getItem().getCount()==2&&m.getSlot(1).getItem().getCount()==1,"sold-out spent");
+        for(int i=0;i<36;i++)p.getInventory().setItem(i,new ItemStack(Items.COBBLESTONE,64));
+        setup(new ItemStack(Items.PAPER),false);check(m.quickMoveStack(p,2).isEmpty()&&o.getUses()==0&&m.getSlot(0).getItem().getCount()==2&&m.getSlot(1).getItem().getCount()==1,"full bags charged");
+        // Genuine vanilla path positive: paid once by pickup and quick move, and nothing more.
+        m.clicked(2,0,ClickType.PICKUP,p);check(m.getCarried().is(Items.PAPER)&&m.getCarried().getCount()==1&&o.getUses()==1&&m.getSlot(0).getItem().isEmpty()&&m.getSlot(1).getItem().isEmpty(),"ordinary click did not trade exactly once");
+        p.getInventory().setItem(8,ItemStack.EMPTY);setup(new ItemStack(Items.PAPER),false);m.clicked(2,0,ClickType.QUICK_MOVE,p);
+        check(o.getUses()==1&&p.getInventory().countItem(Items.PAPER)==1&&m.getSlot(0).getItem().isEmpty()&&m.getSlot(1).getItem().isEmpty(),"quick control did not trade exactly once");log("PASS full bag shift/sold-out/paid pickup/paid quick");
+    }
+    void setup(ItemStack result,boolean exhausted){
+        o=new MerchantOffer(new ItemStack(Items.EMERALD,2),new ItemStack(Items.COMPASS),result.copy(),4,1,0F);
+        if(exhausted)o.setToOutOfStock();var rows=new MerchantOffers();rows.add(o);v.setOffers(rows);
+        m=new MerchantMenu(5,p.getInventory(),v);p.containerMenu=m;m.setSelectionHint(0);m.getSlot(0).set(new ItemStack(Items.EMERALD,2));m.getSlot(1).set(new ItemStack(Items.COMPASS));
+        check(exhausted||!m.getSlot(2).getItem().isEmpty(),"no actual output");
+    }
+    void tick(TickEvent.ServerTickEvent e){
+        if(done||e.phase!=TickEvent.Phase.END)return;
+        try{if(w==null)init(e);if(++age>240)throw new IllegalStateException("pending native IO timeout");if(!io.isDone())return;
+            io.join();check(absence.provenAbsent()&&Files.notExists(regionFile)&&w.getChunkSource().getChunkNow(far.x,far.z)==null,"native absence created file or loaded chunk");
+            log("PASS_COMPLETE nativeMissingRegionNoCreate=true controls=stale,soldout,full,pickup,quick priorOwnedMapUnchanged=true");
+        }catch(Throwable failure){log("HOLD "+failure);failure.printStackTrace();}
+        done=true;if(wire!=null)wire.finishAndReleaseAll();
+    }
+}

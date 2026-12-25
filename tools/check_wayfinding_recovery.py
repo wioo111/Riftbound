@@ -22,7 +22,7 @@ assert 'EMPTY_EXISTING_FILE' in t and 'postPlanNative' in t
 snapshot=t.split('private record DetachedSurveyInputs(',1)[1].split('){',1)[0]
 assert 'ServerLevel' not in snapshot and 'ChunkAccess' not in snapshot
 assert all(x in snapshot for x in ['RegistryAccess','ChunkGenerator','RandomState','StructureTemplateManager','long seed','DetachedHeight','StructureSet','ChunkPos root'])
-assert 'if(!scan.postPlanNative||scan.proposed==null||scan.presence==null||scan.presence.seen||!scan.presence.absent)return null;' in t
+assert 'if(!scan.postPlanNative||scan.proposed==null||scan.presence==null||!scan.presence.provenAbsent())return null;' in t
 assert 'SURVEY_EPOCH' in w and 'state.currentSaleRoots.clear()' in w
 assert 'state.currentSaleRoots.containsKey(new SaleRoot(target,root))' in w
 assert 'job.unresolvedSurvey|=scan.unresolved;' in w
@@ -38,14 +38,18 @@ assert 'modernSurfaceUncertain(level,t,at)' in w
 
 # Exact actual source dimensions and historical assets, not guessed layouts.
 rows=[
- ('HEAD','wild_badlands/settlement_a',(59,21,51)),
- ('HEAD','wild_badlands/settlement_b',(59,21,51)),
+ ('f4877325','wild_badlands/settlement_a',(59,21,51)),
+ ('f4877325','wild_badlands/settlement_b',(59,21,51)),
  ('feed7a4f^','wild_badlands/settlement_a',(43,18,35)),
  ('feed7a4f^','wild_badlands/settlement_b',(43,18,35)),
  ('HEAD','world/corruption/rift_0',(31,28,25)),
  ('HEAD','world/corruption/rift_1',(31,28,25)),
  ('HEAD','far_rift/ruined_ring',(9,6,7)),
  ('HEAD','long_night/lost_village',(34,18,24))]
+# In the integrated result the restored original IDs and cutover aliases coexist.
+if (ROOT/'src/main/resources/data/riftstrata/structures/wild_badlands/settlement_compact.nbt').is_file():
+    for suffix in ('','_a','_b'):
+        rows += [('HEAD','wild_badlands/settlement'+suffix,(43,18,35)),('HEAD','wild_badlands/settlement_compact'+suffix,(59,21,51))]
 checked=0
 for ref,asset,size in rows:
     path='src/main/resources/data/riftstrata/structures/'+asset+'.nbt'
