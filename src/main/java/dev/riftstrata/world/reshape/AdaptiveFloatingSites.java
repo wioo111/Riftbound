@@ -46,7 +46,7 @@ public final class AdaptiveFloatingSites {
             var survey=confined==null?NativeStructureProtection.begin(c):NativeStructureProtection.begin(c,confined);
             var protection=plan.protection();
             for(int i=0;i<rank;i++){
-                var verdict=survey.checkDirected(own,order.get(i),protection.searchBounds(),4,plan.logicalBoxes(),protection::relation,NativeStructureProtection::knownDirected);
+                var verdict=survey.checkDirected(own,order.get(i),protection.searchBounds(),order.get(i).equals("riftstrata:far_rift_suspended_village")?8:4,plan.logicalBoxes(),protection::relation,NativeStructureProtection::knownDirected);
                 if(verdict!=NativeStructureProtection.Verdict.CLEAR)return verdict==NativeStructureProtection.Verdict.CONFLICT?AdaptiveStockSurfaceStructure.Plan.absent():AdaptiveStockSurfaceStructure.Plan.unknown();
             }
             return plan;

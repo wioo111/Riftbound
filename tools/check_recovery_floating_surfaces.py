@@ -38,4 +38,24 @@ for klass,name in names.items():
    assert max(max(abs((root[0]*16+8+x)//16-root[0]),abs((root[1]*16+8+z)//16-root[1]))for x,z in transformed|owned)<=4
    cases+=1
   rows[asset]={'rows':len(cells),'nativeOrOwnedFloor':len(floor),'sha':hashlib.sha256(p.read_bytes()).hexdigest()}
-print(json.dumps({'scope':'actual active original templates; static finite owned route only','families':len(names),'variants':len(rows),'cases':cases,'assets':rows},indent=2))
+expanded={}
+for n,source in [('deck_district','deck'),('deck_courtyard_district','deck_courtyard')]:
+ asset='far_rift/sites/village_split/'+n;p=D/'structures'/f'{asset}.nbt';a=nbt_lite(gzip.decompress(p.read_bytes()))
+ assert a['size']==[65,27,65] and len(a['entities'])==4 and ('"'+asset+'"') in surface
+ old=nbt_lite(gzip.decompress((D/'structures/far_rift/sites/village_split'/f'{source}.nbt').read_bytes()))
+ cells={tuple(q['pos']):(a['palette'][q['state']],q.get('nbt'))for q in a['blocks']}
+ assert all(cells[(q['pos'][0]+23,q['pos'][1]+12,q['pos'][2]+23)]==(old['palette'][q['state']],q.get('nbt'))for q in old['blocks'])
+ for r,root in itertools.product(range(4),((-177,-469),(17,-81),(0,0))):
+  shifted=rot(-23,-23,r);oldOrigin=(root[0]*16+8,root[1]*16+8);newOrigin=(oldOrigin[0]+shifted[0],oldOrigin[1]+shifted[1])
+  def world(x,z):
+   a,b=rot(x,z,r);return newOrigin[0]+a,newOrigin[1]+b
+  assert world(23,23)==oldOrigin
+  sourceXZ={world(x,z)for x,y,z in cells};routeXZ={world(x,z)for x in range(30,33)for z in list(range(-26,0))+list(range(65,91))}
+  assert not sourceXZ&routeXZ
+  assert max(max(abs(x//16-root[0]),abs(z//16-root[1]))for x,z in sourceXZ|routeXZ)<=8
+  cases+=1
+ expanded[asset]={'rows':len(cells),'sourceRowsPreserved':len(old['blocks']),'residents':4}
+village=(J/'farrift/SuspendedVillageStructure.java').read_text()
+assert 'asset+"_district"' in village and 'new BlockPos(23,12,23)' in village and 'new GenerationStub(stub.position()' in village
+assert 'order.get(i).equals("riftstrata:far_rift_suspended_village")?8:4' in floating
+print(json.dumps({'scope':'actual original weighted source plus two district outputs; static finite owned route only','families':len(names),'originalVariants':len(rows),'expandedVariants':len(expanded),'cases':cases,'assets':rows,'expanded':expanded},indent=2))
