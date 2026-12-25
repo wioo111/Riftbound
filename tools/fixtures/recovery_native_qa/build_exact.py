@@ -8,6 +8,18 @@ if len(sys.argv) not in(3,4) or (len(sys.argv)==4 and sys.argv[3]not in options)
 sha=sys.argv[2];spec=Path(__file__).resolve().parent;mode=sys.argv[3]if len(sys.argv)==4 else None
 # A fully materialized preflight has already spent its checkout budget. Preserve the same 5 GiB absolute reserve.
 reserve=5*1024**3+(640*1024**2 if mode=='--resume-prepared-lean'else 1024**3)
+if mode in ('--omit-historical-media','--prepare-lean'):
+    from lean_checkout import excluded
+    listing=subprocess.check_output(['git','ls-tree','-rlz',sha],cwd=ROOT)
+    alloc=0
+    for record in listing.split(b'\x00'):
+        if not record:continue
+        header,name=record.split(b'\t',1);modebits,obj,oid,n=header.split()
+        assert obj==b'blob','unexpected source tree entry'
+        if not excluded(name):alloc+=max(4096,((int(n)+4095)//4096)*4096)
+    # Compute the frozen snapshot's real remaining tracked footprint, then retain 32 MiB metadata
+    # AND the same 640 MiB build budget above the 5 GiB absolute floor.
+    reserve=5*1024**3+alloc+(32+640)*1024**2
 if shutil.disk_usage(WORK).free<reserve:raise ValueError('reserved 5 GiB floor plus remaining detached build budget')
 src=WORK/('source-'+sha[:12]);out=WORK/('actual-'+sha[:12]);hist=out/'archival-media-checkout-manifest.json'if mode else None
 def head():return subprocess.check_output(['git','rev-parse','HEAD'],cwd=src,text=True).strip()
