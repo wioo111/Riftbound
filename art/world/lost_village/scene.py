@@ -631,3 +631,12 @@ for x,z in[(29,12),(36,16),(32,18)]:
     cell(x,29,z,'barrel:facing=up')
 role('evacuation_path',[24,24,0,59,38,60],'顺旧果园和外墙的备用返程','本地村民从低院墙离开，家用桶沿离村方向散落',[43,28,59],[33,29,0])
 markers['return_side']=[33,29,0];markers['refuge_main']=[98,28,92];markers['refuge_exit']=[99,32,26];markers['well_exit']=[84,28,89]
+
+# The approach junctions retain the actual final ascending tread instead of a
+# crossing lane flattening it. The well's top handoff is deliberately a ladder.
+for x,y,z,face in ((70,27,93,'north'),(97,29,66,'north'),(98,27,92,'south'),(99,31,26,'north')):
+    cell(x,y,z,stair('cobblestone',face))
+# The existing native grave-key interaction authenticates the chiseled sill,
+# exact two iron-door halves and west direction. The main return stays separate.
+cell(86,14,39,'chiseled_stone_bricks')
+door(86,15,39,'west','iron',False)
