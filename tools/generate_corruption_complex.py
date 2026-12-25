@@ -15,8 +15,8 @@ D=R/'src/main/resources/data/riftstrata'
 BASE=D/'structures/world/corruption'
 SIZE=(121,45,121);OFFSET=(45,8,48);DIR=((1,0),(-1,0),(0,1),(0,-1))
 LEVELS=(33,25,17,9)
-LOOT={'refuge':(56,34,15),'mineshaft':(15,26,64),'archive':(105,26,64),'nursery':(60,18,108)}
-BIRTHS=(('crag_burrower',(19,26,57)),('crag_burrower',(23,26,66)),('corrosion_wing',(100,27,53)),('crag_burrower',(56,18,102)),('corrosion_wing',(64,19,99)))
+LOOT={'refuge':(56,34,15),'mineshaft':(15,26,64),'archive':(105,26,64),'nursery':(60,18,108),'abandoned_works':(33,26,25),'old_ward':(86,26,19),'root_gallery':(34,18,86),'cistern':(88,18,86)}
+BIRTHS=(('crag_burrower',(19,26,57)),('crag_burrower',(23,26,66)),('corrosion_wing',(100,27,53)),('crag_burrower',(56,18,102)),('corrosion_wing',(64,19,99)),('crag_burrower',(37,26,18)),('corrosion_wing',(80,27,28)),('crag_burrower',(33,18,79)),('corrosion_wing',(90,19,80)))
 def rawpos(p):return (9,(3,[struct.pack('>i',v) for v in p]))
 def kind(row,palette):return palette[int_value(row[b'state'][1])][b'Name'][1].decode().split(':')[-1]
 def boxmask(cx,cz,rx,rz,phase):
@@ -84,6 +84,11 @@ def template(raw,variant):
     west=cavern(18,60,25,14,16,2+variant,8,'cobbled_deepslate','riftstrata:corruption_rock')
     east=cavern(101,59,25,14,15,4+variant,7,'polished_deepslate','deepslate')
     south=cavern(60,102,17,15,14,6+variant,10,'riftstrata:corruption_rock','blackstone')
+    works=cavern(36,22,25,10,8,8+variant,5,'cobbled_deepslate','tuff')
+    ward=cavern(84,22,25,8,12,11+variant,7,'deepslate_bricks','deepslate_tiles')
+    root_gallery=cavern(34,83,17,11,8,13+variant,8,'riftstrata:corruption_rock','polished_blackstone')
+    cistern=cavern(86,83,17,8,12,16+variant,9,'polished_deepslate','blackstone')
+
     # A broken ancestral entry chapel retains a broad axial nave and irregular
     # tall ribs. The red-purple parasite is concentrated at joints, not random.
     for x in (48,72):
@@ -120,6 +125,36 @@ def template(raw,variant):
         put((x,18,z),'blackstone')
     for x,z in product(range(59,62),range(96,98)):
         put((x,19,z),'amethyst_block')
+    # A compact broken works gallery exposes the old mineral handling line.
+    # Timber rows stop exactly at a fractured support instead of random holes.
+    for z in (17,21,27):
+        for x in (29,43):
+            for y in range(26,29):put((x,y,z),'stripped_spruce_log',{'axis':'y'})
+            if z!=21:put((x,29,z),'spruce_planks')
+    for z in range(18,26):put((29,26,z),'rail',{'shape':'north_south','waterlogged':'false'})
+    for x,z in ((32,18),(40,25),(42,22)):put((x,26,z),'raw_iron_block')
+    # Eastern quarantine ward: cracked masonry screen and two alcoves,
+    # visible breach with corruption intruding along the old column joints.
+    for x in (78,90):
+        for z in (15,23,30):
+            for y in range(26,30):put((x,y,z),'cracked_deepslate_bricks')
+            put((x,30,z),'crying_obsidian')
+    for z in (18,19,20):
+        put((92,26,z),'polished_deepslate');put((92,27,z),'chiseled_deepslate')
+    # Root gallery crawls over the collapsed original mine; side route still dry.
+    for x,z in ((27,78),(27,87),(40,77),(41,85)):
+        for h in range(1,5):put((x,17+h,z),'riftstrata:corruption_rock')
+        put((x,22,z),'amethyst_block')
+    # The cistern's real water pocket sits behind a raised blackstone curb,
+    # not across the mandatory dry return path.
+    for x in (79,84):
+        for z in range(75,82):put((x,18,z),'polished_blackstone_bricks')
+    for z in (75,81):
+        for x in range(79,85):put((x,18,z),'polished_blackstone_bricks')
+    for x in range(80,84):
+        for z in range(76,81):put((x,18,z),'water',{'level':'0'})
+    for x,z in ((90,75),(91,83),(90,91)):
+        for h in range(1,5):put((x,17+h,z),'polished_basalt',{'axis':'y'})
     # Corridors are 3-wide clear lanes, with attached shell only on the sides
     # and one block graded rises. The topology is a true loop, not disconnected rooms.
     def tube(a,b):
@@ -150,6 +185,13 @@ def template(raw,variant):
     tube((36,64,33),(18,64,25));tube((84,55,33),(101,55,25))
     tube((18,64,25),(18,102,17));tube((18,102,17),(60,102,17))
     tube((101,55,25),(101,102,17));tube((101,102,17),(60,102,17))
+    # Two middle pockets are actual alternate descent paths, not dead-end
+    # galleries. The lower two pockets create a second shorter ring and
+    # three ways through the nursery approach.
+    tube((36,42,33),(36,22,25));tube((36,22,25),(18,22,25));tube((18,22,25),(18,64,25))
+    tube((84,42,33),(84,22,25));tube((84,22,25),(101,22,25));tube((101,22,25),(101,55,25))
+    tube((18,83,17),(34,83,17));tube((34,83,17),(34,90,17));tube((34,90,17),(60,90,17))
+    tube((101,83,17),(86,83,17));tube((86,83,17),(86,90,17));tube((86,90,17),(60,90,17));tube((60,90,17),(60,102,17))
     # Preserve functional loot and rewards, off the main route where the
     # player can stand and open. Native vanilla barrel NBT with real table.
     for name,p in LOOT.items():
@@ -200,7 +242,11 @@ def pool(items):
 TABLES={'refuge':pool([('minecraft:torch',10),('minecraft:bread',4),('riftstrata:holy_salt_bottle',1)]),
  'mineshaft':pool([('minecraft:iron_ingot',4),('riftstrata:rusted_iron_parts',3),('minecraft:coal',5)]),
  'archive':pool([('minecraft:amethyst_shard',5),('minecraft:book',2),('riftstrata:mana_crystal',1)]),
- 'nursery':pool([('riftstrata:life_crystal',1),('riftstrata:silverlight_arrow',6),('minecraft:gold_ingot',3)])}
+ 'nursery':pool([('riftstrata:life_crystal',1),('riftstrata:silverlight_arrow',6),('minecraft:gold_ingot',3)]),
+ 'abandoned_works':pool([('minecraft:iron_ingot',3),('riftstrata:scrap_copper_parts',3)]),
+ 'old_ward':pool([('minecraft:golden_apple',1),('riftstrata:holy_salt_bottle',2)]),
+ 'root_gallery':pool([('minecraft:amethyst_shard',5),('minecraft:torch',6)]),
+ 'cistern':pool([('riftstrata:mana_crystal',1),('minecraft:bread',3)])}
 def main():
     a=argparse.ArgumentParser();a.add_argument('--write',action='store_true');args=a.parse_args()
     outputs={};reports=[]
