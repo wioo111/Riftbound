@@ -42,6 +42,12 @@ public final class MarinePlacementWitness {
         try {var md=MessageDigest.getInstance("SHA-256");for(var any:st.getPieces()){
             if(!(any instanceof MarineAdaptivePiece p)||!p.validMarine()||!type(p).equals(type)||p.rootKey()!=st.getChunkPos().toLong())return null;
             var piece=Piece.of(p);if(!distinct.add(piece))return null;ps.add(piece);md.update(piece.toString().getBytes(StandardCharsets.UTF_8));md.update((byte)0);
+            // Absent on historical native starts. Do not change Piece.toString or append a byte for false:
+            // cold completions of old plain-water layouts must keep the exact old digest.
+            if(p.extendedVent()){
+                if(p.role()!=MarineAdaptivePiece.Role.ROOT||(long)p.upperTop()<=p.authoredBox().minY()+48L)return null;
+                md.update("marine:vent:up:v1".getBytes(StandardCharsets.UTF_8));md.update((byte)0);
+            }
             // Other roles keep their historical byte-identical evidence payload. Same wreck upper max with a
             // different swim shaft surface still denotes different geometry; bind all four in native order.
             if(p.role()==MarineAdaptivePiece.Role.WRECK){
@@ -55,8 +61,8 @@ public final class MarinePlacementWitness {
     private static int rosterIndex(StructureStart st,Layout layout,MarineAdaptivePiece p){
         int ix=layout.pieces().indexOf(Piece.of(p));
         if(ix<0)return -1;
-        if(p.role()!=MarineAdaptivePiece.Role.WRECK)return ix;
-        return st.getPieces().get(ix) instanceof MarineAdaptivePiece original&&original.wreckTops().equals(p.wreckTops())?ix:-1;
+        if(!(st.getPieces().get(ix) instanceof MarineAdaptivePiece original)||original.extendedVent()!=p.extendedVent())return -1;
+        return p.role()!=MarineAdaptivePiece.Role.WRECK||original.wreckTops().equals(p.wreckTops())?ix:-1;
     }
     /** Writer calls only after foreign-overlap guard and exact local source/readback (or genuinely empty clip). */
     public static void note(WorldGenRegion region,ProtoChunk chunk,MarineAdaptivePiece p){
