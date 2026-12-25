@@ -3,6 +3,7 @@ import argparse,datetime,gzip,hashlib,json,os,queue,re,shutil,signal,socket,subp
 from pathlib import Path
 from selection import sha,cohort,verify_prefix
 from witness_stream import expected_count,compare
+from measured_process import MeasuredProcess
 D=Path(__file__).resolve().parent
 sys.path.insert(0,str(D.parents[1]/'world'))
 from check_abyss import nbt_lite
@@ -93,7 +94,7 @@ def main():
     if a.mode=='cold':cmd += [f'-Drecovery.cx={prior["root"][0]}',f'-Drecovery.cz={prior["root"][1]}']
     cmd+=['@libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt','nogui']
     (run/'input.json').write_text(json.dumps(dict(bind=bind,mode=a.mode,profiledSeparately=a.profile_native,closedSpawnPreparationReused=donor is not None,crossVersionSpawnOnlyDonor=a.detached_spawn_sha,freshTargetSlotCount=prior['virginSlots']['checked'] if a.mode=='physical' and 'virginSlots' in prior else (len(prior['footprint'])*3 if a.mode=='physical' else None),prior=a.prior_sha,witnessSHA=a.witnesses_sha,heap=a.heap_mib,forgeArgsSHA=sha(args),javaSHA=a.java_sha),indent=2)+'\n')
-    started=time.monotonic();proc=subprocess.Popen(cmd,cwd=run,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,start_new_session=True)
+    started=time.monotonic();proc=MeasuredProcess(cmd,cwd=run,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,start_new_session=True)
     (run/'owned-java-child.json').write_text(json.dumps(dict(pid=proc.pid,bind=bind)))
     q=queue.Queue(maxsize=4096)
     markers={};stageSamples=[];receivedFull=0
@@ -205,6 +206,6 @@ def main():
         watched=compare(run/'witnesses.tsv',raw,wcount)
         passed=clean and not hold and len(actual)==1 and list(map(int,actual[0].groups()[:2]))==prior['root'] and actual[0][3]==prior['digest'] and str(actual[0][4])==str(prior['pieceCount']) and foot==sorted(map(tuple,prior['footprint'])) and sorted(full)==foot and watched['passed'] and wcount>0 and any('NATIVE_FOOTPRINT_COMPLETE' in l for l in lines)
         if a.mode=='physical':passed=passed and bool(prefix and prefix['exact'] and prefix['selected']==root)
-    receipt=dict(bind=bind,closedSpawnOnlyDonorSHA=a.detached_spawn_sha,mode=a.mode,clean=clean,passed=bool(passed),root=root,digest=digest,pieceCount=int(det[0][3])if len(det)==1 else prior.get('pieceCount')if prior else None,footprint=foot,selection=prefix,virgin=virgin,witnessSHA=a.witnesses_sha,witnessAudit=watched,priorSHA=a.prior_sha,worldFiles=tree(world),donorUnchanged=unchanged,javaExit=rc,eof=eof,forces=forces,dimensionQueries=sorted(force),dimensions=sorted(dims),rawSHA=sha(raw),stalledProcessThreadDumps=dumpCount,wallTimeSeconds=wall,memory=dict(scope='Owned headless physical diagnostic; no client or matched performance claim',samples=samples,PID=proc.pid,alignedNativeMilestones=stageSamples,alignedNativeMilestoneSHA=sha(run/'native-memory-milestones.jsonl')if(run/'native-memory-milestones.jsonl').is_file()else None,observedPeakHWMKiB=max((r['VmHWMKiB']for r in samples if 'VmHWMKiB'in r),default=None)),scope='Native detached or controlled spectator footprint and explicit reviewed witnesses only; no survival or full source coverage claim.')
+    receipt=dict(bind=bind,closedSpawnOnlyDonorSHA=a.detached_spawn_sha,mode=a.mode,clean=clean,passed=bool(passed),root=root,digest=digest,pieceCount=int(det[0][3])if len(det)==1 else prior.get('pieceCount')if prior else None,footprint=foot,selection=prefix,virgin=virgin,witnessSHA=a.witnesses_sha,witnessAudit=watched,priorSHA=a.prior_sha,worldFiles=tree(world),donorUnchanged=unchanged,javaExit=rc,eof=eof,forces=forces,dimensionQueries=sorted(force),dimensions=sorted(dims),rawSHA=sha(raw),stalledProcessThreadDumps=dumpCount,wallTimeSeconds=wall,memory=dict(scope='Owned headless physical diagnostic; no client or matched performance claim',samples=samples,PID=proc.pid,lifetimeKernelPeakRSSKiB=proc.kernelPeakRSSKiB,alignedNativeMilestones=stageSamples,alignedNativeMilestoneSHA=sha(run/'native-memory-milestones.jsonl')if(run/'native-memory-milestones.jsonl').is_file()else None,observedPeakHWMKiB=max((r['VmHWMKiB']for r in samples if 'VmHWMKiB'in r),default=None)),scope='Native detached or controlled spectator footprint and explicit reviewed witnesses only; no survival or full source coverage claim.')
     (run/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print('RECOVERY_RECEIPT',receipt['passed'],receipt['clean'],receipt['root'],sha(run/'receipt.json'));return 0 if passed else 2
 if __name__=='__main__':raise SystemExit(main())
