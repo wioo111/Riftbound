@@ -650,3 +650,86 @@ markers['sign']=[61,30,92]
 box(105,29,63,110,29,68,'mossy_cobblestone')
 cell(108,30,66,'spawner')
 markers.update(forge_cage=[108,30,66],forge_anvil=[115,30,65],forge_room_min=[105,30,63],forge_room_max=[110,30,68])
+
+# Independent source-eye review: the south-facing nave read as a large blank
+# gray shell. Put the load path into the actual facade: a grounded projecting
+# plinth interrupted by the doorway, paired narrow recessed windows and
+# supported stone hoods. The repair on the left window faces the old evacuation
+# lane; the central source entry and all three lane cells remain untouched.
+for x0,x1 in ((73,80),(88,94)):
+    box(x0,31,49,x1,32,49,'mossy_stone_bricks')
+for x in (75,80,88,93):
+    box(x,31,49,x,36,49,'stone_bricks')
+    cell(x,37,49,stair('stone_brick','north'))
+for x in (77,90):
+    box(x,34,48,x+1,36,48,'white_stained_glass_pane')
+    box(x-1,33,49,x+2,33,49,'chiseled_stone_bricks')
+    box(x-1,37,49,x+2,37,49,'stone_bricks')
+    cell(x,38,49,stair('stone_brick','north'))
+    cell(x+1,38,49,stair('stone_brick','north'))
+# Broken west aperture was boarded from the inside, visible original glass
+# survives above and the church-door central approach is entirely clear.
+cell(77,34,48,'spruce_planks');cell(77,35,48,'spruce_planks')
+cell(78,34,48,'air')
+# East and west nave walls gain deeper weathered sill/jamb reveals, preserving
+# actual tower approach and exterior pedestrian lane.
+for x,side in ((72,-1),(95,1)):
+    ox=x+side
+    for z in (29,44):
+        if side==-1 and z==44:continue # lower bell-tower junction and route
+        for zz in (z-1,z+2):
+            box(ox,31,zz,ox,36,zz,'mossy_stone_bricks')
+        box(ox,33,z,ox,33,z+1,'stone_bricks')
+        box(ox,37,z,ox,37,z+1,'stone_bricks')
+        cell(ox,38,z,stair('stone_brick','east' if side==-1 else 'west'))
+        cell(ox,38,z+1,stair('stone_brick','east' if side==-1 else 'west'))
+# Retreat traces: a dropped stretcher-like bedding pair and moved bench
+# fragments lie beside, never across, the real centered nave route.
+cell(81,32,46,'white_wool');cell(81,32,45,'white_wool')
+cell(80,32,46,'spruce_slab');cell(89,32,46,'spruce_stairs:facing=west')
+cell(90,32,46,'spruce_slab');cell(89,32,45,'brown_carpet')
+
+# Refuge room closer eye: three distinct real living functions. West rear
+# sleeping alcove receives paired actual beds and low separation, not more
+# treasure. East stores existing empty ration containers and a sturdy shelf.
+bed(88,15,77,'north','white')
+bed(90,15,77,'north','brown')
+for z in (76,77,78):cell(91,15,z,'spruce_fence')
+cell(87,15,79,'barrel:facing=up');cell(89,15,79,'spruce_planks')
+cell(89,16,79,'flower_pot');cell(88,15,78,'red_carpet')
+for z in (74,77,78):
+    cell(101,15,z,'barrel:facing=up')
+    cell(101,16,z,'spruce_planks')
+cell(102,15,77,'hay_block');cell(102,15,78,'hay_block')
+cell(100,15,72,'crafting_table')
+# Actual injured evacuation corner: existing clear transit still approaches
+# the crypt tunnel and both ladders; only non-route side room is occupied.
+cell(86,15,66,'spruce_planks');cell(86,16,66,'flower_pot')
+cell(86,15,65,'barrel:facing=up')
+cell(87,15,65,'white_carpet');cell(87,15,66,'white_carpet')
+
+# East stair: old continuous stone sides now record three different repair
+# events. No floor/head cell within the full three-wide lane is touched.
+# At lower cave shell a genuine oak cross-header bears on both side posts.
+for z in (41,36):
+    floor=14+43-z
+    for x in (97,101):
+        cell(x,floor,z,'cobblestone')
+        post(x,z,floor+1,floor+3,'stripped_spruce_log')
+    beam_x(97,101,floor+4,z,'spruce_log:axis=x')
+# Mid-slope failed wall face was refaced in rough stone, and the outer
+# staircase portal is strengthened by an asymmetric backed masonry cheek.
+for z in (38,39,40):
+    y=14+43-z
+    cell(97,y,z,'cobblestone');cell(97,y+1,z,'mossy_cobblestone');cell(97,y+2,z,'cobblestone')
+    cell(101,y,z,'stone_bricks');cell(101,y+1,z,'chiseled_stone_bricks')
+for z in (29,30,31):
+    y=14+43-z
+    cell(97,y,z,'cobblestone');cell(97,y+1,z,'mossy_cobblestone')
+    cell(97,y+2,z,'cobblestone'if z!=30 else'spruce_log:axis=z')
+    cell(101,y,z,'stone_bricks');cell(101,y+1,z,'stone_bricks');cell(101,y+2,z,'chiseled_stone_bricks')
+# Collapsed upper shoulder lies outside the entire stair and the east return
+# lane. It sits on actual solid authored ground and never guards the exit.
+for x,z in ((96,28),(96,29)):
+    y=14+43-z
+    if g(x,y,z)!='air':cell(x,y+1,z,'mossy_cobblestone')

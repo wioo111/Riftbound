@@ -51,6 +51,26 @@ def check():
             lo,hi=(a,b)if yy>y else(b,a)
             d=s.DIR[(hi[0]-lo[0],hi[2]-lo[2])]
             assert '_stairs' in s.g(*hi) and 'facing='+d in s.g(*hi),(name,lo,hi,s.g(*hi))
+    # All three actual lanes and three clear head blocks on both vertical routes.
+    for key in ('east_crypt_return','shelter_descent'):
+        for x,y,z in s.routes[key]:
+            for xx in range(x-1,x+2):
+                assert all(s.g(xx,y+k,z)=='air'for k in (1,2,3)),(key,xx,y,z)
+    # Living native legacy interactions retain exact source geometry and block types.
+    assert s.g(*s.markers['sign'])=='spruce_wall_sign:facing=west'
+    x,y,z=s.markers['sign'];assert full(s.g(x+1,y,z))
+    x,y,z=s.markers['frame'];assert s.g(x,y,z)=='air' and full(s.g(x,y,z-1))
+    x,y,z=s.markers['grave_gate']
+    assert s.g(x,y-1,z)=='chiseled_stone_bricks' and s.g(x,y,z)=='iron_door:half=lower,facing=west,open=false'
+    assert s.g(x,y+1,z)=='iron_door:half=upper,facing=west,open=false'
+    assert s.g(*s.markers['forge_anvil'])=='anvil' and s.g(*s.markers['forge_cage'])=='spawner'
+    assert s.g(*s.markers['bell'])=='bell:attachment=ceiling,facing=south'
+    x,y,z=s.markers['bell'];assert full(s.g(x,y+1,z))
+    for x in range(105,111):
+        for z in range(63,69):
+            assert s.g(x,29,z)=='mossy_cobblestone'
+            for y in range(30,33):
+                assert s.g(x,y,z)==('spawner'if (x,y,z)==tuple(s.markers['forge_cage'])else'air')
     for c in s.caches:
         assert near(c['block'],opened if c['key']=='crypt_relic' else seen),c
         if c['key']=='crypt_relic':assert not near(c['block'],seen),'key bypass'
