@@ -1,0 +1,30 @@
+id,registry_type,source,base_effect,duration_ticks,enhancement_or_tradeoff,native_evidence
+riftstrata:mana_efficiency,enchantment,progression/ProgressionContent.java + PlayerProgression.java,existing castCost round-up per level 10% discount,per cast,max3 with native compatibility,UNMEASURED
+riftstrata:mana_echo,enchantment,progression/ProgressionContent.java + PlayerProgression.java,nominal regen delay 40-6*level lowerbound16 subject to existing delay,per cast,max3; actual delay and repeat-cast gate require native check,UNMEASURED
+riftstrata:mana_power,enchantment,progression/ProgressionContent.java,add0.7 base spell damage per level,per cast,max5; incompatible with mana_leech; sickness penalty after power,UNMEASURED
+riftstrata:mana_leech,enchantment,progression/ProgressionContent.java + MagicBolt.java,actual HP-loss gated hostile bolt restore,40-tick shared window,max3; no Prism instant-ray leech; incompatible power,UNMEASURED
+riftstrata:mana_capacity,enchantment,progression/PlayerProgression.java,10 additional max MP per level per worn vanilla armor piece,while worn,max3 and all four armor slots; existing progression20..200 base,UNMEASURED
+riftstrata:mana,potion,progression/MagicBrewing.java,40 MP restore,instant,fallen star; sickness100t,UNMEASURED
+riftstrata:strong_mana,potion,progression/MagicBrewing.java,80 MP restore,instant,glowstone; sickness100t,UNMEASURED
+riftstrata:mana_regeneration,potion,progression/MagicBrewing.java + PlayerProgression.java,regen rate +4 MP/s before existing hunger/gold multipliers,900,amethyst; does not bypass delay,UNMEASURED
+riftstrata:long_mana_regeneration,potion,progression/MagicBrewing.java,+4 MP/s,1800,redstone,UNMEASURED
+riftstrata:strong_mana_regeneration,potion,progression/MagicBrewing.java,+8 MP/s,440,glowstone,UNMEASURED
+riftstrata:mana_expansion,potion,progression/MagicBrewing.java,+40 maximum MP,2400,mana crystal,UNMEASURED
+riftstrata:long_mana_expansion,potion,progression/MagicBrewing.java,+40 maximum MP,4800,redstone,UNMEASURED
+riftstrata:strong_mana_expansion,potion,progression/MagicBrewing.java,+80 maximum MP,1200,glowstone,UNMEASURED
+riftstrata:spirit_sight,potion,world/crafts/rites/CraftsDraughts.java,16-block spirit query max24,2400,glow ink; pulse20t; client sight separate,UNMEASURED
+riftstrata:long_spirit_sight,potion,world/crafts/rites/CraftsDraughts.java,16-block spirit query max24,4800,redstone,UNMEASURED
+riftstrata:warmth,potion,world/crafts/rites/CraftsDraughts.java,freeze damage veto and frozen tick reset,3600,sweet berries,UNMEASURED
+riftstrata:long_warmth,potion,world/crafts/rites/CraftsDraughts.java,freeze damage veto,7200,redstone,UNMEASURED
+riftstrata:steadfast,potion,world/crafts/rites/CraftsDraughts.java,.30 knockback resistance addition,3600,rock shell fragment,UNMEASURED
+riftstrata:long_steadfast,potion,world/crafts/rites/CraftsDraughts.java,.30 knockback resistance addition,7200,redstone,UNMEASURED
+riftstrata:strong_steadfast,potion,world/crafts/rites/CraftsDraughts.java,native amplifier doubles effect modifier,1800,glowstone,UNMEASURED
+riftstrata:hunter_sight,potion,world/crafts/rites/CraftsDraughts.java,12-block hostile query max24,1800,rabbit; pulse100t,UNMEASURED
+riftstrata:long_hunter_sight,potion,world/crafts/rites/CraftsDraughts.java,12-block hostile query max24,3600,redstone,UNMEASURED
+riftstrata:purity,potion,world/crafts/rites/CraftsDraughts.java,remove poison weakness slowness and armor_corrosion,instant,holy salt; never clears mana sickness,UNMEASURED
+riftstrata:deep_dive,potion,world/crafts/rites/CraftsDraughts.java,+20% swim and underwater mining,3600,raw eel,UNMEASURED
+riftstrata:long_deep_dive,potion,world/crafts/rites/CraftsDraughts.java,+20% swim and underwater mining,7200,redstone,UNMEASURED
+riftstrata:strong_deep_dive,potion,world/crafts/rites/CraftsDraughts.java,+40% swim and underwater mining,1800,glowstone,UNMEASURED
+riftstrata:blood_fury,potion,world/crafts/rites/CraftsDraughts.java,+20% melee if health < half,2400,neural tissue,UNMEASURED
+riftstrata:long_blood_fury,potion,world/crafts/rites/CraftsDraughts.java,+20% melee if health < half,4800,redstone,UNMEASURED
+riftstrata:strong_blood_fury,potion,world/crafts/rites/CraftsDraughts.java,+40% melee if health < half,1200,glowstone,UNMEASURED
