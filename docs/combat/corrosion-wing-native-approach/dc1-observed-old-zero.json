@@ -1,0 +1,370 @@
+{
+  "scope": "Exact original native command-control no-warning/no-hit case. Not a natural encounter or post-fix pass.",
+  "input": {
+    "cohort": [
+      "acid_beetle",
+      "ash_feather_hunter",
+      "bell_keeper",
+      "bone_stitcher",
+      "coffin_revenant",
+      "copper_sentinel",
+      "corpse_dog",
+      "corrosion_wing",
+      "court_guard",
+      "crag_burrower",
+      "crimson_hunter",
+      "iron_mask_prisoner",
+      "lampless_watchman",
+      "lost_sentinel",
+      "mimic",
+      "night_hag",
+      "red_clad_ghost",
+      "rift_hound",
+      "shriek_wraith",
+      "silent_miner",
+      "stele_bearer",
+      "void_eel",
+      "wendigo",
+      "werewolf",
+      "wraith"
+    ],
+    "controlledFlat": true,
+    "difficulty": "normal",
+    "dispositionFilter": "active",
+    "exactRequested": [],
+    "fixedDayTime": 18000,
+    "forgeArgs": "8bf4398328de5707a6bfb5ea84d286cc20bf72884b19b83f351495f1e7cd654a",
+    "habitatFilter": "dry",
+    "javaSource": "d9d6131a8bbcf709e230a978ae03df8d7cf6e36d67418170a1308ecfb4d5afef",
+    "levelSeed": 3332026,
+    "mapped": "9e6d3a3c4ed4a007ddf85603c7a4a34e356b1eaf80dea61f9552d283785975e1",
+    "mode": "iron",
+    "observer": "62eea00c9a2470b4bd48c37f9b9744f2a2215acee3e7843421f8e3d85a72af9b",
+    "official": "220dfb565390e8ceaee706a5abd11148024c064af7d2f3a7c837c81744af4442",
+    "plan": "106fced4a5863bd9781374a7e13b9315ae2e69cf6d5cc124bd4dd6d2fc4fa521",
+    "prefix": "",
+    "production": "cac704f0c2c01b0beb47a12b38c0152a7eda99888ec416469c8e17cc29f14a86",
+    "qaAllocation": {
+      "allocationID": "dc1-iron-dry-active-01",
+      "allocationSHA": "d9e1460b50c09f3eb8f513db36bd2879e8aa9807a53d986750b098a4b76f6ced",
+      "cpu": [
+        0,
+        1,
+        2
+      ],
+      "mode": "combat",
+      "nonPerformance": true
+    },
+    "source": "dc1fc78d32bba87d36fcfaa9d1c6895abc05c5ebb7a9a32fe60aef92c9ae16eb",
+    "sourceCatalog": "011d829a9db8aa4aef42c92d159ac4ea8ced0926430b85b5b7640d58fa18199f"
+  },
+  "actualCaseLineSHA": "ba24abafdc85415e08788786a2d01aa5a732f65c355da5a104f25b4e7d826d28",
+  "actualNativeCase": {
+    "case": {
+      "id": "corrosion_wing",
+      "disposition": "hostile",
+      "habitat": "air",
+      "distance": 4.0,
+      "armor": "iron",
+      "mode": "stand"
+    },
+    "elapsed": 300,
+    "actualDayTime": 18000,
+    "actualDifficulty": "normal",
+    "victimUUID": "708d1e53-0469-42dc-bae7-01810d7a3fec",
+    "actualPlayerStart": [
+      0.5,
+      130.0,
+      0.5
+    ],
+    "actualCreatureStart": [
+      4.5,
+      131.15,
+      0.5
+    ],
+    "actualStartingArmor": [
+      "minecraft:iron_boots:enchanted=false",
+      "minecraft:iron_leggings:enchanted=false",
+      "minecraft:iron_chestplate:enchanted=false",
+      "minecraft:iron_helmet:enchanted=false"
+    ],
+    "actualClass": "dev.riftstrata.world.underground.CorrosionWing",
+    "isEnemy": true,
+    "nativeAwarenessTicks": 286,
+    "within3_2Ticks": 0,
+    "visibleTicks": 300,
+    "attemptEvents": 0,
+    "hurtEvents": 0,
+    "postArmorEvents": 0,
+    "shieldEvents": 0,
+    "attackAttemptsDuringPossibleInvulnerability": 0,
+    "otherAttackEvents": 0,
+    "startHP": 20.0,
+    "endHP": 20.0,
+    "actualOwnHpLoss": 0.0,
+    "unrelatedHpLoss": 0.0,
+    "armor": 15,
+    "armorWear": 0,
+    "shieldWear": 0,
+    "airRemaining": 300,
+    "creditedDeath": false,
+    "nativeKilledRemoval": false,
+    "playerAttackPackets": 0,
+    "actualOfferedLoot": {},
+    "nativeItemEntityJoinUUIDs": [],
+    "actualPickupRequestUUIDs": [],
+    "remainingDropEntities": [],
+    "actualPlayerInventoryCounts": {},
+    "initialPlayerInventoryCounts": {
+      "minecraft:arrow": 24,
+      "minecraft:bow": 1,
+      "minecraft:iron_sword": 1
+    },
+    "timeline": [
+      {
+        "tick": 0,
+        "event": "native_setup",
+        "details": "actual class=dev.riftstrata.world.underground.CorrosionWing Enemy=true AI=true maxHP=17.0 dimensions=0.78x0.6 attack=6.0 iron=15"
+      },
+      {
+        "tick": 1,
+        "event": "source_phase",
+        "details": "CorrosionWing.WARNING=1"
+      },
+      {
+        "tick": 1,
+        "event": "source_phase",
+        "details": "CorrosionWing.PHASE=0"
+      },
+      {
+        "tick": 1,
+        "event": "source_phase",
+        "details": "CorrosionWing.LEFT=false"
+      },
+      {
+        "tick": 1,
+        "event": "source_phase",
+        "details": "CorrosionWing.remaining=0"
+      },
+      {
+        "tick": 1,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=29"
+      },
+      {
+        "tick": 2,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=28"
+      },
+      {
+        "tick": 3,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=27"
+      },
+      {
+        "tick": 4,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=26"
+      },
+      {
+        "tick": 5,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=25"
+      },
+      {
+        "tick": 6,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=24"
+      },
+      {
+        "tick": 7,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=23"
+      },
+      {
+        "tick": 8,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=22"
+      },
+      {
+        "tick": 9,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=21"
+      },
+      {
+        "tick": 10,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=20"
+      },
+      {
+        "tick": 11,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=19"
+      },
+      {
+        "tick": 12,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=18"
+      },
+      {
+        "tick": 13,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=17"
+      },
+      {
+        "tick": 14,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=16"
+      },
+      {
+        "tick": 15,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=15"
+      },
+      {
+        "tick": 16,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=14"
+      },
+      {
+        "tick": 17,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=13"
+      },
+      {
+        "tick": 17,
+        "event": "native_sound",
+        "details": "riftstrata:wild.corrosion_wing.membrane pitch=0.9"
+      },
+      {
+        "tick": 18,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=12"
+      },
+      {
+        "tick": 19,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=11"
+      },
+      {
+        "tick": 20,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=10"
+      },
+      {
+        "tick": 21,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=9"
+      },
+      {
+        "tick": 22,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=8"
+      },
+      {
+        "tick": 23,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=7"
+      },
+      {
+        "tick": 24,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=6"
+      },
+      {
+        "tick": 25,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=5"
+      },
+      {
+        "tick": 26,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=4"
+      },
+      {
+        "tick": 27,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=3"
+      },
+      {
+        "tick": 28,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=2"
+      },
+      {
+        "tick": 29,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=1"
+      },
+      {
+        "tick": 30,
+        "event": "source_phase",
+        "details": "CorrosionWing.cooldown=0"
+      },
+      {
+        "tick": 41,
+        "event": "native_sound",
+        "details": "riftstrata:wild.corrosion_wing.membrane pitch=0.9"
+      },
+      {
+        "tick": 65,
+        "event": "native_sound",
+        "details": "riftstrata:wild.corrosion_wing.membrane pitch=0.9"
+      },
+      {
+        "tick": 89,
+        "event": "native_sound",
+        "details": "riftstrata:wild.corrosion_wing.membrane pitch=0.9"
+      },
+      {
+        "tick": 113,
+        "event": "native_sound",
+        "details": "riftstrata:wild.corrosion_wing.membrane pitch=0.9"
+      },
+      {
+        "tick": 137,
+        "event": "native_sound",
+        "details": "riftstrata:wild.corrosion_wing.membrane pitch=0.9"
+      },
+      {
+        "tick": 161,
+        "event": "native_sound",
+        "details": "riftstrata:wild.corrosion_wing.membrane pitch=0.9"
+      },
+      {
+        "tick": 185,
+        "event": "native_sound",
+        "details": "riftstrata:wild.corrosion_wing.membrane pitch=0.9"
+      },
+      {
+        "tick": 209,
+        "event": "native_sound",
+        "details": "riftstrata:wild.corrosion_wing.membrane pitch=0.9"
+      },
+      {
+        "tick": 233,
+        "event": "native_sound",
+        "details": "riftstrata:wild.corrosion_wing.membrane pitch=0.9"
+      },
+      {
+        "tick": 257,
+        "event": "native_sound",
+        "details": "riftstrata:wild.corrosion_wing.membrane pitch=0.9"
+      },
+      {
+        "tick": 281,
+        "event": "native_sound",
+        "details": "riftstrata:wild.corrosion_wing.membrane pitch=0.9"
+      }
+    ]
+  },
+  "actualHeartbeats": [
+    "HOSTILE_QA HEARTBEAT corrosion_wing age=40 HP=20.0 own loss=0.0 attempts=0 distance=7.6053834",
+    "HOSTILE_QA HEARTBEAT corrosion_wing age=80 HP=20.0 own loss=0.0 attempts=0 distance=9.270464",
+    "HOSTILE_QA HEARTBEAT corrosion_wing age=120 HP=20.0 own loss=0.0 attempts=0 distance=8.455808",
+    "HOSTILE_QA HEARTBEAT corrosion_wing age=160 HP=20.0 own loss=0.0 attempts=0 distance=8.121656",
+    "HOSTILE_QA HEARTBEAT corrosion_wing age=200 HP=20.0 own loss=0.0 attempts=0 distance=9.433774",
+    "HOSTILE_QA HEARTBEAT corrosion_wing age=240 HP=20.0 own loss=0.0 attempts=0 distance=7.552552",
+    "HOSTILE_QA HEARTBEAT corrosion_wing age=280 HP=20.0 own loss=0.0 attempts=0 distance=9.665732"
+  ]
+}

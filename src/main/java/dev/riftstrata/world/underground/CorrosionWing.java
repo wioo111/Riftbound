@@ -139,7 +139,19 @@ public final class CorrosionWing extends Monster implements GeoEntity {
         entityData.set(PHASE,RECOVERY);
     }
 
-    private void chooseCruise() {
+    /** Keep the original local 2.6-block orbit and ceiling cap. Only an already
+     * marked and actually visible player can bias the same cruise points to a
+     * reachable diving altitude; no new targeting or movement bypass. */
+    static Vec3 localCruise(Vec3 home,double rise,int turn,Vec3 visiblePlayerFeet){
+        double theta=turn*Math.PI/3;
+        if(visiblePlayerFeet==null)return home.add(2.6*Math.cos(theta),rise,2.6*Math.sin(theta));
+        var toward=visiblePlayerFeet.subtract(home);
+        if(toward.horizontalDistanceSqr()>.04)
+            theta=Math.atan2(toward.z,toward.x)+((turn&1)==0?1:-1)*Math.PI/3;
+        double altitude=Mth.clamp(visiblePlayerFeet.y+2.35,home.y-4,home.y+rise);
+        return new Vec3(home.x+2.6*Math.cos(theta),altitude,home.z+2.6*Math.sin(theta));
+    }
+    private void chooseCruise(Player target) {
         // At most seven same-column checks every 16 ticks; moveChecked
         // independently checks the tiny swept hull in already loaded chunks.
         int y=0;
@@ -150,8 +162,8 @@ public final class CorrosionWing extends Monster implements GeoEntity {
             if (!state.getFluidState().isEmpty() || !state.getCollisionShape(level(),p).isEmpty()) break;
             y=dy;
         }
-        double theta=++turn * Math.PI / 3;
-        cruise=home.add(2.6*Math.cos(theta),Math.max(.35,y-.75),2.6*Math.sin(theta));
+        cruise=localCruise(home,Math.max(.35,y-.75),++turn,
+            target!=null && hasLineOfSight(target)?target.position():null);
         search=16;
     }
 
@@ -242,7 +254,7 @@ public final class CorrosionWing extends Monster implements GeoEntity {
                 }
                 if(Math.floorMod(tickCount+getId(),24)==0)
                     playSound(CorrosionWingSounds.MEMBRANE.get(),.36f,.9f);
-                if (cruise==null || --search<=0) chooseCruise();
+                if (cruise==null || --search<=0) chooseCruise(target);
                 moveChecked(RayFlight.limit(cruise.subtract(position()).scale(.16),.30));
             }
         }
