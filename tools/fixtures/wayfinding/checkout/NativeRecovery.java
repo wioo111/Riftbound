@@ -85,6 +85,80 @@ public final class NativeRecovery {
         m.clicked(2,0,ClickType.PICKUP,p);check(m.getCarried().is(Items.PAPER)&&m.getCarried().getCount()==1&&o.getUses()==1&&m.getSlot(0).getItem().isEmpty()&&m.getSlot(1).getItem().isEmpty(),"ordinary click did not trade exactly once");
         p.getInventory().setItem(8,ItemStack.EMPTY);setup(new ItemStack(Items.PAPER),false);m.clicked(2,0,ClickType.QUICK_MOVE,p);
         check(o.getUses()==1&&p.getInventory().countItem(Items.PAPER)==1&&m.getSlot(0).getItem().isEmpty()&&m.getSlot(1).getItem().isEmpty(),"quick control did not trade exactly once");log("PASS full bag shift/sold-out/paid pickup/paid quick");
+        if(Boolean.getBoolean("qa.riftstrata.fieldRecords"))fieldControls();
+    }
+    // Opt-in only in a disposable save. Check equal seeded stock with and without an authentic container,
+    // then use vanilla's normal initial unpack. No authored structure or naturally found village is claimed.
+    static Map<CompoundTag,Integer> stock(List<ItemStack> items){
+        var totals=new HashMap<CompoundTag,Integer>();
+        for(var stack:items)if(!stack.isEmpty()&&VillageWayfinding.fieldTarget(stack)==null){
+            var key=stack.save(new CompoundTag());key.putByte("Count",(byte)1);totals.merge(key,stack.getCount(),Integer::sum);
+        }
+        return totals;
+    }
+    static List<ItemStack> contents(net.minecraft.world.Container box){
+        var items=new ArrayList<ItemStack>();for(int i=0;i<box.getContainerSize();i++)items.add(box.getItem(i).copy());return items;
+    }
+    void fieldControls(){
+        var src=new LinkedHashMap<String,String>();
+        for(var k:List.of("plains","desert","savanna","taiga","snowy"))src.put("minecraft:chests/village/village_"+k+"_house","lost_village");
+        src.put("minecraft:chests/shipwreck_map","deep_sea_trench");src.put("riftstrata:chests/abyss/large_wreck_captain","deep_sea_trench");
+        src.put("minecraft:chests/ruined_portal","far_rift_ring");src.put("minecraft:chests/ancient_city","ancient_waystation");
+        var spawn=w.getSharedSpawnPos();var at=new BlockPos(spawn.getX(),w.getMaxBuildHeight()-4,spawn.getZ());
+        var chunk=w.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);check(chunk!=null,"field fixture spawn chunk not resident");
+        var initial=chunk.getBlockState(at);check(initial.is(net.minecraft.world.level.block.Blocks.AIR)&&chunk.getBlockEntity(at)==null,"field fixture needs original sky air");
+        String cartTarget=w.getBiome(at).is(net.minecraft.tags.BiomeTags.IS_BADLANDS)?"wild_badlands_settlement":"expansion_mine";
+        src.put("minecraft:chests/abandoned_mineshaft",cartTarget);p.getInventory().clearContent();
+        var center=net.minecraft.world.phys.Vec3.atCenterOf(at);int n=0;
+        for(var rec:src.entrySet()){
+            var table=net.minecraft.resources.ResourceLocation.tryParse(rec.getKey());var target=new net.minecraft.resources.ResourceLocation("riftstrata",rec.getValue());
+            var lt=w.getServer().getLootData().getLootTable(table);check(lt.getParamSet()==net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST,"missing field table "+table);
+            var params=new net.minecraft.world.level.storage.loot.LootParams.Builder(w).withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN,center)
+                    .withOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY,p).withLuck(p.getLuck())
+                    .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+            long seed=581416L+n;var ordinary=lt.getRandomItems(params,seed);
+            check(ordinary.stream().noneMatch(item->VillageWayfinding.fieldTarget(item)!=null),"imaginary field cache "+table);
+            boolean cart=rec.getKey().endsWith("abandoned_mineshaft");
+            net.minecraft.world.entity.vehicle.MinecartChest vehicle=null;
+            try{
+                List<ItemStack> after;
+                if(cart){
+                    vehicle=EntityType.CHEST_MINECART.create(w);check(vehicle!=null,"cart creation");vehicle.moveTo(center);
+                    check(w.addFreshEntity(vehicle),"cart add");vehicle.setLootTable(table,seed);vehicle.unpackChestVehicleLootTable(p);after=contents(vehicle);
+                }else{
+                    check(w.setBlock(at,net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState(),2),"field fixture chest");
+                    var box=(net.minecraft.world.level.block.entity.ChestBlockEntity)chunk.getBlockEntity(at);check(box!=null,"field block entity");
+                    box.setLootTable(table,seed);box.unpackLootTable(p);after=contents(box);
+                }
+                check(stock(ordinary).equals(stock(after)),"native field record displaced seeded stock "+table);
+                var added=after.stream().filter(item->target.equals(VillageWayfinding.fieldTarget(item))).toList();
+                check(added.size()==1&&added.get(0).getCount()==1,"field clue absence/duplication "+table);
+                var saved=added.get(0).save(new CompoundTag());var loaded=ItemStack.of(saved.copy());
+                check(target.equals(VillageWayfinding.fieldTarget(loaded))&&saved.equals(loaded.save(new CompoundTag())),"field route save/reload");
+                if(added.get(0).is(Items.WRITTEN_BOOK)){
+                    var mark=loaded.getTagElement("RiftstrataFieldClue");check(mark!=null,"missing genuine marker");
+                    loaded.getOrCreateTag().putString("author","Player");check(VillageWayfinding.fieldTarget(loaded)==null,"hijacked player book");
+                }
+                if(n==0){
+                    p.getInventory().setItem(0,added.get(0).copy());
+                    var box=(net.minecraft.world.level.block.entity.ChestBlockEntity)chunk.getBlockEntity(at);box.clearContent();
+                    box.setLootTable(table,seed);box.unpackLootTable(p);var dup=contents(box);
+                    check(dup.stream().noneMatch(item->VillageWayfinding.fieldTarget(item)!=null)&&stock(dup).equals(stock(ordinary)),"duplicate owned field book or changed stock");
+                    p.getInventory().clearContent();
+                    for(int j=0;j<box.getContainerSize();j++)box.setItem(j,new ItemStack(Items.BRICK,2));
+                    box.setLootTable(table,seed);box.unpackLootTable(p);
+                    check(contents(box).stream().allMatch(i->i.is(Items.BRICK)&&i.getCount()==2),"full chest overwritten");
+                }
+            }finally{
+                if(vehicle!=null){vehicle.clearContent();vehicle.discard();}
+                var be=chunk.getBlockEntity(at);if(be instanceof net.minecraft.world.Container c)c.clearContent();
+                if(!chunk.getBlockState(at).equals(initial))w.setBlock(at,initial,2);
+                check(initial.equals(chunk.getBlockState(at))&&chunk.getBlockEntity(at)==null,"field sandbox restoration");
+            }
+            n++;
+        }
+        check(n==10&&w.getForcedChunks().isEmpty(),"field inventory tests count or forced chunks");
+        log("PASS_FIELD_RECORDS actualChestTables=9 actualMinecartTables=1 sourceLessLocations=10 seededStockComparisons=10 saveReload=10 duplicateOwned=true fullChestUntouched=true naturalLootDiscovery=false");
     }
     void setup(ItemStack result,boolean exhausted){
         o=new MerchantOffer(new ItemStack(Items.EMERALD,2),new ItemStack(Items.COMPASS),result.copy(),4,1,0F);

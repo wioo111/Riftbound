@@ -4,7 +4,7 @@ from pathlib import Path
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def main():
-    a=argparse.ArgumentParser();a.add_argument('--qa-checkout',type=Path,required=True);a.add_argument('--sole-java-slot',required=True);a.add_argument('--registered-chart-receipt',type=Path);a=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument('--qa-checkout',type=Path,required=True);a.add_argument('--sole-java-slot',required=True);a.add_argument('--registered-chart-receipt',type=Path);a.add_argument('--field-records',action='store_true');a=a.parse_args()
     assert sys.platform.startswith('linux') and subprocess.run(['pgrep','-x','java'],stdout=subprocess.DEVNULL).returncode==1
     assert re.fullmatch('[0-9a-f]{40}|[0-9a-f]{64}',a.sole_java_slot)
     qa=a.qa_checkout.resolve(strict=True);work=qa/'.local/recovery-toolchain';bundle=work/('actual-'+a.sole_java_slot[:12]);r=json.loads((bundle/'official-receipt.json').read_text())
@@ -20,7 +20,8 @@ def main():
         assert bind['index']==0 and bind['seed']==7105814753089342048 and bind['source']==r['sourceCommit'] and bind['production']==r['production'] and sha(prior.parent/'native.log')==receipt['rawSHA']
         assert len(receipt['root'])==2 and all(type(x) is int for x in receipt['root'])
         flags=['-Dqa.riftstrata.chart=true',f"-Dqa.riftstrata.rx={receipt['root'][0]}",f"-Dqa.riftstrata.rz={receipt['root'][1]}"]
-    src=Path(__file__).resolve().parent;run=bundle/('native-wayfinding-registered-chart' if receipt else 'native-wayfinding-checkout');run.mkdir();d=run/'observer-input';d.mkdir();h=qa/'tools/fixtures/recovery_native_qa'
+    if a.field_records:flags.append('-Dqa.riftstrata.fieldRecords=true')
+    src=Path(__file__).resolve().parent;run=bundle/(('native-wayfinding-registered-chart' if receipt else 'native-wayfinding-checkout')+('-fields' if a.field_records else ''));run.mkdir();d=run/'observer-input';d.mkdir();h=qa/'tools/fixtures/recovery_native_qa'
     shutil.copyfile(src/'NativeRecovery.java',d/'NativeRecovery.java');shutil.copyfile(h/'BUILD.sh',d/'BUILD.sh');shutil.copytree(h/'META-INF',d/'META-INF')
     subprocess.run(['bash',d/'BUILD.sh','--confirmed-sole-java-slot',jbin,mapped,r['mapped'],cp,work/'mappings',run/'observer-out'],check=True)
     ob=run/'observer-out/observer-srg.jar';man=json.loads((run/'observer-out/observer-manifest.json').read_text());assert man==dict(mapped=r['mapped'],observer=sha(ob),javaSource=sha(src/'NativeRecovery.java'),metadata=sha(d/'META-INF/mods.toml'))
@@ -33,7 +34,7 @@ def main():
     def reader():
         for line in p.stdout:q.put(line)
         q.put(None)
-    threading.Thread(target=reader,daemon=True).start();begin=time.monotonic();passline=False;chartline=None;holds=[];clean=False;stop=None;log=run/'native.log'
+    threading.Thread(target=reader,daemon=True).start();begin=time.monotonic();passline=False;chartline=None;fieldline=None;holds=[];clean=False;stop=None;log=run/'native.log'
     with log.open('x')as f:
         while True:
             now=time.monotonic()
@@ -47,12 +48,13 @@ def main():
             if s is None:break
             f.write(s);f.flush()
             if 'WAYFINDING_NATIVE PASS_COMPLETE 'in s:passline=True
+            if 'WAYFINDING_NATIVE PASS_FIELD_RECORDS 'in s:fieldline=s.strip()
             if 'WAYFINDING_NATIVE PASS_REGISTERED_CHART 'in s:chartline=s.strip()
             if 'WAYFINDING_NATIVE HOLD 'in s or re.search(r'failed to (transform|apply)|VerifyError|coremod.*error',s,re.I):holds.append(s.strip())
             if 'All dimensions are saved'in s:clean=True
     try:code=p.wait(timeout=20)
     except subprocess.TimeoutExpired:p.kill();code=p.wait();holds.append('own server did not exit')
-    good=passline and clean and code==0 and not holds and bool(receipt)==bool(chartline)
-    res=dict(passed=good,source=r['sourceCommit'],package=r['production'],mapped=r['mapped'],observer=sha(ob),observerSource=man['javaSource'],rawLog=sha(log),clean=clean,exitCode=code,holds=holds,naturalSurvival=False,client=False,issuedRegisteredPlannedChart=bool(chartline),targetPhysicallyVisited=False,naturalMerchant=False,chartProof=chartline,priorRegistryReceipt=sha(a.registered_chart_receipt) if receipt else None)
+    good=passline and clean and code==0 and not holds and bool(receipt)==bool(chartline) and a.field_records==bool(fieldline)
+    res=dict(passed=good,source=r['sourceCommit'],package=r['production'],mapped=r['mapped'],observer=sha(ob),observerSource=man['javaSource'],rawLog=sha(log),clean=clean,exitCode=code,holds=holds,naturalSurvival=False,client=False,issuedRegisteredPlannedChart=bool(chartline),targetPhysicallyVisited=False,naturalMerchant=False,chartProof=chartline,fieldRecordsProof=fieldline,priorRegistryReceipt=sha(a.registered_chart_receipt) if receipt else None)
     (run/'receipt.json').write_text(json.dumps(res,indent=2)+'\n');print(json.dumps(res));return 0 if good else 2
 if __name__=='__main__':raise SystemExit(main())
