@@ -60,7 +60,7 @@ final class WayfindingTargets {
 
     private static ResourceLocation id(String s) { return new ResourceLocation("riftstrata", s); }
     static Target get(ResourceLocation id) { return TARGETS.get(id); }
-    static final List<ResourceLocation> SURVEY_TARGETS=List.of(id("corruption_ravine"),id("wild_badlands_settlement"),id("far_rift_ring"),id("deep_sea_trench"),id("lost_village"),id("ancient_waystation"));
+    static final List<ResourceLocation> SURVEY_TARGETS=List.of(id("corruption_ravine"),id("wild_badlands_settlement"),id("far_rift_ring"),id("deep_sea_trench"),id("lost_village"),id("ancient_waystation"),id("expansion_mine"),id("crimson_nest"),id("ice_temple"));
     @Nullable static ResourceLocation surveyId(@Nullable Target t){
         if(t==null || !Level.OVERWORLD.equals(t.dimension()))return null;
         for(var key:SURVEY_TARGETS)if(t.equals(get(key)))return key;
@@ -144,7 +144,8 @@ final class WayfindingTargets {
     }
     private static BlockPos surfaceArea(AdaptiveSurfacePiece source){
         return PurpleComplexRoute.source(source.nativeFamily(),source.templateId())?
-                source.world(PurpleComplexRoute.AREA_MARK):source.authoredBox().getCenter();
+                source.world(PurpleComplexRoute.AREA_MARK):MineNetworkRoute.source(source.nativeFamily(),source.templateId())?
+                source.world(MineNetworkRoute.AREA_MARK):source.authoredBox().getCenter();
     }
     private static @Nullable LandmarkObservation surfaceLandmark(ServerLevel level,AdaptiveSurfacePiece source){
         var floor=districtDeck(source);
@@ -290,10 +291,13 @@ final class WayfindingTargets {
         if(start.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance))return null;
         var legacyRail="ancient".equals(t.recipe())?LegacyWaystation.live(level,start):null;
         if("ancient".equals(t.recipe())&&legacyRail==null)return null;
-        var center = legacyRail!=null?legacyRail:start.getBoundingBox().getCenter();
+        var archive=LegacySurveySites.handles(t.recipe())?LegacySurveySites.live(level,t.recipe(),start):null;
+        if(LegacySurveySites.handles(t.recipe())&&archive==null)return null;
+        var center = archive!=null?archive:legacyRail!=null?legacyRail:start.getBoundingBox().getCenter();
         if (!level.getWorldBorder().isWithinBounds(center)) return null;
         Long surveyRoot=surveyId(t)!=null && exactSurveyStart(level,t,start)
             ? start.getChunkPos().toLong():null;
+        if(surveyId(t)!=null&&surveyRoot==null)return null;
         Wayfinding.Result best = new Wayfinding.Result(AREA,level.dimension(),center,"generated_structure_area",surveyRoot);
         for (var raw : start.getPieces()) {
             if (!(raw instanceof PoolElementStructurePiece piece)) continue;
@@ -814,6 +818,7 @@ final class WayfindingTargets {
         var surface=modernSurface(level,t,s);
         if(surface!=null)return surfaceArea(surface);
         if("ancient".equals(t.recipe()))return LegacyWaystation.live(level,s);
+        if(LegacySurveySites.handles(t.recipe()))return LegacySurveySites.live(level,t.recipe(),s);
         return exactSurveyStart(level,t,s)?s.getBoundingBox().getCenter():null;
     }
 
@@ -923,7 +928,7 @@ final class WayfindingTargets {
         var structure=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure());
         var direct=local.getStartForStructure(structure);
         if(direct!=null&&direct.isValid())return fullVillagePieces(direct)||marinePieces(direct)||townPieces(direct)||modernSurface(level,t,direct)!=null
-                ||direct.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance);
+                ||direct.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance)||surveyId(t)!=null&&!exactSurveyStart(level,t,direct);
         var refs=local.getReferencesForStructure(structure);
         if(refs.isEmpty()||refs.size()>MAX_REFERENCES)return true;
         boolean old=false;
@@ -1106,6 +1111,7 @@ final class WayfindingTargets {
         if(modernSurface(level,target,start)!=null)return true;
         if(start.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance))return false;
         if("ancient".equals(target.recipe()))return LegacyWaystation.live(level,start)!=null;
+        if(LegacySurveySites.handles(target.recipe()))return LegacySurveySites.live(level,target.recipe(),start)!=null;
         if(storedOnlySurvey(target))return actualStoredRoot(level,target,start);
         if(start.getPieces().size()!=1||!(start.getPieces().get(0) instanceof PoolElementStructurePiece piece))return false;
         var registry=level.registryAccess().registryOrThrow(Registries.STRUCTURE);
@@ -1482,7 +1488,8 @@ final class WayfindingTargets {
             if(start==null||!start.isValid()||!start.getChunkPos().equals(candidate)||!exactSurveyStart(level,t,start))return null;
             var surf=modernSurface(level,t,start);
             var v=fullVillagePieces(start)?exactLost(level,t,start):null;
-            var site=v!=null?v.entryFeet():surf!=null?surfaceArea(surf):marinePieces(start)?((MarineAdaptivePiece)start.getPieces().get(0)).authoredBox().getCenter():start.getBoundingBox().getCenter();
+            var historical=surf==null&&LegacySurveySites.handles(t.recipe())?LegacySurveySites.live(level,t.recipe(),start):null;
+            var site=v!=null?v.entryFeet():surf!=null?surfaceArea(surf):historical!=null?historical:marinePieces(start)?((MarineAdaptivePiece)start.getPieces().get(0)).authoredBox().getCenter():start.getBoundingBox().getCenter();
             var center=start.getBoundingBox().getCenter();
             if(level.isOutsideBuildHeight(site)||level.isOutsideBuildHeight(center)
                     ||!level.getWorldBorder().isWithinBounds(site)||!level.getWorldBorder().isWithinBounds(center))return null;
@@ -1540,6 +1547,11 @@ final class WayfindingTargets {
             if(at==null)return null;scan.unresolved=false;
             return new Wayfinding.Result(AREA,level.dimension(),at,"stored_verified_site",candidate.toLong());
         }
+        if(!children.isEmpty()&&"minecraft:jigsaw".equals(children.getCompound(0).getString("id"))&&LegacySurveySites.handles(t.recipe())){
+            var at=LegacySurveySites.stored(level,t.recipe(),candidate,children);
+            if(at==null||!level.getWorldBorder().isWithinBounds(at)||level.isOutsideBuildHeight(at))return null;
+            scan.unresolved=false;return new Wayfinding.Result(AREA,level.dimension(),at,"stored_verified_site",candidate.toLong());
+        }
         if(children.size()!=1)return null;
         var piece=children.getCompound(0);
         if("riftstrata:adaptive_surface_piece".equals(piece.getString("id"))){
@@ -1550,7 +1562,7 @@ final class WayfindingTargets {
             var context=net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext.fromLevel(level);
             if(AdaptiveSurfacePiece.readStored(context,candidate,identity.nativeFamily(),piece).isEmpty())return null;
             var site=new BlockPos(candidate.getMiddleBlockX(),64,candidate.getMiddleBlockZ());
-            var center=PurpleComplexRoute.source(identity.nativeFamily(),identity.templateId())?identity.world(PurpleComplexRoute.AREA_MARK):identity.authoredBox().getCenter();
+            var center=PurpleComplexRoute.source(identity.nativeFamily(),identity.templateId())?identity.world(PurpleComplexRoute.AREA_MARK):MineNetworkRoute.source(identity.nativeFamily(),identity.templateId())?identity.world(MineNetworkRoute.AREA_MARK):identity.authoredBox().getCenter();
             if(level.isOutsideBuildHeight(site)||level.isOutsideBuildHeight(center)
                     ||!level.getWorldBorder().isWithinBounds(site)||!level.getWorldBorder().isWithinBounds(center))return null;
             scan.unresolved=false;
