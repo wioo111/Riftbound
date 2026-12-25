@@ -24,7 +24,7 @@ public final class AdaptiveBuriedSites {
             var data=raw.get().getAsJsonObject();
             if(!data.get("location").getAsString().equals(family.templateId())||!data.get("processors").getAsString().equals(family.processor()))
                 return AdaptiveStockSurfaceStructure.Plan.unknown();
-            var host=family.library()?family.rootOrigin(c.chunkPos(),turn).offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(new BlockPos(9,0,11),Mirror.NONE,turn,BlockPos.ZERO)).atY(originalGrade-family.deck+1):new BlockPos(c.chunkPos().getMiddleBlockX(),originalGrade+1,c.chunkPos().getMiddleBlockZ());
+            var host=family.ice()?new BlockPos(c.chunkPos().getMinBlockX()+16,originalGrade+1,c.chunkPos().getMinBlockZ()+16):family.library()?family.rootOrigin(c.chunkPos(),turn).offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(new BlockPos(9,0,11),Mirror.NONE,turn,BlockPos.ZERO)).atY(originalGrade-family.deck+1):new BlockPos(c.chunkPos().getMiddleBlockX(),originalGrade+1,c.chunkPos().getMiddleBlockZ());
             if(!c.validBiome().test(c.biomeSource().getNoiseBiome(QuartPos.fromBlock(host.getX()),QuartPos.fromBlock(host.getY()),QuartPos.fromBlock(host.getZ()),c.randomState().sampler())))
                 return AdaptiveStockSurfaceStructure.Plan.absent();
             int min=c.heightAccessor().getMinBuildHeight()+family.deck+2,max=c.heightAccessor().getMaxBuildHeight()-family.size.getY()+family.deck-1;
@@ -34,9 +34,11 @@ public final class AdaptiveBuriedSites {
             var box=element.getBoundingBox(c.structureTemplateManager(),origin,turn);
             if(box.getYSpan()!=family.size.getY()||!((box.getXSpan()==family.size.getX()&&box.getZSpan()==family.size.getZ())||(box.getXSpan()==family.size.getZ()&&box.getZSpan()==family.size.getX())))return AdaptiveStockSurfaceStructure.Plan.unknown();
             var source=new PoolElementStructurePiece(c.structureTemplateManager(),element,origin,element.getGroundLevelDelta(),turn,box);
-            var routeStart=origin.offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(new BlockPos(family.front(),family.deck,-1),Mirror.NONE,turn,BlockPos.ZERO));
-            var route=SurfaceRoute.adapt(c,routeStart,turn.rotate(Direction.NORTH));
-            var piece=new AdaptiveSurfacePiece(c.structureTemplateManager(),source,c.chunkPos(),family,List.of(route));
+            var routes=new ArrayList<SurfaceRoute>();for(var port:family.ports()){
+                var p=origin.offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(port.local(),Mirror.NONE,turn,BlockPos.ZERO));
+                routes.add(SurfaceRoute.adapt(c,p,turn.rotate(port.direction())));
+            }
+            var piece=new AdaptiveSurfacePiece(c.structureTemplateManager(),source,c.chunkPos(),family,routes);
             if(!piece.validSurface())return AdaptiveStockSurfaceStructure.Plan.unknown();
             return reserve(c,AdaptiveStockSurfaceStructure.Plan.complete(c,host,piece),family,confined);
         }catch(RuntimeException unavailable){return AdaptiveStockSurfaceStructure.Plan.unknown();}
@@ -65,10 +67,11 @@ public final class AdaptiveBuriedSites {
                 var result=survey.checkStock(e.getKey(),protection.searchBounds(),e.getValue(),protection::relation);
                 if(result!=NativeStructureProtection.Verdict.CLEAR)return result==NativeStructureProtection.Verdict.CONFLICT?AdaptiveStockSurfaceStructure.Plan.absent():AdaptiveStockSurfaceStructure.Plan.unknown();
             }
-            String own="riftstrata:"+family.id;
+            String own=family.ice()?"riftstrata:full_ice_temple":"riftstrata:"+family.id;
             var higher=new TreeMap<String,Integer>(Map.of("riftstrata:far_rift_gate",6,"riftstrata:wild_badlands_settlement",15,"riftstrata:abyss_trench",8,"riftstrata:ancient_waystations",8,"riftstrata:corruption_rift",8,"riftstrata:crimson_nest",8,"riftstrata:expansion_mine",8,"riftstrata:long_night_villages",8,"riftstrata:ancient_watchtowers",3));
             if(family.mine()){higher.remove("riftstrata:expansion_mine");higher.remove("riftstrata:long_night_villages");higher.remove("riftstrata:ancient_watchtowers");}
             else if(!family.library())higher.put("riftstrata:shallow_library",8);
+            if(family.ice())higher.put("riftstrata:expansion_prison",8);
             if(own.equals("riftstrata:expansion_corrupt_altar")){higher.put("riftstrata:expansion_prison",8);higher.put("riftstrata:full_ice_temple",8);higher.put("riftstrata:shallow_ice_temple",8);}
             for(var e:higher.entrySet()){
                 var result=survey.checkDirected(own,e.getKey(),protection.searchBounds(),e.getValue(),plan.logicalBoxes(),protection::relation,NativeStructureProtection::knownDirected);

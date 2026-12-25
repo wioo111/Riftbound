@@ -56,4 +56,19 @@ for arm,front in [(0,8),(1,12)]:
    for k in range(i):assert not zones[i]&zones[k]
   cases+=3
  report.append({'asset':name,'rows':len(rows),'resident':1,'routes':len(zones),'loot':sum('LootTable'in b.get('nbt',{})for b in a['blocks'])})
+for arm,front in [(0,5),(1,13)]:
+ name=f'expansion_ice_temple_{arm}';a=nbt_lite(gzip.decompress((D/'structures/ancient'/f'{name}.nbt').read_bytes()))
+ assert a['size']==[19,12,23] and len(a['blocks'])==5244 and not a['entities']
+ rows={tuple(b['pos']):a['palette'][b['state']]['Name']for b in a['blocks']}
+ for x,z in [(front,0),(9,22)]:
+  for lane in (-1,0,1):
+   assert rows[(x+lane,0,z)]=='minecraft:packed_ice'
+   for y in (1,2):assert rows[(x+lane,y,z)]=='minecraft:air'
+ for r in range(4):
+  source={rot(x,z,r)for x,y,z in rows}
+  a1={rot(x,z,r)for x in range(front-1,front+2)for z in range(-25,0)}
+  a2={rot(x,z,r)for x in range(8,11)for z in range(23,48)}
+  assert not source&a1 and not source&a2 and not a1&a2
+  cases+=3
+ report.append({'asset':name,'rows':len(rows),'resident':0,'routes':2,'loot':sum('LootTable'in b.get('nbt',{})for b in a['blocks'])})
 print(json.dumps({'scope':'static exact source and rotated exterior only','cases':cases,'assets':report},indent=2))
