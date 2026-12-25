@@ -33,7 +33,7 @@ def main():
     for name in ('workspace','runtime','java','forge','production','mapped','observer','observer-manifest','official-receipt'):p.add_argument('--'+name,type=Path,required=True)
     for name in ('java','production','mapped','observer','observer-manifest','official-receipt','source'):p.add_argument('--'+name+'-sha',required=True)
     p.add_argument('--mode',choices=('detached','physical','cold'),required=True);p.add_argument('--index',type=int,choices=range(6),required=True)
-    p.add_argument('--port',type=int,required=True);p.add_argument('--heap-mib',type=int,choices=(1024,1280,1536),default=1280)
+    p.add_argument('--profile-native',action='store_true');p.add_argument('--port',type=int,required=True);p.add_argument('--heap-mib',type=int,choices=(1024,1280,1536),default=1280)
     for n in ('prior','witnesses'):p.add_argument('--'+n,type=Path);p.add_argument('--'+n+'-sha')
     p.add_argument('--confirmed-sole-java-slot',action='store_true',required=True);a=p.parse_args()
     assert sys.platform.startswith('linux') and subprocess.run(['pgrep','-x','java'],stdout=subprocess.DEVNULL).returncode==1
@@ -77,9 +77,10 @@ def main():
     else:(run/'witnesses.tsv').write_bytes(b'')
     (run/'server.properties').write_text(f'level-name={world.name}\nlevel-seed={seed}\nserver-ip=127.0.0.1\nserver-port={a.port}\nonline-mode=false\nview-distance=6\nsimulation-distance=4\ndifficulty=normal\nspawn-protection=0\nmax-tick-time=300000\n')
     cmd=[str(a.java),'-Xms256m',f'-Xmx{a.heap_mib}m','-XX:ActiveProcessorCount=2',f'-Drecovery.index={a.index}',f'-Drecovery.mode={a.mode}',f'-Drecovery.digest={digest}']
+    if a.profile_native:cmd.insert(1,'-XX:StartFlightRecording=name=RiftstrataPrivateQA,settings=profile,disk=true,maxsize=48m,dumponexit=true,filename=native-qa.jfr')
     if a.mode=='cold':cmd += [f'-Drecovery.cx={prior["root"][0]}',f'-Drecovery.cz={prior["root"][1]}']
     cmd+=['@libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt','nogui']
-    (run/'input.json').write_text(json.dumps(dict(bind=bind,mode=a.mode,closedSpawnPreparationReused=a.mode!='detached',freshTargetSlotCount=prior['virginSlots']['checked'] if a.mode=='physical' and 'virginSlots' in prior else (len(prior['footprint'])*3 if a.mode=='physical' else None),prior=a.prior_sha,witnessSHA=a.witnesses_sha,heap=a.heap_mib,forgeArgsSHA=sha(args),javaSHA=a.java_sha),indent=2)+'\n')
+    (run/'input.json').write_text(json.dumps(dict(bind=bind,mode=a.mode,profiledSeparately=a.profile_native,closedSpawnPreparationReused=a.mode!='detached',freshTargetSlotCount=prior['virginSlots']['checked'] if a.mode=='physical' and 'virginSlots' in prior else (len(prior['footprint'])*3 if a.mode=='physical' else None),prior=a.prior_sha,witnessSHA=a.witnesses_sha,heap=a.heap_mib,forgeArgsSHA=sha(args),javaSHA=a.java_sha),indent=2)+'\n')
     started=time.monotonic();proc=subprocess.Popen(cmd,cwd=run,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,start_new_session=True)
     (run/'owned-java-child.json').write_text(json.dumps(dict(pid=proc.pid,bind=bind)))
     q=queue.Queue(maxsize=4096)

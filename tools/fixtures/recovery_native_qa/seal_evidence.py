@@ -49,7 +49,7 @@ def main():
         if not world.is_dir():
             options=[q for q in d.iterdir() if q.is_dir() and (q/'level.dat').is_file()];assert len(options)==1;world=options[0]
         files={str(f.relative_to(d)):f for folder in (world,d/'config',d/'logs') for f in folder.rglob('*') if f.is_file()}
-        for k in ('server.properties','boot-receipt.json','native.log','receipt.json','input.json','witnesses.tsv','owned-java-child.json','samples.json','steps.tsv'):
+        for k in ('server.properties','boot-receipt.json','native.log','receipt.json','input.json','witnesses.tsv','owned-java-child.json','samples.json','steps.tsv','native-qa.jfr'):
             if (d/k).is_file():files[k]=d/k
     else:
         files={k:out/k for k in ('archival-media-checkout-manifest.json','compile-classpath.txt','mapped.jar','official-receipt.json','private-complete.jar','official-build.log','observer-compile.log','observer-built/observer-manifest.json','observer-built/observer-srg.jar')if(out/k).is_file()}
