@@ -22,11 +22,22 @@ def seal(files,dest):
     print(dest,dest.stat().st_size,digest(dest),len(m),flush=True)
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--build',required=True);p.add_argument('--failed-build');p.add_argument('--closed-run',type=Path);p.add_argument('--name',required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--build',required=True);p.add_argument('--failed-build');p.add_argument('--closed-run',type=Path);p.add_argument('--client-run',type=Path);p.add_argument('--name',required=True);a=p.parse_args()
     assert re.fullmatch('[a-f0-9]{40}|[a-f0-9]{64}',a.build) and re.fullmatch('[A-Za-z0-9_-]+',a.name)
     out=WORK/('actual-'+a.build[:12]);r=json.loads((out/'official-receipt.json').read_text())
     assert r['sourceCommit']==a.build and digest(out/'private-complete.jar')==r['production'] and r['ship'] is False
-    if a.closed_run:
+    if a.client_run:
+        assert not a.closed_run and not a.failed_build
+        d=a.client_run.resolve(strict=True);assert d.is_relative_to(out)
+        rr=json.loads((d/'client-receipt.json').read_bytes());assert rr['sourceCommit']==a.build and rr['production']==r['production'] and rr['onlyOneProductionJar'] and not (d/'private-xauth').exists()
+        files={k:d/k for k in ('client-receipt.json','client-console.log','window-tree.log','xvfb.log','actual-town-staged-view.json','manual-test-inputs.jsonl','latest-frame.json')if(d/k).is_file()}
+        files.update({f.name:f for f in d.glob('*.png')})
+        for directory in (d/'instance/logs',d/'instance/saves/NativeQA',d/'instance/config'):
+            for f in directory.rglob('*'):
+                if f.is_file()and not f.is_symlink()and f.name!='session.lock':files[str(f.relative_to(d))]=f
+        files['instance/options.txt']=d/'instance/options.txt'
+        for row in rr['screenshots']:assert digest(d/row['name'])==row['sha256']
+    elif a.closed_run:
         d=a.closed_run.resolve(strict=True);assert d.is_relative_to(out) and not a.failed_build
         assert (d/'boot-receipt.json').is_file() or (d/'receipt.json').is_file()
         # No synthetic donor opened while the native process is writing it.
