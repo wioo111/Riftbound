@@ -170,12 +170,16 @@ public final class BadlandsProductionLateFeature extends Feature<NoneFeatureConf
         try{
             var p=plan(chunk,r,false,TOP_CAP);
             need(unchanged(chunk,p,r),"initial late snapshot changed");
+            for(var e:p.edits())need(region.ensureCanWrite(e.pos()),"native late write bounds "+e.pos());
             for(var e:ordered(p)){
-                need(region.ensureCanWrite(e.pos()),"native late write bounds "+e.pos());
-                need(region.setBlock(e.pos(),e.target(),2),"native late setter "+e.pos());applied.add(e);
+                var now=chunk.getBlockState(e.pos());if(now.equals(e.target()))continue;
+                need(now.equals(e.before()),"native late snapshot changed at "+e.pos());
+                region.setBlock(e.pos(),e.target(),2);applied.add(e);
+                need(chunk.getBlockState(e.pos()).equals(e.target()),"native late setter "+e.pos());
                 if(!e.target().isAir()&&!e.target().isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE,e.pos()))chunk.markPosForPostprocessing(e.pos());
             }
             for(var e:applied)need(chunk.getBlockState(e.pos()).equals(e.target()),"native late readback "+e.pos());
+            if(!applied.isEmpty())need(plan(chunk,r,false,TOP_CAP).edits().isEmpty(),"late final source/footing still divergent");
             BadlandsProductionWitness.noteLate(chunk,w);
             var k=BadlandsProductionWitness.key(chunk);if(k!=null)completed.put(k,r);
             LOG.info("RIFTSTRATA_BADLANDS_LATE_READBACK root={} chunk={} checked={} edits={}",w.instance().root(),center,p.checked(),applied.size());

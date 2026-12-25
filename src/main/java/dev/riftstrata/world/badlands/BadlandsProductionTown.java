@@ -113,8 +113,21 @@ public final class BadlandsProductionTown extends Structure {
     }
     /** Detached terrain-only design. No mutable level, chunk tickets, or resources outside this source. */
     private record Candidate(Instance instance,long score){}
+    public static boolean hostEligible(GenerationContext c){
+        int x=c.chunkPos().getMiddleBlockX(),z=c.chunkPos().getMiddleBlockZ();
+        int y=c.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
+        return c.validBiome().test(c.biomeSource().getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(x),
+            net.minecraft.core.QuartPos.fromBlock(y),net.minecraft.core.QuartPos.fromBlock(z),c.randomState().sampler()));
+    }
     public static Optional<Instance> preview(GenerationContext c){
-        return candidates(c).stream().findFirst().map(Candidate::instance);
+        return hostEligible(c)?candidates(c).stream().findFirst().map(Candidate::instance):Optional.empty();
+    }
+    private static boolean dryBank(NoiseColumn col,int top,BlockPos at,int min){
+        for(int y=top;y>=min;y--){
+            var state=col.getBlock(y);
+            if(BadlandsProductionPiece.stable(state,at.atY(y)))return true;
+            if(!state.getFluidState().isEmpty()||!(state.is(Blocks.SAND)||state.is(Blocks.RED_SAND)||state.is(Blocks.GRAVEL)))return false;
+        }return false;
     }
     private static List<Candidate> candidates(GenerationContext c){
         final int lo=c.heightAccessor().getMinBuildHeight(),hi=c.heightAccessor().getMaxBuildHeight();
@@ -141,7 +154,7 @@ public final class BadlandsProductionTown extends Structure {
                 var state=col.getBlock(top);int mode,end;
                 if(state.is(Blocks.WATER)&&col.getBlock(top+1).isAir()){
                     mode=2;end=top-base;
-                }else if(BadlandsProductionPiece.stable(state,q.atY(top))&&col.getBlock(top+1).isAir()&&col.getBlock(top+2).isAir()){
+                }else if(dryBank(col,top,q,lo)&&col.getBlock(top+1).isAir()&&col.getBlock(top+2).isAir()){
                     mode=1;end=top-base;
                 }else continue;
                 var proposed=new Instance(c.chunkPos(),origin,r,VERSION,end,mode,x);
@@ -163,13 +176,9 @@ public final class BadlandsProductionTown extends Structure {
     public record NativePlan(Verdict verdict,Optional<Instance> instance,List<BoundingBox> logicalBoxes,
                              java.util.function.Function<BoundingBox,Verdict> relation){}
     public static NativePlan nativePlan(GenerationContext c,ChunkGeneratorStructureState confined){
+        if(!hostEligible(c))return new NativePlan(Verdict.CONFLICT,Optional.empty(),List.of(),q->Verdict.CLEAR);
         var alternatives=candidates(c);
         if(alternatives.isEmpty())return new NativePlan(Verdict.UNKNOWN,Optional.empty(),List.of(),q->Verdict.UNKNOWN);
-        var host=new BlockPos(c.chunkPos().getMiddleBlockX(),c.chunkGenerator().getBaseHeight(c.chunkPos().getMiddleBlockX(),
-            c.chunkPos().getMiddleBlockZ(),Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState()),c.chunkPos().getMiddleBlockZ());
-        if(!c.validBiome().test(c.biomeSource().getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(host.getX()),
-            net.minecraft.core.QuartPos.fromBlock(host.getY()),net.minecraft.core.QuartPos.fromBlock(host.getZ()),c.randomState().sampler())))
-            return new NativePlan(Verdict.CONFLICT,Optional.empty(),List.of(),q->Verdict.CLEAR);
         var survey=confined==null?NativeStructureProtection.begin(c):NativeStructureProtection.begin(c,confined);
         var excludedRotations=EnumSet.noneOf(Rotation.class);
         int min=c.heightAccessor().getMinBuildHeight(),max=c.heightAccessor().getMaxBuildHeight()-1;
