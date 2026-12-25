@@ -44,7 +44,7 @@ public final class VillageTrailLoot extends LootModifier {
     public static void register(IEventBus bus) { REGISTER.register(bus); }
     @Override public Codec<? extends IGlobalLootModifier> codec() { return CODEC; }
     @Override protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot,LootContext cx) {
-        if(cartographer)return cartographerClue(loot,cx);
+        if(cartographer){if(FieldRouteLoot.apply(loot,cx))return loot;return cartographerClue(loot,cx);}
         var reward=ForgeRegistries.ITEMS.getValue(item);
         if (reward==null || reward==Items.AIR || cx.getRandom().nextFloat()>=chance) return loot;
         for (var stack:loot) if (stack.is(reward)) return loot;

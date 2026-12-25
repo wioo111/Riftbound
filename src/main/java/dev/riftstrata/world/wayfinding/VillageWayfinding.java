@@ -137,6 +137,8 @@ public final class VillageWayfinding {
         return map;
     }
 
+    public static @javax.annotation.Nullable ResourceLocation fieldTarget(ItemStack item){return FieldRouteReading.target(item);}
+
     public static ResourceLocation mapTarget(ItemStack map) {
         if (!map.is(Items.FILLED_MAP)) return null;
         CompoundTag proof = map.getTagElement(MAP_TAG);
