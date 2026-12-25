@@ -58,6 +58,7 @@ final class FieldRouteReading {
         var route=VillageWayfinding.routeFor(id);if(route==null)return;
         var name=Component.translatable(route.shortKey());
         var l=player.serverLevel();
+        if(r.position()!=null&&l.dimension().equals(r.dimension())&&TownRewardHistory.report(player,id,r.surveyRoot(),r.position(),false))return;
         boolean honest=r.position()!=null&&l.dimension().equals(r.dimension())&&!l.isOutsideBuildHeight(r.position())
                 &&l.getWorldBorder().isWithinBounds(r.position())&&(r.status()==Wayfinding.Status.ENTRANCE?
                 Wayfinding.saleEntrance(l,id,r.position()):r.status()==Wayfinding.Status.AREA&&(original

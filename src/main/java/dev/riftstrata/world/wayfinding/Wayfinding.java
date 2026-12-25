@@ -176,10 +176,13 @@ public final class Wayfinding {
     /** A transiently inaccessible nearest doorway must not hide the next independently verified doorway.
      * No chunk requests, no deletion, at most the other seven directory entries. */
     static java.util.Optional<Result> nextKnownEntrance(ServerLevel level,BlockPos origin,ResourceLocation target,BlockPos skipped){
+        return nextUnrecordedEntrance(level,origin,target,java.util.Set.of(skipped));
+    }
+    static java.util.Optional<Result> nextUnrecordedEntrance(ServerLevel level,BlockPos origin,ResourceLocation target,java.util.Set<BlockPos> skipped){
         if(!level.getServer().isSameThread())return java.util.Optional.empty();var state=LEVELS.get(level);
         var spec=WayfindingTargets.get(target);
         if(state==null||spec==null||!level.dimension().equals(spec.dimension())||state.surveyEpoch!=SURVEY_EPOCH.get())return java.util.Optional.empty();
-        var tried=new HashSet<BlockPos>();tried.add(skipped);
+        var tried=new HashSet<BlockPos>(skipped);
         return firstUsableAlternative(()->state.directory.closest(level,target,origin,origin,-1L,tried),
                 r->tried.add(r.position())&&saleEntrance(level,target,r.position()));
     }

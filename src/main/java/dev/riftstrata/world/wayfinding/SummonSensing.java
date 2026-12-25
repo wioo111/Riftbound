@@ -102,6 +102,7 @@ public final class SummonSensing {
         var route = id(target);
         var origin = player.blockPosition();
         if(field!=null){
+            if(TownRewardHistory.held(player,held,route))return;
             var mark=FieldRouteReading.marked(level,held,route);
             if(mark!=null){FieldRouteReading.feedback(player,held,route,mark,true);return;}
         }

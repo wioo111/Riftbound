@@ -137,6 +137,11 @@ public final class VillageWayfinding {
         return map;
     }
 
+    /** Caller must first establish the actual native slot transfer. This also checks the exact cache signature, residency and new owner. */
+    public static void rewardedBadlands(net.minecraft.server.level.ServerPlayer player,dev.riftstrata.world.badlands.BadlandsProductionTown.Instance site,BlockPos chest,ItemStack receipt){
+        TownRewardHistory.record(player,site,chest,receipt);
+    }
+
     public static @javax.annotation.Nullable ResourceLocation fieldTarget(ItemStack item){return FieldRouteReading.target(item);}
 
     public static ResourceLocation mapTarget(ItemStack map) {
