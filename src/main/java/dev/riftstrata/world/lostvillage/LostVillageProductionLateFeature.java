@@ -41,7 +41,7 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
     private record Plan(List<Change> edits,Map<BlockPos,BlockState> snapshot,int checked,Map<Long,Bearing> bearings){}
     private record Bearing(int low,int high){}
     private record Receipt(LostVillageProductionWitness.Witness initial,List<BoundingBox> foreign,Map<Structure,Set<Long>> references,
-                           Map<Long,Bearing> bearings,Set<BlockPos> routeCells){}
+                           Map<Long,Bearing> bearings,Set<BlockPos> routeCells,java.util.concurrent.atomic.AtomicInteger externalBlocked){}
     private static long column(BlockPos p){return BlockPos.asLong(p.getX(),0,p.getZ());}
     private record Ready(WeakReference<LevelChunk> chunk,Receipt receipt,Plan plan,long tick){}
     public LostVillageProductionLateFeature(){super(NoneFeatureConfiguration.CODEC);}
@@ -79,7 +79,7 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
         if(!authoredColumn(i,at))for(var c:LostVillageApproach.plan(i).cells()){
             var q=i.world(c.local());if(new ChunkPos(q).equals(target.getPos()))route.add(q);
         }
-        return new Receipt(receipt.initial(),receipt.foreign(),receipt.references(),bearings,Set.copyOf(route));
+        return new Receipt(receipt.initial(),receipt.foreign(),receipt.references(),bearings,Set.copyOf(route),receipt.externalBlocked());
     }
     /** Called only for external-center WorldGenRegion.setBlock, with that exact
      * already-supplied target. Do not acquire any world or neighbor chunk.
@@ -98,7 +98,7 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
             owned=high!=255&&q.getY()>=low&&q.getY()<=high+3;
         }else owned=receipt.routeCells().contains(pos);
         var bearing=receipt.bearings().get(column(pos));
-        if(!owned&&bearing!=null)owned=pos.getY()>=bearing.low()&&pos.getY()<=bearing.high();
+        if(!owned&&bearing!=null)owned=pos.getY()<=bearing.high()&&(pos.getY()>bearing.low()||pos.getY()==bearing.low()&&!LostVillageProductionPiece.stable(proposed,pos));
         if(!owned)return false;
         var witness=LostVillageProductionWitness.localWitness(level,target);
         if(witness.isEmpty()||!witness.get().fresh()||!witness.get().lateVerified()||!witness.get().instance().equals(instance)
@@ -107,7 +107,12 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
         // reservation. Actual previously protected foreign boxes still win.
         for(var box:receipt.foreign())if(box.isInside(pos))return false;
         var before=target.getBlockState(pos);
-        return !before.equals(proposed)&&!connectedEquivalent(before,proposed);
+        // An identical external BE placement is not a no-op: the native
+        // setter may reset its pending authored loot/interaction data.
+        if(!before.hasBlockEntity()&&before.equals(proposed))return false;
+        if(receipt.externalBlocked().incrementAndGet()==1)
+            LOG.info("RIFTSTRATA_LOST_VILLAGE_EXTERNAL_GUARD root={} chunk={} first={}",instance.root(),target.getPos(),pos);
+        return true;
     }
     private static List<BoundingBox> copy(List<BoundingBox> rows){
         return rows.stream().map(b->new BoundingBox(b.minX(),b.minY(),b.minZ(),b.maxX(),b.maxY(),b.maxZ())).toList();
@@ -238,7 +243,7 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
         if(found.isEmpty()||!found.get().fresh())return false;
         var w=found.get();var foreign=new ArrayList<BoundingBox>();
         if(!LostVillageProductionPiece.clearForeign(region,chunk,w.instance(),foreign))return false;
-        var r=new Receipt(w,copy(foreign),refs(chunk),Map.of(),Set.of());var applied=new ArrayList<Change>();
+        var r=new Receipt(w,copy(foreign),refs(chunk),Map.of(),Set.of(),new java.util.concurrent.atomic.AtomicInteger());var applied=new ArrayList<Change>();
         try{
             var p=plan(chunk,r,false,TOP_CAP);
             need(unchanged(chunk,p,r),"initial late snapshot changed");
@@ -270,6 +275,7 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
     @SubscribeEvent public static void freshLoad(ChunkEvent.Load e){
         if(!e.isNewChunk()||!(e.getLevel() instanceof ServerLevel level)||!(e.getChunk() instanceof LevelChunk chunk))return;
         var k=LostVillageProductionWitness.key(chunk);if(k==null)return;var r=completed.remove(k);if(r==null)return;
+        if(r.externalBlocked().get()>0)LOG.info("RIFTSTRATA_LOST_VILLAGE_EXTERNAL_GUARD_TOTAL chunk={} blocked={}",chunk.getPos(),r.externalBlocked().get());
         boolean near=playersNear(level,chunk.getPos()),sameRefs=refs(chunk).equals(r.references());
         boolean sameWitness=LostVillageProductionWitness.localWitness(level,chunk).filter(w->w.instance().equals(r.initial().instance())&&w.lateVerified()).isPresent();
         if(near||!sameRefs||!sameWitness){
