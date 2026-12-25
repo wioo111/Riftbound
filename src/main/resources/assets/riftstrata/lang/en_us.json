@@ -1557,5 +1557,10 @@
   "riftstrata.wayfinding.field.alternate_entrance": "Original mark kept. Verified entrance: %s",
   "riftstrata.daily.wreck_sighting": "Broken masts mark a wreck below.",
   "riftstrata.wayfinding.field.seal_next_town": "You recovered this town’s seal. Another town entrance lies",
-  "riftstrata.wayfinding.field.seal_to_court": "You recovered this town’s seal. Hold it in your main hand and sneak-use it in open air to trace the old court rails."
+  "riftstrata.wayfinding.field.seal_to_court": "You recovered this town’s seal. Hold it in your main hand and sneak-use it in open air to trace the old court rails.",
+  "riftstrata.summon_sensing.court.gate": "Court gate. Follow the passage inside",
+  "riftstrata.summon_sensing.court.rotunda": "Offering barrel in the rotunda aisle",
+  "riftstrata.summon_sensing.court.barracks": "Supply barrel by the western drill ground",
+  "riftstrata.summon_sensing.court.archive": "Map barrel beside the archive shelves",
+  "riftstrata.summon_sensing.court.sanctum": "Offering barrel in the throne hall’s side aisle"
 }

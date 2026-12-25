@@ -1438,5 +1438,25 @@
   "riftstrata.wayfinding.field.seal_to_court": [
     "这座矿镇的王印已取走。主手持印，潜行对空使用，循旧轨寻找王庭。",
     "You recovered this town’s seal. Hold it in your main hand and sneak-use it in open air to trace the old court rails."
+  ],
+  "riftstrata.summon_sensing.court.gate": [
+    "王庭外门，沿门内廊道前行",
+    "Court gate. Follow the passage inside"
+  ],
+  "riftstrata.summon_sensing.court.rotunda": [
+    "礼仪厅侧廊的供品桶",
+    "Offering barrel in the rotunda aisle"
+  ],
+  "riftstrata.summon_sensing.court.barracks": [
+    "西营操练场旁的军需桶",
+    "Supply barrel by the western drill ground"
+  ],
+  "riftstrata.summon_sensing.court.archive": [
+    "档案院书架旁的图档桶",
+    "Map barrel beside the archive shelves"
+  ],
+  "riftstrata.summon_sensing.court.sanctum": [
+    "王座厅侧廊的祭器桶",
+    "Offering barrel in the throne hall’s side aisle"
   ]
 }

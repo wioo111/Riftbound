@@ -1557,5 +1557,10 @@
   "riftstrata.wayfinding.field.alternate_entrance": "原图标记保留；已确认入口：%s",
   "riftstrata.daily.wreck_sighting": "断桅露出水面，水下或有沉船。",
   "riftstrata.wayfinding.field.seal_next_town": "这座矿镇的王印已取走。另一座矿镇的入口在",
-  "riftstrata.wayfinding.field.seal_to_court": "这座矿镇的王印已取走。主手持印，潜行对空使用，循旧轨寻找王庭。"
+  "riftstrata.wayfinding.field.seal_to_court": "这座矿镇的王印已取走。主手持印，潜行对空使用，循旧轨寻找王庭。",
+  "riftstrata.summon_sensing.court.gate": "王庭外门，沿门内廊道前行",
+  "riftstrata.summon_sensing.court.rotunda": "礼仪厅侧廊的供品桶",
+  "riftstrata.summon_sensing.court.barracks": "西营操练场旁的军需桶",
+  "riftstrata.summon_sensing.court.archive": "档案院书架旁的图档桶",
+  "riftstrata.summon_sensing.court.sanctum": "王座厅侧廊的祭器桶"
 }
