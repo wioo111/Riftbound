@@ -1558,5 +1558,9 @@
   "riftstrata.summon_sensing.lost.road_supply": [
     "绕到破车侧面，车板上还有补给。",
     "Go round the broken cart for the supplies on its bed."
+  ],
+  "riftstrata.summon_sensing.sea.bank": [
+    "井边这处平岸可以上下水。",
+    "Use this low bank to enter or leave the shaft."
   ]
 }
