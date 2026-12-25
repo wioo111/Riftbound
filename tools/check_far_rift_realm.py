@@ -25,7 +25,7 @@ for record in C['modules']:
   assert f'Map.entry(new BlockPos({",".join(map(str,q))}),"{id}")' in producer
   actors.append({'id':id,'feet':list(q)})
  assert actors==record['residents'];residentCount+=len(actors);assetCells[asset]=cells
-assert residentCount==14
+assert residentCount==16
 cases=0;clips=0
 for disk in ('deck_district','deck_courtyard_district'):
  path,central=parse('far_rift/sites/village_split/'+disk)
@@ -50,4 +50,4 @@ for disk in ('deck_district','deck_courtyard_district'):
 assert 'FloatingDistrictWing.exact(wings)' in piece and 'SurfaceWings' in piece and 'FloatingDistrictWing.load(tag)' in piece
 assert 'intersectsXZ(wing.bounds(getPosition(),getRotation()),chunk)' in piece and 'sourceColumn(source,x,z)' in piece
 assert 'family.realmVariant()' in floating and 'FloatingDistrictWing.maxLocalY()' in floating and 'survey.checkHigher' in floating
-print(json.dumps({'sourceModules':18,'sourceResidents':18,'sourceCaches':22,'signedRotationCases':cases,'nativeReferenceTileCoverageOffline':clips,'sourceBounds':[185,185],'scope':'actual source data/geometry only; native run not performed'},indent=2))
+print(json.dumps({'sourceModules':18,'sourceResidents':20,'sourceCaches':22,'signedRotationCases':cases,'nativeReferenceTileCoverageOffline':clips,'sourceBounds':[185,185],'scope':'actual source data/geometry only; native run not performed'},indent=2))

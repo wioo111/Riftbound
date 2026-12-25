@@ -46,7 +46,7 @@ def render(out):
  im.save(out/'realm-axonometric.png')
  # Longitudinal section through the exact central north/south axis and a
  # separate refuge section at the actual two-entry lower chamber.
- sec=Image.new('RGB',(1450,850),bg);d=ImageDraw.Draw(sec);d.text((30,20),'ACTUAL SOURCE SECTIONS',font=font(30),fill=light)
+ sec=Image.new('RGB',(1450,1020),bg);d=ImageDraw.Draw(sec);d.text((30,20),'ACTUAL SOURCE SECTIONS',font=font(30),fill=light)
  def section(points,axis,minh,maxh,origin,scale,label):
   x0,y0=origin;d.text((x0,y0-35),label,font=font(19),fill=light)
   for p,n in points:
@@ -55,5 +55,19 @@ def render(out):
  section([((z,y),n)for (x,y,z),n in solid.items()if x==31],0,-60,124,(45,90),7,'North harbour → original civic deck → south waypoint (x=31)')
  section([((x,y),n)for (x,y,z),n in solid.items()if z==107 and -60<=x<=-13],0,-60,-13,(45,460),13,'SW refuge lower hidden chamber + both stairs (z=107)')
  sec.save(out/'realm-sections.png')
+ # Equal-scale individual island source projections: independent reviewers
+ # can compare actual silhouettes rather than the aggregate ring thumbnail.
+ sheet=Image.new('RGB',(1680,970),bg);sd=ImageDraw.Draw(sheet)
+ sd.text((25,15),'SATELLITE MODULES / EQUAL-SCALE ACTUAL VOXELS',font=font(28),fill=light)
+ for i,m in enumerate(C['modules'][:8]):
+  _,_,cells,_,_=decoded((D/(m['asset'].split(':',1)[1]+'.nbt')).read_bytes());blocks={p:n for p,n in cells.items()if n!='air'}
+  cx=(i%4)*420+210;cy=(i//4)*450+160;scale=5.0
+  def pp(p):
+   x,y,z=p;return (cx+(x-z)*scale,cy+(x+z)*scale*.47-y*scale*.92)
+  for (x,y,z),n in sorted(blocks.items(),key=lambda q:sum(q[0])):
+   for (dx,dy,dz),verts,mul in faces:
+    if (x+dx,y+dy,z+dz)not in blocks:sd.polygon([pp((x+a,y+b,z+c))for a,b,c in verts],fill=shade(rgb(n),mul))
+  sd.text(((i%4)*420+20,(i//4)*450+400),m['asset'].rsplit('/',1)[-1].replace('_',' ').title(),font=font(17),fill=light)
+ sheet.save(out/'realm-module-sheet.png')
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);a=p.parse_args();render(a.output)

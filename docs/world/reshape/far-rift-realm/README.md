@@ -27,7 +27,7 @@ The central old marker is still (31,12,32) in the new central source.
 - The hidden refuge reserve is cut into the existing island body with both
   west and east source stairs, retained upper shelter and return. The player
   can approach from either side without mining through a fake wall.
-- 18 authored native residents (existing sentinels, hounds and court guard)
+- 20 authored native residents (18 existing sentinels/hounds/court guard plus two real garden passive/ambient species)
   have exact persistent source anchors and static full-width/height clearance.
   22 actual source cache BEs include both old village barrels and meaningful
   source-specific materials. Sheltered or safe space can have fewer enemies.
@@ -37,7 +37,7 @@ The central old marker is still (31,12,32) in the new central source.
 
 ## Actual source checks
 
-- 188,267 / 188,248 exact generated source rows; 15,610 reachable explicit
+- 187,004 / 186,985 exact generated source rows; 15,377 reachable explicit
   three-high standing cells in both variants.
 - Eight outer islands and ten distinct NBT bridge assets. Source union is
   checked for all module overlaps, all marked nodes/caches, all authored
@@ -54,12 +54,19 @@ The central old marker is still (31,12,32) in the new central source.
 
 ## Art HOLD and native HOLD
 
-The top view still shows a regular ring of similarly rounded island footprints,
-and several open shelters/arcades need stronger distinct structural massing and
-historical detail. This is a concrete remaining art defect, not an independent
-art sign-off. The next refinement is to break the island silhouettes, strengthen
-purpose-specific tower/court/industrial massing and rewalk all routes without
-altering the actual connected layout or deleting earlier source content.
+The first top/axonometric review showed nearly identical rounded islands
+and sparse interchangeable open shelters. The second source pass added
+site-specific rocky coves/cliff bites, a vertical harbor crane, an arched
+observatory skyline, a defended processional court with side alcoves, tall
+foundry flues, differentiated market bays, sheltered refuge shoulder,
+crystalline garden spires with actual passive life, and asymmetric watch
+buttresses. Broad flat pavement was replaced by use-specific transport,
+processional and cover strips. The actual source ring/gates, original central
+deck, 22 caches and all earlier resident anchors were preserved. Re-ran
+both exact source variants and all marked routes, then viewed the source
+projection and equal-scale module sheet. The ring remains intentionally
+readable, and some ruined shelters are still sparse; this is a source art
+iteration, not an independent player-perspective art sign-off.
 
 Build and native fresh-source generation, cold persistence, native stairs and
 relay return, actual combat/reward acquisition, blind player-facing route and

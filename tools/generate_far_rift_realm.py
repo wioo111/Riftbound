@@ -47,6 +47,19 @@ def polygon(vertices):
  return {(x,z)for x in range(min(x for x,z in vertices),max(x for x,z in vertices)+1)for z in range(min(z for x,z in vertices),max(z for x,z in vertices)+1)if inside(x+.5,z+.5)}
 def island(name,verts,y,depth,rock,gates,top='end_stone'):
  c=Canvas(name);points=polygon(verts)
+ # Site-specific cliffs and coves read differently from the ring. These
+ # remove only outer substrate away from all declared bridge gates.
+ cut={
+  'north_harbor':lambda x,z:(x<18 and z<-50)or(20<=x<=27 and z<-55),
+  'northeast_observatory':lambda x,z:x>118 and z>-25,
+  'east_broken_court':lambda x,z:x>118 and z<31,
+  'southeast_foundry':lambda x,z:x>118 and z>115,
+  'south_waypoint':lambda x,z:x<10 and z>114,
+  'southwest_refuge':lambda x,z:x<-54 and z<92,
+  'west_crystal_garden':lambda x,z:x<-54 and z>54,
+  'northwest_watch':lambda x,z:x<-53 and z<-49,
+ }[name]
+ points={p for p in points if not cut(*p)}
  # Each declared edge opening has exact five-wide source floor/head and
  # joins a real adjacent bridge, never an authored dead lip.
  for x,z,dx,dz in gates:
@@ -81,6 +94,16 @@ def harbor():
   for y in (15,16,17,18):c.put(x,y,-38,'chain',{'axis':'y','waterlogged':'false'})
   c.put(x,14,-38,'cut_copper');c.put(x,13,-38,'dark_oak_planks')
  for x,z in ((20,-33),(24,-34),(38,-33),(42,-35)):c.put(x,13,z,'crafting_table')
+ # Harbor's loading crane and partial sail awning form a tall recognisable
+ # industrial silhouette while the dock remains open to the sky.
+ for y in range(13,24):c.put(17,y,-38,'stripped_dark_oak_log',{'axis':'y'})
+ for x in range(17,29):c.put(x,23,-38,'stripped_dark_oak_log',{'axis':'x'})
+ for h in range(19,23):c.put(27,h,-38,'chain',{'axis':'y','waterlogged':'false'})
+ c.put(27,18,-38,'cut_copper')
+ for x,z in product(range(20,24),range(-43,-39)):
+  if (x+z)%4!=0:c.put(x,21,z,'white_wool')
+ for x,z in ((19,-31),(21,-31),(41,-31),(43,-31),(43,-45)):
+  c.put(x,13,z,'dark_oak_planks');c.put(x,14,z,'cut_copper')
  # Bent wharf at lower platform, visible side access rather than a sealed room.
  for x,z in product(range(37,49),range(-54,-49)):c.path(x,9,z,'dark_oak_planks')
  for i,z in enumerate(range(-48,-51,-1)):
@@ -101,6 +124,15 @@ def observatory():
  for x in range(92,106):c.put(x,30,-45,'polished_blackstone_bricks')
  for z in range(-39,-29):c.put(109,30,z,'polished_blackstone_bricks')
  for x in range(92,104):c.put(x,30,-26,'polished_blackstone_bricks')
+ # Two asymmetric fallen skyline ribs: higher broken crescent to the north
+ # and one intact viewing pier to the east. Open centre/side sightline remains.
+ for x,y in ((91,32),(92,33),(93,34),(94,35),(95,35),(96,36),(97,36),(98,35),(99,35),(100,34),(101,33),(102,32)):
+  c.put(x,y,-45,'polished_blackstone_bricks')
+  if x in (91,102):
+   for yy in range(31,y):c.put(x,yy,-45,'polished_blackstone_bricks')
+ for y in range(31,35):c.put(109,y,-30,'chiseled_deepslate'if y==34 else'polished_blackstone_bricks')
+ for x,z in ((90,-43),(106,-43),(107,-28),(90,-28)):
+  for y in range(18,23):c.put(x,y,z,'chiseled_deepslate'if y==22 else'polished_blackstone_bricks')
  # Stair flight wraps from lower entrance up two changes of direction.
  for i,x in enumerate(range(88,95)):
   for z in (-35,-34,-33):c.path(x,18+i,z,'deepslate_brick_stairs','east')
@@ -119,11 +151,23 @@ def court():
  c=island('east_broken_court',[(75,28),(83,19),(96,18),(110,21),(123,30),(125,43),(118,56),(104,68),(89,67),(76,54),(72,41)],14,10,'blackstone',[(96,18,0,-1),(96,68,0,1)])
  # Layered processional court: outer arcades offer cover, central gate frames
  # a raised open hall, two side walks give independent engagement routes.
- span(c,83,114,26,57,14,'polished_blackstone_bricks')
+ for x0,x1,z0,z1 in ((83,88,26,57),(109,114,26,57),(94,102,26,57),(89,108,30,33),(89,108,47,50)):
+  span(c,x0,x1,z0,z1,14,'polished_blackstone_bricks')
  for x in (83,114):
   for z in (27,34,41,48,55):
    post(c,x,z,15,21,'polished_blackstone_bricks');c.put(x,22,z,'chiseled_deepslate')
   for z in range(27,56):c.put(x,22,z,'polished_blackstone_bricks')
+ # Two non-enclosed defensive side alcoves and processional arch. They
+ # create alternative cover lines without copying the observatory shape.
+ for x in (88,109):
+  for z in range(29,42):
+   if z in (33,34,38,39):continue
+   for y in (15,16,17,18):c.put(x,y,z,'polished_blackstone_bricks')
+  for z in range(29,42):c.put(x,19,z,'chiseled_deepslate'if z%4==1 else'polished_blackstone_bricks')
+ for x in (91,105):
+  for y in range(15,23):c.put(x,y,38,'polished_blackstone_bricks')
+ for x in (92,104):c.put(x,21,38,'polished_blackstone_bricks');c.put(x,22,38,'polished_blackstone_bricks')
+ for x in range(93,104):c.put(x,23,38,'polished_blackstone_bricks')
  for x,z in product(range(91,106),range(43,56)):c.path(x,19,z,'polished_blackstone_bricks')
  for x in (91,105):
   for z in (43,49,55):
@@ -144,13 +188,21 @@ def court():
 def foundry():
  c=island('southeast_foundry',[(74,92),(83,84),(96,83),(111,85),(124,97),(125,109),(116,120),(103,124),(89,123),(75,113),(71,102)],8,7,'basalt',[(96,83,0,-1),(71,102,-1,0)])
  # Long open transport line, actual native rails and vertical feed platform.
- span(c,82,116,94,112,8,'cobbled_deepslate')
+ for x0,x1,z0,z1 in ((82,116,99,103),(84,100,94,98),(104,116,94,99),(85,113,106,112)):
+  span(c,x0,x1,z0,z1,8,'cobbled_deepslate')
  for x in range(83,116):c.put(x,9,101,'rail',{'shape':'east_west','waterlogged':'false'})
  for x,z in ((84,95),(84,108),(111,95),(111,108)):post(c,x,z,9,16,'stripped_dark_oak_log')
  for x in range(84,112):
   for z in (95,108):c.put(x,16,z,'stripped_dark_oak_log',{'axis':'x'})
  for z in range(95,109):
   for x in (84,111):c.put(x,16,z,'stripped_dark_oak_log',{'axis':'z'})
+ # Two masonry flues and actual upper feed chute distinguish the smelting
+ # works from the timber harbor. The low rail lane stays continuously clear.
+ for x,z in ((86,105),(114,96)):
+  for dx,dz in ((0,0),(0,1),(1,0),(1,1)):
+   for y in range(9,20):c.put(x+dx,y,z+dz,'blackstone'if y%4 else'cut_copper')
+  for dx,dz in ((0,0),(0,1),(1,0),(1,1)):c.put(x+dx,20,z+dz,'chiseled_deepslate')
+ for x in range(106,113):c.put(x,16,97,'cut_copper')
  for x,z in product(range(101,112),range(95,99)):c.path(x,13,z,'dark_oak_planks')
  for i,x in enumerate(range(96,101)):
   for z in (96,97,98):c.path(x,9+i,z,'deepslate_brick_stairs','east')
@@ -166,11 +218,18 @@ def foundry():
 def waypoint():
  c=island('south_waypoint',[(4,95),(12,86),(28,85),(44,87),(56,97),(57,110),(47,120),(33,124),(16,121),(5,112),(3,102)],12,9,'smooth_basalt',[(31,85,0,-1),(56,102,1,0),(3,102,-1,0),(31,124,0,1)])
  # Market court, low separate shelter bays and visible central supply marker.
- span(c,15,44,94,113,12,'end_stone_bricks')
+ for x0,x1,z0,z1 in ((15,25,94,104),(34,44,94,104),(26,35,94,113),(18,42,108,112)):
+  span(c,x0,x1,z0,z1,12,'end_stone_bricks')
  for x,z in ((16,95),(23,95),(16,100),(23,100),(36,95),(43,95),(36,100),(43,100)):
   post(c,x,z,13,16)
  for x,z in product(range(16,24),range(95,101)):c.put(x,17,z,'spruce_slab',{'type':'bottom','waterlogged':'false'})
  for x,z in product(range(36,44),range(95,101)):c.put(x,17,z,'dark_oak_slab',{'type':'bottom','waterlogged':'false'})
+ # Irregular shelter extensions follow the two market bays, leaving a
+ # continuous central public crossing and an actual roofed rest pocket.
+ for x,z in ((14,98),(14,104),(26,104),(34,104),(45,98),(45,104)):
+  post(c,x,z,13,16)
+ for x,z in product(range(14,23),range(101,105)):c.put(x,16,z,'spruce_slab',{'type':'bottom','waterlogged':'false'})
+ for x,z in product(range(38,46),range(101,105)):c.put(x,16,z,'dark_oak_slab',{'type':'bottom','waterlogged':'false'})
  for x,z,n in ((18,96,'crafting_table'),(20,96,'cartography_table'),(39,96,'furnace'),(41,96,'grindstone')):
   props={'facing':'south','lit':'false'}if n=='furnace'else {'face':'floor','facing':'south'}if n=='grindstone'else None
   c.put(x,13,z,n,props)
@@ -191,6 +250,13 @@ def refuge():
   for z in (94,95,96,110,111):c.put(x,15+(1 if z in (95,110)else 0),z,'dark_oak_slab',{'type':'bottom','waterlogged':'false'})
  for x in range(-50,-27):
   if x not in (-45,-44,-34,-33):c.put(x,9,110,'cobbled_deepslate')
+ # Protected rock shoulder and partial shelter facade, open above the
+ # two exact lower stair approaches. The refuge feels lower and more enclosed.
+ for x,z in ((-52,93),(-50,92),(-29,92),(-27,94)):
+  for h in range(9,17):c.put(x,h,z,'cobbled_deepslate'if h<15 else'basalt',{'axis':'y'}if h>=15 else None)
+ for x in range(-50,-30):
+  if x not in (-46,-45,-38,-37):
+   for h in (9,10,11):c.put(x,h,92,'cobbled_deepslate')
  # Raised sheltered ledge reached from western stairs; multiple exits stay open.
  for x,z in product(range(-48,-36),range(101,106)):c.path(x,12,z,'dark_oak_planks')
  for i,x in enumerate(range(-52,-48)):
@@ -225,10 +291,17 @@ def refuge():
 def garden():
  c=island('west_crystal_garden',[(-60,31),(-52,20),(-38,18),(-24,21),(-14,31),(-12,45),(-20,58),(-35,65),(-49,61),(-60,49)],16,12,'smooth_basalt',[(-35,18,0,-1),(-35,65,0,1)])
  # Curved raised crystal terraces with an inner quiet lane and outward cover.
- span(c,-48,-24,30,51,16,'end_stone_bricks')
+ for x0,x1,z0,z1 in ((-48,-39,30,38),(-39,-31,35,45),(-33,-24,30,38),(-43,-29,44,48)):
+  span(c,x0,x1,z0,z1,16,'end_stone_bricks')
  for x,z in ((-46,33),(-44,43),(-35,30),(-32,46),(-25,36),(-28,50)):
   for a,b in ((0,0),(1,0),(-1,0),(0,1),(0,-1)):c.put(x+a,17,z+b,'smooth_basalt')
   for h in (18,19,20):c.put(x,h,z,'amethyst_block'if h==20 else'basalt',{'axis':'y'}if h!=20 else None)
+ # Uneven crystalline ridge and open garden lane; spires are native
+ # terrain-like blocks with small actual crystal tips, not a decorative room.
+ for x,z,h in ((-50,39,5),(-47,46,7),(-42,29,6),(-26,30,8),(-22,47,5)):
+  for y in range(17,17+h):c.put(x,y,z,'basalt',{'axis':'y'})
+  c.put(x,17+h,z,'amethyst_block')
+  for a,b in ((1,0),(-1,0),(0,1),(0,-1)):c.put(x+a,17,z+b,'smooth_basalt')
  for x,z in product(range(-43,-29),range(44,48)):c.path(x,19,z,'end_stone_bricks')
  for i,z in enumerate(range(41,44)):
   for x in (-36,-35,-34):c.path(x,17+i,z,'deepslate_brick_stairs','south')
@@ -237,6 +310,7 @@ def garden():
   c.put(x,16,z,'end_stone');c.put(x,17,z,'chorus_flower',{'age':'0'})
  c.cache('crystal station',-31,20,45,'garden');c.cache('garden stores',-40,17,34,'waypoint')
  c.actor('lost_sentinel',-38,17,38);c.actor('rift_hound',-30,17,53)
+ c.actor('star_deer',-40,17,37);c.actor('crystal_butterfly',-33,17,34)
  c.node('crystal terrace',-35,20,45);c.node('quiet garden lane',-35,17,35)
  for x,z in ((-47,31),(-25,32),(-46,50),(-24,50)):c.lamp(x,17,z,True)
  return c
@@ -249,6 +323,21 @@ def watch():
   post(c,x,z,17,29,'polished_blackstone_bricks');c.put(x,30,z,'chiseled_deepslate')
  for x in range(-45,-28):c.put(x,28,-43,'polished_blackstone_bricks')
  for z in range(-43,-28):c.put(-45,28,z,'polished_blackstone_bricks')
+ # Vertical watch buttresses and narrow arrow slit faces make this a
+ # fortification rather than the open observatory arcade. Main stairs remain open.
+ for z in range(-43,-28):
+  if z in (-37,-36,-35):continue
+  for y in range(17,28):
+   if z in (-41,-33,-30)and y in (22,23,24):continue
+   c.put(-45,y,z,'polished_blackstone_bricks')
+ for x in range(-45,-28):
+  if x in (-39,-38,-37):continue
+  for y in range(17,28):
+   if x in (-43,-35,-31)and y in (21,22,23):continue
+   c.put(x,y,-43,'polished_blackstone_bricks')
+ for x,z,h in ((-46,-42,29),(-46,-30,27),(-30,-44,29)):
+  for y in range(17,h):c.put(x,y,z,'chiseled_deepslate'if y%5==1 else'polished_blackstone_bricks')
+  c.put(x,h,z,'chiseled_deepslate')
  # Two stepped flights and an actual turning balcony.
  for i,x in enumerate(range(-44,-36)):
   for z in (-37,-36,-35):c.path(x,17+i,z,'deepslate_brick_stairs','east')

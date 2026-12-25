@@ -12,13 +12,13 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 public record FloatingDistrictWing(String asset,BlockPos offset,Vec3i size){
     public FloatingDistrictWing{offset=offset.immutable();}
     private static final List<FloatingDistrictWing> SOURCES=List.of(
-        new FloatingDistrictWing("riftstrata:far_rift/realm/north_harbor",new BlockPos(7,3,-60),new Vec3i(49,19,40)),
-        new FloatingDistrictWing("riftstrata:far_rift/realm/northeast_observatory",new BlockPos(72,5,-60),new Vec3i(53,28,51)),
+        new FloatingDistrictWing("riftstrata:far_rift/realm/north_harbor",new BlockPos(7,3,-60),new Vec3i(49,21,40)),
+        new FloatingDistrictWing("riftstrata:far_rift/realm/northeast_observatory",new BlockPos(72,5,-60),new Vec3i(53,32,51)),
         new FloatingDistrictWing("riftstrata:far_rift/realm/east_broken_court",new BlockPos(72,4,18),new Vec3i(53,24,51)),
-        new FloatingDistrictWing("riftstrata:far_rift/realm/southeast_foundry",new BlockPos(71,1,83),new Vec3i(54,16,41)),
+        new FloatingDistrictWing("riftstrata:far_rift/realm/southeast_foundry",new BlockPos(71,1,83),new Vec3i(54,20,41)),
         new FloatingDistrictWing("riftstrata:far_rift/realm/south_waypoint",new BlockPos(3,3,85),new Vec3i(54,18,40)),
         new FloatingDistrictWing("riftstrata:far_rift/realm/southwest_refuge",new BlockPos(-60,1,83),new Vec3i(48,16,41)),
-        new FloatingDistrictWing("riftstrata:far_rift/realm/west_crystal_garden",new BlockPos(-60,4,18),new Vec3i(48,19,48)),
+        new FloatingDistrictWing("riftstrata:far_rift/realm/west_crystal_garden",new BlockPos(-60,4,18),new Vec3i(48,22,48)),
         new FloatingDistrictWing("riftstrata:far_rift/realm/northwest_watch",new BlockPos(-60,5,-59),new Vec3i(48,28,48)),
         new FloatingDistrictWing("riftstrata:far_rift/realm/central_north",new BlockPos(28,11,-20),new Vec3i(7,5,20)),
         new FloatingDistrictWing("riftstrata:far_rift/realm/harbor_observatory",new BlockPos(56,11,-37),new Vec3i(16,10,5)),
@@ -43,6 +43,8 @@ public record FloatingDistrictWing(String asset,BlockPos offset,Vec3i size){
         Map.entry(new BlockPos(-34,9,99),"riftstrata:rift_hound"),
         Map.entry(new BlockPos(-38,17,38),"riftstrata:lost_sentinel"),
         Map.entry(new BlockPos(-30,17,53),"riftstrata:rift_hound"),
+        Map.entry(new BlockPos(-40,17,37),"riftstrata:star_deer"),
+        Map.entry(new BlockPos(-33,17,34),"riftstrata:crystal_butterfly"),
         Map.entry(new BlockPos(-41,17,-32),"riftstrata:lost_sentinel"),
         Map.entry(new BlockPos(-26,17,-39),"riftstrata:rift_hound"));
     public static List<FloatingDistrictWing> canonical(){return SOURCES;}
