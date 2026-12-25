@@ -617,7 +617,7 @@
       ],
       "key": "crypt_coffin",
       "role": "侧面墓室护卫，直路可从地窖撤回",
-      "type": "riftstrata:coffin_revenant"
+      "type": "riftstrata:lampless_watchman"
     },
     {
       "area": "church",
@@ -665,7 +665,7 @@
       ],
       "key": "grave_coffin",
       "role": "老墓碑遮挡与东北缺墙提供绕开路线",
-      "type": "riftstrata:coffin_revenant"
+      "type": "riftstrata:shriek_wraith"
     },
     {
       "area": "ruined_cottage",

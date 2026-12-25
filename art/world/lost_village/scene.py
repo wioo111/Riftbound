@@ -511,7 +511,7 @@ routes['east_crypt_return']=ret
 for x in(97,101):post(x,26,32,35,'stone_bricks')
 beam_x(97,101,35,26,'stone_bricks')
 way('crypt_exit_yard',[(99,31,26),(99,31,20),(100,31,20)],'mossy_cobblestone',1)
-site('crypt_coffin','coffin_revenant',95,15,41,'crypt','侧面墓室护卫，直路可从地窖撤回')
+site('crypt_coffin','lampless_watchman',95,15,41,'crypt','侧面墓室护卫，直路可从地窖撤回')
 role('crypt',[81,13,26,101,35,45],'石砌墓室，选配关键铁门与地面返程','封闭小墓龛与坍坏棺盖，外侧返程沿旧砌石修梯',[92,15,44],[99,32,26])
 
 # CHURCH: high narrow nave, structural buttresses and separately offset, leaning
@@ -596,7 +596,7 @@ for x,z,y,style in [(66,12,31,0),(70,15,31,1),(75,9,31,2),(80,16,31,0),(90,13,31
     else:cell(x,y+1,z,'cobblestone_wall');cell(x,y+2,z,'cobblestone_wall');cell(x,y+3,z,'stone_brick_slab')
 for x,z in[(61,8),(104,10),(94,20)]:tree(x,z,31,7,-1,True)
 stash('cemetery_ward',95,32,17,'barrel:facing=up')
-site('grave_coffin','coffin_revenant',93,32,12,'cemetery','老墓碑遮挡与东北缺墙提供绕开路线')
+site('grave_coffin','shriek_wraith',93,32,12,'cemetery','老墓碑遮挡与东北缺墙提供绕开路线')
 role('cemetery',[59,31,6,107,42,22],'顺坡墓碑、家族墓区及真实后门道路','不同年代墓碑由苔石和旧石砖区分，边墙破口指向撤离',[84,32,22],[100,32,10])
 
 # RUINED COTTAGE: breach faces retreat direction, fallen rafters connect wall and ground.
