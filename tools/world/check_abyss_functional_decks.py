@@ -1,5 +1,5 @@
 """Actual raw source proof of 20 real elevated work decks and five added sealed upper refuges."""
-import gzip,sys,re,hashlib
+import gzip,sys,re,hashlib,subprocess
 from collections import deque
 from pathlib import Path
 from itertools import product
@@ -29,6 +29,11 @@ if __name__=='__main__':
   high={p for p in air if p[1]>=20};assert len(high)==34 and (hx,23,hz) in high and high<=ground.keys()
   for x,y,z in high:
    for dx,dy,dz in (DS[0],DS[1],DS[2],DS[4],DS[5]):assert s.get((x+dx,y+dy,z+dz)) not in ('water',None),(name,x,y,z)
+  # Independent historical raw asset comparison: every added/changed solid and every still
+  # present previously rooted member must be rooted in the final actual asset.
+  prev=parse_spans(gzip.decompress(subprocess.check_output(['git','show','2c97cb99d52d1a1d086b406561fcece8f30da587d3b162c7066a69cfdbfa471f:src/main/resources/data/riftstrata/structures/abyss/district/body_'+name+'_full.nbt'])))
+  prev_pal=prev['palette'][1];prior={tuple(map(number,e['pos'][1])):prev_pal[number(e['state'][1])]['Name'][1].split(':')[-1] for e in prev['blocks'][1]}
+  ps={p for p,v in prior.items() if v not in WET};prior_bearing=flood(ps,[p for p in ps if p[1]==0]);assert {p for p in solid if prior.get(p)!=s[p]}<=bearing.keys();assert (solid&prior_bearing.keys())<=bearing.keys()
   # Old outer refuge remains the same airlock, genuine wet ground access.
   rx,rz=g.OUTER_REFUGES[i];assert s[rx,5,rz]=='air' and (rx,5,rz) in ground
   for a,b in g.PORTS:assert (a,9,b) in ground # actual body port beneath independent shaft

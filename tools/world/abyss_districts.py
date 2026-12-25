@@ -1,5 +1,6 @@
 """Recovery sea-city source: stock roots are immutable; new districts have explicit wet ports."""
 import gzip,sys
+from collections import deque
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import abyss
@@ -158,7 +159,7 @@ def functional_decks(b,i,core):
     rx,rz=OUTER_REFUGES[i]
     refuge={(x,y,z) for x in range(rx-2,rx+3) for z in range(rz-2,rz+3) for y in range(2,10)}
     fixed={**core,**{p:b.blocks[p] for p in refuge if p in b.blocks},**{p:v for p,v in b.blocks.items() if v[1] is not None}}
-    written=set()
+    written=set();reserved_wet=set();before=dict(b.blocks)
     def write(x,y,z,material,**props):
       assert x>=25 or z>=25,(x,y,z);p=(x,y,z)
       assert p not in fixed,(i,p,material)
@@ -174,8 +175,9 @@ def functional_decks(b,i,core):
       for x,z in platform:
        write(x,y,z,mat if (x+z)%6 else L)
        for h in range(y+1,y+4):write(x,h,z,W)
+       reserved_wet.update((x,h,z) for h in (y+1,y+2))
       for x,z in well:
-       for h in range(2,y+4):write(x,h,z,W)
+       for h in range(2,y+4):write(x,h,z,W);reserved_wet.add((x,h,z))
       # Two genuine bearing piers outside the platform and the public mouth. Keep all ground approaches.
       for n in (lo,hi):
        if 10<=n<=14:continue
@@ -241,6 +243,7 @@ def functional_decks(b,i,core):
       choices.append((abs(x-tx)+abs(z-tz),wing,n,x,z,ends))
     assert choices,('no safe high refuge',i)
     _,wing,n,x,z,ends=min(choices);small_refuge(b,x,z,P,19)
+    reserved_wet.update((xx,h,zz) for xx in range(x-2,x+3) for zz in range(z-2,z+3) for h in range(18,26))
     for xx,zz in ends:
      for h in range(2,23):write(xx,h,zz,D)
      # Corbels meet the actual shell edge at y19 and higher.
@@ -272,6 +275,39 @@ def functional_decks(b,i,core):
       if v and v[0][0] in ('minecraft:'+D,'minecraft:stripped_dark_oak_log','minecraft:polished_basalt','minecraft:bone_block'):
        for h in (0,1):
         if (xx,h,zz) not in b.blocks:write(xx,h,zz,D)
+    # Independent review found disconnected ornamental upper hoods/lamps while all actual
+    # decks were rooted. Tie each NEW detached group to a real source y0-connected member
+    # by a shortest local support (maximum four members), never through any reserved wet route.
+    steps=((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1))
+    def neighbors(p):return [tuple(a+b for a,b in zip(p,d)) for d in steps]
+    def solid_source():return {p for p,v in b.blocks.items() if v[0][0] not in ('minecraft:air','minecraft:water','minecraft:bubble_column')}
+    def connected(solid,starts):
+     got=set(starts);q=deque(sorted(starts))
+     while q:
+      for n in neighbors(q.popleft()):
+       if n in solid and n not in got:got.add(n);q.append(n)
+     return got
+    prior_solid={p for p,v in before.items() if v[0][0] not in ('minecraft:air','minecraft:water','minecraft:bubble_column')}
+    prior_rooted=connected(prior_solid,{p for p in prior_solid if p[1]==0})
+    repairs=0
+    while True:
+     solid=solid_source();rooted=connected(solid,{p for p in solid if p[1]==0})
+     unrooted={p for p in written&solid-rooted if b.blocks[p]!=before.get(p)}|((solid-rooted)&prior_rooted)
+     if not unrooted:break
+     group=connected(solid,{min(unrooted)});assert not group&fixed.keys()
+     def safe(p):
+      x,y,z=p
+      return 0<=x<31 and 0<=z<31 and (x>=25 or z>=25) and 7<=y<=26 and p not in solid and p not in fixed and p not in reserved_wet
+     q=deque((p,()) for p in sorted(group));seen=set(group);route=None
+     while q and route is None:
+      p,path=q.popleft()
+      for u in sorted(neighbors(p)):
+       if u in rooted:route=path;break
+       if len(path)<4 and u not in seen and safe(u):seen.add(u);q.append((u,path+(u,)))
+     assert route,('detached new marine fixture needs structural revision',i,min(group),len(group))
+     kind=(D,'stripped_dark_oak_log','polished_basalt','bone_block','cut_copper')[i]
+     for p in route:write(*p,kind,**({'axis':'y'} if i in(1,2,3) else {}));repairs+=1
+     assert repairs<=128
     assert all(b.blocks[k]==v for k,v in fixed.items())
 
 def full_body(i):
