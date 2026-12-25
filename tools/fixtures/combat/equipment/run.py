@@ -12,7 +12,7 @@ def put(p,a):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--confirmed-sole-java-slot',action='store_true',required=True)
     for k in ('workspace','official','forge','java','renamer','out'):p.add_argument('--'+k,type=Path,required=True)
-    p.add_argument('--receipt-sha',required=True);p.add_argument('--profile',choices=('pulse','long','defense'),required=True);p.add_argument('--case-prefix',default='');p.add_argument('--port',type=int,required=True);p.add_argument('--legacy-prism',action='store_true');a=p.parse_args()
+    p.add_argument('--controlled-flat',action='store_true',help='isolated command-controlled biome; never natural evidence');p.add_argument('--receipt-sha',required=True);p.add_argument('--profile',choices=('pulse','long','defense'),required=True);p.add_argument('--case-prefix',default='');p.add_argument('--port',type=int,required=True);p.add_argument('--legacy-prism',action='store_true');a=p.parse_args()
     w=a.workspace.resolve(strict=True);need(sys.platform.startswith('linux')and a.confirmed_sole_java_slot and subprocess.run(['pgrep','-x','java'],stdout=subprocess.DEVNULL).returncode==1,'single cloud JVM lease only')
     for k in ('official','forge','java','renamer'):
         q=getattr(a,k).resolve(strict=True);need(q.is_relative_to(w),('cannot use path',q));setattr(a,k,q)
@@ -34,10 +34,10 @@ def main():
         subprocess.run([str(a.java),'-Xmx320m','-XX:ActiveProcessorCount=1','-jar',str(a.renamer/'renamer-2.0.4-all.jar'),'--input',str(raw),'--output',str(observer),'--names',str(a.renamer/'mappings.tsrg'),*libs,'--disable-abstract-param'],stdout=log,stderr=subprocess.STDOUT,check=True)
     with zipfile.ZipFile(pjar)as z:need(z.testzip() is None and not any(n.startswith('privateqa/')for n in z.namelist()),'invalid production')
     with zipfile.ZipFile(observer)as z:need(z.testzip() is None and 'privateqa/equipment/EquipmentAudit.class'in z.namelist(),'invalid private observer')
-    start=dict(source=rec['sourceCommit'],production=rec['production'],official=a.receipt_sha,mapped=rec['mapped'],observer=digest(observer),javaSource=digest(D/'EquipmentAudit.java'),catalog=digest(D/'source-candidate.csv'),profile=a.profile,casePrefix=a.case_prefix,legacyPrism=a.legacy_prism,forgeArgs=digest(a.forge/args));put(o/'input.json',start)
+    start=dict(source=rec['sourceCommit'],production=rec['production'],official=a.receipt_sha,mapped=rec['mapped'],observer=digest(observer),javaSource=digest(D/'EquipmentAudit.java'),catalog=digest(D/'source-candidate.csv'),profile=a.profile,casePrefix=a.case_prefix,legacyPrism=a.legacy_prism,controlledFlat=a.controlled_flat,levelSeed=3342026,forgeArgs=digest(a.forge/args));put(o/'input.json',start)
     (o/'mods').mkdir();(o/'mods/Complete.jar').symlink_to(pjar);(o/'mods/observer.jar').symlink_to(observer);(o/'libraries').symlink_to(a.forge/'libraries');(o/'config').mkdir();(o/'config/fml.toml').write_text('versionCheck=false\n');(o/'eula.txt').write_text(eula.read_text());(o/'equipment-private-marker').write_text('new private F334 fixture\n')
-    (o/'server.properties').write_text(f'level-name=RiftEquipmentQA\nlevel-seed=3342026\nserver-ip=127.0.0.1\nserver-port={a.port}\nonline-mode=false\nview-distance=5\nsimulation-distance=4\nspawn-protection=0\ndifficulty=normal\nmax-tick-time=300000\n')
-    begin=time.monotonic();cmd=[str(a.java),'-Xms256m','-Xmx1280m','-XX:ActiveProcessorCount=2',f'-Dequipmentqa.profile={a.profile}',f'-Dequipmentqa.casePrefix={a.case_prefix}',f'-Dequipmentqa.legacyPrism={str(a.legacy_prism).lower()}','@'+args,'nogui']
+    (o/'server.properties').write_text(f'level-name=RiftEquipmentQA\nlevel-seed=3342026\nserver-ip=127.0.0.1\nserver-port={a.port}\nonline-mode=false\nview-distance=5\nsimulation-distance=4\nspawn-protection=0\ndifficulty=normal\nmax-tick-time=300000\n'+('level-type=minecraft:flat\ngenerate-structures=false\n'if a.controlled_flat else ''))
+    begin=time.monotonic();cmd=[str(a.java),'-Xms256m','-Xmx1280m','-XX:ActiveProcessorCount=2',f'-Dequipmentqa.profile={a.profile}',f'-Dequipmentqa.casePrefix={a.case_prefix}',f'-Dequipmentqa.legacyPrism={str(a.legacy_prism).lower()}',f'-Dequipmentqa.controlledFlat={str(a.controlled_flat).lower()}','@'+args,'nogui']
     with (o/'native.log').open('x')as log:
         proc=subprocess.Popen(cmd,cwd=o,stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.PIPE,text=True)
         try:rc=proc.wait(timeout=5400 if a.profile=='long'and not a.case_prefix else 1500)

@@ -100,7 +100,11 @@ public final class EquipmentAudit {
     }
     void start(ServerStartedEvent e){try{
         var srv=e.getServer();w=srv.overworld();var world=srv.getWorldPath(LevelResource.ROOT).toRealPath();dir=world.getParent();need(world.getFileName().toString().equals("RiftEquipmentQA")&&Files.readString(dir.resolve("equipment-private-marker")).equals("new private F334 fixture\n")&&!Files.exists(dir.resolve("warm-results.json")),"private new world only");
+        boolean flat=w.getChunkSource().getGenerator() instanceof net.minecraft.world.level.levelgen.FlatLevelSource;
+        boolean structures=srv.getWorldData().worldGenOptions().generateStructures();
+        log("PRIVATE_START path="+world+" seed="+w.getSeed()+" players="+w.players().size()+" forced="+w.getForcedChunks().size()+" flat="+flat+" structures="+structures);
         need(w.players().isEmpty()&&w.getForcedChunks().isEmpty()&&w.getDifficulty()==Difficulty.NORMAL&&w.getSeed()==334_2026L,"fixed normal world");
+        need(!Boolean.getBoolean("equipmentqa.controlledFlat")||flat&&!structures,"requested isolated native flat no-structures world");
         plan();String selected=System.getProperty("equipmentqa.casePrefix","");if(!selected.isEmpty())plan.removeIf(t->!t.id().startsWith(selected));need(!plan.isEmpty(),"no tests");inventoryReport();var sp=w.getSharedSpawnPos();at=new Vec3(sp.getX()+.5,Math.max(130,sp.getY()+8),sp.getZ()+.5);
         p=new ServerPlayer(srv,w,new GameProfile(PLAYER,"F334NativeQA"));p.moveTo(at.x,at.y,at.z,90,0);conn=new Connection(PacketFlow.SERVERBOUND);wire=new EmbeddedChannel(conn);conn.setProtocol(ConnectionProtocol.PLAY);wire.runPendingTasks();srv.getPlayerList().placeNewPlayer(conn,p);srv.getConnection().getConnections().add(conn);p.teleportTo(w,at.x,at.y,at.z,90,0);
         need(!p.isCreative()&&!p.isSpectator(),"survival only");w.getGameRules().getRule(GameRules.RULE_NATURAL_REGENERATION).set(false,srv);w.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,srv);w.setDayTime(18000);
