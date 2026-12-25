@@ -1,10 +1,27 @@
 """Single opt-in invocation for official receipt, private observer build, native server, and raw log + result."""
 import argparse,hashlib,json,os,queue,re,shutil,socket,subprocess,sys,threading,time
 from pathlib import Path
+def tree(root):
+    return {p.relative_to(root).as_posix():sha(p) for p in sorted(root.rglob('*')) if p.is_file() and p.name!='session.lock'}
+def virgin_slots(world,footprint):
+    headers={}
+    for x,z in footprint:
+        for d in ('region','entities','poi'):
+            r=world/d/f'r.{x//32}.{z//32}.mca'
+            e=world/d/f'c.{x}.{z}.mcc'
+            if e.exists() or e.is_symlink():return False
+            if r not in headers:
+                if r.is_symlink() or r.exists() and not r.is_file():return False
+                if r.exists():
+                    with r.open('rb') as f:headers[r]=f.read(8192)
+                else:headers[r]=None
+            h=headers[r];slot=4*((x&31)+32*(z&31))
+            if h is not None and (len(h)!=8192 or h[slot:slot+4]!=b'\0'*4):return False
+    return True
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def main():
-    a=argparse.ArgumentParser();a.add_argument('--qa-checkout',type=Path,required=True);a.add_argument('--sole-java-slot',required=True);a.add_argument('--registered-chart-receipt',type=Path);a.add_argument('--field-records',action='store_true');a=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument('--qa-checkout',type=Path,required=True);a.add_argument('--sole-java-slot',required=True);a.add_argument('--registered-chart-receipt',type=Path);a.add_argument('--field-records',action='store_true');a.add_argument('--reuse-closed-spawn',action='store_true');a=a.parse_args()
     assert sys.platform.startswith('linux') and subprocess.run(['pgrep','-x','java'],stdout=subprocess.DEVNULL).returncode==1
     assert re.fullmatch('[0-9a-f]{40}|[0-9a-f]{64}',a.sole_java_slot)
     qa=a.qa_checkout.resolve(strict=True);work=qa/'.local/recovery-toolchain';bundle=work/('actual-'+a.sole_java_slot[:12]);r=json.loads((bundle/'official-receipt.json').read_text())
@@ -13,15 +30,26 @@ def main():
     runtime=work/'forge-runtime';n=json.loads((work/'server-runtime-receipt.json').read_text());assert n['version']=='1.20.1-47.3.0' and len(n['entries'])==66 and all(sha(runtime/k)==v['sha256'] for k,v in n['entries'].items())
     jbin=Path(json.loads((work/'jdk-receipt.json').read_text())['java_home'])/'bin';assert sha(jbin/'java')==r['java']
     mem=lambda:int(re.search(r'^MemAvailable:\s+(\d+)',Path('/proc/meminfo').read_text(),re.M)[1]);assert mem()>=3670016 and shutil.disk_usage(work).free>2*1024**3
-    flags=[];receipt=None
+    flags=[];receipt=None;donor=None;donor_before=None
+    assert not a.reuse_closed_spawn or a.registered_chart_receipt
     if a.registered_chart_receipt:
         prior=a.registered_chart_receipt.resolve(strict=True);receipt=json.loads(prior.read_text());sel=receipt['selection'];bind=receipt['bind']
         assert receipt['passed'] and receipt['clean'] and receipt['mode']=='detached' and receipt['virgin']['allAbsent'] and sel['exact'] and sel['selected']==receipt['root']
         assert bind['index']==0 and bind['seed']==7105814753089342048 and bind['source']==r['sourceCommit'] and bind['production']==r['production'] and sha(prior.parent/'native.log')==receipt['rawSHA']
         assert len(receipt['root'])==2 and all(type(x) is int for x in receipt['root'])
+        if a.reuse_closed_spawn:
+            donor=(prior.parent/'RecoveryBadlandsSynthetic').resolve(strict=True)
+            assert donor.is_relative_to(bundle.resolve()) and receipt['javaExit']==0
+            assert receipt['virgin']['checked']==3*len(receipt['footprint']) and receipt['footprint']
+            donor_before=tree(donor);assert donor_before==receipt['worldFiles'] and virgin_slots(donor,receipt['footprint'])
+            x,z=receipt['root'];assert not (donor/'region'/f'r.{x//32}.{z//32}.mca').exists()
         flags=['-Dqa.riftstrata.chart=true',f"-Dqa.riftstrata.rx={receipt['root'][0]}",f"-Dqa.riftstrata.rz={receipt['root'][1]}"]
     if a.field_records:flags.append('-Dqa.riftstrata.fieldRecords=true')
-    src=Path(__file__).resolve().parent;run=bundle/(('native-wayfinding-registered-chart' if receipt else 'native-wayfinding-checkout')+('-fields' if a.field_records else ''));run.mkdir();d=run/'observer-input';d.mkdir();h=qa/'tools/fixtures/recovery_native_qa'
+    src=Path(__file__).resolve().parent;run=bundle/(('native-wayfinding-registered-chart' if receipt else 'native-wayfinding-checkout')+('-fields' if a.field_records else '')+('-closed-spawn' if donor else ''));run.mkdir()
+    if donor:
+        shutil.copytree(donor,run/'PrivateWayfindingCheckout',ignore=shutil.ignore_patterns('session.lock'))
+        assert tree(run/'PrivateWayfindingCheckout')==donor_before and virgin_slots(run/'PrivateWayfindingCheckout',receipt['footprint'])
+    d=run/'observer-input';d.mkdir();h=qa/'tools/fixtures/recovery_native_qa'
     shutil.copyfile(src/'NativeRecovery.java',d/'NativeRecovery.java');shutil.copyfile(h/'BUILD.sh',d/'BUILD.sh');shutil.copytree(h/'META-INF',d/'META-INF')
     subprocess.run(['bash',d/'BUILD.sh','--confirmed-sole-java-slot',jbin,mapped,r['mapped'],cp,work/'mappings',run/'observer-out'],check=True)
     ob=run/'observer-out/observer-srg.jar';man=json.loads((run/'observer-out/observer-manifest.json').read_text());assert man==dict(mapped=r['mapped'],observer=sha(ob),javaSource=sha(src/'NativeRecovery.java'),metadata=sha(d/'META-INF/mods.toml'))
@@ -59,7 +87,8 @@ def main():
             if 'All dimensions are saved'in s:clean=True
     try:code=p.wait(timeout=20)
     except subprocess.TimeoutExpired:p.kill();code=p.wait();holds.append('own server did not exit')
-    good=passline and clean and code==0 and not holds and bool(receipt)==bool(chartline) and a.field_records==bool(fieldline) and a.field_records==bool(optics) and a.field_records==bool(threshold) and a.field_records==bool(root_match) and a.field_records==bool(field_range) and a.field_records==bool(all_routes)
-    res=dict(passed=good,source=r['sourceCommit'],package=r['production'],mapped=r['mapped'],observer=sha(ob),observerSource=man['javaSource'],rawLog=sha(log),clean=clean,exitCode=code,holds=holds,naturalSurvival=False,client=False,issuedRegisteredPlannedChart=bool(chartline),targetPhysicallyVisited=False,naturalMerchant=False,chartProof=chartline,fieldRecordsProof=fieldline,opticalProof=optics,thresholdProof=threshold,rootAssociationProof=root_match,deepShaftRangeProof=field_range,allTargetFailureProof=all_routes,priorRegistryReceipt=sha(a.registered_chart_receipt) if receipt else None)
+    donor_unchanged=donor is None or tree(donor)==donor_before
+    good=donor_unchanged and passline and clean and code==0 and not holds and bool(receipt)==bool(chartline) and a.field_records==bool(fieldline) and a.field_records==bool(optics) and a.field_records==bool(threshold) and a.field_records==bool(root_match) and a.field_records==bool(field_range) and a.field_records==bool(all_routes)
+    res=dict(passed=good,source=r['sourceCommit'],package=r['production'],mapped=r['mapped'],observer=sha(ob),observerSource=man['javaSource'],rawLog=sha(log),clean=clean,exitCode=code,holds=holds,naturalSurvival=False,client=False,reusedClosedSpawn=bool(donor),closedSpawnDonorUnchanged=donor_unchanged,spawnProfile="same-source detached donor; target slots independently virgin" if donor else "fresh seed cold spawn in this invocation",issuedRegisteredPlannedChart=bool(chartline),targetPhysicallyVisited=False,naturalMerchant=False,chartProof=chartline,fieldRecordsProof=fieldline,opticalProof=optics,thresholdProof=threshold,rootAssociationProof=root_match,deepShaftRangeProof=field_range,allTargetFailureProof=all_routes,priorRegistryReceipt=sha(a.registered_chart_receipt) if receipt else None)
     (run/'receipt.json').write_text(json.dumps(res,indent=2)+'\n');print(json.dumps(res));return 0 if good else 2
 if __name__=='__main__':raise SystemExit(main())
