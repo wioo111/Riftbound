@@ -313,6 +313,22 @@ public final class Wayfinding {
         return enqueue(level,origin,target);
     }
 
+    /** Read-only cue resolution. An old chart may stay on the wall even when its entrance
+     * cannot currently be proven. Never let that memory hide a different, real survey result. */
+    static Result currentLead(ServerLevel level,BlockPos origin,ResourceLocation target,Result first){
+        if(first.status()==Status.UNAVAILABLE)return first;
+        if(first.position()==null||!level.dimension().equals(first.dimension())
+                ||level.isOutsideBuildHeight(first.position())||!level.getWorldBorder().isWithinBounds(first.position()))
+            return unavailable(level,"invalid_lead");
+        if(first.status()==Status.ENTRANCE&&saleEntrance(level,target,first.position()))return first;
+        if(WayfindingTargets.isSurveyTarget(target)){
+            var r=cachedSaleArea(level,origin,target);
+            if(r!=null&&saleAnchor(level,target,r.surveyRoot(),r.position()))return r;
+            return unavailable(level,"no_verified_lead");
+        }
+        return first.status()==Status.AREA?first:unavailable(level,"no_verified_lead");
+    }
+
     private static Result enqueue(ServerLevel level,BlockPos origin,ResourceLocation target){
         if(!level.getServer().isSameThread())return unavailable(level,"server_thread_only");
         var spec = WayfindingTargets.get(target);
