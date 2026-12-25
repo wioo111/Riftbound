@@ -979,7 +979,7 @@ final class WayfindingTargets {
     }
     /** A planned or engineered landing can support AREA; only all genuine
      * local native typed states plus the external physical handoff supports OPEN. */
-    private static boolean adaptiveRouteOpen(ServerLevel level,AdaptiveSurfacePiece piece,SurfaceRoute route){
+    static boolean adaptiveRouteOpen(ServerLevel level,AdaptiveSurfacePiece piece,SurfaceRoute route){
         if(!route.external())return false;
         var checked=new HashSet<ChunkPos>();
         for(var cell:route.cells()){

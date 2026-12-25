@@ -35,7 +35,11 @@ final class RoyalCourtRoute {
         if(!source(p.nativeFamily(),p.templateId())||!RoyalCourtWing.exact(p.royalWings())||!WaystationChild.exact(p.waystationChildren()))return null;
         for(var store:STORES){
             var local=loc(store.door()[0]);if(!p.world(local).equals(entrance))continue;
-            var run=new RoyalCourtRoute(l,p);if(!run.step(local))return null;
+            var direction=store.door()==SOUTH?Direction.SOUTH:Direction.NORTH;
+            var reference=p.world(local.below().relative(direction));boolean exterior=false;
+            for(var r:p.approaches())if(r.external()&&reference.equals(r.start())&&r.forward()==p.getRotation().rotate(direction)
+                    &&WayfindingTargets.adaptiveRouteOpen(l,p,r)){exterior=true;break;}
+            var run=new RoyalCourtRoute(l,p);if(!exterior||!run.step(local))return null;
             var gate=new Cue("gate",entrance);
             if(player.distSqr(entrance)>36||!run.open(store.way()))return gate;
             var barrel=p.world(store.barrel());var c=run.chunk(barrel);
