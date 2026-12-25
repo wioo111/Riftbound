@@ -5,14 +5,14 @@ from check_wayfinding_marine_rail_sources import actual
 
 def paths(java):
     out={}
-    for k,v in re.findall(r'(SORT|RAIL|BASE_W|BASE_E)=\{(\{[^;]*?\})\}(?=;|,BASE_)',java):
+    for k,v in re.findall(r'(SORT|RAIL|BASE_W|BASE_E|SORT_WORK|RAIL_WORK)=\{(\{[^;]*?\})\}(?=;|,BASE_)',java):
         corners=[tuple(map(int,row)) for row in re.findall(r'\{(-?\d+),(-?\d+)\}',v)];assert corners
         q=[corners[0]]
         for (x,z),(xx,zz) in zip(corners,corners[1:]):
             assert (x==xx)!=(z==zz);dx=(xx>x)-(xx<x);dz=(zz>z)-(zz<z)
             q.extend((x+k*dx,z+k*dz) for k in range(1,abs(xx-x)+abs(zz-z)+1))
         out[k]=q
-    assert set(out)=={'SORT','RAIL','BASE_W','BASE_E'},out.keys();return out
+    assert set(out)=={'SORT','RAIL','BASE_W','BASE_E','SORT_WORK','RAIL_WORK'},out.keys();return out
 
 def main():
     here=Path(__file__).resolve().parents[1];arg=argparse.ArgumentParser();arg.add_argument('source',nargs='?',type=Path,default=here);a=arg.parse_args()
@@ -22,7 +22,7 @@ def main():
     java=(here/'src/main/java/dev/riftstrata/world/wayfinding/MineNetworkRoute.java').read_text()
     floors={x.lower() for x in re.findall(r'floor.is\(Blocks.([A-Z_]+)\)',java)}
     assert floors=={'deepslate_tiles','deepslate_bricks','cracked_deepslate_bricks','cobbled_deepslate','chiseled_deepslate','polished_deepslate'}
-    counts=[];neg=0
+    counts=[];work_counts=[];neg=0
     for arm,base in ((0,'BASE_W'),(1,'BASE_E')):
         m=actual(assets/f'ancient/expansion_mine_{arm}.nbt')
         read={'north_lift_head','western_sorting_hall','northeast_rail_platform','lift_rail','lift_sorting',f'front_{arm}'}
@@ -48,5 +48,17 @@ def main():
             for pt,bad in [(allwalk[7],('stone',{})),((10,5,-32),('air',{})),((10,7,-33),('air',{})),(allwalk[-1],('gravel',{}))]:
                 saved=m[pt];m[pt]=bad;assert not verify();m[pt]=saved;neg+=1
             counts.append(len(allwalk))
-    print(json.dumps(dict(scope='serialized original and modular production NBT; no Forge/world/player pass',routes=4,sourceStepsByVariantAndGate=counts,supportedLadderVisits=52,obstructionAndLadderNegatives=neg),indent=2))
+            stations=path[key+'_WORK'];assert stations[0]==path[key][0]
+            wx,y,wz=(-38,9,-40) if key=='SORT' else (37,17,-40)
+            desired='blast_furnace' if key=='SORT' else 'anvil'
+            assert abs(wx-stations[-1][0])+abs(wz-stations[-1][1])==1
+            def usable_work():
+                return (m.get((wx,y,wz),(None,{}))[0]==desired and m[(wx,y,wz)][1].get('facing')=='south'
+                        and all(get((x,y,z))=='air'and get((x,y+1,z))=='air'and get((x,y-1,z))in floors for x,z in stations))
+            assert usable_work()
+            for q,bad in [((wx,y,wz),('air',{})),((wx,y,wz),(desired,{'facing':'west'})),
+                        ((stations[5][0],y+1,stations[5][1]),('stone',{}))]:
+                saved=m[q];m[q]=bad;assert not usable_work();m[q]=saved;neg+=1
+            work_counts.append(len(stations))
+    print(json.dumps(dict(scope='serialized original and modular production NBT; no Forge/world/player pass',routes=4,sourceStepsByVariantAndGate=counts,supportedLadderVisits=52,firstWorkshopRoutes=work_counts,obstructionLadderOrMissingWorkshopNegatives=neg),indent=2))
 if __name__=='__main__':main()

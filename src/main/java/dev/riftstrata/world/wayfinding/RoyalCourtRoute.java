@@ -30,8 +30,7 @@ final class RoyalCourtRoute {
     private static final java.util.List<Store> STORES=java.util.List.of(
             new Store(NORTH,ROTUNDA_CACHE,new BlockPos(-9,32,-37),"rotunda"),new Store(WEST,BARRACK_CACHE,new BlockPos(-63,32,-31),"barracks"),
             new Store(EAST,ARCHIVE_CACHE,new BlockPos(60,32,-35),"archive"),new Store(SOUTH,SANCTUM_CACHE,new BlockPos(25,17,80),"sanctum"));
-    record Cue(String key,BlockPos position){}
-    static @Nullable Cue cue(ServerLevel l,AdaptiveSurfacePiece p,BlockPos entrance,BlockPos player){
+    static @Nullable WayfindingTargets.FieldInteraction cue(ServerLevel l,AdaptiveSurfacePiece p,BlockPos entrance,BlockPos player){
         if(!source(p.nativeFamily(),p.templateId())||!RoyalCourtWing.exact(p.royalWings())||!WaystationChild.exact(p.waystationChildren()))return null;
         for(var store:STORES){
             var local=loc(store.door()[0]);if(!p.world(local).equals(entrance))continue;
@@ -40,13 +39,13 @@ final class RoyalCourtRoute {
             for(var r:p.approaches())if(r.external()&&reference.equals(r.start())&&r.forward()==p.getRotation().rotate(direction)
                     &&WayfindingTargets.adaptiveRouteOpen(l,p,r)){exterior=true;break;}
             var run=new RoyalCourtRoute(l,p);if(!exterior||!run.step(local))return null;
-            var gate=new Cue("gate",entrance);
+            var gate=new WayfindingTargets.FieldInteraction("court.gate",entrance);
             if(player.distSqr(entrance)>36||!run.open(store.way()))return gate;
             var barrel=p.world(store.barrel());var c=run.chunk(barrel);
             if(c==null||!c.getBlockState(barrel).is(Blocks.BARREL)
                     ||c.getBlockState(barrel).getValue(BarrelBlock.FACING)!=Direction.UP
                     ||!(c.getBlockEntity(barrel) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity))return gate;
-            return new Cue(store.key(),barrel);
+            return new WayfindingTargets.FieldInteraction("court."+store.key(),barrel);
         }
         return null;
     }

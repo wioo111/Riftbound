@@ -186,6 +186,7 @@ public final class SummonSensing {
             case "corruption_ravine" -> SoundEvents.DEEPSLATE_STEP;
             case "crimson_nest" -> SoundEvents.WARDEN_HEARTBEAT;
             case "ancient_waystation" -> SoundEvents.CHAIN_STEP;
+            case "expansion_mine" -> SoundEvents.BOOK_PAGE_TURN;
             case "deep_sea_trench" -> SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT;
             case "lost_village" -> SoundEvents.BELL_BLOCK;
             default -> null;
@@ -198,9 +199,10 @@ public final class SummonSensing {
             case "deep_sea_trench" -> ParticleTypes.GLOW;
             default -> ParticleTypes.END_ROD;
         };
-        if(target.equals("ancient_waystation")){
-            var cue=WayfindingTargets.courtCue(player.serverLevel(),at,player.blockPosition());
-            if(cue!=null){DirectionCue.point(player,cue.position(),Component.translatable(TEXT+"court."+cue.key()),particle,sound);return true;}
+        if(target.equals("ancient_waystation")||target.equals("expansion_mine")){
+            var cue=WayfindingTargets.fieldDoorCue(player.serverLevel(),target,at,player.blockPosition());
+            if(cue!=null){DirectionCue.point(player,cue.position(),Component.translatable(TEXT+cue.key()),particle,sound);return true;}
+            if(target.equals("expansion_mine"))return false; // old layouts did not promise either new workshop
         }
         DirectionCue.point(player, at, Component.translatable(TEXT + "near." + target), particle, sound);
         return true;

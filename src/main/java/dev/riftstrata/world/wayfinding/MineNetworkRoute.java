@@ -17,6 +17,31 @@ final class MineNetworkRoute {
     static final int[][] SORT={{-35,-56},{-35,-46},{-34,-46},{-34,-39},{-35,-39},{-35,-37},{-19,-37},{-19,-27},{8,-27},{8,-31},{9,-31},{9,-32}};
     static final int[][] RAIL={{50,-56},{50,-54},{49,-54},{49,-28},{12,-28},{12,-31},{10,-31}};
     static final int[][] BASE_W={{10,-31},{10,-6},{8,-6},{8,1}},BASE_E={{10,-31},{10,-6},{12,-6},{12,1}};
+    static final int[][] SORT_WORK={{-35,-56},{-35,-46},{-34,-46},{-34,-40},{-37,-40}};
+    static final int[][] RAIL_WORK={{50,-56},{50,-54},{49,-54},{49,-41},{39,-41},{39,-40},{38,-40}};
+    static @Nullable WayfindingTargets.FieldInteraction cue(ServerLevel level,AdaptiveSurfacePiece p,BlockPos door,BlockPos player){
+        if(!source(p.nativeFamily(),p.templateId())||!MineNetworkWing.exact(p.mineWings(),p.nativeFamily().equals("mine_complex_w")?0:1))return null;
+        boolean west=p.world(AREA_MARK).equals(door);
+        if(!west&&!p.world(new BlockPos(50,17,-56)).equals(door))return null;
+        var outside=p.world(west?new BlockPos(-35,8,-57):new BlockPos(50,16,-57));
+        boolean open=false;for(var approach:p.approaches()){
+            if(approach.external()&&approach.start().equals(outside)&&approach.forward()==p.getRotation().rotate(Direction.NORTH)
+                    &&WayfindingTargets.adaptiveRouteOpen(level,p,approach)){open=true;break;}
+        }
+        if(!open)return null;
+        var run=new MineNetworkRoute(level,p);int y=west?9:17;
+        if(!run.step(west?-35:50,y,-56))return null;
+        var gate=new WayfindingTargets.FieldInteraction(west?"mine.sorting_gate":"mine.rail_gate",door);
+        if(player.distSqr(door)>36||!run.walk(y,west?SORT_WORK:RAIL_WORK))return gate;
+        var work=p.world(west?new BlockPos(-38,9,-40):new BlockPos(37,17,-40));var s=run.read(work);
+        if(s==null)return gate;var face=p.getRotation().rotate(Direction.SOUTH);
+        if(west){
+            var c=run.chunks.get(new ChunkPos(work).toLong());
+            if(!s.is(Blocks.BLAST_FURNACE)||s.getValue(AbstractFurnaceBlock.FACING)!=face||c==null
+                    ||!(c.getBlockEntity(work) instanceof net.minecraft.world.level.block.entity.BlastFurnaceBlockEntity))return gate;
+        }else if(!s.is(Blocks.ANVIL)||s.getValue(AnvilBlock.FACING)!=face)return gate;
+        return new WayfindingTargets.FieldInteraction(west?"mine.sorting_furnace":"mine.rail_anvil",work);
+    }
     private final ServerLevel level;private final AdaptiveSurfacePiece piece;private final HashMap<Long,LevelChunk> chunks=new HashMap<>();
     private MineNetworkRoute(ServerLevel level,AdaptiveSurfacePiece p){this.level=level;piece=p;}
     static boolean source(String family,String asset){
