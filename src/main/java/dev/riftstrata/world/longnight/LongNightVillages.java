@@ -37,7 +37,6 @@ public final class LongNightVillages {
     public static final BlockPos LECTERN = new BlockPos(22,6,14);
     public static final BlockPos FRAME = new BlockPos(18,7,15);
     public static final BlockPos CARTOGRAPHER_CACHE = new BlockPos(19,6,12);
-    private static final BlockPos SMITH_ANVIL=new BlockPos(15,6,14),CHURCH_BELL=new BlockPos(4,6,12);
     public static final BlockPos GRAVE_GATE = new BlockPos(7,2,17);
     private static final List<ResourceLocation> TYPES = List.of(DECLINING,LOST,CURSED);
     private static final List<ResourceLocation> LOST_ONLY = List.of(LOST);
@@ -57,21 +56,38 @@ public final class LongNightVillages {
         return siteAt(level,pos).map(site -> site.id().equals(CURSED)).orElse(false);
     }
 
-    public record Site(ResourceLocation id,PoolElementStructurePiece piece) {
-        public BoundingBox bounds(){return piece.getBoundingBox();}
-        public Rotation rotation(){return piece.getRotation();}
+    public record Site(ResourceLocation id,Rotation rotation,BoundingBox bounds,
+                       java.util.function.UnaryOperator<BlockPos> world,java.util.function.Predicate<BlockPos> witnessed,
+                       boolean fullVillage) {
+        public Site(ResourceLocation id,PoolElementStructurePiece piece){
+            this(id,piece.getRotation(),piece.getBoundingBox(),
+                    local->piece.getPosition().offset(StructureTemplate.transform(local,Mirror.NONE,piece.getRotation(),BlockPos.ZERO)),
+                    at->true,false);
+        }
+        public BlockPos anchor(BlockPos original){
+            var at=fullVillage?LostVillageSourceMarkers.current(original):original;
+            if(at==null)throw new IllegalArgumentException("Unregistered lost-village marker: "+original);
+            return world.apply(at);
+        }
+        boolean matches(BlockPos original,BlockPos at){
+            if(fullVillage&&LostVillageSourceMarkers.current(original)==null)return false;
+            return at.equals(anchor(original))&&witnessed.test(at);
+        }
         /** Spawn attempts, local caps and the one-shot encounter share this actual physical source check. */
         public boolean intactForge(ServerLevel level){
             if(!LOST.equals(id))return false;
-            var anvil=anchor(SMITH_ANVIL);var bell=anchor(CHURCH_BELL);
+            var anvil=anchor(LostVillageSourceMarkers.ANVIL);var bell=anchor(LostVillageSourceMarkers.BELL);
             var ac=level.getChunkSource().getChunkNow(anvil.getX()>>4,anvil.getZ()>>4);
             var bc=level.getChunkSource().getChunkNow(bell.getX()>>4,bell.getZ()>>4);
-            return ac!=null&&bc!=null&&ac.getBlockState(anvil).is(BlockTags.ANVIL)&&bc.getBlockState(bell).is(Blocks.BELL)
-                    &&ac.getBlockState(anvil.below()).is(Blocks.MOSSY_COBBLESTONE)
+            if(ac==null||bc==null||!ac.getBlockState(anvil).is(BlockTags.ANVIL)||!bc.getBlockState(bell).is(Blocks.BELL)
+                    ||!witnessed.test(anvil)||!witnessed.test(bell))return false;
+            if(!fullVillage)return ac.getBlockState(anvil.below()).is(Blocks.MOSSY_COBBLESTONE)
                     &&bc.getBlockState(bell.below()).is(Blocks.MOSSY_COBBLESTONE);
-        }
-        public BlockPos anchor(BlockPos local) {
-            return piece.getPosition().offset(StructureTemplate.transform(local,Mirror.NONE,piece.getRotation(),BlockPos.ZERO));
+            var source=bc.getBlockState(bell);
+            return ac.getBlockState(anvil.below()).is(Blocks.STONE)
+                    &&bc.getBlockState(bell.above()).is(Blocks.SPRUCE_LOG)
+                    &&source.getValue(net.minecraft.world.level.block.BellBlock.ATTACHMENT)
+                            ==net.minecraft.world.level.block.state.properties.BellAttachType.CEILING;
         }
     }
     public static Optional<Site> siteAt(ServerLevel level,BlockPos pos) {
@@ -105,7 +121,7 @@ public final class LongNightVillages {
         return Optional.empty();
     }
     public static boolean authoredMarker(ServerLevel level,BlockPos pos,BlockPos local) {
-        return siteAt(level,pos).map(site -> pos.equals(site.anchor(local))).orElse(false);
+        return siteAt(level,pos).map(site -> site.matches(local,pos)).orElse(false);
     }
     /** F's key may open this optional native gate, with no effect on arbitrary iron doors. */
     public static boolean openMarkedGraveGate(ServerPlayer player,BlockPos clicked) {
