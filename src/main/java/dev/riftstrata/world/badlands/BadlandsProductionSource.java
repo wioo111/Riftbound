@@ -93,7 +93,11 @@ final class BadlandsProductionSource {
         }
         return t;
     }
-    static BlockState[] states(Rotation r)throws Exception{
+    // Four immutable vanilla BlockState reference palettes only. Never cache a world,
+    // chunk, template manager, source tile, or per-root terrain column here.
+    private static final EnumMap<Rotation,BlockState[]> PALETTES=new EnumMap<>(Rotation.class);
+    static synchronized BlockState[] states(Rotation r)throws Exception{
+        var ready=PALETTES.get(r);if(ready!=null)return ready;
         var pal=metadata().palette;var out=new BlockState[pal.length];
         for(int i=0;i<pal.length;i++){
             var s=pal[i].split(":",2);var name=s[0];
@@ -101,7 +105,7 @@ final class BadlandsProductionSource {
             String spec="minecraft:"+name+(s.length==1?"":"["+s[1]+"]");
             out[i]=BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK.asLookup(),spec,false).blockState().rotate(r);
         }
-        return out;
+        PALETTES.put(r,out);return out;
     }
     static Optional<ResourceLocation> productionLoot(BlockPos local){
         var c=metadata().chests.get(local);return c==null?Optional.empty():Optional.of(new ResourceLocation(c.table()));
