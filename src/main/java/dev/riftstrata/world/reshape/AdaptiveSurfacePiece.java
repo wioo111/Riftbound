@@ -468,8 +468,11 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         private void put(BitSet bits,int y){if(y>=min&&y<=max)bits.set(y-min);}
         private void footing(BitSet bits,net.minecraft.world.level.NoiseColumn col,BlockPos p,int floor){
             for(int y=floor-1;y>=min;y--){
-                var old=col.getBlock(y);if(bearing(old,EmptyBlockGetter.INSTANCE,p.atY(y)))return;
-                if(y==min||!nativeTerrain(old)){unavailable=true;return;}put(bits,y);
+                var old=col.getBlock(y);
+                // The actual support writer rejects foreign protection before even
+                // accepting a bearing. Include this guarded contact, not a write.
+                put(bits,y);if(bearing(old,EmptyBlockGetter.INSTANCE,p.atY(y)))return;
+                if(y==min||!nativeTerrain(old)){unavailable=true;return;}
             }
         }
         private BitSet profile(long key,int x,int z,List<Source> rows,List<SurfaceRoute.Cell> specials){
