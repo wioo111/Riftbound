@@ -11,14 +11,32 @@ import net.minecraft.world.item.MapItem;
 /** Runs before vanilla moves a result or takes either payment. Vanilla owns all transfers. */
 public final class WayfindingMerchantCheckout {
     private WayfindingMerchantCheckout(){}
+    private static final java.util.Map<Player,Integer> LAST_DENIAL=new java.util.WeakHashMap<>();
     public static boolean mayPickup(ItemStack out,Player player){
-        return !(player.level() instanceof ServerLevel level)||currentlySaleable(level,out);
+        if(!(player.level() instanceof ServerLevel level)||currentlySaleable(level,out))return true;
+        // Explicit native trade action only, never the background row probe.
+        // This queues the existing bounded survey and takes neither payment.
+        if(player instanceof net.minecraft.server.level.ServerPlayer buyer&&!(buyer instanceof net.minecraftforge.common.util.FakePlayer)
+                &&buyer.containerMenu instanceof MerchantMenu menu&&menu.getSlot(2).getItem()==out){
+            Integer last=LAST_DENIAL.get(buyer);
+            if(last==null||buyer.tickCount<last||buyer.tickCount-last>=100){
+                LAST_DENIAL.put(buyer,buyer.tickCount);
+                var target=VillageWayfinding.mapTarget(out);
+                var route=VillageWayfinding.routeFor(target);
+                if(route!=null){
+                    Wayfinding.requestMerchant(level,buyer.blockPosition(),target);
+                    buyer.displayClientMessage(net.minecraft.network.chat.Component.translatable("riftstrata.wayfinding.missing")
+                            .append(" ").append(net.minecraft.network.chat.Component.translatable("riftstrata.wayfinding.sign."+route.clue())),true);
+                }
+            }
+        }
+        return false;
     }
     public static boolean currentlySaleable(ServerLevel level,ItemStack out){
         var proof=out.getTagElement(VillageWayfinding.MAP_TAG);
         if(proof==null)return true;
         var target=VillageWayfinding.mapTarget(out);
-        if(target==null||VillageWayfinding.routes().stream().noneMatch(r->r.target().equals(target))
+        if(target==null||VillageWayfinding.routeFor(target)==null
                 ||!proof.contains("anchor",Tag.TAG_LONG)||!level.dimension().location().toString().equals(proof.getString("dimension"))
                 ||MapItem.getMapId(out)==null||MapItem.getSavedData(out,level)==null)return false;
         var at=BlockPos.of(proof.getLong("anchor"));

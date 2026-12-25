@@ -144,7 +144,7 @@ public final class VillageWaypointTrades {
             boolean race = !visit.placementChecked && now >= visit.delayedCheck && state.status() == Wayfinding.Status.AREA
                 && "placement_candidate".equals(state.evidence());
             if ((!marked && !race) || now < visit.next) continue;
-            var queued = Wayfinding.request(level, visit.origin, VillageWayfinding.CORRUPTION);
+            var queued = Wayfinding.requestMerchant(level, visit.origin, VillageWayfinding.CORRUPTION);
             visit.next = now + RETRY_INTERVAL;
             if (marked && "pending".equals(queued.evidence())) {
                 visit.awaitingLoadedRetry = false;
@@ -201,7 +201,7 @@ public final class VillageWaypointTrades {
             ResourceLocation next = remaining.get(0);
             // Transient saturation did not submit this target.
             // Yield to other regions, and do not record the long completed-refresh cooldown.
-            var result = Wayfinding.request(level, job.origin, next);
+            var result = Wayfinding.requestMerchant(level, job.origin, next);
             if ("queue_full".equals(result.evidence())) {
                 long now = level.getGameTime();
                 if (job.firstQueueFull < 0) job.firstQueueFull = now;

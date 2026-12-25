@@ -3,7 +3,8 @@ import argparse,json,os,queue,re,shutil,socket,subprocess,threading,time
 from pathlib import Path
 from restore_toolchain import WORK,digest
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--sole-server-slot',required=True);a=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--sole-server-slot',required=True);parser.add_argument('--closed-synthetic-donor',type=Path);parser.add_argument('--donor-sha');a=parser.parse_args()
+    assert bool(a.closed_synthetic_donor)==bool(a.donor_sha)
     sha=a.sole_server_slot
     if not re.fullmatch('[0-9a-f]{64}|[0-9a-f]{40}',sha):raise ValueError('need full commit')
     if subprocess.run(['pgrep','-x','java'],stdout=subprocess.DEVNULL).returncode!=1:raise ValueError('exclusive slot required')
@@ -15,7 +16,14 @@ def main():
     java=Path(json.loads((WORK/'jdk-receipt.json').read_text())['java_home'])/'bin/java';assert digest(java)==r['java']
     mem=lambda:int(re.search(r'^MemAvailable:\s+(\d+)',Path('/proc/meminfo').read_text(),re.M)[1])
     assert mem()>3*1024**2 and shutil.disk_usage(WORK).free>2*1024**3
-    run=bundle/'native-onejar-firstboot';run.mkdir();(run/'mods').mkdir();(run/'mods/riftstrata-complete.jar').symlink_to(jar);(run/'libraries').symlink_to(runtime/'libraries')
+    run=bundle/('native-onejar-firstboot'if not a.donor_sha else 'native-onejar-oldsave-'+a.donor_sha[:12]);run.mkdir()
+    donorRecord=None;previous=None
+    if a.donor_sha:
+        from saved_upgrade import records,checked_clone
+        donor=a.closed_synthetic_donor.resolve(strict=True);assert donor.is_relative_to(WORK)
+        donorRecord=checked_clone(donor,a.donor_sha,run/'OneJarSynthetic');assert donorRecord['package']!=r['production']and donorRecord['sourceCommit']!=sha
+        previous=records(run/'OneJarSynthetic')
+    (run/'mods').mkdir();(run/'mods/riftstrata-complete.jar').symlink_to(jar);(run/'libraries').symlink_to(runtime/'libraries')
     (run/'config').mkdir();(run/'config/fml.toml').write_text('versionCheck=false\n');(run/'eula.txt').write_text('eula=true\n')
     with socket.socket()as so:so.bind(('127.0.0.1',0));port=so.getsockname()[1]
     (run/'server.properties').write_text(f'server-ip=127.0.0.1\nserver-port={port}\nonline-mode=false\nlevel-name=OneJarSynthetic\nlevel-seed=7105814753089342048\nview-distance=3\nsimulation-distance=3\nmax-tick-time=240000\n')
@@ -55,5 +63,10 @@ def main():
         except subprocess.TimeoutExpired:proc.kill();rc=proc.wait(timeout=10);reason='own child hung';clean=False
     saved=(run/'OneJarSynthetic/level.dat').is_file();passed=ready and dps and rc==0 and clean and saved and any('far_rift' in d for d in dims) and reason=='ready'
     rec={'sourceCommit':sha,'package':r['production'],'receipt':digest(bundle/'official-receipt.json'),'serverRuntimeReceipt':digest(WORK/'server-runtime-receipt.json'),'observerInstalled':False,'realDedicated':True,'ready':ready,'datapackEnabled':dps,'cleanSave':clean,'levelDat':saved,'dimensions':sorted(dims),'errorLines':errors,'exitCode':rc,'stopReason':reason,'elapsedSeconds':round(time.monotonic()-begin,3),'sampledVmHwmKiB':high,'log':digest(raw),'bootSaveOnly':passed,'noRuntimeErrorVerdict':passed and not errors,'note':'Native synthetic new world, startup/save only. No route/client/survival claim. Inspect every error separately.'}
+    if a.donor_sha:
+        assert digest(donor)==a.donor_sha
+        after=records(run/'OneJarSynthetic') if passed else {}
+        diff=[k for k,v in previous.items() if after.get(k)!=v]; rec['syntheticUpgrade']={'donorArchive':a.donor_sha,'donorPackage':donorRecord['package'],'donorSource':donorRecord['sourceCommit'],'originalPreserved':True,'oldFull':len(previous),'newFull':len(after),'oldGeometryOrStructureDifferences':diff,'fullyIdenticalOldSectionsAndStructureTags':passed and not diff}
+        rec['note']='Native separately stored clone of older synthetic save, not new-world or user-world acceptance. Strict comparison of complete previous FULL block palettes, packed states, structure starts and references. No claim about inventories, survivors or omitted subsystems.'
     (run/'boot-receipt.json').write_text(json.dumps(rec,indent=2)+'\n');print(json.dumps(rec,ensure_ascii=False));return 0 if passed else 2
 if __name__=='__main__':raise SystemExit(main())

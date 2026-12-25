@@ -298,7 +298,26 @@ public final class Wayfinding {
         // Only an explicit request may consult the one already loaded candidate, never passive map reads.
         if (candidateNowLoaded(level,present)) present = unavailable(level,"area_recheck");
         if (!present.evidence().equals("not_requested") && !present.evidence().equals("area_recheck")) return present;
+        return enqueue(level,origin,target);
+    }
+
+    /** A historical directory entrance can remain useful to its original chart
+     * while blocking this sale. Never let that memory hide a fresh survey request. */
+    public static Result requestMerchant(ServerLevel level,BlockPos origin,ResourceLocation target){
+        var present=resolve(level,origin,target);
+        if(present.status()!=Status.ENTRANCE||saleEntrance(level,target,present.position()))return request(level,origin,target);
+        var state=LEVELS.get(level);
+        if(state==null||!surveyReady)return present;
+        var cached=state.answers.get(Key.forOrigin(target,origin));
+        if(cached!=null&&cached.until()>level.getGameTime()&&cached.result().status()!=Status.ENTRANCE)
+            return cached.result(); // retain real miss backoff/AREA or pending scout
+        return enqueue(level,origin,target);
+    }
+
+    private static Result enqueue(ServerLevel level,BlockPos origin,ResourceLocation target){
+        if(!level.getServer().isSameThread())return unavailable(level,"server_thread_only");
         var spec = WayfindingTargets.get(target);
+        if(spec==null||!spec.dimension().equals(level.dimension()))return unavailable(level,"wrong_dimension");
         if (!level.getWorldBorder().isWithinBounds(origin)) return unavailable(level, "outside_border");
         var state = LEVELS.computeIfAbsent(level, State::new);
         refreshSurveyEpoch(state);

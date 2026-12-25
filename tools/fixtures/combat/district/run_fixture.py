@@ -70,8 +70,11 @@ def execute(a):
     W,r,o=bind(a);need=cold.need;official=cold.digest(a.official_receipt)
     bindrow=programs(a,W,r,("donor","native_receipt"))
     n=json.loads(a.native_receipt.read_text());need(cold.digest(a.native_receipt)==a.native_receipt_sha and n.get("clean") and n.get("passed"),"need accepted natural physical/cold donor receipt")
-    need(n.get("mode") in ("physical","cold") and n.get("pieceCount")==62 and n.get("javaExit")==0 and isinstance(n.get("forces"),dict) and len(n["forces"])==4 and all(not forced for forced in n["forces"].values()) and n.get("donorUnchanged") is not False,"invalid physical donor: detached/legacy/forced/not clean")
+    need(n.get("mode") in ("physical","cold") and n.get("pieceCount")==62 and n.get("javaExit")==0 and isinstance(n.get("forces"),dict) and len(n["forces"])==4 and all(not forced for forced in n["forces"].values()) and n.get("donorUnchanged") is True,"invalid physical donor: detached/legacy/forced/not clean")
     need(cold.digest(a.native_receipt.parent/"native.log")==n["rawSHA"],"lost or changed native origin raw evidence")
+    saved=a.native_receipt.parent/"source-readback.json";warm=a.native_receipt.parent/"donor-warm.json"
+    need(cold.digest(saved)==n["readbackSHA"] and cold.digest(warm)==n["warmSHA"],"missing or modified donor source/phase evidence")
+    sr=json.loads(saved.read_text());need(sr["passed"] and sr["errors"]==[] and sr["full"]==len(n["footprint"]) and sr["residents"]==15 and sr["seed"]==a.seed and sr["fixedRoot"]==[a.rx,a.rz] and sr["foundations"]==sum(sr["bedContacts"].values()),"donor source/cold coverage mismatch")
     nb=n["bind"]
     need(nb["source"]==r["sourceCommit"] and nb["production"]==r["production"] and nb["mapped"]==r["mapped"] and nb["seed"]==a.seed and n["root"]==[a.rx,a.rz],"donor/revision-root mismatch")
     with cold.stopped(a.donor):need(cold.manifest(a.donor)==n["worldFiles"],"original donor no longer matches independent native receipt")
