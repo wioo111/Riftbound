@@ -145,9 +145,9 @@ public final class BadlandsProductionTown extends Structure {
         }
         int bearingBottom(BlockPos p,NativeFootingSampler sampler){
             long key=p.asLong();int bottom=lowestBearing.get(key);if(bottom!=Integer.MIN_VALUE)return bottom;
-            if(sampler!=null){
+            if(sampler!=null&&sampler.available()){
                 try{bottom=sampler.bearingBottom(p);lowestBearing.put(key,bottom);return bottom;}
-                catch(RuntimeException unavailable){/* Exact original native fallback. */}
+                catch(RuntimeException unavailable){sampler.disable();/* Exact original native fallback. */}
             }
             var col=c.chunkGenerator().getBaseColumn(p.getX(),p.getZ(),c.heightAccessor(),c.randomState());
             bottom=c.heightAccessor().getMinBuildHeight();

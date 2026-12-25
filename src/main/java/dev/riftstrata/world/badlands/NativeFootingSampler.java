@@ -49,6 +49,7 @@ public final class NativeFootingSampler implements AutoCloseable {
     private final NoiseSettings noise;
     private final Aquifer.FluidPicker fluids;
     private final int width,height,minY,maxY;
+    private boolean unavailable;
     private final LinkedHashMap<Long,Cell> cache=new LinkedHashMap<>(8,.75f,true);
     private NativeFootingSampler(Structure.GenerationContext c,Aquifer.FluidPicker f){
         context=c;fluids=f;generatorSettings=((NoiseBasedChunkGenerator)c.chunkGenerator()).generatorSettings().value();
@@ -82,7 +83,7 @@ public final class NativeFootingSampler implements AutoCloseable {
         try{
             var state=(BlockState)NativeAccess.STATE.invokeExact(chunk);
             return state==null?generatorSettings.defaultBlock():state;
-        }catch(Throwable failure){throw new IllegalStateException("exact native state sampler unavailable",failure);}
+        }catch(Error failure){throw failure;}catch(Throwable failure){throw new IllegalStateException("exact native state sampler unavailable",failure);}
     }
     /** Diagnostic arbitrary actual block-state reads. */
     public BlockState sample(int x,int y,int z){
@@ -101,8 +102,12 @@ public final class NativeFootingSampler implements AutoCloseable {
         }
         return context.heightAccessor().getMinBuildHeight();
     }
+    public boolean available(){return !unavailable;}
+    public void disable(){unavailable=true;close();}
     @Override public void close(){
-        for(var cell:cache.values())cell.chunk().stopInterpolation();
+        for(var cell:cache.values()){
+            try{cell.chunk().stopInterpolation();}catch(RuntimeException unavailable){/* Detached cache is discarded. */}
+        }
         cache.clear();
     }
 }
