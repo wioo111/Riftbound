@@ -296,7 +296,7 @@ public final class Wayfinding {
     private static boolean candidateNowLoaded(ServerLevel level, Result result) {
         if (!"placement_candidate".equals(result.evidence()) && !"detached_corruption_plan".equals(result.evidence())
                 && !"stored_corruption_site".equals(result.evidence())
-                && !"detached_structure_plan".equals(result.evidence()) && !"stored_structure_site".equals(result.evidence())) return false;
+                && !"detached_structure_plan".equals(result.evidence()) && !("stored_structure_site".equals(result.evidence())||"stored_verified_site".equals(result.evidence()))) return false;
         var pos = result.surveyRoot()==null ? new ChunkPos(result.position()) : new ChunkPos(result.surveyRoot());
         return level.getChunkSource().getChunkNow(pos.x,pos.z) != null;
     }
@@ -313,7 +313,7 @@ public final class Wayfinding {
         return result.status() == Status.AREA && ("placement_candidate".equals(result.evidence())
                 || "generated_structure_area".equals(result.evidence())
                 || "detached_corruption_plan".equals(result.evidence()) || "stored_corruption_site".equals(result.evidence())
-                || "detached_structure_plan".equals(result.evidence()) || "stored_structure_site".equals(result.evidence()));
+                || "detached_structure_plan".equals(result.evidence()) || ("stored_structure_site".equals(result.evidence())||"stored_verified_site".equals(result.evidence())));
     }
 
     private static void remember(State state, Key key, Result result, long until) {
@@ -573,13 +573,13 @@ public final class Wayfinding {
             var scan=job.abyssScan;
             // The deadline spans both preflight and native phases. A timed-out
             // request can complete naturally but never gets a later native dispatch.
-            if(level.getGameTime()-scan.startedTick()>=120){
+            if(level.getGameTime()-scan.startedTick()>=(scan.planningStarted?1200:120)){
                 job.unresolvedSurvey=true;
                 job.detachAbyssScan();
                 return true;
             }
             if(!scan.future().isDone())return false;
-            if(!scan.nativeStarted && WayfindingTargets.advanceAbyssScan(level,job.target,scan))
+            if(WayfindingTargets.advanceAbyssScan(level,job.target,scan))
                 return false; // same owned slot, a second server-thread survey phase
             var lead=WayfindingTargets.finishAbyssScan(level,job.target,job.origin,scan);
             job.unresolvedSurvey|=scan.unresolved;
@@ -620,7 +620,7 @@ public final class Wayfinding {
             if(job.genericSurveyOrder!=null)offsetIndex=job.genericSurveyOrder[distant-first];
         }
         int[] offset = ringOffset(offsetIndex);
-        if(WayfindingTargets.storedOnlySurvey(job.target) && state.abyssInFlight.size()>=MAX_JOBS){
+        if(WayfindingTargets.surveyId(job.target)!=null && state.abyssInFlight.size()>=MAX_JOBS){
             job.unresolvedSurvey=true;return true;} // ordinary bounded result/miss; never dispatch a seventh native read
         var lead = WayfindingTargets.potential(level, job.target, job.origin, offset[0], offset[1],job.best,scan->{
             state.abyssInFlight.add(scan);
@@ -703,7 +703,7 @@ public final class Wayfinding {
 
     private static int surveyRank(Result r) {
         return "generated_structure_area".equals(r.evidence())?3:
-            ("stored_corruption_site".equals(r.evidence())||"stored_structure_site".equals(r.evidence()))?2:
+            ("stored_corruption_site".equals(r.evidence())||"stored_structure_site".equals(r.evidence())||"stored_verified_site".equals(r.evidence()))?2:
             ("detached_corruption_plan".equals(r.evidence())||"detached_structure_plan".equals(r.evidence()))?1:0;
     }
 
