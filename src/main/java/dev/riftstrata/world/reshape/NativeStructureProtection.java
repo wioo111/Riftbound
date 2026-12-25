@@ -105,6 +105,18 @@ public final class NativeStructureProtection {
             plan=((dev.riftstrata.world.ancient.AncientWatchtowerStructure)member).nativePlan(context,state);
         }else if(id.equals("riftstrata:facility/abandoned_farm")&&member.getClass()==dev.riftstrata.world.facilities.AbandonedFarmStructure.class){
             plan=((dev.riftstrata.world.facilities.AbandonedFarmStructure)member).nativePlan(context,state);
+        }else if(id.equals("riftstrata:far_rift/sites/collapsed_palace")&&member.getClass()==dev.riftstrata.world.farrift.CollapsedPalaceStructure.class){
+            plan=((dev.riftstrata.world.farrift.CollapsedPalaceStructure)member).nativePlan(context,state);
+        }else if(id.equals("riftstrata:far_rift/sites/lost_shipyard")&&member.getClass()==dev.riftstrata.world.farrift.LostShipyardStructure.class){
+            plan=((dev.riftstrata.world.farrift.LostShipyardStructure)member).nativePlan(context,state);
+        }else if(id.equals("riftstrata:far_rift/sites/starlit_observatory")&&member.getClass()==dev.riftstrata.world.farrift.StarlitObservatoryStructure.class){
+            plan=((dev.riftstrata.world.farrift.StarlitObservatoryStructure)member).nativePlan(context,state);
+        }else if(id.equals("riftstrata:far_rift/sites/suspended_village")&&member.getClass()==dev.riftstrata.world.farrift.SuspendedVillageStructure.class){
+            plan=((dev.riftstrata.world.farrift.SuspendedVillageStructure)member).nativePlan(context,state);
+        }else if(id.equals("riftstrata:far_rift/sites/whale_skeleton")&&member.getClass()==dev.riftstrata.world.farrift.WhaleSkeletonStructure.class){
+            plan=((dev.riftstrata.world.farrift.WhaleSkeletonStructure)member).nativePlan(context,state);
+        }else if(id.equals("riftstrata:far_rift_relay")&&member.getClass()==dev.riftstrata.world.farrift.FarRiftRelay.class){
+            plan=((dev.riftstrata.world.farrift.FarRiftRelay)member).nativePlan(context,state);
         }else return DirectedStart.unknown();
         return switch(plan.status()){
             case ABSENT -> DirectedStart.absent();
@@ -119,6 +131,7 @@ public final class NativeStructureProtection {
         private final Structure.GenerationContext c;
         private final ChunkGeneratorStructureState state;
         private final Map<Key,Start> starts=new HashMap<>();
+        private final Map<Key,DirectedStart> directedStarts=new HashMap<>();
         private record Key(ResourceLocation set,long root){}
         private int nativeAttempts;
         private Survey(Structure.GenerationContext c){
@@ -188,6 +201,20 @@ public final class NativeStructureProtection {
                 return Verdict.CLEAR;
             }catch(RuntimeException unavailable){return Verdict.UNKNOWN;}
         }
+        /** Cache the actual first valid winner for this immutable detached
+         * survey. Repeated same-root geometry alternatives re-use it, including
+         * a terminal UNKNOWN. The relation is still evaluated on each caller. */
+        private DirectedStart directed(StructureSet set,ChunkPos root,DirectedProvider provider){
+            for(var entry:nativeMemberOrder(set,state.getLevelSeed(),root)){
+                if(++nativeAttempts>96)return DirectedStart.unknown();
+                var member=entry.structure().value();
+                var context=new Structure.GenerationContext(c.registryAccess(),c.chunkGenerator(),c.biomeSource(),c.randomState(),
+                        c.structureTemplateManager(),c.seed(),root,c.heightAccessor(),member.biomes()::contains);
+                var plan=provider.plan(member,context,state);
+                if(plan.verdict()!=Verdict.CLEAR||!plan.logical().isEmpty())return plan;
+            }
+            return DirectedStart.absent();
+        }
         /** One-way actual ranked native admission, with two-way physical
          * protection of local authored writer extents. The provider must
          * prove the exact canonical registered member in the candidate context.
@@ -208,18 +235,12 @@ public final class NativeStructureProtection {
                     return Verdict.CLEAR;
                 var candidates=roots(set,search,reach);if(candidates==null)return Verdict.UNKNOWN;
                 for(var root:candidates){
-                    for(var entry:nativeMemberOrder(set,state.getLevelSeed(),root)){
-                        if(++nativeAttempts>96)return Verdict.UNKNOWN;
-                        var member=entry.structure().value();
-                        var context=new Structure.GenerationContext(c.registryAccess(),c.chunkGenerator(),c.biomeSource(),c.randomState(),
-                            c.structureTemplateManager(),c.seed(),root,c.heightAccessor(),member.biomes()::contains);
-                        var plan=provider.plan(member,context,state);
-                        if(plan.verdict()!=Verdict.CLEAR)return plan.verdict();
-                        if(plan.logical().isEmpty())continue; // actual invalid native member only
-                        for(var box:plan.logical()){var hit=forward.apply(box);if(hit!=Verdict.CLEAR)return hit;}
-                        for(var box:ownLogical){var hit=plan.reverse().apply(box);if(hit!=Verdict.CLEAR)return hit;}
-                        break;
-                    }
+                    var plan=directedStarts.computeIfAbsent(new Key(new ResourceLocation(target),root.toLong()),
+                            ignored->directed(set,root,provider));
+                    if(plan.verdict()!=Verdict.CLEAR)return plan.verdict();
+                    if(plan.logical().isEmpty())continue;
+                    for(var box:plan.logical()){var hit=forward.apply(box);if(hit!=Verdict.CLEAR)return hit;}
+                    for(var box:ownLogical){var hit=plan.reverse().apply(box);if(hit!=Verdict.CLEAR)return hit;}
                 }
                 return Verdict.CLEAR;
             }catch(RuntimeException unavailable){return Verdict.UNKNOWN;}
