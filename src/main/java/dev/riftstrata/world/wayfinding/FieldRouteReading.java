@@ -73,10 +73,10 @@ final class FieldRouteReading {
             var exact=r.status()==Wayfinding.Status.ENTRANCE;
             var text=Component.translatable("riftstrata.wayfinding.field.alternate_"+(exact?"entrance":"area"),name);
             if(exact)DirectionCue.point(player,r.position(),text,ParticleTypes.END_ROD);
-            else {DirectionCue.pointArea(player,r.position(),text,ParticleTypes.END_ROD);Wayfinding.follow(player,id);}
+            else {DirectionCue.pointArea(player,r.position(),text,ParticleTypes.END_ROD);Wayfinding.followArea(player,id,r.surveyRoot());}
         }else if(r.status()==Wayfinding.Status.AREA){
             DirectionCue.pointArea(player,r.position(),Component.translatable("riftstrata.summon_sensing.area",name),ParticleTypes.END_ROD);
-            Wayfinding.follow(player,id);
+            Wayfinding.followArea(player,id,r.surveyRoot());
         }else if(player.blockPosition().distSqr(r.position())>72*72||!SummonSensing.traceApproach(player,id.getPath(),r.position()))
             DirectionCue.point(player,r.position(),Component.translatable("riftstrata.summon_sensing.entrance",name),ParticleTypes.END_ROD);
     }

@@ -131,6 +131,17 @@ public final class NativeRecovery {
                 check(expected==((Boolean)test.invoke(null,door.offset(dx,dy,dz),door,dry,swim,climb)),"false physical threshold "+dx+","+dy+","+dz+" motion="+motion);
                 count++;
             }
+        var match=Class.forName("dev.riftstrata.world.wayfinding.WayfindingTargets").getDeclaredMethod("rootMatches",Long.class,ChunkPos.class);
+        match.setAccessible(true);int roots=0;
+        for(var source:List.of(new ChunkPos(0,0),new ChunkPos(-1,0),new ChunkPos(0,-1),new ChunkPos(-558,436),
+                new ChunkPos(Integer.MIN_VALUE,Integer.MAX_VALUE),new ChunkPos(Integer.MAX_VALUE,Integer.MIN_VALUE))){
+            for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
+                var other=new ChunkPos(source.x+dx,source.z+dz);
+                check((dx==0&&dz==0)==(Boolean)match.invoke(null,Long.valueOf(source.toLong()),other),"chart root alias "+source+" vs "+other);
+                check((Boolean)match.invoke(null,null,other),"free local clue incorrectly pinned");roots++;
+            }
+        }
+        check(roots==54,"root cases");log("PASS_ROOT_BINDING nativeChunkPosPairs=54 freeCluePairs=54 sameTypeNeighborRejected=true nativeNaturalEncounter=false");
         check(count==504,"threshold cases");log("PASS_THRESHOLD geometryCases=504 includesGroundWaterClimbFlightAndRoof=true naturalTraversal=false");
     }
     void fieldControls()throws Exception{

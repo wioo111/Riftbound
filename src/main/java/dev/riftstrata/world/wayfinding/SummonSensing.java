@@ -163,7 +163,7 @@ public final class SummonSensing {
             cue = Component.translatable(TEXT + "optional", cue);
         if (result.status() == Wayfinding.Status.AREA) {
             DirectionCue.pointArea(player, result.position(), cue, ParticleTypes.END_ROD);
-            Wayfinding.follow(player, id(target));
+            Wayfinding.followArea(player,id(target),result.surveyRoot());
         } else DirectionCue.point(player, result.position(), cue, ParticleTypes.END_ROD);
     }
 

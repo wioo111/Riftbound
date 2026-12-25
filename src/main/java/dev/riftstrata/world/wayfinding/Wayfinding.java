@@ -68,7 +68,7 @@ public final class Wayfinding {
     private record Cached(Result result, long until) {}
     private record Anchor(ResourceLocation target, BlockPos position) {}
     private record CrystalObservation(ServerPlayer player, ResourceLocation target, BlockPos at) {}
-    private record Follow(ResourceLocation target, long until, @Nullable BlockPos lastCrystalApproach, @Nullable net.minecraft.world.phys.Vec3 lastCrystalSample,@Nullable BlockPos door,long nextCheck) {}
+    private record Follow(ResourceLocation target, long until, @Nullable BlockPos lastCrystalApproach, @Nullable net.minecraft.world.phys.Vec3 lastCrystalSample,@Nullable BlockPos door,long nextCheck,@Nullable Long root) {}
     private static final class State {
         final WayfindingDirectory directory;
         long surveyEpoch=SURVEY_EPOCH.get();
@@ -287,13 +287,16 @@ public final class Wayfinding {
 
     /** Confirm a cached Overworld site against resident terrain. No search or chunk load, for optics and arrival. */
     @Nullable public static Result observedOverworldSite(ServerLevel level,ResourceLocation target,BlockPos at){
+        return observedOverworldSite(level,target,at,null);
+    }
+    @Nullable private static Result observedOverworldSite(ServerLevel level,ResourceLocation target,BlockPos at,@Nullable Long root){
         if(!level.getServer().isSameThread()||!Level.OVERWORLD.equals(level.dimension())||level.isOutsideBuildHeight(at)
                 ||!level.getWorldBorder().isWithinBounds(at))return null;
         var type=WayfindingTargets.get(target);if(type==null||!type.dimension().equals(level.dimension()))return null;
         if(WayfindingTargets.crystal(type))return CrystalEntranceWitness.recheck(level,at)==CrystalEntranceWitness.Check.OPEN
                 ?new Result(Status.ENTRANCE,level.dimension(),at,"verified_crystal_mouth"):null;
         if(type.structure()==null)return null;
-        var current=WayfindingTargets.loaded(level,type,at.getX()>>4,at.getZ()>>4,at);
+        var current=WayfindingTargets.loadedForRoot(level,type,at.getX()>>4,at.getZ()>>4,at,root);
         return current!=null&&at.equals(current.position())?current:null;
     }
 
@@ -527,8 +530,10 @@ public final class Wayfinding {
     }
 
     /** Called when the player accepts a free, in-world area clue. No new task UI or background search. */
-    public static void follow(ServerPlayer player, ResourceLocation target) { followEntrance(player,target,null); }
-    static void followEntrance(ServerPlayer player,ResourceLocation target,@Nullable BlockPos door){
+    public static void follow(ServerPlayer player, ResourceLocation target) { followSite(player,target,null,null); }
+    static void followArea(ServerPlayer player,ResourceLocation target,@Nullable Long root){followSite(player,target,null,root);}
+    static void followEntrance(ServerPlayer player,ResourceLocation target,BlockPos door){followSite(player,target,door,null);}
+    private static void followSite(ServerPlayer player,ResourceLocation target,@Nullable BlockPos door,@Nullable Long root){
         if(!player.isAlive()||player.isCreative()||player.isSpectator()||player instanceof net.minecraftforge.common.util.FakePlayer)return;
         var l = player.serverLevel();
         var t = WayfindingTargets.get(target);
@@ -537,7 +542,7 @@ public final class Wayfinding {
         var state = LEVELS.computeIfAbsent(l,State::new);
         if (state.following.size() >= 64 && !state.following.containsKey(player.getUUID()))
             state.following.remove(state.following.keySet().iterator().next());
-        state.following.put(player.getUUID(), new Follow(target, l.getGameTime() + FOLLOW_TICKS,null,null,door==null?null:door.immutable(),Long.MIN_VALUE));
+        state.following.put(player.getUUID(), new Follow(target, l.getGameTime() + FOLLOW_TICKS,null,null,door==null?null:door.immutable(),Long.MIN_VALUE,root));
     }
 
     @SubscribeEvent public static void loaded(LevelEvent.Load event) {
@@ -568,10 +573,10 @@ public final class Wayfinding {
             if(!arrivalFooting(origin,at,player.onGround(),player.isInWater(),player.onClimbable()))return;
             // On a temporarily obstructed door, bound resident structure/route checks to one each second.
             long now=level.getGameTime();if(now<follow.nextCheck()&&follow.nextCheck()-now<=20)return;
-            var current=observedOverworldSite(level,target,at);
+            var current=observedOverworldSite(level,target,at,follow.root());
             if(current!=null&&current.status()==Status.ENTRANCE){
                 state.following.remove(player.getUUID());atThreshold(player,target);
-            }else state.following.put(player.getUUID(),new Follow(target,follow.until(),null,null,at,now+20));
+            }else state.following.put(player.getUUID(),new Follow(target,follow.until(),null,null,at,now+20,follow.root()));
             return;
         }
         if (WayfindingTargets.crystal(t)) {
@@ -584,18 +589,18 @@ public final class Wayfinding {
             // Minimal movement is sufficient; fast movement still cannot bypass physical terrain checks.
             double movement = previous == null ? 0 : position.distanceToSqr(previous);
             var attempted = mouth != null && mouth.equals(follow.lastCrystalApproach()) ? mouth : null;
-            state.following.put(player.getUUID(),new Follow(target,follow.until(),attempted,position,null,Long.MIN_VALUE));
+            state.following.put(player.getUUID(),new Follow(target,follow.until(),attempted,position,null,Long.MIN_VALUE,follow.root()));
             if (state.crystalObservation == null && mouth != null && attempted == null
                     && movement >= 0.0064 && movement <= 10.5625)
                 state.crystalObservation = new CrystalObservation(player,target,mouth);
             return;
         }
         if ((player.tickCount + player.getId()) % 40 != 0) return;
-        var result = WayfindingTargets.loaded(level,t, origin.getX() >> 4,origin.getZ() >> 4,origin);
+        var result=WayfindingTargets.loadedForRoot(level,t,origin.getX()>>4,origin.getZ()>>4,origin,follow.root());
         if (result != null && result.status() == Status.ENTRANCE
                 && horizontalDistance(origin,result.position()) <= 48L * 48) {
             state.directory.note(target,result.position(),result.evidence(),false);
-            state.following.put(player.getUUID(),new Follow(target,follow.until(),null,null,result.position(),Long.MIN_VALUE));
+            state.following.put(player.getUUID(),new Follow(target,follow.until(),null,null,result.position(),Long.MIN_VALUE,follow.root()));
             if(arrivalFooting(origin,result.position(),player.onGround(),player.isInWater(),player.onClimbable())){
                 state.following.remove(player.getUUID());atThreshold(player,target);
             }else arrivalCue(player,target,result.position());
@@ -619,13 +624,13 @@ public final class Wayfinding {
         if (follow == null || level.getGameTime() >= follow.until() || !follow.target().equals(observation.target())
                 || player.isRemoved() || !player.isAlive() || player.serverLevel() != level
                 || !observation.at().equals(CrystalEntranceWitness.approachAnchor(player.blockPosition()))) return;
-        state.following.put(player.getUUID(),new Follow(follow.target(),follow.until(),observation.at(),player.position(),null,Long.MIN_VALUE));
+        state.following.put(player.getUUID(),new Follow(follow.target(),follow.until(),observation.at(),player.position(),null,Long.MIN_VALUE,follow.root()));
         var entrance = CrystalEntranceWitness.observe(level,player.blockPosition());
         if (entrance != null) {
             state.directory.note(observation.target(),entrance,"verified_crystal_mouth",false);
             if(arrivalFooting(player.blockPosition(),entrance,player.onGround(),player.isInWater(),player.onClimbable())){
                 state.following.remove(player.getUUID());atThreshold(player,observation.target());
-            }else state.following.put(player.getUUID(),new Follow(follow.target(),follow.until(),null,null,entrance,Long.MIN_VALUE));
+            }else state.following.put(player.getUUID(),new Follow(follow.target(),follow.until(),null,null,entrance,Long.MIN_VALUE,follow.root()));
         }
     }
 

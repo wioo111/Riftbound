@@ -210,21 +210,26 @@ final class WayfindingTargets {
     }
 
     @Nullable static Wayfinding.Result loaded(ServerLevel level, Target t, int cx, int cz, BlockPos origin) {
-        var chunks = level.getChunkSource();
-        var local = chunks.getChunkNow(cx, cz);
-        if (local == null) return null;
-        return loadedStructure(level, t, local, t.structure(), origin);
+        return loadedForRoot(level,t,cx,cz,origin,null);
+    }
+    static boolean rootMatches(@Nullable Long expected,ChunkPos observed){
+        return expected==null||observed.toLong()==expected.longValue();
+    }
+    /** A chart with a real structure root must not silently terminate at a neighbouring structure of the same type. */
+    @Nullable static Wayfinding.Result loadedForRoot(ServerLevel level,Target t,int cx,int cz,BlockPos origin,@Nullable Long expected){
+        var local=level.getChunkSource().getChunkNow(cx,cz);
+        if(local==null||t==null||t.structure()==null)return null;
+        return loadedStructure(level,t,local,t.structure(),origin,expected);
     }
 
     @Nullable private static Wayfinding.Result loadedStructure(ServerLevel level, Target t, LevelChunk local,
-                                                                 ResourceLocation id,BlockPos origin) {
-        var chunks = level.getChunkSource();
+                                                                 ResourceLocation id,BlockPos origin,@Nullable Long expected) {
         var structure = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(id);
         if (structure == null) return null;
         if(structure instanceof BadlandsProductionTown && "badlands".equals(t.recipe())){
             // The gate can be seen from its own source chunk before the parent is resident.
             // Never request the root chunk just to read this clue.
-            var town=BadlandsProductionTown.loadedInstance(level,local).filter(i->townInBounds(level,i)).orElse(null);
+            var town=BadlandsProductionTown.loadedInstance(level,local).filter(i->rootMatches(expected,i.root())&&townInBounds(level,i)).orElse(null);
             if(town!=null){
                 if((local.getPos().equals(new ChunkPos(origin))||local.getPos().equals(new ChunkPos(town.entryFeet())))
                         &&Wayfinding.horizontalDistance(origin,town.entryFeet())<=80L*80L
@@ -234,7 +239,7 @@ final class WayfindingTargets {
             }
         }
         if(structure instanceof LostVillageProductionStructure&&lostSurvey(t)){
-            var v=LostVillageProductionStructure.loadedInstance(level,local).filter(i->lostInBounds(level,i)).orElse(null);
+            var v=LostVillageProductionStructure.loadedInstance(level,local).filter(i->rootMatches(expected,i.root())&&lostInBounds(level,i)).orElse(null);
             if(v!=null){
                 if((local.getPos().equals(new ChunkPos(origin))||local.getPos().equals(new ChunkPos(v.entryFeet())))
                         &&Wayfinding.horizontalDistance(origin,v.entryFeet())<=80L*80L&&LostVillageMapRoute.open(level,v))
@@ -242,16 +247,26 @@ final class WayfindingTargets {
                 return lostArea(level,v);
             }
         }
-        var best = fromStart(level, t, local.getStartForStructure(structure), origin);
+        var own=rootMatches(expected,local.getPos())?local.getStartForStructure(structure):null;
+        var best=own!=null&&rootMatches(expected,own.getChunkPos())?fromStart(level,t,own,origin):null;
         var refs = local.getReferencesForStructure(structure);
-        if (refs.size() > MAX_REFERENCES) return best;
-        for (var i = refs.iterator(); i.hasNext();) {
-            long ref = i.nextLong();
-            if (ref == local.getPos().toLong()) continue;
-            LevelChunk root = chunks.getChunkNow(ChunkPos.getX(ref), ChunkPos.getZ(ref));
-            if (root != null) best = better(best, fromStart(level, t, root.getStartForStructure(structure), origin), origin);
+        if(expected!=null){
+            long ref=expected.longValue();
+            if(ref==local.getPos().toLong()||!refs.contains(ref))return best;
+            return better(best,referencedSite(level,t,structure,origin,ref),origin);
+        }
+        if(refs.size()>MAX_REFERENCES)return best;
+        for(var i=refs.iterator();i.hasNext();){
+            long ref=i.nextLong();
+            if(ref!=local.getPos().toLong())best=better(best,referencedSite(level,t,structure,origin,ref),origin);
         }
         return best;
+    }
+
+    @Nullable private static Wayfinding.Result referencedSite(ServerLevel level,Target t,net.minecraft.world.level.levelgen.structure.Structure structure,BlockPos origin,long ref){
+        var root=level.getChunkSource().getChunkNow(ChunkPos.getX(ref),ChunkPos.getZ(ref));
+        var start=root==null?null:root.getStartForStructure(structure);
+        return start!=null&&start.getChunkPos().toLong()==ref?fromStart(level,t,start,origin):null;
     }
 
     @Nullable private static Wayfinding.Result fromStart(ServerLevel level, Target t,
