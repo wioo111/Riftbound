@@ -62,7 +62,7 @@ public final class VillageTrailLoot extends LootModifier {
         var table=cx.getQueriedLootTableId();
         if(table==null || !table.equals(new ResourceLocation("minecraft","chests/village/village_cartographer"))
                 && !table.equals(new ResourceLocation("riftstrata","chests/long_night/cartographer")))return loot;
-        if(level.getServer().getLootData().getLootTable(table).getParamSet()!=LootContextParamSets.CHEST||!FieldRouteLoot.hasRoom(chest,loot))return loot;
+        if(level.getServer().getLootData().getLootTable(table).getParamSet()!=LootContextParamSets.CHEST||!net.minecraft.world.phys.Vec3.atCenterOf(at).equals(origin)||!FieldRouteLoot.nativeUnpack(false)||!FieldRouteLoot.hasRoom(chest,loot))return loot;
         for(var stack:loot)if(VillageWayfinding.mapTarget(stack)!=null || (stack.is(Items.WRITTEN_BOOK)
                 &&stack.hasTag()&&stack.getTag().getBoolean("RiftstrataCartographerClue")))return loot;
         if(cx.getRandom().nextFloat()<chance){

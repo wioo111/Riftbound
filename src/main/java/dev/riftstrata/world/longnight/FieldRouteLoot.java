@@ -37,6 +37,28 @@ final class FieldRouteLoot {
         Map.entry("riftstrata:chests/corruption_cache","crimson_nest"),
         Map.entry("riftstrata:chests/wilderness/altar","corruption_ravine"));
     private FieldRouteLoot(){}
+    private static final StackWalker FRAMES=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
+    private static final java.lang.invoke.MethodType FILL=java.lang.invoke.MethodType.methodType(void.class,
+        net.minecraft.world.Container.class,net.minecraft.world.level.storage.loot.LootParams.class,long.class);
+    private static final java.lang.invoke.MethodType UNPACK=java.lang.invoke.MethodType.methodType(void.class,net.minecraft.world.entity.player.Player.class);
+    // The actual original caller proves which kind of inventory is being opened. Nearby existing chests and a
+    // matching ORIGIN alone do not: a standalone table preview may use exactly that same position and seed.
+    // Both descriptors have exactly one method in their stock class (checked against the pinned Forge bytes).
+    // Run only on supported tables at genuine candidate inventories, never per tick or for general loot.
+    static boolean nativeUnpack(boolean cart){
+        var owner=cart?net.minecraft.world.entity.vehicle.ContainerEntity.class:RandomizableContainerBlockEntity.class;
+        return FRAMES.walk(frames->{
+            var it=frames.limit(32).iterator();
+            while(it.hasNext()){
+                var f=it.next();
+                if(f.getDeclaringClass()!=net.minecraft.world.level.storage.loot.LootTable.class||!FILL.equals(f.getMethodType()))continue;
+                if(!it.hasNext())return false;
+                var caller=it.next();
+                return caller.getDeclaringClass()==owner&&UNPACK.equals(caller.getMethodType());
+            }
+            return false;
+        });
+    }
     // Vanilla splits stock to fill at most its available cells. A clue must never push an original item off the end.
     // Count the real filled slots without touching a still-sealed inventory or invoking its unpack twice.
     static boolean hasRoom(RandomizableContainerBlockEntity chest,ObjectArrayList<ItemStack> loot){
@@ -72,11 +94,11 @@ final class FieldRouteLoot {
             // Vanilla mine rewards come from cart entities, not imaginary barrels along rails.
             var carts=level.getEntitiesOfClass(MinecartChest.class,new AABB(at),v->v.isAlive()&&v.position().distanceToSqr(vec)<1);
             if(carts.size()!=1)return true;
-            var cart=carts.get(0);if(cart.getLootTable()!=null)return true;
+            var cart=carts.get(0);if(cart.getLootTable()!=null||!cart.position().equals(vec)||!nativeUnpack(true))return true;
             int empty=0;for(var stack:cart.getItemStacks())if(stack.isEmpty())empty++;
             if(!spare(loot,empty,cart.getMaxStackSize()))return true;
             if(level.getBiome(at).is(BiomeTags.IS_BADLANDS))name="wild_badlands_settlement";
-        }else if(!(c.getBlockEntity(at) instanceof RandomizableContainerBlockEntity chest)||!hasRoom(chest,loot))return true;
+        }else if(!(c.getBlockEntity(at) instanceof RandomizableContainerBlockEntity chest)||!net.minecraft.world.phys.Vec3.atCenterOf(at).equals(vec)||!nativeUnpack(false)||!hasRoom(chest,loot))return true;
         var target=new ResourceLocation("riftstrata",name);
         // No permanent 'seen' flag or progress gate. A lost record can be found again at another place.
         if(loot.stream().anyMatch(stack->target.equals(VillageWayfinding.fieldTarget(stack))))return true;

@@ -180,6 +180,10 @@ public final class NativeRecovery {
                     var box=(net.minecraft.world.level.block.entity.ChestBlockEntity)chunk.getBlockEntity(at);check(box!=null,"field block entity");
                     box.setLootTable(table,seed);box.unpackLootTable(p);after=contents(box);
                 }
+                // Exact origin/table and an already-open real container, but no real unpack caller.
+                var preview=lt.getRandomItems(params,seed);
+                check(preview.stream().noneMatch(item->VillageWayfinding.fieldTarget(item)!=null)&&stock(ordinary).equals(stock(preview)),
+                    "standalone preview against a real container produced a field chart "+table);
                 check(stock(ordinary).equals(stock(after)),"native field record displaced seeded stock "+table);
                 var added=after.stream().filter(item->target.equals(VillageWayfinding.fieldTarget(item))).toList();
                 check(added.size()==1&&added.get(0).getCount()==1,"field clue absence/duplication "+table);
@@ -208,7 +212,7 @@ public final class NativeRecovery {
             n++;
         }
         check(n==14&&w.getForcedChunks().isEmpty(),"field inventory tests count or forced chunks");
-        log("PASS_FIELD_RECORDS actualChestTables=13 actualMinecartTables=1 sourceLessLocations=14 seededStockComparisons=14 saveReload=14 duplicateOwned=true fullChestUntouched=true naturalLootDiscovery=false");
+        log("PASS_FIELD_RECORDS actualChestTables=13 actualMinecartTables=1 sourceLessLocations=14 openContainerPreviewsRejected=14 seededStockComparisons=14 saveReload=14 duplicateOwned=true fullChestUntouched=true naturalLootDiscovery=false");
     }
     void setup(ItemStack result,boolean exhausted){
         o=new MerchantOffer(new ItemStack(Items.EMERALD,2),new ItemStack(Items.COMPASS),result.copy(),4,1,0F);

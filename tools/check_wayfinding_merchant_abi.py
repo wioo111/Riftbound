@@ -72,6 +72,15 @@ def main():
         assert move and take and min(move)<max(take)
         tcalls=result.calls('onTake','('+P+I+')V')
         assert any(cl==item+'trading/MerchantOffer' and n=='take' for cl,n,_ in tcalls)
+        # LootContext ORIGIN and a resident open container are not alone proof of native initial fill.
+        base='net/minecraft/world/level/storage/loot/'
+        fill=('fill','(Lnet/minecraft/world/Container;L'+base+'LootParams;J)V');unpack='('+P+')V'
+        native_table=cls(base+'LootTable')
+        assert [k for k in native_table.methods if k[1]==fill[1]]==[fill]
+        for owner,name in [('net/minecraft/world/level/block/entity/RandomizableContainerBlockEntity','unpackLootTable'),('net/minecraft/world/entity/vehicle/ContainerEntity','unpackChestVehicleLootTable')]:
+            owner_class=cls(owner);assert [k for k in owner_class.methods if k[1]==unpack]==[(name,unpack)]
+            assert owner_class.calls(name,unpack).count((base+'LootTable',*fill))==1
+        print('PASS actual Forge bytecode: exact native randomizable-container and chest-cart unpack each directly call the same unique LootTable.fill descriptor; no transformed class or JVM needed for this static check.')
         normal=cls(inv+'AbstractContainerMenu')
         assert any(any(n=='mayPickup' for _,n,_ in normal.calls(*m)) for m in normal.methods if m[0]=='doClick')
     print('PASS actual mapped Forge bytecode: inherited mayPickup and vanilla doClick; quickMoveStack moves before onTake; MerchantOffer.take consumes; native price/stock copy ABI. Static binary evidence only.')
