@@ -21,7 +21,8 @@ def edits(blob,patch):
     def val(t,path):
         if path in patch:
             want,v=patch[path];assert t==want and path not in touched;touched.add(path)
-            if t in (3,5):take(4);out.extend(struct.pack('>i'if t==3 else'>f',v))
+            if t==1:take(1);out.extend(struct.pack('>b',v))
+            elif t in (3,5):take(4);out.extend(struct.pack('>i'if t==3 else'>f',v))
             elif t==8:take(struct.unpack('>H',take(2))[0]);s=v.encode();out.extend(struct.pack('>H',len(s))+s)
             else:raise ValueError(t)
         elif t in (1,2,3,4,5,6):cp((0,1,2,4,8,4,8)[t])
@@ -34,7 +35,7 @@ def edits(blob,patch):
             while (tt:=u8()):k=name();val(tt,path+(k,))
         else:raise ValueError(t)
     t=u8();assert t==10;name();val(t,());assert stream.read()==b''and touched==set(patch);return bytes(out)
-def prepare(world,receipt,receipt_sha,rev,diagnostic=False,view="approach"):
+def prepare(world,receipt,receipt_sha,rev,diagnostic=False,view="approach",stagedTour=False):
     assert view in ("approach","market","saloon-street","upper-walk")
     receipt=receipt.resolve(strict=True);assert digest(receipt)==receipt_sha and receipt.is_relative_to(WORK.resolve())and not world.exists()
     r=json.loads(receipt.read_bytes());assert r['bind']['source']==rev and r['mode']in('physical','cold')and (r['passed']or diagnostic) and r['clean']
@@ -70,6 +71,8 @@ def prepare(world,receipt,receipt_sha,rev,diagnostic=False,view="approach"):
     shutil.copytree(orig,world,ignore=shutil.ignore_patterns('session.lock'));assert tree(world)==before
     p=world/'level.dat';raw=gzip.decompress(p.read_bytes());old=nbt_lite(raw)['Data'];assert 'Player'not in old and not (world/'playerdata/29553319-af1c-3b7e-bdd8-36de7bfa00a1.dat').exists()
     patch={('Data','SpawnX'):(3,x),('Data','SpawnY'):(3,y),('Data','SpawnZ'):(3,z),('Data','SpawnAngle'):(5,yaw),('Data','GameRules','spawnRadius'):(8,'0')}
+    if stagedTour:assert old['allowCommands']==0;patch[('Data','allowCommands')]=(1,1)
     new=edits(raw,patch);after=nbt_lite(new)['Data'];expect=dict(old,SpawnX=x,SpawnY=y,SpawnZ=z,SpawnAngle=yaw,GameRules={**old['GameRules'],'spawnRadius':'0'})
+    if stagedTour:expect['allowCommands']=1
     assert after==expect;p.write_bytes(gzip.compress(new,mtime=0));snap=tree(world);assert {k for k in snap if snap[k]!=before[k]}=={'level.dat'}and tree(orig)==before
-    return dict(source=rev,originalSourceView=view,diagnosticOnly=bool(diagnostic),nativePhysicalPassed=bool(r['passed']),coldNativeReceipt=receipt_sha,nativeRoot=r['root'],expectedFeet=[x,y,z],expectedLocalLookAt=aim,yaw=yaw,actualSupport=state(y-1),clearSkyThroughY=319,changedCopyFiles=['level.dat'],unchangedOriginal=tree(orig)==before,scope='staged source-anchored view only; client default first join may override SpawnAngle. No general arrival or physical walking claim')
+    return dict(source=rev,origin=desc['origin'],rotation=rot,enabledCommandsOnPrivateCopyOnly=stagedTour,originalSourceView=view,diagnosticOnly=bool(diagnostic),nativePhysicalPassed=bool(r['passed']),coldNativeReceipt=receipt_sha,nativeRoot=r['root'],expectedFeet=[x,y,z],expectedLocalLookAt=aim,yaw=yaw,actualSupport=state(y-1),clearSkyThroughY=319,changedCopyFiles=['level.dat'],unchangedOriginal=tree(orig)==before,scope='staged source-anchored view only; client default first join may override SpawnAngle. No general arrival or physical walking claim')

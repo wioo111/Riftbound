@@ -8,7 +8,8 @@ from restore_toolchain import digest
 from saved_upgrade import checked_clone
 
 def main():
-    a=argparse.ArgumentParser();a.add_argument('--sole-java-slot',required=True);g=a.add_mutually_exclusive_group(required=True);g.add_argument('--old-synthetic-archive',type=Path);g.add_argument('--physical-receipt',type=Path);a.add_argument('--archive-sha',required=True);a.add_argument('--id',default='client-onejar');a.add_argument('--diagnose-failed-town',action='store_true');a.add_argument('--art-view',choices=('approach','market','saloon-street','upper-walk'),default='approach');a.add_argument('--open-advancements',action='store_true');a.add_argument('--journal-review-seconds',type=int,choices=(0,45,90),default=0);a.add_argument('--language',choices=('zh_cn','en_us'),default='en_us');v=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument('--sole-java-slot',required=True);g=a.add_mutually_exclusive_group(required=True);g.add_argument('--old-synthetic-archive',type=Path);g.add_argument('--physical-receipt',type=Path);a.add_argument('--archive-sha',required=True);a.add_argument('--id',default='client-onejar');a.add_argument('--diagnose-failed-town',action='store_true');a.add_argument('--art-view',choices=('approach','market','saloon-street','upper-walk'),default='approach');a.add_argument('--staged-tour',action='store_true');a.add_argument('--open-advancements',action='store_true');a.add_argument('--journal-review-seconds',type=int,choices=(0,45,90),default=0);a.add_argument('--language',choices=('zh_cn','en_us'),default='en_us');v=a.parse_args()
+    assert not v.staged_tour or v.physical_receipt and v.art_view=='saloon-street'
     assert not v.journal_review_seconds or v.open_advancements
     assert re.fullmatch('[0-9a-f]{64}|[0-9a-f]{40}',v.sole_java_slot)and re.fullmatch('[a-zA-Z0-9._-]+',v.id)
     assert subnet_ok()and shutil.disk_usage(WORK).free>5*1024**3 and subprocess.run(['pgrep','-x','java'],stdout=subprocess.DEVNULL).returncode==1
@@ -19,7 +20,7 @@ def main():
     assert not v.diagnose_failed_town or v.physical_receipt
     if v.physical_receipt:
         from staged_view import prepare
-        donor=prepare(game/'saves/NativeQA',archive,v.archive_sha,v.sole_java_slot,v.diagnose_failed_town,v.art_view);(out/'actual-town-staged-view.json').write_text(json.dumps(donor,indent=2)+'\n')
+        donor=prepare(game/'saves/NativeQA',archive,v.archive_sha,v.sole_java_slot,v.diagnose_failed_town,v.art_view,v.staged_tour);(out/'actual-town-staged-view.json').write_text(json.dumps(donor,indent=2)+'\n')
     else:
         donor=checked_clone(archive,v.archive_sha,game/'saves/NativeQA');assert donor['cleanSave']
     (game/'config').mkdir();(game/'config/fml.toml').write_text('versionCheck=false\n');(game/'options.txt').write_text(f'onboardAccessibility:false\ntutorialStep:none\nrawMouseInput:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:20\nenableVsync:false\nfullscreen:false\nautoJump:false\nlang:{v.language}\nsoundCategory_master:0.0\n')
@@ -61,7 +62,10 @@ def main():
                 for s in client.stdout:q.put(s)
                 q.put(None)
             threading.Thread(target=pump,daemon=True).start();begin=time.monotonic();closed=None
-            check=Checkpoint(out,display,env,capture);reviewUntil=None
+            check=Checkpoint(out,display,env,capture);reviewUntil=None;tour=[];tourN=0;tourSent=None;confirmed=[]
+            if v.staged_tour:
+                from client_art_tour import itinerary,enter
+                tour=itinerary(donor,game/'saves/NativeQA');(out/'actual-authored-tour.json').write_text(json.dumps(tour,indent=2)+'\n')
             with clog.open('x')as raw:
                 while True:
                     now=time.monotonic()
@@ -70,11 +74,18 @@ def main():
                     if guiSeen and not join:check.step(now)
                     if join and now-join>12 and not snaps:
                         snaps.append(capture('actual-integrated-client-frame.png'));(out/'window-tree.log').write_bytes(subprocess.check_output(['xwininfo','-root','-tree'],env=env))
+                    elif join and snaps and tourN<len(tour)and not closed:
+                        if tourSent is None:
+                            enter(check,tour[tourN]);tourSent=time.monotonic()
+                        elif len(confirmed)>tourN and now-tourSent>4:
+                            snaps.append(capture('actual-art-'+tour[tourN]['view']+'.png'));tourN+=1;tourSent=None
+                        elif now-tourSent>25:
+                            reason='native command confirmation absent';break
                     elif join and v.art_view=='market' and not closed and len(snaps)<4 and now-join>12+len(snaps)*6:
                         check.look(600)
                         time.sleep(1.4)
                         snaps.append(capture('actual-market-turn-%02d.png'%len(snaps)))
-                    worldTarget=4 if v.art_view=='market' else 1
+                    worldTarget=(1+len(tour)) if tour else 4 if v.art_view=='market' else 1
                     if len(snaps)==worldTarget and v.open_advancements and not closed and now-join>12+(worldTarget-1)*6+3:
                         check.journal();time.sleep(3)
                         snaps.append(capture('actual-L-advancements.png'))
@@ -98,6 +109,12 @@ def main():
                     raw.write(line);raw.flush()
                     if 'Backend library: LWJGL'in line:guiSeen=True
                     if 'joined the game'in line and 'RiftstrataQA' in line:join=now
+                    if tourSent is not None and tourN<len(tour)and len(confirmed)==tourN and 'RiftstrataQA' in line and ('Teleported' in line or '传送' in line):
+                        # Only actual server command feedback with the intended x/y/z counts; a typed command echo never suffices.
+                        coord=tour[tourN]['feet'];tail=line.split('Teleported')[-1] if 'Teleported' in line else line
+                        saw=[float(z)for z in re.findall(r'(?<![\d.])-?\d+(?:\.\d+)?',tail)]
+                        if any(all(abs(n-b)<.011 for n,b in zip(saw[i:i+3],coord))for i in range(len(saw)-2)):
+                            confirmed.append(dict(view=tour[tourN]['view'],line=line.strip()))
                     if '/ERROR]'in line or '/FATAL]'in line:errors.append(line.strip())
             if not snaps and guiSeen and client.poll()is None:snaps.append(capture('actual-intermediate-client-frame.png'))
     finally:
@@ -110,7 +127,7 @@ def main():
         if server is not None and server.poll()is None:server.terminate();server.wait(timeout=8)
         auth.unlink(missing_ok=True)
     ok=guiSeen and join and snaps and rc==0 and not reason and digest(archive)==v.archive_sha
-    report=dict(sourceCommit=v.sole_java_slot,production=r['production'],official=digest(O/'official-receipt.json'),actualForgeClient=True,onlyOneProductionJar=True,offlineSyntheticIdentity=True,stagedRoadSpawn=bool(v.physical_receipt and v.art_view=='approach'),stagedView=v.art_view if v.physical_receipt else None,attemptedNativeAdvancementKey=bool(v.open_advancements),journalInspectionSeconds=v.journal_review_seconds,requestedNativeLanguage=v.language,physicalAcceptance=donor.get('nativePhysicalPassed'),diagnosticFailedTown=bool(v.diagnose_failed_town),inputSHA=v.archive_sha,newestOriginalUntouched=digest(archive)==v.archive_sha,rendererInitialized=bool(guiSeen),joinedWorld=bool(join),cleanExit=rc==0,reason=reason,errorLines=errors,screenshots=snaps,passed=bool(ok),scope='Real graphical Forge cold start and closed prior synthetic save on private cloud Mesa display. File-level image verification still required. No unassisted route, sound, combat, FPS or full feature claim.')
+    report=dict(sourceCommit=v.sole_java_slot,production=r['production'],official=digest(O/'official-receipt.json'),actualForgeClient=True,commandAssistedTour=bool(v.staged_tour),tourServerConfirmations=confirmed if v.staged_tour else [],onlyOneProductionJar=True,offlineSyntheticIdentity=True,stagedRoadSpawn=bool(v.physical_receipt and v.art_view=='approach'),stagedView=v.art_view if v.physical_receipt else None,attemptedNativeAdvancementKey=bool(v.open_advancements),journalInspectionSeconds=v.journal_review_seconds,requestedNativeLanguage=v.language,physicalAcceptance=donor.get('nativePhysicalPassed'),diagnosticFailedTown=bool(v.diagnose_failed_town),inputSHA=v.archive_sha,newestOriginalUntouched=digest(archive)==v.archive_sha,rendererInitialized=bool(guiSeen),joinedWorld=bool(join),cleanExit=rc==0,reason=reason,errorLines=errors,screenshots=snaps,passed=bool(ok),scope='Real graphical Forge cold start and closed prior synthetic save on private cloud Mesa display. File-level image verification still required. No unassisted route, sound, combat, FPS or full feature claim.')
     (out/'client-receipt.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report));return 0 if ok else 2
 
 def subnet_ok():return os.name=='posix'and Path('/proc/meminfo').is_file()
