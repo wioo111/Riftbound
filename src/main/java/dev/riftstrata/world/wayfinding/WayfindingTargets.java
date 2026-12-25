@@ -213,8 +213,11 @@ final class WayfindingTargets {
             if(!exactMarine(level,t,start))return null;
             var source=(MarineAdaptivePiece)start.getPieces().get(0);
             var at=source.authoredBox().getCenter();
-            // This verifies the complete persisted layout only. No SEA entrance,
-            // paid OPEN chart, or fallback to the historical three-block buoy.
+            if(abyssSurvey(t)){
+                var open=MarineEntranceRoute.open(level,start,source,origin);
+                if(open!=null)return new Wayfinding.Result(ENTRANCE,level.dimension(),open,"verified_abyss_breathing_route");
+            }
+            // A complete layout by itself certifies a district, never a usable entrance.
             Long root=abyssSurvey(t)?Long.valueOf(start.getChunkPos().toLong()):null;
             return new Wayfinding.Result(AREA,level.dimension(),at,"generated_structure_area",root);
         }
