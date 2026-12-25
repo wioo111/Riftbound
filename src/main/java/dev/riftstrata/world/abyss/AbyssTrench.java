@@ -57,32 +57,45 @@ public final class AbyssTrench extends Structure {
     }
 
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
-        var g = c.chunkGenerator();
-        int sea = g.getSeaLevel();
-        if (sea - BOTTOM < c.heightAccessor().getMinBuildHeight() + 8
-            || sea + 5 >= c.heightAccessor().getMaxBuildHeight()) return Optional.empty();
-        var center = c.chunkPos().getMiddleBlockPosition(0);
-        int cx = center.getX(), cz = center.getZ();
-        for (int dx : new int[]{-HALF_X, 0, HALF_X}) {
-            for (int dz : new int[]{-HALF_Z, 0, HALF_Z}) {
-                int x = cx + dx, z = cz + dz;
-                int depth = continuousWaterDepth(g.getBaseColumn(x, z, c.heightAccessor(), c.randomState()), sea);
-                if (depth < 18 || depth > 39) return Optional.empty();
+        var plan=nativePlan(c,null);
+        if(plan.verdict()!=dev.riftstrata.world.reshape.NativeStructureProtection.Verdict.CLEAR||plan.pieces().isEmpty())return Optional.empty();
+        return Optional.of(new GenerationStub(plan.point(),builder->plan.pieces().forEach(builder::addPiece)));
+    }
+    public static MarineAdaptivePiece.Plan nativePlan(GenerationContext c,net.minecraft.world.level.chunk.ChunkGeneratorStructureState confined){
+        var unknown=dev.riftstrata.world.reshape.NativeStructureProtection.Verdict.UNKNOWN;
+        var conflict=dev.riftstrata.world.reshape.NativeStructureProtection.Verdict.CONFLICT;
+        var clear=dev.riftstrata.world.reshape.NativeStructureProtection.Verdict.CLEAR;
+        try{
+            var g=c.chunkGenerator();int sea=g.getSeaLevel(),lo=c.heightAccessor().getMinBuildHeight()+1,hi=c.heightAccessor().getMaxBuildHeight()-1;
+            if(hi-lo<54)return MarineAdaptivePiece.Plan.failure(conflict); // real world bounds only
+            int base=Math.max(lo,Math.min(hi-52,sea-BOTTOM));
+            int cx=c.chunkPos().getMiddleBlockX(),cz=c.chunkPos().getMiddleBlockZ();
+            var point=new BlockPos(cx,Math.max(lo,Math.min(hi,sea-12)),cz);
+            if(!c.validBiome().test(c.biomeSource().getNoiseBiome(cx>>2,point.getY()>>2,cz>>2,c.randomState().sampler())))return MarineAdaptivePiece.Plan.failure(conflict);
+            var pool=c.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL).getHolder(POOL);
+            if(pool.isEmpty()||pool.get().value().size()==0)return MarineAdaptivePiece.Plan.failure(unknown);
+            var elem=pool.get().value().getRandomTemplate(c.random());
+            var enc=StructurePoolElement.CODEC.encodeStart(RegistryOps.create(JsonOps.INSTANCE,c.registryAccess()),elem).result();
+            if(enc.isEmpty()||!enc.get().isJsonObject())return MarineAdaptivePiece.Plan.failure(unknown);
+            var j=enc.get().getAsJsonObject();
+            if(!matches(j.get("element_type"),"minecraft:single_pool_element")||!matches(j.get("processors"),"minecraft:empty")||!matches(j.get("projection"),"rigid"))return MarineAdaptivePiece.Plan.failure(unknown);
+            String root;
+            if(matches(j.get("location"),"riftstrata:abyss/trench_living"))root=RandomSource.create(c.seed()^c.chunkPos().toLong()^POCKET_SALT).nextInt(4)==0?"abyss/trench_living_wreck_pocket_route":"abyss/trench_living_route";
+            else if(matches(j.get("location"),"riftstrata:abyss/thermal_living"))root="abyss/thermal_living_route";
+            else return MarineAdaptivePiece.Plan.failure(unknown);
+            int surface=g.getBaseHeight(cx-11,cz-6,net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
+            int upper=Math.min(hi,Math.max(base+52,surface+1));
+            var center=new BlockPos(cx,base,cz);var survey=confined==null?dev.riftstrata.world.reshape.NativeStructureProtection.begin(c):dev.riftstrata.world.reshape.NativeStructureProtection.begin(c,confined);
+            int first=RandomSource.create(c.seed()^c.chunkPos().toLong()^0x4d4152494e45L).nextBoolean()?1:-1;boolean unresolved=false;
+            for(int sign:new int[]{first,-first}){
+                var p=OceanDistrictLayout.build(c,center,root,sign,upper);if(p.isEmpty()){unresolved=true;continue;}
+                var v=MarineAdaptivePiece.stock(c,survey,p.get());
+                if(v==clear)v=MarineAdaptivePiece.higher(c,survey,p.get(),"riftstrata:abyss_trench","riftstrata:wild_badlands_settlement",8);
+                if(v==clear)return new MarineAdaptivePiece.Plan(clear,p.get(),point);
+                if(v==unknown)unresolved=true;
             }
-        }
-
-        var pool = c.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL).getHolder(POOL);
-        if (pool.isEmpty() || pool.get().value().size() == 0) return Optional.empty();
-        var original = pool.get().value().getRandomTemplate(c.random());
-        if (original == EmptyPoolElement.INSTANCE) return Optional.empty();
-        var anchor = new BlockPos(cx - HALF_X, sea - BOTTOM, cz - HALF_Z);
-        var element = wreckPocketOrOriginal(c, anchor, original);
-        var box = element.getBoundingBox(c.structureTemplateManager(), anchor, Rotation.NONE);
-        if (box.getXSpan() != HALF_X * 2 + 1 || box.getZSpan() != HALF_Z * 2 + 1 || box.getYSpan() != 53)
-            return Optional.empty();
-        return Optional.of(new GenerationStub(new BlockPos(cx, sea - 12, cz), builder ->
-            builder.addPiece(new PoolElementStructurePiece(c.structureTemplateManager(), element, anchor,
-                element.getGroundLevelDelta(), Rotation.NONE, box))));
+            return MarineAdaptivePiece.Plan.failure(unresolved?unknown:conflict);
+        }catch(RuntimeException unavailable){return MarineAdaptivePiece.Plan.failure(unknown);}
     }
     private static boolean originalExtent(BoundingBox box) {
         return box.getXSpan() == HALF_X * 2 + 1 && box.getZSpan() == HALF_Z * 2 + 1 && box.getYSpan() == 53;

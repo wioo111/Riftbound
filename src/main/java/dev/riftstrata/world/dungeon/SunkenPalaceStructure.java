@@ -63,37 +63,51 @@ public final class SunkenPalaceStructure extends Structure {
     }
 
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
-        var start=new BlockPos(c.chunkPos().getMiddleBlockX(),-1,c.chunkPos().getMiddleBlockZ());
-        // Depth one includes its connector-free root on Forge 1.20.1.
-        var result=JigsawPlacement.addPieces(c,startPool,Optional.empty(),1,start,false,
-            Optional.of(Heightmap.Types.OCEAN_FLOOR_WG),28);
-        if(result.isEmpty()) return Optional.empty();
-        var stub=result.get();
-        var builder=stub.getPiecesBuilder();
-        var pieces=builder.build().pieces();
-        if(pieces.size()!=1 || !(pieces.get(0) instanceof PoolElementStructurePiece root)) return Optional.empty();
-        // This only reserves possible competing XZ envelopes; never asks for their chunks.
-        if (PalaceOceanReservations.blocksPalace(c,root.getBoundingBox(),root.getPosition(),root.getRotation())) return Optional.empty();
-        int floor=root.getPosition().getY(), sea=c.chunkGenerator().getSeaLevel();
-        if(floor < c.heightAccessor().getMinBuildHeight()+4 || floor+14>=sea) return Optional.empty();
-        // Sample every fixed support/roof column; reject cave air, ridges/floors too high or any dry breach.
-        for(int x:new int[]{3,9,15}) for(int z:new int[]{3,11,19}) {
-            var column=column(c,root,x,z);
-            var mud=column.getBlock(floor-1);
-            var at=column.getBlock(floor);
-            if(mud.isAir() || !mud.getFluidState().isEmpty() || at.isAir()
-                    // Only the two lower cells inside the authored interior may contain vanilla seabed stone.
-                    || !pressure(floor+2,floor+3,y->lowerInterior(column.getBlock(y)))
-                    || !pressure(floor+4,floor+12,y->wet(column,y))) return Optional.empty();
-        }
-        // Both wet lanes remain valid. For the two verified stock templates, the sealed
-        // facade is not an exit; a single validated wet entrance is sufficient.
-        boolean wetA=mouth(c,root,PalaceOceanReservations.FRONT_A,PalaceOceanReservations.FRONT_NEAR,PalaceOceanReservations.FRONT_FAR,floor);
-        boolean wetB=mouth(c,root,PalaceOceanReservations.FRONT_B,PalaceOceanReservations.FRONT_NEAR,PalaceOceanReservations.FRONT_FAR,floor);
-        if(!(wetA&&wetB) && (!wetA&&!wetB || !acceptsFront(wetA,wetB,verifiedFront(c,root)))) return Optional.empty();
-        return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
+        var plan=nativePlan(c,null);
+        if(plan.verdict()!=dev.riftstrata.world.reshape.NativeStructureProtection.Verdict.CLEAR||plan.pieces().isEmpty())return Optional.empty();
+        return Optional.of(new GenerationStub(plan.point(),builder->plan.pieces().forEach(builder::addPiece)));
     }
-
+    public dev.riftstrata.world.abyss.MarineAdaptivePiece.Plan nativePlan(GenerationContext c,net.minecraft.world.level.chunk.ChunkGeneratorStructureState confined){
+        var unknown=dev.riftstrata.world.reshape.NativeStructureProtection.Verdict.UNKNOWN;
+        var conflict=dev.riftstrata.world.reshape.NativeStructureProtection.Verdict.CONFLICT;
+        var clear=dev.riftstrata.world.reshape.NativeStructureProtection.Verdict.CLEAR;
+        try{
+            int sea=c.chunkGenerator().getSeaLevel(),lo=c.heightAccessor().getMinBuildHeight()+1,hi=c.heightAccessor().getMaxBuildHeight()-1;
+            if(hi-lo<15)return dev.riftstrata.world.abyss.MarineAdaptivePiece.Plan.failure(conflict);
+            var start=new BlockPos(c.chunkPos().getMiddleBlockX(),-1,c.chunkPos().getMiddleBlockZ());
+            // Preserve the actual stock weighted pool draw, native rotation and original biome point.
+            var result=JigsawPlacement.addPieces(c,startPool,Optional.empty(),1,start,false,Optional.of(Heightmap.Types.OCEAN_FLOOR_WG),28);
+            if(result.isEmpty())return dev.riftstrata.world.abyss.MarineAdaptivePiece.Plan.failure(unknown);
+            var stub=result.get();var parts=stub.getPiecesBuilder().build().pieces();
+            if(parts.size()!=1||!(parts.get(0) instanceof PoolElementStructurePiece root))return dev.riftstrata.world.abyss.MarineAdaptivePiece.Plan.failure(unknown);
+            var point=stub.position();if(!c.validBiome().test(c.biomeSource().getNoiseBiome(point.getX()>>2,point.getY()>>2,point.getZ()>>2,c.randomState().sampler())))return dev.riftstrata.world.abyss.MarineAdaptivePiece.Plan.failure(conflict);
+            int front=verifiedFront(c,root);if(front==0)return dev.riftstrata.world.abyss.MarineAdaptivePiece.Plan.failure(unknown);
+            var id=new net.minecraft.resources.ResourceLocation("riftstrata",front==PalaceOceanReservations.FRONT_A?"ancient/expansion_sunken_palace_0":"ancient/expansion_sunken_palace_1");
+            int floor=Math.max(lo,Math.min(Math.min(hi-12,sea-16),root.getPosition().getY()));
+            var original=new BlockPos(root.getPosition().getX(),floor,root.getPosition().getZ());var rotation=root.getRotation();
+            var survey=confined==null?dev.riftstrata.world.reshape.NativeStructureProtection.begin(c):dev.riftstrata.world.reshape.NativeStructureProtection.begin(c,confined);
+            var offsets=new java.util.ArrayList<BlockPos>();offsets.add(BlockPos.ZERO);
+            // Nearest bounded deterministic local translation, never a different native root or weighted asset.
+            for(int radius:new int[]{16,32,48,64,80,96})for(int[] d:new int[][]{{1,0},{-1,0},{0,1},{0,-1},{1,1},{-1,1},{1,-1},{-1,-1}})offsets.add(new BlockPos(radius*d[0],0,radius*d[1]));
+            boolean unresolved=false;
+            for(var offset:offsets){
+                var p=original.offset(offset);var returns=p.offset(StructureTemplate.transform(new BlockPos(front-2,2,-9),Mirror.NONE,rotation,BlockPos.ZERO));
+                var ascent=returns.offset(StructureTemplate.transform(new BlockPos(2,0,1),Mirror.NONE,rotation,BlockPos.ZERO));
+                int surface=c.chunkGenerator().getBaseHeight(ascent.getX(),ascent.getZ(),Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
+                int upper=Math.min(hi,Math.max(floor+6,Math.max(sea-1,surface)));
+                var a=dev.riftstrata.world.abyss.MarineAdaptivePiece.create(c,dev.riftstrata.world.abyss.MarineAdaptivePiece.Role.PALACE,id,p,rotation,0);
+                var b=dev.riftstrata.world.abyss.MarineAdaptivePiece.create(c,dev.riftstrata.world.abyss.MarineAdaptivePiece.Role.RETURN,new net.minecraft.resources.ResourceLocation("riftstrata","abyss/district/palace_return"),returns,rotation,upper);
+                if(a.isEmpty()||b.isEmpty()){unresolved=true;continue;}
+                var plan=java.util.List.of(a.get(),b.get());var v=dev.riftstrata.world.abyss.MarineAdaptivePiece.stock(c,survey,plan);
+                if(v==clear)v=dev.riftstrata.world.abyss.MarineAdaptivePiece.higher(c,survey,plan,"riftstrata:expansion_dungeons_ocean","riftstrata:wild_badlands_settlement",8);
+                if(v==clear)v=dev.riftstrata.world.abyss.MarineAdaptivePiece.higher(c,survey,plan,"riftstrata:expansion_dungeons_ocean","riftstrata:abyss_trench",8);
+                if(v==clear)v=dev.riftstrata.world.abyss.MarineAdaptivePiece.higher(c,survey,plan,"riftstrata:expansion_dungeons_ocean","riftstrata:ancient_waystations",8);
+                if(v==clear)return new dev.riftstrata.world.abyss.MarineAdaptivePiece.Plan(clear,plan,point);
+                if(v==unknown)unresolved=true;
+            }
+            return dev.riftstrata.world.abyss.MarineAdaptivePiece.Plan.failure(unresolved?unknown:conflict);
+        }catch(RuntimeException unavailable){return dev.riftstrata.world.abyss.MarineAdaptivePiece.Plan.failure(unknown);}
+    }
     static boolean acceptsFront(boolean wetA, boolean wetB, int provenFront) {
         return wetA && wetB || wetA && provenFront == PalaceOceanReservations.FRONT_A || wetB && provenFront == PalaceOceanReservations.FRONT_B;
     }

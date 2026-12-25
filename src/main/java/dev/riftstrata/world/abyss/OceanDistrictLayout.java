@@ -1,0 +1,69 @@
+package dev.riftstrata.world.abyss;
+
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+import static dev.riftstrata.world.abyss.MarineAdaptivePiece.Role.*;
+
+/** The authored network: five body courts, four paired return shafts per court, eight galleries, four turns and twenty-four beacons. */
+public final class OceanDistrictLayout {
+    private OceanDistrictLayout(){}
+    private static final int[][] C={{0,27},{40,67},{80,27},{40,-13},{80,-53}};
+    private static final int[][] K={{40,27},{80,67},{80,-13},{40,-53}};
+    private static final int[][] PORTS={{5,5},{19,5},{5,19},{19,19}};
+    private static final String[] BODY={"archive","market","foundry","ossuary","relay"};
+    public record Spec(MarineAdaptivePiece.Role role,ResourceLocation asset,BlockPos pos,Rotation rotation,int upper){}
+    private static Spec at(MarineAdaptivePiece.Role r,String id,BlockPos c,int x,int y,int z,Rotation rot,int upper){return new Spec(r,new ResourceLocation("riftstrata",id),c.offset(x,y,z),rot,upper);}
+    private static String face(int[] p,int[] k){return p[0]<k[0]?"w":p[0]>k[0]?"e":p[1]<k[1]?"n":"s";}
+    static List<Spec> specs(BlockPos center,String root,int sign,int upper){
+        if(sign!=1&&sign!=-1)throw new IllegalArgumentException("marine sign");
+        var out=new ArrayList<Spec>(62);out.add(at(ROOT,root,center,-15,0,-14,Rotation.NONE,upper));
+        for(int i=0;i<5;i++){
+            int x=C[i][0]*sign,z=C[i][1];
+            out.add(at(BODY,"abyss/district/body_"+BODY[i],center,x-12,12,z-12,Rotation.NONE,0));
+            for(var p:PORTS)out.add(at(SHAFT,"abyss/district/shaft_"+(p[0]==5?"up":"down"),center,x-12+p[0]-2,23,z-12+p[1]-2,Rotation.NONE,0));
+        }
+        for(int i=0;i<4;i++){
+            int[] a={C[i][0]*sign,C[i][1]},b={C[i+1][0]*sign,C[i+1][1]},k={K[i][0]*sign,K[i][1]};
+            out.add(at(TURN,"abyss/district/turn_"+face(a,k)+face(b,k),center,k[0]-2,13,k[1]-2,Rotation.NONE,0));
+            for(var p:new int[][]{a,b}){
+                if(p[0]==k[0]){
+                    int lo=Math.min(p[1]+(p[1]<k[1]?13:-13),k[1]+(p[1]<k[1]?-3:3)),x=p[0];
+                    out.add(at(GALLERY,"abyss/district/gallery",center,x-2,13,lo,Rotation.NONE,0));
+                    for(int d:new int[]{5,12,19})out.add(at(MARKER,"abyss/district/marker",center,x+4,13,lo+d,Rotation.NONE,0));
+                }else{
+                    if(p[1]!=k[1])throw new IllegalStateException("nonorthogonal gallery");
+                    int lo=Math.min(p[0]+(p[0]<k[0]?13:-13),k[0]+(p[0]<k[0]?-3:3)),z=p[1];
+                    out.add(at(GALLERY,"abyss/district/gallery",center,lo,13,z+2,Rotation.COUNTERCLOCKWISE_90,0));
+                    for(int d:new int[]{5,12,19})out.add(at(MARKER,"abyss/district/marker",center,lo+d,13,z+4,Rotation.NONE,0));
+                }
+            }
+        }
+        if(out.size()!=62)throw new IllegalStateException("marine roster");return List.copyOf(out);
+    }
+    static Optional<List<MarineAdaptivePiece>> build(Structure.GenerationContext c,BlockPos center,String root,int sign,int upper){
+        var pieces=new ArrayList<MarineAdaptivePiece>(62);
+        for(var s:specs(center,root,sign,upper)){
+            var p=MarineAdaptivePiece.create(c,s.role(),s.asset(),s.pos(),s.rotation(),s.upper());if(p.isEmpty())return Optional.empty();pieces.add(p.get());
+        }
+        return Optional.of(List.copyOf(pieces));
+    }
+    public static boolean complete(StructureStart start){
+        if(start==null||!start.isValid()||start.getPieces().size()!=62||!(start.getPieces().get(0) instanceof MarineAdaptivePiece first)||!first.validMarine()||first.role()!=ROOT||first.rootKey()!=start.getChunkPos().toLong())return false;
+        ChunkPos root=start.getChunkPos();BlockPos center=first.getPosition().offset(15,0,14);
+        if(center.getX()!=root.getMiddleBlockX()||center.getZ()!=root.getMiddleBlockZ()||first.getRotation()!=Rotation.NONE)return false;
+        for(int sign:new int[]{-1,1}){
+            var expected=specs(center,first.asset().getPath(),sign,first.upperTop());boolean ok=true;
+            for(int i=0;i<62;i++){
+                var s=expected.get(i);
+                if(!(start.getPieces().get(i) instanceof MarineAdaptivePiece p)||!p.validMarine()||p.rootKey()!=root.toLong()||p.role()!=s.role()||!p.asset().equals(s.asset())||!p.getPosition().equals(s.pos())||p.getRotation()!=s.rotation()||(i==0&&p.upperTop()!=s.upper())){ok=false;break;}
+            }
+            if(ok)return true;
+        }
+        return false;
+    }
+}
