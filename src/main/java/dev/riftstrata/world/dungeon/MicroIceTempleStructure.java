@@ -65,75 +65,20 @@ public final class MicroIceTempleStructure extends Structure {
     public static void register(IEventBus bus){TYPES.register(bus);}
     @Override public StructureType<?> type(){return TYPE.get();}
 
-    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
-        if(!pool.unwrapKey().map(k->k.location().equals(POOL)).orElse(false))return Optional.empty();
-        int ox=c.chunkPos().getMinBlockX()-1,oz=c.chunkPos().getMinBlockZ()+2;
-        var preview=placementRandom(c);
-        var turn=Rotation.getRandom(preview);
-        int arm=preview.nextInt(2); // originally EMPTY is 0; existing v1 retains 1 and the same turn
-        int shaftX=arm==0?8:15;
-        int deck=approachDeck(c,ox,oz,turn,arm==0?10:13), y=deck-9;
-        if(deck<64||y-1<c.heightAccessor().getMinBuildHeight()||deck+32>=c.heightAccessor().getMaxBuildHeight())return Optional.empty();
-        if(!centerAllows(c,ox,y,oz,turn))return Optional.empty();
-        // Only the new arm seats the unchanged template below its own native shaft lip.
-        // Require the original cold center above, and the shifted one: the existing
-        // eight-pose sibling reservation veto still conservatively covers both arms.
-        if(arm==0){
-            int nativeLip=surface(c,point(ox,0,oz,shaftX,3,turn));
-            int lift=nativeLip-(y+6);
-            if(lift<0||lift>4)return Optional.empty();
-            y+=lift;
-            if(!centerAllows(c,ox,y,oz,turn))return Optional.empty();
-        }
-
-        // Short approach bends naturally across the contour. No ownership of blocks there.
-        int[][] route=arm==0?new int[][]{{10,-4},{10,-3},{10,-2},{10,-1},{10,0},{10,1},{10,2},{9,2},{8,2},{8,3}}:new int[][]{{13,-4},{13,-3},{13,-2},{13,-1},{13,0},{13,1},{13,2},{14,2},{15,2},{15,3}};
-        NoiseColumn earlier=null;int earlierY=0;
-        for(var u:route){
-            var p=point(ox,0,oz,u[0],u[1],turn);
-            int landing=surface(c,p);var col=column(c,p);
-            if(arm==0&&!frozenPeaksSurface(c,p.atY(landing)))return Optional.empty();
-            if(Math.abs(landing-deck)>4||!foot(col,landing-1,p)||!dryAir(col,landing)||!dryAir(col,landing+1))return Optional.empty();
-            if(earlier!=null){
-                if(Math.abs(earlierY-landing)>1)return Optional.empty();
-                if(earlierY<landing&&!dryAir(earlier,earlierY+2)||landing<earlierY&&!dryAir(col,landing+2))return Optional.empty();
-            }
-            earlier=col;earlierY=landing;
-        }
-        if(earlierY!=y+6)return Optional.empty();
-        try{if(!protectedSets(c,ox,y,oz,turn))return Optional.empty();}
-        catch(RuntimeException unknownProtection){return Optional.empty();}
-
-        for(int x=6;x<=16;x++)for(int z=0;z<=5;z++){
-            var p=point(ox,0,oz,x,z,turn);var col=column(c,p);
-            if(!foot(col,y-1,p))return Optional.empty();
-            boolean shaft=x==shaftX&&z==3;
-            for(int q=y;q<y+(shaft?6:4);q++)if(!safeRock(col.getBlock(q),p.atY(q)))return Optional.empty();
-            int cap=surface(c,p),roof=y+(shaft?5:3);
-            if(cap<=roof||cap-roof-1>32)return Optional.empty();
-            for(int q=roof+1;q<cap;q++)if(!safeRock(col.getBlock(q),p.atY(q)))return Optional.empty();
-        }
-        // Check every retained side of the 5-block shaft before touching its core.
-        for(var off:new int[][]{{-1,0},{1,0},{0,-1},{0,1}}){
-            var p=point(ox,0,oz,shaftX+off[0],3+off[1],turn);var col=column(c,p);
-            for(int q=y+1;q<=y+5;q++)if(!safeRock(col.getBlock(q),p.atY(q)))return Optional.empty();
-        }
-        var template=c.structureTemplateManager().get(new ResourceLocation(START+arm));
-        if(template.isEmpty()||!exactSparseMask(template.get(),shaftX-6))return Optional.empty();
+    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){return AdaptiveStockSurfaceStructure.stub(nativePlan(c,null));}
+    public AdaptiveStockSurfaceStructure.Plan nativePlan(GenerationContext c,ChunkGeneratorStructureState confined){
+        if(!pool.unwrapKey().map(k->k.location().equals(POOL)).orElse(false)||pool.value().size()!=2)return AdaptiveStockSurfaceStructure.Plan.unknown();
+        int ox=c.chunkPos().getMinBlockX()-1,oz=c.chunkPos().getMinBlockZ()+2;var preview=placementRandom(c);var turn=Rotation.getRandom(preview);int arm=preview.nextInt(2);
+        int deck=approachDeck(c,ox,oz,turn,arm==0?10:13),y=deck-9;
+        if(!centerAllows(c,ox,y,oz,turn))return AdaptiveStockSurfaceStructure.Plan.absent();
         var origin=point(ox,y,oz,6,0,turn);
-        var result=JigsawPlacement.addPieces(c,pool,Optional.empty(),1,origin.above(),false,Optional.empty(),24);
-        if(result.isEmpty())return Optional.empty();
-        var stub=result.get();var builder=stub.getPiecesBuilder();var pieces=builder.build().pieces();
-        if(pieces.size()!=1||!(pieces.get(0) instanceof PoolElementStructurePiece root)||
-                !(root.getElement() instanceof SinglePoolElement element)||!root.getJunctions().isEmpty()||
-                !root.getPosition().equals(origin)||root.getRotation()!=turn)return Optional.empty();
-        var bounds=root.getBoundingBox();
-        if(bounds.getYSpan()!=6||!(bounds.getXSpan()==6&&bounds.getZSpan()==11||bounds.getXSpan()==11&&bounds.getZSpan()==6))return Optional.empty();
-        var codec=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(JsonOps.INSTANCE,c.registryAccess()),element).result();
-        if(codec.isEmpty()||!codec.get().isJsonObject())return Optional.empty();
-        var json=codec.get().getAsJsonObject();
-        if(!str(json.get("location")).equals(START+arm)||!str(json.get("processors")).equals("minecraft:empty")||!str(json.get("projection")).equals("rigid"))return Optional.empty();
-        return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
+        var selected=JigsawPlacement.addPieces(c,pool,Optional.empty(),1,origin.above(),false,Optional.empty(),24);
+        if(selected.isEmpty())return AdaptiveStockSurfaceStructure.Plan.unknown();
+        var stub=selected.get();var pieces=stub.getPiecesBuilder().build().pieces();
+        if(pieces.size()!=1||!(pieces.get(0) instanceof PoolElementStructurePiece root)||!root.getPosition().equals(origin)
+                ||root.getRotation()!=turn||!root.getJunctions().isEmpty())return AdaptiveStockSurfaceStructure.Plan.unknown();
+        if(!c.validBiome().test(c.biomeSource().getNoiseBiome(stub.position().getX()>>2,stub.position().getY()>>2,stub.position().getZ()>>2,c.randomState().sampler())))return AdaptiveStockSurfaceStructure.Plan.absent();
+        return AdaptiveBuriedSites.plan(c,arm==0?AdaptiveSurfacePiece.Family.MICRO_W:AdaptiveSurfacePiece.Family.MICRO_E,root.getElement(),turn,deck-1,confined);
     }
     // Stock overworld terrain has no powder-snow surface branch for Frozen Peaks.
     // Test the real BiomeManager zoom plus all quart corners it could consider.

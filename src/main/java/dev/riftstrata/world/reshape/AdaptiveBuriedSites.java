@@ -24,10 +24,10 @@ public final class AdaptiveBuriedSites {
             var data=raw.get().getAsJsonObject();
             if(!data.get("location").getAsString().equals(family.templateId())||!data.get("processors").getAsString().equals(family.processor()))
                 return AdaptiveStockSurfaceStructure.Plan.unknown();
-            var host=family.ice()?new BlockPos(c.chunkPos().getMinBlockX()+16,originalGrade+1,c.chunkPos().getMinBlockZ()+16):family.library()?family.rootOrigin(c.chunkPos(),turn).offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(new BlockPos(9,0,11),Mirror.NONE,turn,BlockPos.ZERO)).atY(originalGrade-family.deck+1):new BlockPos(c.chunkPos().getMiddleBlockX(),originalGrade+1,c.chunkPos().getMiddleBlockZ());
+            var host=family.micro()?family.rootOrigin(c.chunkPos(),turn).offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(new BlockPos(5,0,2),Mirror.NONE,turn,BlockPos.ZERO)).atY(originalGrade-7):family.ice()?new BlockPos(c.chunkPos().getMinBlockX()+16,originalGrade+1,c.chunkPos().getMinBlockZ()+16):family.library()?family.rootOrigin(c.chunkPos(),turn).offset(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(new BlockPos(9,0,11),Mirror.NONE,turn,BlockPos.ZERO)).atY(originalGrade-family.deck+1):new BlockPos(c.chunkPos().getMiddleBlockX(),originalGrade+1,c.chunkPos().getMiddleBlockZ());
             if(!c.validBiome().test(c.biomeSource().getNoiseBiome(QuartPos.fromBlock(host.getX()),QuartPos.fromBlock(host.getY()),QuartPos.fromBlock(host.getZ()),c.randomState().sampler())))
                 return AdaptiveStockSurfaceStructure.Plan.absent();
-            int min=c.heightAccessor().getMinBuildHeight()+family.deck+2,max=c.heightAccessor().getMaxBuildHeight()-family.size.getY()+family.deck-1;
+            int min=c.heightAccessor().getMinBuildHeight()+family.deck+2,max=Math.min(315,c.heightAccessor().getMaxBuildHeight()-family.size.getY()+family.deck-1);
             if(min>max)return AdaptiveStockSurfaceStructure.Plan.unknown();
             int grade=Math.max(min,Math.min(max,Math.max(originalGrade,c.chunkGenerator().getSeaLevel()+1)));
             var origin=family.rootOrigin(c.chunkPos(),turn).atY(grade-family.deck);
@@ -71,7 +71,8 @@ public final class AdaptiveBuriedSites {
             var higher=new TreeMap<String,Integer>(Map.of("riftstrata:far_rift_gate",6,"riftstrata:wild_badlands_settlement",15,"riftstrata:abyss_trench",8,"riftstrata:ancient_waystations",8,"riftstrata:corruption_rift",8,"riftstrata:crimson_nest",8,"riftstrata:expansion_mine",8,"riftstrata:long_night_villages",8,"riftstrata:ancient_watchtowers",3));
             if(family.mine()){higher.remove("riftstrata:expansion_mine");higher.remove("riftstrata:long_night_villages");higher.remove("riftstrata:ancient_watchtowers");}
             else if(!family.library())higher.put("riftstrata:shallow_library",8);
-            if(family.ice())higher.put("riftstrata:expansion_prison",8);
+            if(family.ice()||family.micro())higher.put("riftstrata:expansion_prison",8);
+            if(family.micro())higher.put("riftstrata:full_ice_temple",8);
             if(own.equals("riftstrata:expansion_corrupt_altar")){higher.put("riftstrata:expansion_prison",8);higher.put("riftstrata:full_ice_temple",8);higher.put("riftstrata:shallow_ice_temple",8);}
             for(var e:higher.entrySet()){
                 var result=survey.checkDirected(own,e.getKey(),protection.searchBounds(),e.getValue(),plan.logicalBoxes(),protection::relation,NativeStructureProtection::knownDirected);
