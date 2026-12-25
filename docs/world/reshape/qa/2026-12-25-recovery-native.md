@@ -38,6 +38,29 @@ Whole-resource generation at `e8ca36d2` completed normally; 110 pinned raw NBT a
 
 Receipts: complete archive SHA `742ebf397eb59bc9cf1aeee7bca939e66088d2812f8be18966bc9f933faeb705`, actual receipt `6ace7c99cda895c5e2c7fbac0cd4628aae1cda14c98569ff63b70a584fdbab30`, native log `9f7635a3fdfddee2f4e6a4e4cb48b5f314c06c5e55057467c89b5f7fa8442aee`.
 
+## Native equipment pulse controls
+
+Same pinned official candidate `45605c4a`, isolated fixed-seed `3342026` control world. Ten of eleven actual short trials hit the unarmored controlled vanilla Skeleton. Actual single-hit output, not DPS or a complete armor/distance/enchantment benchmark:
+
+| Weapon | Native measured HP | Resources |
+|---|---:|---|
+| Vanilla diamond sword (fully charged, 1.6 blocks) | 7 | durability 1 |
+| Pale Hunter Bow (6 blocks, 20-tick charge) | 13 | arrow 1, durability 1 |
+| Nightwatch Crossbow (6 blocks) | 15 | arrow 1, durability 1 |
+| Amethyst Staff (6 blocks) | 6 | mana 5, durability 1 |
+| Starlight Staff (6 blocks) | 11 | mana 12, durability 1 |
+| Prism Lance (6 blocks, native hitscan) | 14 | mana 14, durability 1 |
+| Rimeblade ordinary cone (5 blocks) | 8 | mana 0, durability 2 |
+| Pale Hunter silverlight arrow (8 blocks) | 10 | one real arrow |
+| Nightwatch silverlight arrow (8 blocks) | 14 | one real arrow |
+| Pale Hunter armor-piercing arrow (8 blocks) | 13 | one real arrow |
+
+The 11th observation, supposed empowered Rimeblade at 8 blocks, actually released its ordinary cone because the test sent the crouch state and used the weapon in the same native tick before `isCrouching()` changed. Actual 0 HP, 0 mana, 2 durability retained in original evidence. A new test uses the real shift packet, waits a native tick and checks crouching before invoking the weapon; remains unverified. Bow/crossbow individual native random critical damage varies. No claim of all armor, all attacks, full DPS or natural play.
+
+Actual full registry: 152 mod items, 5 enchantments, 24 potions, 48 audited source equipment entries with 29 effects. Real Prism Lance registry enchantable= true, value 17, durability 420, supports observed unbreaking, mending, vanishing, mana efficiency, mana echo and mana power. Does not support mana leech. Combat-mechanism regression still needs the complete matrix.
+
+Raw joined four-dimension world/pulse archive SHA `b38952a9e4cba2d8ee3560691348bf0b5ffcffb6a797f936ec874bc68fddd191`; receipt SHA `abc0f98a3fb5c57d89035f772dd4f183dafc9d73826a28a4d766b95e6ceacaf2`.
+
 ## Current release blockers (#328–337)
 
 - #329 actual natural density, per monster and per surface/underground time window: pending; registry weights are not actual densities.
