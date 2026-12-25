@@ -52,7 +52,9 @@ public final class SummonSensing {
             || !player.isAlive() || player.isSpectator() || player.isSleeping()) return;
         var level = player.serverLevel();
         var item = ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem());
-        String target = key(item);
+        var held=event.getItemStack();
+        var field=FieldRouteReading.target(held);
+        String target = field==null?key(item):field.getPath();
         // The seal remains a normal offhand relic. Only an explicit main-hand, sneak-in-air gesture asks for the old rail line.
         boolean seal=item!=null&&item.equals(id("old_king_seal"));
         if(seal&&event.getHand()!=net.minecraft.world.InteractionHand.MAIN_HAND)return;
@@ -99,14 +101,23 @@ public final class SummonSensing {
         }
         var route = id(target);
         var origin = player.blockPosition();
+        if(field!=null){
+            var mark=FieldRouteReading.marked(level,held,route);
+            if(mark!=null){FieldRouteReading.feedback(player,held,route,mark,true);return;}
+        }
         boolean surveyed=WayfindingTargets.isSurveyTarget(route);
         var result = checkedLead(() -> surveyed?Wayfinding.requestMerchant(level,origin,route):Wayfinding.request(level, origin, route),
                 at -> Wayfinding.isInvalidated(level, route, at));
         if(surveyed)result=Wayfinding.currentLead(level,origin,route,result);
+        if(field!=null){
+            if("pending".equals(result.evidence())&&Wayfinding.awaitSense(player,origin,route,held)){tell(player,"listening");return;}
+            FieldRouteReading.feedback(player,held,route,result,false);
+            return;
+        }
         if (result.position() == null || !level.dimension().equals(result.dimension())
             || result.status() == Wayfinding.Status.UNAVAILABLE) {
             if("pending".equals(result.evidence())){
-                boolean listening=surveyed&&Wayfinding.awaitSense(player,origin,route,item);
+                boolean listening=surveyed&&Wayfinding.awaitSense(player,origin,route,held);
                 tell(player,listening?"listening":"pending");
             }else fallback(player,target,seal);
             return;
@@ -114,10 +125,18 @@ public final class SummonSensing {
         point(player,target,result,seal);
     }
 
-    static void deliver(ServerPlayer p,ResourceLocation route,ResourceLocation item,Wayfinding.Result result){
-        var main=ForgeRegistries.ITEMS.getKey(p.getMainHandItem().getItem());
+    static void deliver(ServerPlayer p,ResourceLocation route,net.minecraft.world.item.ItemStack held,Wayfinding.Result result){
+        if(held==null||held.isEmpty()||p.getMainHandItem()!=held&&p.getOffhandItem()!=held)return;
+        var item=ForgeRegistries.ITEMS.getKey(held.getItem());if(item==null)return;
         boolean seal=item.equals(id("old_king_seal"));
-        if(!item.equals(main)&&(seal||!item.equals(ForgeRegistries.ITEMS.getKey(p.getOffhandItem().getItem()))))return;
+        if(held.is(Items.FILLED_MAP)||held.is(Items.WRITTEN_BOOK)){
+            if(route.equals(FieldRouteReading.target(held))){
+                var mark=FieldRouteReading.marked(p.serverLevel(),held,route);
+                FieldRouteReading.feedback(p,held,route,mark==null?result:mark,mark!=null);
+            }
+            return;
+        }
+        if(seal&&held!=p.getMainHandItem())return;
         if(result.status()==Wayfinding.Status.UNAVAILABLE){fallback(p,route.getPath(),seal);return;}
         point(p,route.getPath(),result,seal);
     }
@@ -207,7 +226,9 @@ public final class SummonSensing {
 
     @SubscribeEvent
     public static void tip(ItemTooltipEvent event) {
-        if (key(ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem())) != null)
+        if(FieldRouteReading.target(event.getItemStack())!=null)
+            event.getToolTip().add(Component.translatable("riftstrata.wayfinding.field.tip").withStyle(ChatFormatting.DARK_GRAY));
+        else if (key(ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem())) != null)
             event.getToolTip().add(Component.translatable(TEXT + "tooltip").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

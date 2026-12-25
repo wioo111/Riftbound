@@ -182,6 +182,7 @@ public final class VillageWayfinding {
             Component.translatable(route.nameKey()).append("\n\n").append(clue(level, origin, route));
         pages.add(StringTag.valueOf(Component.Serializer.toJson(contents)));
         tag.put("pages", pages);
+        FieldRouteReading.mark(book,level,target);
         return book;
     }
 

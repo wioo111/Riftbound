@@ -93,7 +93,7 @@ public final class Wayfinding {
         final Key key;
         final BlockPos origin;
         final WayfindingTargets.Target target;
-        final Map<UUID,ResourceLocation> sensing=new LinkedHashMap<>();
+        final Map<UUID,java.lang.ref.WeakReference<net.minecraft.world.item.ItemStack>> sensing=new LinkedHashMap<>();
         int step;
         long storedOuterRingStarted = -1;
         Result best;
@@ -351,11 +351,11 @@ public final class Wayfinding {
         var state=LEVELS.get(player.serverLevel());if(state!=null)
             for(var pending:state.active.values())pending.sensing.remove(player.getUUID());
     }
-    static boolean awaitSense(ServerPlayer player,BlockPos origin,ResourceLocation route,ResourceLocation item){
-        var state=LEVELS.get(player.serverLevel());if(state==null||item==null)return false;
+    static boolean awaitSense(ServerPlayer player,BlockPos origin,ResourceLocation route,net.minecraft.world.item.ItemStack item){
+        var state=LEVELS.get(player.serverLevel());if(state==null||item.isEmpty())return false;
         var job=state.active.get(Key.forOrigin(route,origin));if(job==null)return false;
         if(job.sensing.size()>=8)return false;
-        job.sensing.put(player.getUUID(),item);return true;
+        job.sensing.put(player.getUUID(),new java.lang.ref.WeakReference<>(item));return true;
     }
 
     private static Result enqueue(ServerLevel level,BlockPos origin,ResourceLocation target){
@@ -503,7 +503,7 @@ public final class Wayfinding {
                         var viewer=level.getPlayerByUUID(e.getKey());
                         if(viewer instanceof ServerPlayer sp&&sp.isAlive()&&!sp.isSpectator()
                                 &&horizontalDistance(sp.blockPosition(),job.origin)<=256L*256L)
-                            SummonSensing.deliver(sp,job.key.target(),e.getValue(),safe);
+                            SummonSensing.deliver(sp,job.key.target(),e.getValue().get(),safe);
                     }
                 }
             } else state.queue.addLast(job);
@@ -608,13 +608,13 @@ public final class Wayfinding {
         var oldLevel = player.getServer().getLevel(event.getFrom());
         if (oldLevel == null) return;
         var state = LEVELS.get(oldLevel);
-        if (state != null) state.following.remove(player.getUUID());
+        if (state != null){state.following.remove(player.getUUID());for(var job:state.active.values())job.sensing.remove(player.getUUID());}
     }
 
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         var state = LEVELS.get(player.serverLevel());
-        if (state != null) state.following.remove(player.getUUID());
+        if (state != null){state.following.remove(player.getUUID());for(var job:state.active.values())job.sensing.remove(player.getUUID());}
     }
 
     @SubscribeEvent public static void unload(LevelEvent.Unload event) {
