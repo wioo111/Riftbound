@@ -62,7 +62,9 @@ public final class VillageWayfinding {
         var match = Wayfinding.resolve(level, origin, target);
         if (match.status() != Wayfinding.Status.ENTRANCE || !level.dimension().equals(match.dimension())
             || match.position() == null || !level.getWorldBorder().isWithinBounds(match.position())
-            || level.isOutsideBuildHeight(match.position()) || !Wayfinding.saleEntrance(level,target,match.position())) return Optional.empty();
+            || level.isOutsideBuildHeight(match.position())) return Optional.empty();
+        if(!Wayfinding.saleEntrance(level,target,match.position()))return Wayfinding.nextKnownEntrance(level,origin,target,match.position())
+                .map(r->new Chart(route,r.position().immutable()));
         return Optional.of(new Chart(route, match.position().immutable()));
     }
 

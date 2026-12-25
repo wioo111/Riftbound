@@ -173,6 +173,17 @@ public final class Wayfinding {
                 candidate -> checked.add(candidate.position())&&saleEntrance(level,target,candidate.position()));
     }
 
+    /** A transiently inaccessible nearest doorway must not hide the next independently verified doorway.
+     * No chunk requests, no deletion, at most the other seven directory entries. */
+    static java.util.Optional<Result> nextKnownEntrance(ServerLevel level,BlockPos origin,ResourceLocation target,BlockPos skipped){
+        if(!level.getServer().isSameThread())return java.util.Optional.empty();var state=LEVELS.get(level);
+        var spec=WayfindingTargets.get(target);
+        if(state==null||spec==null||!level.dimension().equals(spec.dimension())||state.surveyEpoch!=SURVEY_EPOCH.get())return java.util.Optional.empty();
+        var tried=new HashSet<BlockPos>();tried.add(skipped);
+        return firstUsableAlternative(()->state.directory.closest(level,target,origin,origin,-1L,tried),
+                r->tried.add(r.position())&&saleEntrance(level,target,r.position()));
+    }
+
     // UNKNOWN may be temporary and must not demolish a map. Skip every tested candidate locally.
     static java.util.Optional<Result> firstUsableAlternative(java.util.function.Supplier<Result> closest,
                                                                java.util.function.Predicate<Result> usable) {
@@ -306,6 +317,7 @@ public final class Wayfinding {
     public static Result requestMerchant(ServerLevel level,BlockPos origin,ResourceLocation target){
         var present=resolve(level,origin,target);
         if(present.status()!=Status.ENTRANCE||saleEntrance(level,target,present.position()))return request(level,origin,target);
+        var next=nextKnownEntrance(level,origin,target,present.position());if(next.isPresent())return next.get();
         var state=LEVELS.get(level);
         if(state==null||!surveyReady)return present;
         var cached=state.answers.get(Key.forOrigin(target,origin));
@@ -321,7 +333,10 @@ public final class Wayfinding {
         if(first.position()==null||!level.dimension().equals(first.dimension())
                 ||level.isOutsideBuildHeight(first.position())||!level.getWorldBorder().isWithinBounds(first.position()))
             return unavailable(level,"invalid_lead");
-        if(first.status()==Status.ENTRANCE&&saleEntrance(level,target,first.position()))return first;
+        if(first.status()==Status.ENTRANCE){
+            if(saleEntrance(level,target,first.position()))return first;
+            var next=nextKnownEntrance(level,origin,target,first.position());if(next.isPresent())return next.get();
+        }
         if(WayfindingTargets.isSurveyTarget(target)){
             var r=cachedSaleArea(level,origin,target);
             if(r!=null&&saleAnchor(level,target,r.surveyRoot(),r.position()))return r;
@@ -332,10 +347,13 @@ public final class Wayfinding {
 
     /** One completion cue per explicit gesture from this player's most recent active survey.
      * Save only UUID and original item in the existing bounded job; retain no player, level or extra queue. */
+    static void stopAwaitSense(ServerPlayer player){
+        var state=LEVELS.get(player.serverLevel());if(state!=null)
+            for(var pending:state.active.values())pending.sensing.remove(player.getUUID());
+    }
     static boolean awaitSense(ServerPlayer player,BlockPos origin,ResourceLocation route,ResourceLocation item){
         var state=LEVELS.get(player.serverLevel());if(state==null||item==null)return false;
         var job=state.active.get(Key.forOrigin(route,origin));if(job==null)return false;
-        for(var pending:state.active.values())pending.sensing.remove(player.getUUID());
         if(job.sensing.size()>=8)return false;
         job.sensing.put(player.getUUID(),item);return true;
     }

@@ -21,17 +21,18 @@ def width(x):
     if x<18:return max(2,(x-1)*15//16)
     if x<=67:return 15
     return max(4,15-(x-67)*11//18)
+def keel(x):return max(0,12-x,x-78)
 def half(x,y):return min(width(x),max(1,width(x)*(y+3)//16))
 def put(b,x,y,z,name,nbt=None,**props):b.put(x,y,z,name,nbt,**props)
-def inside(x,y,z,margin=0):return 2<=x<=85 and abs(z-Z)<=half(x,y)-margin
+def inside(x,y,z,margin=0):return 2<=x<=85 and y>=keel(x) and abs(z-Z)<=half(x,y)-margin
 
 def hull(b):
     for x in range(2,86):
-      for y in range(19):
+      for y in range(keel(x),19):
        r=half(x,y)
        for z in range(Z-r,Z+r+1):
         edge=abs(z-Z)==r or x in (2,85)
-        if y==0 or (y==1 and abs(z-Z)<=1):put(b,x,y,z,R,axis='x')
+        if y==keel(x) or (y==keel(x)+1 and abs(z-Z)<=1):put(b,x,y,z,R,axis='x')
         elif edge:
          # Continuous load-bearing ribs, belt at working decks and tapered end frames.
          if x%6==2 or x in (2,85):put(b,x,y,z,R,axis='y')
@@ -41,6 +42,7 @@ def hull(b):
         else:put(b,x,y,z,W)
     for y in DECKS:
       for x in range(4,84):
+       if y<keel(x):continue
        for z in range(Z-half(x,y)+1,Z+half(x,y)):
         open_=y==7 and (15<=x<=18 or 65<=x<=68) and abs(z-Z)<=2 or y==12 and (29<=x<=34 or 59<=x<=64) and abs(z-Z)<=2 or y==18 and (32<=x<=39 or 65<=x<=70) and abs(z-Z)<=2
         put(b,x,y,z,W if open_ else P if y<12 else D)
@@ -58,6 +60,22 @@ def hull(b):
        z=Z+side*width(x)
        if side==1 and 30<=x<=46:continue
        put(b,x,19,z,R,axis='y');put(b,x,20,z,'dark_oak_fence',waterlogged='true',north='false',east='false',south='false',west='false')
+    # Raised bow stem rakes back into the foredeck; its steps are structural, not a facade strip.
+    for x,top in ((2,22),(3,22),(4,21),(5,21),(6,20),(7,20)):
+      for y in range(19,top+1):
+       for z in range(Z-max(0,width(x)//3),Z+max(0,width(x)//3)+1):put(b,x,y,z,R,axis='x')
+    for i,x in enumerate(range(8,12)):
+      for z in range(15,18):put(b,x,21-i//2,z,'spruce_stairs',facing='west',half='bottom',shape='straight',waterlogged='true')
+    # Earlier repaired port-side panel and real crew portholes follow the deck line.
+    for x in range(12,19):
+      for y in (8,9,10):
+       z=Z-half(x,y)
+       if b.blocks.get((x,y,z),(('',),None))[0][0] in ('minecraft:dark_oak_planks','minecraft:spruce_planks'):put(b,x,y,z,D)
+    for x in (18,24,30,45,52,58,65,72):
+      for y in (14,15):
+       for side in (-1,1):
+        z=Z+side*half(x,y)
+        if b.blocks.get((x,y,z),(('',),None))[0][0] in ('minecraft:dark_oak_planks','minecraft:spruce_planks'):put(b,x,y,z,'glass')
     # A single reef strike at starboard midship shears planks/ribs through two decks.
     for x in range(33,44):
       for y in range(8,19):
@@ -168,7 +186,7 @@ def masts(b):
         if (x==49 and z>=Z+2) or (x==81 and z<=Z-4):continue
         put(b,x,h-2-drop,z,'white_wool' if x!=49 else 'light_gray_wool')
     # Mid mast has visibly snapped tilted top and trailing damaged rigging toward impact.
-    for k in range(1,8):put(b,49,32-k//3,Z+k,'stripped_dark_oak_log',axis='z')
+    for k in range(1,8):put(b,49+k//2,32-k//3,Z+k,'stripped_dark_oak_log',axis='z')
     for y in range(20,28):put(b,51,y,21,'chain',axis='y',waterlogged='true' if y<=26 else 'false')
 
 def returns(b):

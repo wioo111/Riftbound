@@ -44,7 +44,7 @@ p=(J/'AdaptiveSurfacePiece.java').read_text();producer=(R/'src/main/java/dev/rif
 assert all(x in p for x in ('WaystationChild.exact(children)','JigsawReplacementProcessor.INSTANCE','SurfaceChildren','appendGeometry(templates.get(i),child.size(),child.offset()','waystation source child refused'))
 assert 'COMPOSITE_LIMIT=16' in p and 'WeakReference<StructureTemplate>' in p and 'WeakReference<Geometry>' in p
 assert 'root.get()!=nativeRoot' in p and 'sources.get(i).get()!=nativeChildren.get(i)' in p and 'roster.equals(exact)' in p
-assert 'children.stream().sorted(Comparator.comparing(WaystationChild::asset))' in p
+assert 'parts.stream().sorted(Comparator.comparing(GeometryPart::asset))' in p
 assert 'COMPOSITES.removeIf(CompositeEntry::expired)' in p and 'COMPOSITES.size()>=COMPOSITE_LIMIT' in p
 assert len({(row['works'],row['city'])for row in counts})==16
 assert 'pieces.size()!=6' in producer and 'child.get().bounds(root.getPosition(),root.getRotation())' in producer

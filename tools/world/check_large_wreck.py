@@ -31,6 +31,10 @@ if __name__=='__main__':
     # Genuine tapered cross-section and meaningful segmented decks; long center width and narrow bow/keel.
     widths={x:len({z for a,y,z in cells if a==x and y==18}) for x in (3,8,15,25,49,74,82)}
     assert widths[3]<widths[15]<widths[25] and widths[82]<widths[49]
+    assert g.keel(2)>g.keel(8)>g.keel(16)==0 and g.keel(85)>g.keel(80)>0
+    for x in range(8,81,8):assert cells[x,g.keel(x),16]=='stripped_spruce_log' and (x,g.keel(x)-1,16) not in cells
+    for x in (20,32,44,56,64):
+      for z in (14,18):assert cells[x,0,z]=='stripped_spruce_log'
     assert all(len({p for p,s in cells.items() if p[1]==y and s in ('spruce_planks','dark_oak_planks')})>100 for y in g.DECKS)
     start=(38,14,31);assert cells[start]=='water';seen=flood(cells,[start]);assert len(seen)>20000
     stern=(76,9,g.Z-g.half(76,9));assert cells[stern]=='water' and stern in seen

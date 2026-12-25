@@ -52,7 +52,7 @@ public final class LongNightRouteReaders {
                 || state.getValue(LecternBlock.HAS_BOOK)) return;
         var target=site.id().equals(LongNightVillages.LOST)?OLD_RAILS :
             site.id().equals(LongNightVillages.CURSED)?VillageWayfinding.CORRUPTION:ANCIENT;
-        Wayfinding.request(level,pos,target);
+        Wayfinding.requestMerchant(level,pos,target);
         // Follow is actively initiated by a player reading the sign/lectern; N1 owns the retry budget.
         Wayfinding.follow(player,target);
         var chart=VillageWayfinding.chart(level,pos,target);

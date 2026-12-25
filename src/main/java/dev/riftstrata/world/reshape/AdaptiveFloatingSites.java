@@ -24,7 +24,8 @@ public final class AdaptiveFloatingSites {
             if(data.isEmpty()||!(data.get() instanceof CompoundTag row)||!row.getString("processors").equals("minecraft:empty")||!row.getString("projection").equals("rigid"))return AdaptiveStockSurfaceStructure.Plan.unknown();
             var family=AdaptiveSurfacePiece.Family.floatingAsset(structureId,row.getString("location")).orElse(null);
             if(family==null)return AdaptiveStockSurfaceStructure.Plan.unknown();
-            int low=c.heightAccessor().getMinBuildHeight()+12,high=c.heightAccessor().getMaxBuildHeight()-family.size.getY()-4;
+            family=family.realmVariant();var wings=family.realm()?FloatingDistrictWing.canonical():List.<FloatingDistrictWing>of();
+            int low=c.heightAccessor().getMinBuildHeight()+12,high=c.heightAccessor().getMaxBuildHeight()-Math.max(family.size.getY(),family.realm()?FloatingDistrictWing.maxLocalY()+1:0)-4;
             if(low>high)return AdaptiveStockSurfaceStructure.Plan.unknown();
             int original=root.getPosition().getY(),intent=original<low?Math.max(low,64):original;
             int y=Math.max(low,Math.min(high,intent));if(y!=original)root.move(0,y-original,0);
@@ -33,7 +34,7 @@ public final class AdaptiveFloatingSites {
                 var at=root.getPosition().offset(StructureTemplate.transform(p.local(),Mirror.NONE,root.getRotation(),BlockPos.ZERO));
                 approaches.add(SurfaceRoute.adaptFloating(c,at,root.getRotation().rotate(p.direction())));
             }
-            var body=new AdaptiveSurfacePiece(c.structureTemplateManager(),root,c.chunkPos(),family,approaches);
+            var body=new AdaptiveSurfacePiece(c.structureTemplateManager(),root,c.chunkPos(),family,approaches,List.of(),wings);
             var b=body.getBoundingBox();
             // Preserve the original actual return arrival island and its
             // native safety corridor, including our new exterior footprint.

@@ -262,7 +262,7 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
         var out=new ArrayList<Foot>();var fill=Blocks.DARK_PRISMARINE.defaultBlockState();
         if(role==Role.ROOT){fill=Blocks.COBBLED_DEEPSLATE.defaultBlockState();for(var f:ROOT_FEET)out.add(new Foot(local(f[0],f[1],f[2]),fill));return out;}
         if(role==Role.SHAFT)return out;
-        if(role==Role.WRECK){fill=Blocks.COBBLED_DEEPSLATE.defaultBlockState();for(int x=8;x<=80;x+=8)out.add(new Foot(local(x,0,16),fill));for(int x:new int[]{20,32,44,56,64})for(int z:new int[]{14,18})out.add(new Foot(local(x,0,z),fill));return out;}
+        if(role==Role.WRECK){fill=Blocks.COBBLED_DEEPSLATE.defaultBlockState();for(int x=8;x<=80;x+=8)out.add(new Foot(local(x,Math.max(0,Math.max(12-x,x-78)),16),fill));for(int x:new int[]{20,32,44,56,64})for(int z:new int[]{14,18})out.add(new Foot(local(x,0,z),fill));return out;}
 
         if(FacilityAccessPlan.facility(role)){
             fill=Blocks.DEEPSLATE_BRICKS.defaultBlockState();var lowest=new HashMap<Integer,Integer>();

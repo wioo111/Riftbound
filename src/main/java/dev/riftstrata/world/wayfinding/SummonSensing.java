@@ -80,6 +80,7 @@ public final class SummonSensing {
         accept(event);
         if (!cooled) return;
         LAST.put(player, player.tickCount);
+        Wayfinding.stopAwaitSense(player); // a newer accepted gesture supersedes an earlier unfinished reading
         if (tear) {
             tell(player, "wall");
             return;
