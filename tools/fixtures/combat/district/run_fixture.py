@@ -74,13 +74,13 @@ def execute(a):
     need(cold.digest(a.native_receipt.parent/"native.log")==n["rawSHA"],"lost or changed native origin raw evidence")
     saved=a.native_receipt.parent/"source-readback.json";warm=a.native_receipt.parent/"donor-warm.json"
     need(cold.digest(saved)==n["readbackSHA"] and cold.digest(warm)==n["warmSHA"],"missing or modified donor source/phase evidence")
-    sr=json.loads(saved.read_text());need(sr["passed"] and sr["errors"]==[] and sr["full"]==len(n["footprint"]) and sr["residents"]==15 and sr["seed"]==a.seed and sr["fixedRoot"]==[a.rx,a.rz] and sr["foundations"]==sum(sr["bedContacts"].values()),"donor source/cold coverage mismatch")
+    sr=json.loads(saved.read_text());need(sr["passed"] and sr["errors"]==[] and sr["full"]==len(n["footprint"]) and sr["residents"]==15 and sr["seed"]==a.seed and sr["fixedRoot"]==[a.rx,a.rz] and sr["foundations"]==sum(sr["bedContacts"].values()) and sr["layout"]==n["layout"],"donor source/cold coverage mismatch")
     nb=n["bind"]
     need(nb["source"]==r["sourceCommit"] and nb["production"]==r["production"] and nb["mapped"]==r["mapped"] and nb["seed"]==a.seed and n["root"]==[a.rx,a.rz],"donor/revision-root mismatch")
     with cold.stopped(a.donor):need(cold.manifest(a.donor)==n["worldFiles"],"original donor no longer matches independent native receipt")
     w=o/("RiftResidentQA-"+a.case);pre=o/"before.json"
     cold.prep(Ns(donor=a.donor,copy=w,receipt=pre,rx=a.rx,rz=a.rz,seed=a.seed,case=a.case));before=json.loads(pre.read_text())
-    need(before["manifest"]==n["worldFiles"],"source movement between snapshot and copy")
+    need(before["manifest"]==n["worldFiles"] and before["layout"]==n["layout"],"source movement between snapshot and copy")
     args=setup(a,o,w.name,a.seed)
     cmd=[str(a.java),"-Xms256m","-Xmx1280m","-XX:ActiveProcessorCount=2","-Ddistrictcombat.receipt="+str(pre),"@"+args,"nogui"]
     dump(o/"input.json",dict(source=r["sourceCommit"],production=r["production"],observer=bindrow["observer"],origin=a.native_receipt_sha,java=r["java"],forgeArgs=cold.digest(a.forge/args),case=a.case))
@@ -103,10 +103,10 @@ def generate_donor(a):
     W,r,o=bind(a);need=cold.need;bd=programs(a,W,r);world=o/"RiftSeaDonor"
     args=setup(a,o,world.name,dc.FIXED);need(not world.exists(),"preexisting seed/world forbidden")
     (o/"marine-donor-authorized").write_text("new private fixed marine donor\n")
-    dump(o/"input.json",dict(source=r["sourceCommit"],production=r["production"],mapped=r["mapped"],observer=bd["observer"],java=r["java"],seed=dc.FIXED,root=list(dc.ROOT),origin="fresh empty folder; fixed R18 regression root; no alternate selected",forgeArgs=cold.digest(a.forge/args)))
+    dump(o/"input.json",dict(source=r["sourceCommit"],production=r["production"],mapped=r["mapped"],observer=bd["observer"],java=r["java"],seed=dc.FIXED,root=list(dc.ROOT),layout=a.layout,origin="fresh empty folder; fixed R18 regression root; no alternate selected",forgeArgs=cold.digest(a.forge/args)))
     tm=time.monotonic()
     with (o/"native.log").open("x")as log:
-        proc=subprocess.Popen([str(a.java),"-Xms256m","-Xmx1280m","-XX:ActiveProcessorCount=2","-Ddistrictcombat.donor=true","@"+args,"nogui"],cwd=o,stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.PIPE,text=True)
+        proc=subprocess.Popen([str(a.java),"-Xms256m","-Xmx1280m","-XX:ActiveProcessorCount=2","-Ddistrictcombat.donor=true","-Ddistrictcombat.layout="+a.layout,"@"+args,"nogui"],cwd=o,stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.PIPE,text=True)
         try:rc=proc.wait(timeout=1800)
         except subprocess.TimeoutExpired:
             try:proc.stdin.write("stop\n");proc.stdin.flush();proc.wait(timeout=120)
@@ -114,7 +114,7 @@ def generate_donor(a):
             raise RuntimeError("controlled marine generation timed out; retain raw log")
     lines=(o/"native.log").read_text(errors="replace");warm=o/"donor-warm.json"
     need(rc==0 and warm.is_file() and "MARINE_DONOR WARM_ONLY " in lines and "MARINE_DONOR HOLD " not in lines and "All dimensions are saved" in lines,"native generation/return column HOLD; preserve log")
-    q=json.loads(warm.read_text());need(len(q["footprint"])==len(re.findall(r"MARINE_DONOR FULL ",lines)),"missing native FULL output")
+    q=json.loads(warm.read_text());need(q["layout"]==a.layout and len(q["footprint"])==len(re.findall(r"MARINE_DONOR FULL ",lines)),"missing native FULL output or wrong version")
     with cold.stopped(world):
         before=cold.manifest(world);forces={}
         for dim in ("","DIM-1","DIM1","dimensions/riftstrata/far_rift"):
@@ -126,7 +126,7 @@ def generate_donor(a):
     native=[l for l in lines.splitlines()if "RIFTSTRATA_MARINE_NATIVE"in l and re.search(rootpat,l)]
     need(native,"no actual native writer rows from fixed start")
     passed=report["passed"] and not holds
-    dump(o/"marine-native.json",dict(clean=True,passed=passed,mode="physical",bind=dict(source=r["sourceCommit"],production=r["production"],mapped=r["mapped"],seed=dc.FIXED,observer=bd["observer"]),root=list(dc.ROOT),pieceCount=q["startPieces"],footprint=q["footprint"],worldFiles=before,javaExit=rc,rawSHA=cold.digest(o/"native.log"),warmSHA=cold.digest(warm),readbackSHA=cold.digest(o/"source-readback.json"),forces=forces,donorUnchanged=True,elapsed=time.monotonic()-tm,writerRows=len(native),writerHolds=holds,scope="Fixed historical native sea start, controlled spectator chunk tickets, stopped source readback; no unaided gameplay, client or combat acceptance."))
+    dump(o/"marine-native.json",dict(clean=True,passed=passed,mode="physical",bind=dict(source=r["sourceCommit"],production=r["production"],mapped=r["mapped"],seed=dc.FIXED,observer=bd["observer"]),root=list(dc.ROOT),pieceCount=q["startPieces"],layout=a.layout,footprint=q["footprint"],worldFiles=before,javaExit=rc,rawSHA=cold.digest(o/"native.log"),warmSHA=cold.digest(warm),readbackSHA=cold.digest(o/"source-readback.json"),forces=forces,donorUnchanged=True,elapsed=time.monotonic()-tm,writerRows=len(native),writerHolds=holds,scope="Fixed historical native sea start, controlled ordinary creative chunk tickets, stopped source readback; no unaided gameplay, client or combat acceptance."))
     need(passed,("physical HOLD",len(holds),report["errors"][:3]))
 
 def main():
@@ -143,6 +143,6 @@ def main():
     for k in ("seed","rx","rz","port"):q.add_argument("--"+k,type=int,required=True)
     q=sub.add_parser("donor");q.set_defaults(run=generate_donor)
     for k in ("production","observer","observer-manifest","forge"):q.add_argument("--"+k,type=Path,required=True)
-    q.add_argument("--port",type=int,required=True)
+    q.add_argument("--port",type=int,required=True);q.add_argument("--layout",choices=("full","compact"),required=True)
     a=p.parse_args();a.run(a)
 if __name__=="__main__":main()

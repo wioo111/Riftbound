@@ -7,7 +7,7 @@ import cold
 def main():
     p=ArgumentParser(description=__doc__)
     for key in ('workspace','official','java','forge','renamer','out'):p.add_argument('--'+key,type=Path,required=True)
-    p.add_argument('--receipt-sha',required=True);p.add_argument('--first-port',type=int,required=True)
+    p.add_argument('--receipt-sha',required=True);p.add_argument('--layout',choices=('full','compact'),required=True);p.add_argument('--first-port',type=int,required=True)
     p.add_argument('--confirmed-sole-java-slot',action='store_true',required=True);a=p.parse_args();w=a.workspace.resolve(strict=True)
     if not sys.platform.startswith('linux') or not a.confirmed_sole_java_slot:raise ValueError('Linux cloud, granted single Java lease only')
     for n in ('official','java','forge','renamer'):
@@ -26,12 +26,12 @@ def main():
         print(json.dumps(row),flush=True);return ok
     exe=['--production',prod,'--observer',b/'observer-srg.jar','--observer-manifest',b/'observer.json','--forge',a.forge]
     if step('compile',b,['build','--classpath',off/'compile-classpath.txt','--renamer',a.renamer],b/'observer.json'):
-        ready=step('natural-donor',donor,['donor',*exe,'--port',a.first_port],nr)
+        ready=step('natural-donor',donor,['donor',*exe,'--port',a.first_port,'--layout',a.layout],nr)
     if ready:
         pinned=cold.digest(nr)
         for seq,case in enumerate(('hermit','stalker'),1):
             f=o/('controlled-'+case);step(case,f,['run',*exe,'--donor',world,'--native-receipt',nr,'--native-receipt-sha',pinned,'--seed',7105814753089342048,'--rx',-456,'--rz',486,'--case',case,'--port',a.first_port+seq],f/'accepted.json')
     ok=len(rows)==4 and all(row['verified'] for row in rows)
-    with (o/'suite.json').open('x') as f:json.dump(dict(source=r['sourceCommit'],production=r['production'],receipt=a.receipt_sha,stages=rows,passed=ok,scope='Controlled fixed-root server/Anvil regressions, no client/survival-route certification'),f,indent=2)
+    with (o/'suite.json').open('x') as f:json.dump(dict(layout=a.layout,source=r['sourceCommit'],production=r['production'],receipt=a.receipt_sha,stages=rows,passed=ok,scope='Controlled fixed-root server/Anvil regressions, no client/survival-route certification'),f,indent=2)
     return 0 if ok else 2
 if __name__=='__main__':raise SystemExit(main())

@@ -72,7 +72,7 @@ public final class DistrictCombat {
             food=hermit?"riftstrata:raw_crab":"riftstrata:raw_shark";
             need(r.get("residents").getAsJsonObject().size()==15&&r.get("actor").getAsString().equals(ACTOR.toString())&&food.equals(r.get("expectedFood").getAsString()),"case identity");
             var root=r.get("root").getAsJsonArray();
-            var key="riftstrata:abyss/district:"+w.getSeed()+":"+root.get(0).getAsInt()+":"+root.get(1).getAsInt()+":riftstrata:abyss/district/body_"+(hermit?"market":"archive")+":0";
+            var key="riftstrata:abyss/district:"+w.getSeed()+":"+root.get(0).getAsInt()+":"+root.get(1).getAsInt()+":riftstrata:abyss/district/body_"+(hermit?"market":"archive")+(r.get("layout").getAsString().equals("full")?"_full":"")+":0";
             victimId=UUID.nameUUIDFromBytes(key.getBytes(StandardCharsets.UTF_8));
             need(victimId.toString().equals(r.get("victim").getAsString()),"donor/selected UUID");
             var xyz=r.getAsJsonObject("residents").getAsJsonObject(victimId.toString()).getAsJsonArray("pos");

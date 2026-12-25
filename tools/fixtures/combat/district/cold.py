@@ -40,7 +40,8 @@ def chunk(path, index):
 def uid(a):
     need(isinstance(a,list) and len(a)==4,("UUID int array",a))
     return str(uuid.UUID(bytes=b"".join((x&0xffffffff).to_bytes(4,"big") for x in a)))
-def expected(seed,root,name,index):
+def expected(seed,root,name,index,full=False):
+    name=name+("_full" if full else "")
     msg=f"riftstrata:abyss/district:{seed}:{root[0]}:{root[1]}:riftstrata:abyss/district/body_{name}:{index}"
     return str(uuid.UUID(bytes=hashlib.md5(msg.encode(),usedforsecurity=False).digest(),version=3))
 def population(world,ids):
@@ -79,17 +80,17 @@ def start_ref(world,seed,root):
         origins.add((role,origin));counts[role]+=1
         if role!="BODY":continue
         need(key.startswith("riftstrata:abyss/district/body_"),"invalid body source")
-        name=key.split("body_")[1];need(name not in bodies and name in SPEC,("duplicate/alien body",name));bodies[name]=piece["BB"]
+        asset=key.split("body_")[1];name=asset.removesuffix("_full");need(name not in bodies and name in SPEC and asset in (name,name+"_full"),("duplicate/alien body",name));bodies[name]={"box":piece["BB"],"full":asset.endswith("_full")}
     need(counts=={"ROOT":1,"BODY":5,"SHAFT":20,"GALLERY":8,"TURN":4,"MARKER":24},"incorrect component roster")
-    need(bodies.keys()==SPEC.keys(),"not all five bodies in one source")
+    need(bodies.keys()==SPEC.keys() and len({b["full"] for b in bodies.values()})==1,"not all five bodies of one version in one source")
     return bodies
 def immutable_snap(world,seed,root):
     bodies=start_ref(world,seed,root)
-    roster={expected(seed,root,name,i):(name,IDS[s[0]]) for name,sites in SPEC.items() for i,s in enumerate(sites)}
+    roster={expected(seed,root,name,i,bodies[name]["full"]):(name,IDS[s[0]]) for name,sites in SPEC.items() for i,s in enumerate(sites)}
     obs=population(world,roster)
     need(obs.keys()==roster.keys(),"source lacks full exact 15 native residents")
     for i,(name,kind) in roster.items():
-        e=obs[i];box=bodies[name];point=e["pos"]
+        e=obs[i];box=bodies[name]["box"];point=e["pos"]
         need(e["file"].startswith("entities/") and e["id"]==kind and e["hp"]>0 and e["death"]==0 and e["persistent"] and not e["passenger"],("not in-situ living persistent source resident",i,e))
         need(all(box[j]-1<=math.floor(point[j])<=box[j+3]+1 for j in range(3)),("target no longer at original district",i,name,point,box))
     return obs
@@ -101,14 +102,14 @@ def prep(a):
     receipt=a.receipt.resolve();separate(donor,receipt);separate(dest,receipt)
     need(not receipt.exists(),"do not overwrite evidence")
     root=[a.rx,a.rz];seed=a.seed;case=a.case
-    name,index,food,maximum=CASES[case];victim=expected(seed,root,name,index)
+    name,index,food,maximum=CASES[case]
     with stopped(donor):
-        before=manifest(donor);obs=immutable_snap(donor,seed,root)
+        before=manifest(donor);source=start_ref(donor,seed,root);full=source[name]["full"];victim=expected(seed,root,name,index,full);obs=immutable_snap(donor,seed,root)
         need(not(donor/"playerdata"/f"{ACTOR}.dat").exists(),"fixture player exists in donor")
         shutil.copytree(donor,dest,ignore=shutil.ignore_patterns("session.lock"))
         need(manifest(dest)==before and manifest(donor)==before,"donor/copy hash changed")
     record={"donor":str(donor),"copy":str(dest),"manifest":before,"residents":obs,"seed":seed,"root":root,
-            "actor":str(ACTOR),"victim":victim,"case":case,"expectedFood":food,"maxFood":maximum}
+            "actor":str(ACTOR),"victim":victim,"case":case,"expectedFood":food,"maxFood":maximum,"layout":"full" if full else "compact"}
     with a.receipt.open("x") as f:json.dump(record,f,sort_keys=True,indent=2)
     print(json.dumps({k:v for k,v in record.items() if k not in ("manifest","residents")},indent=2))
     print("SOURCE_VERIFIED private copied cold donor; no combat pass")
@@ -121,7 +122,7 @@ def verify(a):
         need(hot["case"]==d["case"] and hot["actor"]==d["actor"] and hot["victim"]==victim and hot["food"]==d["expectedFood"],"mismatched identity")
         need(hot["removed"]=="KILLED" and hot["seenRemoved"] and hot["creditedDeath"] and hot["naturalPickup"] and hot["attackPackets"]>0 and hot["authoredWarning"] and 2<=hot["contactHpLoss"]<=4,"missing warm provenance")
         need(1<=n<=d["maxFood"] and len(set(hot["dropUuids"]))==len(hot["dropUuids"])>0,"bad reward")
-        start_ref(copy,d["seed"],d["root"])
+        version=start_ref(copy,d["seed"],d["root"]);need(all(b["full"]==(d["layout"]=="full") for b in version.values()),"cold layout replaced")
         current=population(copy,set(d["residents"])|set(hot["dropUuids"]))
         need(victim not in current,("corpse persisted",current.get(victim)))
         need(not(current.keys()&set(hot["dropUuids"])),"picked loot still present on floor")
