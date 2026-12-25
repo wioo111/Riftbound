@@ -72,6 +72,19 @@ def main():
         assert move and take and min(move)<max(take)
         tcalls=result.calls('onTake','('+P+I+')V')
         assert any(cl==item+'trading/MerchantOffer' and n=='take' for cl,n,_ in tcalls)
+        # Above the build ceiling the native Level returns VOID_AIR; Forge's actual breathing hook checks
+        # the eye's block for BUBBLE_COLUMN before deciding whether to consume/refill the player's air supply.
+        def reads_static(c,m,owner,field):
+            for i,row in enumerate(c.cp):
+                if not isinstance(row,tuple) or row[0]!=9:continue
+                _,cl,nt=row;_,n,d=c.cp[nt]
+                if c.cp[c.cp[cl][1]]==owner and c.cp[n]==field and bytes([0xb2])+i.to_bytes(2,'big') in c.methods[m][1]:return True
+            return False
+        blocks='net/minecraft/world/level/block/Blocks';level=cls('net/minecraft/world/level/Level');events=cls('net/minecraftforge/common/ForgeHooks')
+        assert reads_static(level,next(m for m in level.methods if m[0]=='getBlockState'),blocks,'VOID_AIR')
+        breath=next(m for m in events.methods if m[0]=='onLivingBreathe')
+        assert reads_static(events,breath,blocks,'BUBBLE_COLUMN') and all(name in [x[1] for x in events.calls(*breath)] for name in ('getEyeY','getBlockState','canBreathe','canRefillAir','setAirSupply'))
+        print('PASS pinned native binary: build ceiling air and Forge eye-in-bubble breathing branch; not a swimming trial.')
         # LootContext ORIGIN and a resident open container are not alone proof of native initial fill.
         base='net/minecraft/world/level/storage/loot/'
         fill=('fill','(Lnet/minecraft/world/Container;L'+base+'LootParams;J)V');unpack='('+P+')V'

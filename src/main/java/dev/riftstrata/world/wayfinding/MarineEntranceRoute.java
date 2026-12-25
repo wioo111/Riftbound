@@ -20,7 +20,7 @@ final class MarineEntranceRoute {
     @Nullable static BlockPos open(ServerLevel level,StructureStart st,MarineAdaptivePiece p,BlockPos origin){
         if(p.role()!=MarineAdaptivePiece.Role.ROOT||p.getRotation()!=Rotation.NONE)return null;
         var r=new MarineEntranceRoute(level,st,p);int top=p.upperTop()-p.getPosition().getY();
-        if(top<48||top>68)return null; // no unproven long unassisted breath interval advertised
+        if(top<48||top>383)return null; // same hard bound as the native ROOT layout; never search above its own surface
         var mark=r.at(4,top,8);if(Wayfinding.horizontalDistance(mark,origin)>80L*80L)return null;
         if(!r.is(4,48,15,Blocks.STRIPPED_SPRUCE_LOG)||!r.is(2,52,14,Blocks.SEA_LANTERN)||!r.is(6,49,14,Blocks.RED_WOOL))return null;
         if(!r.air(4,top+1,8)||!r.air(4,top+2,8)||!r.swim(4,top,8))return null;
@@ -39,6 +39,9 @@ final class MarineEntranceRoute {
         // At the normal sea level y48, a swimmer crosses diagonally through signed open headroom into the adjacent down lane.
         // For extended shafts validate both lanes all the way from their new actual sea-surface mouth.
         for(int y=48;y<=top;y++){if(!r.swim(4,y,8))return null;
+            // In a long shaft the descending swimmer can move one cell sideways to breathe at every depth.
+            // Ordinary world water cannot be assumed to have already propagated an upward current.
+            if(top>68&&y<top&&!r.rising(4,y,8))return null;
             if(!r.down(4,y,9)&&!(y==top&&r.air(4,y,9)))return null;}
         for(int z=9;z<=13;z++)if(!r.swim(4,37,z))return null;
         if(!r.swim(4,38,13)||!r.swim(4,39,13)||!r.air(4,40,13)||!r.air(4,41,13))return null;
@@ -55,14 +58,14 @@ final class MarineEntranceRoute {
         if(x==4&&y>=36&&y<=39&&z>=9&&z<=13)
             return new WayfindingTargets.FieldInteraction("sea.first_air",r.at(4,40,13));
         if(x==4&&z==8&&y>=37&&y<top-1)
-            return new WayfindingTargets.FieldInteraction("sea.rise",mark);
+            return new WayfindingTargets.FieldInteraction(r.rising(4,y,8)?"sea.rise":"sea.surface_swim",mark);
         if(Math.abs(x-4)<=1&&z>=8&&z<=10&&y>=top-2&&y<=top+1){
             var down=r.down(4,top,9)?r.at(4,top,9):r.at(4,top-1,9);
             return new WayfindingTargets.FieldInteraction("sea.descent",down);
         }
         if(x==4&&z==9&&y>39&&y<top)
             return new WayfindingTargets.FieldInteraction("sea.bottom_turn",r.at(4,37,13));
-        return new WayfindingTargets.FieldInteraction("sea.buoy",mark);
+        return new WayfindingTargets.FieldInteraction(top<=49?"sea.buoy":"sea.high_surface",mark);
     }
     private BlockPos at(int x,int y,int z){return p.getPosition().offset(x,y,z);}
     @Nullable private BlockState get(int x,int y,int z){
@@ -73,7 +76,17 @@ final class MarineEntranceRoute {
             checked.put(k,c);}
         return c.getBlockState(a);
     }
-    private boolean air(int x,int y,int z){var s=get(x,y,z);return s!=null&&s.isAir();}
+    private boolean air(int x,int y,int z){
+        var at=at(x,y,z);int top=level.getMaxBuildHeight();
+        // Native Level.getBlockState returns VOID_AIR above the placement ceiling. Require the same local
+        // column's actual, witnessed last block as well: arbitrary out-of-world coordinates certify nothing.
+        if(at.getY()>=top&&at.getY()<=top+1)
+            return get(x,top-1-p.getPosition().getY(),z)!=null&&level.getBlockState(at).is(Blocks.VOID_AIR);
+        var s=get(x,y,z);return s!=null&&s.isAir();
+    }
+    private boolean rising(int x,int y,int z){
+        var s=get(x,y,z);return s!=null&&s.is(Blocks.BUBBLE_COLUMN)&&!s.getValue(BubbleColumnBlock.DRAG_DOWN);
+    }
     private boolean is(int x,int y,int z,Block b){var s=get(x,y,z);return s!=null&&s.is(b);}
     private boolean down(int x,int y,int z){var s=get(x,y,z);return s!=null&&swim(x,y,z)
         &&(!s.is(Blocks.BUBBLE_COLUMN)||s.getValue(BubbleColumnBlock.DRAG_DOWN));}
