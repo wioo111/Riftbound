@@ -34,7 +34,8 @@ def edits(blob,patch):
             while (tt:=u8()):k=name();val(tt,path+(k,))
         else:raise ValueError(t)
     t=u8();assert t==10;name();val(t,());assert stream.read()==b''and touched==set(patch);return bytes(out)
-def prepare(world,receipt,receipt_sha,rev,diagnostic=False):
+def prepare(world,receipt,receipt_sha,rev,diagnostic=False,view="approach"):
+    assert view in ("approach","market")
     receipt=receipt.resolve(strict=True);assert digest(receipt)==receipt_sha and receipt.is_relative_to(WORK.resolve())and not world.exists()
     r=json.loads(receipt.read_bytes());assert r['bind']['source']==rev and r['mode']in('physical','cold')and (r['passed']or diagnostic) and r['clean']
     if not r['passed']:
@@ -42,10 +43,15 @@ def prepare(world,receipt,receipt_sha,rev,diagnostic=False):
         assert diagnostic and f['diagnosticOnly']and not f['passed']and f['nativeReceiptSHA']==receipt_sha and f['root']==r['root'] and f['actualSavedPieces']==r['pieceCount']
         assert f['exactFull']==len(r['footprint'])==f['expectedFootprint'] and f['checked']==r['witnessAudit']['expected']==r['witnessAudit']['observed'] and r['witnessAudit']['missing']==0
     orig=receipt.parent/'RecoveryBadlandsSynthetic';before=tree(orig);assert before==r['worldFiles']
-    ar=receipt.parents[1]/'first-fixed-seed-authored-world.json';art=json.loads(ar.read_bytes());desc=art['descriptor'];assert r['witnessSHA']==art['tsvSHA'] and r['digest']==desc['digest']
+    prefix=receipt.parent.name.rsplit('-',1)[0];assert prefix.endswith('fixed-seed') or prefix.split('-')[-1].isdigit();ar=receipt.parents[1]/(prefix+'-authored-world.json');art=json.loads(ar.read_bytes());desc=art['descriptor'];assert r['witnessSHA']==art['tsvSHA'] and r['digest']==desc['digest']
     ox,oy,oz=desc['origin'];rot=desc['rotation']
     src=WORK/('source-'+rev[:12])/'src/main/resources/data/riftstrata/badlands_production/integration.json';spec=json.loads(src.read_bytes());assert art['integrationSHA']==digest(src)and art['descriptor']['sourceCommit']==rev
-    a,b,c=map(math.floor,spec['approach_feet']);nx,nz,yaw={'NONE':(a,c,180.),'CLOCKWISE_90':(223-c,a,-90.),'CLOCKWISE_180':(223-a,223-c,0.),'COUNTERCLOCKWISE_90':(c,223-a,90.)}[rot]
+    if view=="market":
+        support=spec['route_support_blocks']['west'][1]
+        assert support==spec['route_support_blocks']['vault'][0] and support==spec['route_support_blocks']['ladder'][-1]
+        a,b,c=support;b+=1
+    else:a,b,c=map(math.floor,spec['approach_feet'])
+    nx,nz,yaw={'NONE':(a,c,180.),'CLOCKWISE_90':(223-c,a,-90.),'CLOCKWISE_180':(223-a,223-c,0.),'COUNTERCLOCKWISE_90':(c,223-a,90.)}[rot]
     x,y,z=nx+ox,b+oy,nz+oz;ch=read_chunk(orig/'region',x//16,z//16);assert ch['Status']=='minecraft:full'
     sections={s['Y']:s.get('block_states')for s in ch['sections']}
     def state(h):
@@ -56,4 +62,4 @@ def prepare(world,receipt,receipt_sha,rev,diagnostic=False):
     patch={('Data','SpawnX'):(3,x),('Data','SpawnY'):(3,y),('Data','SpawnZ'):(3,z),('Data','SpawnAngle'):(5,yaw),('Data','GameRules','spawnRadius'):(8,'0')}
     new=edits(raw,patch);after=nbt_lite(new)['Data'];expect=dict(old,SpawnX=x,SpawnY=y,SpawnZ=z,SpawnAngle=yaw,GameRules={**old['GameRules'],'spawnRadius':'0'})
     assert after==expect;p.write_bytes(gzip.compress(new,mtime=0));snap=tree(world);assert {k for k in snap if snap[k]!=before[k]}=={'level.dat'}and tree(orig)==before
-    return dict(source=rev,diagnosticOnly=bool(diagnostic),nativePhysicalPassed=bool(r['passed']),coldNativeReceipt=receipt_sha,nativeRoot=r['root'],expectedFeet=[x,y,z],yaw=yaw,actualSupport=state(y-1),clearSkyThroughY=319,changedCopyFiles=['level.dat'],unchangedOriginal=tree(orig)==before,scope='staged road spawn for visual inspection only; no general arrival or physical walking claim')
+    return dict(source=rev,originalSourceView=view,diagnosticOnly=bool(diagnostic),nativePhysicalPassed=bool(r['passed']),coldNativeReceipt=receipt_sha,nativeRoot=r['root'],expectedFeet=[x,y,z],yaw=yaw,actualSupport=state(y-1),clearSkyThroughY=319,changedCopyFiles=['level.dat'],unchangedOriginal=tree(orig)==before,scope='staged source-anchored view only; client default first join may override SpawnAngle. No general arrival or physical walking claim')

@@ -28,3 +28,15 @@ class Checkpoint:
             T.XTestFakeMotionEvent.argtypes=[P,c.c_int,c.c_int,c.c_int,c.c_ulong];T.XTestFakeButtonEvent.argtypes=[P,c.c_uint,c.c_int,c.c_ulong];X.XFlush.argtypes=[P];assert T.XTestFakeMotionEvent(d,0,x,y,0);X.XFlush(d);time.sleep(.15)
             for state in (1,0):assert T.XTestFakeButtonEvent(d,1,state,0);X.XFlush(d);time.sleep(.10)
         finally:X.XCloseDisplay.argtypes=[P];X.XCloseDisplay(d)
+
+    def look(self,dx):
+        # Genuine relative mouse input on the isolated cloud X display after an actual client join.
+        # Never mutate live player NBT, inject a camera, change a block, or open a second client.
+        assert dx==600
+        P=c.c_void_p;X=c.CDLL('libX11.so.6');T=c.CDLL('libXtst.so.6');X.XOpenDisplay.argtypes=[c.c_char_p];X.XOpenDisplay.restype=P;d=X.XOpenDisplay(self.display.encode());assert d
+        try:
+            T.XTestFakeRelativeMotionEvent.argtypes=[P,c.c_int,c.c_int,c.c_ulong];X.XFlush.argtypes=[P]
+            for i in range(10):
+                assert T.XTestFakeRelativeMotionEvent(d,60,0,0);X.XFlush(d);time.sleep(.07)
+        finally:X.XCloseDisplay.argtypes=[P];X.XCloseDisplay(d)
+        with (self.out/'manual-test-inputs.jsonl').open('a')as w:w.write(json.dumps(dict(action='relative-look',dx=dx,staged=True))+'\n')
