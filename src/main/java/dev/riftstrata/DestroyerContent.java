@@ -54,6 +54,8 @@ public final class DestroyerContent {
     public static final RegistryObject<Item> PRISM=ITEMS.register("destroyer_prism",
         ()->new HintedItem(new Item.Properties().rarity(Rarity.RARE)));
     public static final RegistryObject<Item> LANCE=ITEMS.register("prism_lance",PrismLance::new);
+    /** Use the actual type so enchantment categories need not resolve a deferred registry early. */
+    public static boolean isPrismLance(Item item) { return item instanceof PrismLance; }
     private DestroyerContent() {}
     static void register(IEventBus bus) {
         ENTITIES.register(bus); ITEMS.register(bus);
@@ -117,6 +119,8 @@ public final class DestroyerContent {
         private static final int COST=14, COOLDOWN=27;
         private static final DustParticleOptions TRACE=new DustParticleOptions(new Vector3f(1f,.33f,.08f),1.1f);
         PrismLance() { super(new Properties().rarity(Rarity.RARE).durability(420)); }
+        @Override public int getEnchantmentValue() { return 17; }
+        @Override public boolean isEnchantable(ItemStack stack) { return stack.getCount()==1; }
         @Override public void appendHoverText(ItemStack item,Level level,List<Component> lines,TooltipFlag flag) {
             lines.add(Component.translatable("item.riftstrata.prism_lance.hint"));
             lines.add(Component.translatable("riftstrata.progression.spell_cost",
