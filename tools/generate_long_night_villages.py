@@ -238,10 +238,8 @@ def products():
         products["structures/"+key+".nbt"]=structure
         j("tags/worldgen/biome/has_structure/"+key+".json",{"replace":False,"values":["minecraft:"+v for v in biomes]})
         j("worldgen/structure/"+key+".json",{
-            "type":"minecraft:jigsaw","biomes":"#"+NS+"has_structure/"+key,"step":"surface_structures",
-            "spawn_overrides":{},"terrain_adaptation":"beard_thin","start_pool":NS+key,"size":1,
-            "start_height":{"absolute":-5},"project_start_to_heightmap":"WORLD_SURFACE_WG",
-            "max_distance_from_center":48,"use_expansion_hack":False})
+            "type":"riftstrata:adaptive_stock_surface","biomes":"#"+NS+"has_structure/"+key,"step":"surface_structures",
+            "spawn_overrides":{},"terrain_adaptation":"none","start_pool":NS+key,"family":kind})
         j("worldgen/template_pool/"+key+".json",{"name":NS+key,"fallback":"minecraft:empty","elements":[{
             "weight":1,"element":{"element_type":"minecraft:single_pool_element","location":NS+key,
             "processors":NS+"long_night/frame_anchor","projection":"rigid"}}]})

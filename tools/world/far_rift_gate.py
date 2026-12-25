@@ -86,10 +86,8 @@ def make():
     mwrite("worldgen/template_pool/far_rift/ruined_ring",{"name":"riftstrata:far_rift/ruined_ring","fallback":"minecraft:empty",
         "elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":"riftstrata:far_rift/ruined_ring","processors":"minecraft:empty","projection":"rigid"}}]})
     mwrite("tags/worldgen/biome/has_structure/far_rift_gate",{"replace":False,"values":["minecraft:plains","minecraft:sunflower_plains","minecraft:savanna","minecraft:meadow"]})
-    mwrite("worldgen/structure/far_rift_gate",{"type":"minecraft:jigsaw","biomes":"#riftstrata:has_structure/far_rift_gate","step":"surface_structures",
-        "spawn_overrides":{},"terrain_adaptation":"beard_thin","start_pool":"riftstrata:far_rift/ruined_ring","size":1,
-        "start_height":{"absolute":0},"project_start_to_heightmap":"WORLD_SURFACE_WG",
-        "max_distance_from_center":16,"use_expansion_hack":False})
+    mwrite("worldgen/structure/far_rift_gate",{"type":"riftstrata:adaptive_stock_surface","biomes":"#riftstrata:has_structure/far_rift_gate","step":"surface_structures",
+        "spawn_overrides":{},"terrain_adaptation":"none","start_pool":"riftstrata:far_rift/ruined_ring","family":"far_rift_gate"})
     mwrite("worldgen/structure_set/far_rift_gate",{"structures":[{"structure":KEY,"weight":1}],
         "placement":{"type":"minecraft:random_spread","spacing":46,"separation":18,"salt":18076291}})
 

@@ -1,0 +1,364 @@
+package dev.riftstrata.world.reshape;
+
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.core.registries.*;
+import net.minecraft.nbt.*;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.*;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.*;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.*;
+import net.minecraft.world.level.levelgen.structure.pieces.*;
+import net.minecraft.world.level.levelgen.structure.templatesystem.*;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.*;
+
+/** Original native rigid source with local authored-cell support and clearance.
+ * Native start BB contains only authored geometry and actual approach cells.
+ * Full legal vertical write envelope is local, not a spawn/reference volume. */
+public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
+    private static final int FORMAT=1;
+    private static final DeferredRegister<StructurePieceType> TYPES=DeferredRegister.create(Registries.STRUCTURE_PIECE,"riftstrata");
+    private static final RegistryObject<StructurePieceType> TYPE=TYPES.register("adaptive_surface_piece",()->AdaptiveSurfacePiece::new);
+    private static final org.slf4j.Logger LOG=com.mojang.logging.LogUtils.getLogger();
+    public static void register(IEventBus bus){TYPES.register(bus);}
+    public enum Family {
+        GATE("far_rift_gate","far_rift_gate","far_rift/ruined_ring",9,6,7,0,false),
+        DECLINING("declining_village","long_night/declining_village","long_night/declining_village",34,18,24,6,true),
+        CURSED("cursed_village","long_night/cursed_village","long_night/cursed_village",34,18,24,6,true),
+        LOST("lost_village","long_night/lost_village","long_night/lost_village",34,18,24,6,true),
+        FARM("abandoned_farm","facility/abandoned_farm","facility/abandoned_farm",17,8,19,1,false),
+        WATCHTOWER("watchtower","ancient_watchtower","ancient/watchtower",7,13,7,1,false);
+        public final String name,id,asset;final Vec3i size;final int deck;final boolean village;
+        Family(String n,String id,String asset,int w,int h,int d,int deck,boolean village){this.name=n;this.id=id;this.asset=asset;this.size=new Vec3i(w,h,d);this.deck=deck;this.village=village;}
+        static Family parse(String name){for(var f:values())if(f.name.equals(name))return f;throw new IllegalArgumentException("surface family");}
+        public String processor(){return village?"riftstrata:long_night/frame_anchor":"minecraft:empty";}
+        public String templateId(){return "riftstrata:"+asset;}
+        List<Port> ports(){return switch(this){
+            case GATE->List.of(new Port(new BlockPos(4,0,0),Direction.NORTH));
+            case DECLINING,CURSED,LOST->List.of(new Port(new BlockPos(-1,0,1),Direction.WEST),new Port(new BlockPos(34,0,1),Direction.EAST));
+            case FARM->List.of(new Port(new BlockPos(8,1,-1),Direction.NORTH),new Port(new BlockPos(8,1,19),Direction.SOUTH));
+            case WATCHTOWER->List.of(new Port(new BlockPos(3,1,-1),Direction.NORTH),new Port(new BlockPos(3,1,7),Direction.SOUTH));
+        };}
+    }
+    record Port(BlockPos local,Direction direction){}
+    private record Source(BlockPos local,BlockState state,CompoundTag tag){}
+    private record Resident(BlockPos local,Vec3 pos,CompoundTag tag){}
+    private record Geometry(Map<Long,List<Source>> columns,List<Resident> residents,Set<BlockPos> voids){}
+    private static final Map<StructureTemplate,Geometry> CACHE=Collections.synchronizedMap(new WeakHashMap<>());
+    private final StructureTemplateManager manager;
+    private final ChunkPos root;private final Family family;private final List<SurfaceRoute> routes;private final boolean valid;
+    private final BoundingBox authored;
+    public AdaptiveSurfacePiece(StructureTemplateManager manager,PoolElementStructurePiece source,ChunkPos root,Family family,List<SurfaceRoute> routes){
+        super(manager,source.getElement(),source.getPosition(),source.getGroundLevelDelta(),source.getRotation(),whole(source.getBoundingBox(),routes));
+        this.manager=manager;this.root=root;this.family=family;this.routes=List.copyOf(routes);this.authored=source.getBoundingBox();
+        valid=identity()&&geometry().isPresent();if(!valid)throw new IllegalArgumentException("surface source contract");
+    }
+    private AdaptiveSurfacePiece(StructurePieceSerializationContext ctx,CompoundTag tag){
+        super(ctx,tag);manager=ctx.structureTemplateManager();ChunkPos r=new ChunkPos(0,0);Family f=null;List<SurfaceRoute> rs=List.of();boolean decoded=false;
+        try{
+            if(tag.contains("SurfaceFormat",Tag.TAG_INT)&&tag.getInt("SurfaceFormat")==FORMAT&&tag.contains("SurfaceRoot",Tag.TAG_LONG)
+                    &&tag.contains("SurfaceFamily",Tag.TAG_STRING)&&tag.contains("SurfaceRoutes",Tag.TAG_LIST)){
+                r=new ChunkPos(tag.getLong("SurfaceRoot"));f=Family.parse(tag.getString("SurfaceFamily"));
+                var list=tag.getList("SurfaceRoutes",Tag.TAG_COMPOUND);if(list.size()<=2){var a=new ArrayList<SurfaceRoute>();for(var row:list)a.add(SurfaceRoute.load((CompoundTag)row));rs=List.copyOf(a);
+                    var e=tag.getCompound("pool_element");decoded=e.getString("element_type").equals("minecraft:single_pool_element")&&e.getString("location").equals(f.templateId())&&e.getString("processors").equals(f.processor())&&e.getString("projection").equals("rigid");}
+            }
+        }catch(RuntimeException ignored){}
+        root=r;family=f;routes=rs;authored=getElement().getBoundingBox(manager,getPosition(),getRotation());
+        boolean good=false;
+        if(decoded)try{var box=whole(authored,routes);good=Arrays.equals(tag.getIntArray("BB"),array(box))&&identity()&&geometry().isPresent();if(good)this.boundingBox=box;}catch(RuntimeException ignored){}
+        valid=good;
+    }
+    @Override public StructurePieceType getType(){return TYPE.get();}
+    @Override protected void addAdditionalSaveData(StructurePieceSerializationContext c,CompoundTag tag){
+        super.addAdditionalSaveData(c,tag);if(!valid)return;
+        tag.putInt("SurfaceFormat",FORMAT);tag.putLong("SurfaceRoot",root.toLong());tag.putString("SurfaceFamily",family.name);
+        var rows=new ListTag();for(var r:routes)rows.add(r.save());tag.put("SurfaceRoutes",rows);
+    }
+    public boolean validSurface(){return valid;}public ChunkPos rootChunk(){return root;}
+    public String nativeFamily(){return family==null?"":family.name;}public String templateId(){return family==null?"":family.templateId();}
+    public BoundingBox authoredBox(){return authored;}
+    public List<SurfaceRoute> approaches(){return valid?routes:List.of();}
+    public BlockPos world(BlockPos local){return getPosition().offset(StructureTemplate.transform(local,Mirror.NONE,getRotation(),BlockPos.ZERO));}
+    public boolean ownsTemplateCell(BlockPos pos){return valid&&geometry().map(g->g.columns().getOrDefault(key(pos.getX(),pos.getZ()),List.of()).stream().anyMatch(c->c.local().equals(pos))).orElse(false);}
+    public boolean loadedWitness(ServerLevel level,LevelChunk chunk){return valid&&AdaptiveSurfaceWitness.loaded(level,chunk,this);}
+    String signature(){
+        var text=new StringBuilder(family.name).append('|').append(root.toLong()).append('|').append(getPosition().asLong()).append('|').append(getRotation().name());
+        for(var r:routes)text.append('|').append(r.start().asLong()).append(':').append(r.forward().getName()).append(':').append(r.endGrade()).append(':').append(r.length()).append(':').append(r.sea()).append(':').append(r.mode().name());
+        try{return HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(text.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)));}catch(java.security.NoSuchAlgorithmException ex){throw new IllegalStateException(ex);}
+    }
+    String structureId(){return family==null?"":"riftstrata:"+family.id;}
+    static int[] array(BoundingBox b){return new int[]{b.minX(),b.minY(),b.minZ(),b.maxX(),b.maxY(),b.maxZ()};}
+    private static BoundingBox whole(BoundingBox b,List<SurfaceRoute> routes){
+        int x0=b.minX(),y0=b.minY(),z0=b.minZ(),x1=b.maxX(),y1=b.maxY(),z1=b.maxZ();
+        for(var r:routes)for(var c:r.cells()){var p=c.pos();x0=Math.min(x0,p.getX());x1=Math.max(x1,p.getX());y0=Math.min(y0,p.getY());y1=Math.max(y1,p.getY());z0=Math.min(z0,p.getZ());z1=Math.max(z1,p.getZ());}
+        return new BoundingBox(x0,y0,z0,x1,y1,z1);
+    }
+    private boolean identity(){
+        if(family==null||routes.size()!=family.ports().size()||!getJunctions().isEmpty())return false;
+        if((family.village||family==Family.GATE)&&(getPosition().getX()!=root.getMinBlockX()||getPosition().getZ()!=root.getMinBlockZ()))return false;
+        var a=world(BlockPos.ZERO);var b=world(new BlockPos(family.size.getX()-1,family.size.getY()-1,family.size.getZ()-1));
+        var expected=BoundingBox.fromCorners(a,b);if(!Arrays.equals(array(expected),array(authored)))return false;
+        for(int i=0;i<routes.size();i++){var p=family.ports().get(i);var route=routes.get(i);
+            if(!route.start().equals(world(p.local()))||route.forward()!=getRotation().rotate(p.direction()))return false;}
+        var bound=whole(authored,routes);
+        return Math.max(Math.max(Math.abs((bound.minX()>>4)-root.x),Math.abs((bound.maxX()>>4)-root.x)),
+                Math.max(Math.abs((bound.minZ()>>4)-root.z),Math.abs((bound.maxZ()>>4)-root.z)))<=8;
+    }
+    /** Per-detached-attempt exact native column write profile. Store only
+     * vertical marked bits, not NoiseColumn arrays or any world state. */
+    public final class Protection {
+        private final Structure.GenerationContext context;
+        private final Map<Long,BitSet> columns=new HashMap<>();
+        private final Map<Long,List<BlockPos>> authoredColumns=new HashMap<>();
+        private final Map<Long,List<SurfaceRoute.Cell>> routeColumns=new HashMap<>();
+        private final Map<Long,List<Source>> sources=new HashMap<>();
+        private final int min,max;private boolean unavailable;
+        Protection(Structure.GenerationContext context){
+            this.context=context;min=context.heightAccessor().getMinBuildHeight();max=context.heightAccessor().getMaxBuildHeight()-1;
+            var g=geometry().orElse(null);if(g==null){unavailable=true;return;}
+            for(var col:g.columns().values()){
+                var first=world(col.get(0).local());long key=key(first.getX(),first.getZ());sources.put(key,col);
+                for(var row:col)authoredColumns.computeIfAbsent(key,k->new ArrayList<>()).add(world(row.local()));
+            }
+            for(var r:routes)for(var row:r.cells()){var p=row.pos();routeColumns.computeIfAbsent(key(p.getX(),p.getZ()),k->new ArrayList<>()).add(row);}
+        }
+        public BoundingBox searchBounds(){var b=getBoundingBox();return new BoundingBox(b.minX(),min,b.minZ(),b.maxX(),max,b.maxZ());}
+        private void put(BitSet bits,int y){if(y>=min&&y<=max)bits.set(y-min);}
+        private void footing(BitSet bits,net.minecraft.world.level.NoiseColumn col,BlockPos p,int floor){
+            for(int y=floor-1;y>=min;y--){
+                var old=col.getBlock(y);if(bearing(old,EmptyBlockGetter.INSTANCE,p.atY(y)))return;
+                if(y==min||!nativeTerrain(old)){unavailable=true;return;}put(bits,y);
+            }
+        }
+        private BitSet profile(long key,int x,int z){
+            if(columns.containsKey(key))return columns.get(key);var bits=new BitSet(max-min+1);var rows=sources.get(key);var specials=routeColumns.get(key);
+            if(rows==null&&specials==null)return bits;
+            var p=new BlockPos(x,0,z);var gen=context.chunkGenerator();var col=gen.getBaseColumn(x,z,context.heightAccessor(),context.randomState());
+            int top=gen.getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,context.heightAccessor(),context.randomState())-1;
+            if(rows!=null){
+                int lo=world(rows.get(0).local()).getY(),hi=world(rows.get(rows.size()-1).local()).getY();
+                int cut=Math.min(hi,Math.max(lo,getPosition().getY()+family.deck+1));
+                for(var row:rows)put(bits,world(row.local()).getY());
+                for(int y=cut;y<=Math.min(max,Math.max(hi,top));y++)if(!col.getBlock(y).isAir())put(bits,y);
+                if(rows.get(0).local().getY()<=family.deck&&full(rows.get(0).state(),EmptyBlockGetter.INSTANCE,rows.get(0).local()))footing(bits,col,p,lo);
+            }
+            if(specials!=null){
+                SurfaceRoute.Cell highest=null;
+                for(var row:specials){put(bits,row.pos().getY());if(row.foundation())footing(bits,col,p,row.pos().getY());if(highest==null||highest.pos().getY()<row.pos().getY())highest=row;}
+                if(highest!=null&&highest.state().isAir())for(int y=highest.pos().getY()+1;y<=Math.min(max,top);y++)put(bits,y);
+            }
+            columns.put(key,bits);return bits;
+        }
+        public NativeStructureProtection.Verdict relation(BoundingBox foreign){
+            if(unavailable)return NativeStructureProtection.Verdict.UNKNOWN;
+            var b=getBoundingBox();if(foreign.maxX()<b.minX()||foreign.minX()>b.maxX()||foreign.maxZ()<b.minZ()||foreign.minZ()>b.maxZ()||foreign.maxY()<min||foreign.minY()>max)return NativeStructureProtection.Verdict.CLEAR;
+            int low=Math.max(min,foreign.minY())-min,high=Math.min(max,foreign.maxY())-min;
+            for(int x=Math.max(b.minX(),foreign.minX());x<=Math.min(b.maxX(),foreign.maxX());x++)for(int z=Math.max(b.minZ(),foreign.minZ());z<=Math.min(b.maxZ(),foreign.maxZ());z++){
+                long key=key(x,z);if(!sources.containsKey(key)&&!routeColumns.containsKey(key))continue;
+                var bits=profile(key,x,z);if(unavailable)return NativeStructureProtection.Verdict.UNKNOWN;int hit=bits.nextSetBit(low);
+                if(hit>=0&&hit<=high)return NativeStructureProtection.Verdict.CONFLICT;
+            }
+            return NativeStructureProtection.Verdict.CLEAR;
+        }
+    }
+    public Protection protection(Structure.GenerationContext c){return new Protection(c);}
+    private static long key(int x,int z){return BlockPos.asLong(x,0,z);}
+    private Optional<Geometry> geometry(){
+        if(family==null)return Optional.empty();var source=manager.get(new ResourceLocation(family.templateId()));
+        if(source.isEmpty()||!source.get().getSize().equals(family.size))return Optional.empty();
+        var cached=CACHE.get(source.get());if(cached!=null)return Optional.of(cached);
+        var n=source.get().save(new CompoundTag());if(n.contains("palettes"))return Optional.empty();var palette=n.getList("palette",Tag.TAG_COMPOUND);
+        var states=new ArrayList<BlockState>();for(var row:palette)states.add(NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(),(CompoundTag)row));
+        var cols=new HashMap<Long,List<Source>>();var seen=new HashSet<BlockPos>();var voids=new HashSet<BlockPos>();
+        for(var raw:n.getList("blocks",Tag.TAG_COMPOUND)){
+            var row=(CompoundTag)raw;var q=row.getList("pos",Tag.TAG_INT);int i=row.getInt("state");
+            if(q.size()!=3||i<0||i>=states.size())return Optional.empty();var p=new BlockPos(q.getInt(0),q.getInt(1),q.getInt(2));
+            if(p.getX()<0||p.getX()>=family.size.getX()||p.getY()<0||p.getY()>=family.size.getY()||p.getZ()<0||p.getZ()>=family.size.getZ()||!seen.add(p))return Optional.empty();
+            var s=states.get(i);if(s.is(Blocks.STRUCTURE_VOID)){voids.add(p);continue;}
+            if(s.is(Blocks.STRUCTURE_BLOCK)||s.is(Blocks.JIGSAW))return Optional.empty();
+            cols.computeIfAbsent(key(p.getX(),p.getZ()),k->new ArrayList<>()).add(new Source(p,s,row.contains("nbt",Tag.TAG_COMPOUND)?row.getCompound("nbt").copy():null));
+        }
+        cols.replaceAll((k,v)->{v.sort(Comparator.comparingInt(q->q.local().getY()));return List.copyOf(v);});
+        var residents=new ArrayList<Resident>();var anchors=new HashSet<BlockPos>();
+        for(var raw:n.getList("entities",Tag.TAG_COMPOUND)){
+            var row=(CompoundTag)raw;var q=row.getList("blockPos",Tag.TAG_INT);var p=row.getList("pos",Tag.TAG_DOUBLE);var data=row.getCompound("nbt");
+            if(q.size()!=3||p.size()!=3||!data.contains("id",Tag.TAG_STRING))return Optional.empty();
+            var at=new BlockPos(q.getInt(0),q.getInt(1),q.getInt(2));var vec=new Vec3(p.getDouble(0),p.getDouble(1),p.getDouble(2));
+            if(!anchors.add(at)||!residentSource(family,at,vec,data))return Optional.empty();
+            residents.add(new Resident(at,vec,data.copy()));
+        }
+        if(family==Family.DECLINING&&residents.size()!=3||family==Family.CURSED&&residents.size()!=4||family==Family.LOST&&residents.size()!=1||family==Family.GATE&&!residents.isEmpty())return Optional.empty();
+        var g=new Geometry(Map.copyOf(cols),List.copyOf(residents),Set.copyOf(voids));CACHE.put(source.get(),g);return Optional.of(g);
+    }
+    private static boolean neutralFrame(CompoundTag tag){
+        for(String q:List.of("Fixed","Invisible","Invulnerable"))if(tag.contains(q)&&(!tag.contains(q,Tag.TAG_BYTE)||tag.getByte(q)!=0))return false;
+        return !tag.contains("Item")&&(!tag.contains("ItemRotation")||tag.contains("ItemRotation",Tag.TAG_BYTE)&&tag.getByte("ItemRotation")==0)
+            &&(!tag.contains("ItemDropChance")||tag.contains("ItemDropChance",Tag.TAG_FLOAT)&&tag.getFloat("ItemDropChance")==1F);
+    }
+    private static boolean residentSource(Family f,BlockPos p,Vec3 pos,CompoundTag data){
+        String id=data.getString("id");
+        if(f.village&&id.equals("minecraft:item_frame"))return p.equals(new BlockPos(18,7,15))&&pos.equals(new Vec3(18.02,7.5,15.5))&&data.getInt("TileX")==18&&data.getInt("TileY")==7&&data.getInt("TileZ")==15&&data.contains("Facing",Tag.TAG_BYTE)&&data.getByte("Facing")==5&&neutralFrame(data);
+        if(f.village&&id.equals("minecraft:villager")){
+            String role=p.equals(new BlockPos(20,6,14))?"cartographer":p.equals(new BlockPos(14,6,14))?"toolsmith":f==Family.CURSED&&p.equals(new BlockPos(23,6,8))?"none":null;
+            var traits=data.getCompound("VillagerData");return role!=null&&pos.equals(Vec3.atBottomCenterOf(p))&&data.getBoolean("PersistenceRequired")&&traits.getString("type").equals(f==Family.CURSED?"minecraft:swamp":"minecraft:plains")&&traits.getString("profession").equals("minecraft:"+role)&&traits.getInt("level")==1;
+        }
+        return id.startsWith("riftstrata:");
+    }
+    /** Only known stock natural geology/vegetation, no arbitrary mod or
+     * vanilla constructed blocks. Used only after exact fresh ownership. */
+    public static boolean nativeTerrain(BlockState s){
+        if(s.isAir()||s.is(Blocks.WATER)||s.is(Blocks.LAVA)||s.is(BlockTags.BASE_STONE_OVERWORLD)||s.is(BlockTags.DIRT)||s.is(BlockTags.SAND)||s.is(BlockTags.TERRACOTTA)||s.is(BlockTags.LOGS)||s.is(BlockTags.LEAVES))return true;
+        var id=BuiltInRegistries.BLOCK.getKey(s.getBlock());if(id.toString().equals("riftstrata:life_crystal_block"))return true;
+        if(!id.getNamespace().equals("minecraft"))return false;
+        return id.getPath().matches("(?:deepslate_)?(?:coal|iron|copper|gold|redstone|emerald|lapis|diamond)_ore")
+            ||Set.of("gravel","sandstone","red_sandstone","calcite","tuff","clay","mud","rooted_dirt","snow","snow_block","powder_snow","ice","packed_ice","blue_ice","grass","tall_grass","fern","large_fern","dead_bush","cactus","sugar_cane","vine","glow_lichen","seagrass","tall_seagrass","kelp","kelp_plant","sea_pickle","bubble_column","moss_block","moss_carpet","azalea","flowering_azalea","hanging_roots","big_dripleaf","big_dripleaf_stem","small_dripleaf","lily_pad","brown_mushroom","red_mushroom","brown_mushroom_block","red_mushroom_block","mushroom_stem","mangrove_roots","muddy_mangrove_roots","shroomlight","pointed_dripstone","dripstone_block","amethyst_block","budding_amethyst","small_amethyst_bud","medium_amethyst_bud","large_amethyst_bud","amethyst_cluster","dandelion","poppy","blue_orchid","allium","azure_bluet","red_tulip","orange_tulip","white_tulip","pink_tulip","oxeye_daisy","cornflower","lily_of_the_valley","sunflower","lilac","rose_bush","peony","spore_blossom").contains(id.getPath());
+    }
+    private static boolean full(BlockState s,BlockGetter l,BlockPos p){return !s.isAir()&&!s.hasBlockEntity()&&s.getFluidState().isEmpty()&&!(s.getBlock() instanceof FallingBlock)&&s.isCollisionShapeFullBlock(l,p);}
+    private static boolean bearing(BlockState s,BlockGetter l,BlockPos p){return (nativeTerrain(s)||s.is(Blocks.BEDROCK))&&full(s,l,p)&&!s.is(BlockTags.LOGS)&&!s.is(BlockTags.LEAVES)&&!s.is(Blocks.SNOW_BLOCK)&&!s.is(Blocks.ICE)&&!s.is(Blocks.CACTUS)&&!s.is(Blocks.MUSHROOM_STEM)&&!s.is(Blocks.BROWN_MUSHROOM_BLOCK)&&!s.is(Blocks.RED_MUSHROOM_BLOCK);}
+    private void hold(ChunkPos chunk,String why,BlockPos p){LOG.warn("RIFTSTRATA_ADAPTIVE_SURFACE_HOLD family={} root={} chunk={} reason={} at={}",nativeFamily(),root,chunk,why,p);}
+    private static boolean add(Map<BlockPos,BlockState> map,BlockPos at,BlockState s){var p=map.putIfAbsent(at,s);return p==null||p.equals(s);}
+    @Override public void postProcess(WorldGenLevel level,StructureManager structures,ChunkGenerator generator,RandomSource random,BoundingBox writable,ChunkPos chunk,BlockPos start){
+        if(!valid||!(level instanceof WorldGenRegion region)||!region.getCenter().equals(chunk))return;
+        var supplied=region.getChunk(chunk.x,chunk.z,ChunkStatus.CARVERS,false);
+        if(!(supplied instanceof ProtoChunk proto)||supplied instanceof ImposterProtoChunk||supplied.isUpgrading()||supplied.isOldNoiseGeneration()||supplied.getStatus().isOrAfter(ChunkStatus.FULL))return;
+        if(AdaptiveSurfaceWitness.already(region.getLevel(),supplied,this))return;
+        var registry=region.registryAccess().registryOrThrow(Registries.STRUCTURE);boolean own=false;int refs=0;var foreign=new ArrayList<BoundingBox>();
+        for(var entry:supplied.getAllReferences().entrySet()){
+            if(entry.getValue().isEmpty())continue;var id=registry.getKey(entry.getKey());
+            if(id!=null&&id.toString().equals(structureId())&&entry.getValue().contains(root.toLong())){
+                if(own||entry.getValue().size()!=1){hold(chunk,"ambiguous owner",getPosition());return;}own=true;continue;
+            }
+            for(long packed:entry.getValue()){
+                var q=new ChunkPos(packed);
+                if(++refs>32||Math.max(Math.abs(q.x-chunk.x),Math.abs(q.z-chunk.z))>8||!region.hasChunk(q.x,q.z)){hold(chunk,"foreign metadata unavailable",getPosition());return;}
+                var other=region.getChunk(q.x,q.z,ChunkStatus.STRUCTURE_STARTS,false);var foreignStart=other==null?null:other.getStartForStructure(entry.getKey());
+                if(foreignStart==null||!foreignStart.isValid()||!foreignStart.getChunkPos().equals(q)||foreignStart.getStructure()!=entry.getKey()||foreignStart.getPieces().size()>512){hold(chunk,"foreign root invalid",getPosition());return;}
+                for(var piece:foreignStart.getPieces()){var box=piece.getBoundingBox();if(box.minX()<=chunk.getMaxBlockX()&&box.maxX()>=chunk.getMinBlockX()&&box.minZ()<=chunk.getMaxBlockZ()&&box.maxZ()>=chunk.getMinBlockZ())foreign.add(box);}
+            }
+        }
+        if(!own){hold(chunk,"no exact native reference",getPosition());return;}
+        int min=region.getMinBuildHeight()+1,max=region.getMaxBuildHeight()-2;
+        var shape=getBoundingBox();var geom=geometry().orElse(null);if(geom==null){hold(chunk,"source absent",getPosition());return;}
+        java.util.function.Predicate<BlockPos> inside=p->new ChunkPos(p).equals(chunk)&&p.getY()>=min&&p.getY()<=max&&writable.isInside(p)
+            &&p.getX()>=shape.minX()&&p.getX()<=shape.maxX()&&p.getZ()>=shape.minZ()&&p.getZ()<=shape.maxZ()&&region.getBlockEntity(p)==null&&foreign.stream().noneMatch(b->b.isInside(p));
+        var expected=new LinkedHashMap<BlockPos,Source>();var terrain=new LinkedHashMap<BlockPos,BlockState>();var contacts=new HashSet<BlockPos>();var forbidden=new HashSet<BlockPos>();
+        for(var p:geom.voids())forbidden.add(world(p));
+        for(var col:geom.columns().values())for(var cell:col){var q=world(cell.local());if(new ChunkPos(q).equals(chunk))expected.put(q,new Source(cell.local(),cell.state().rotate(getRotation()),cell.tag()));}
+        var allowed=(java.util.function.Predicate<BlockPos>)(p->inside.test(p)&&!forbidden.contains(p)&&nativeTerrain(region.getBlockState(p)));
+        var stone=Blocks.COBBLESTONE.defaultBlockState();
+        for(var row:expected.entrySet()){
+            var q=row.getKey();if(!allowed.test(q)){hold(chunk,"protected source",q);return;}
+            if(!region.getBlockState(q).getFluidState().isEmpty()&&full(row.getValue().state(),region,q)&&!add(terrain,q,row.getValue().state())){hold(chunk,"wet shell conflict",q);return;}
+        }
+        for(var col:geom.columns().values()){
+            var first=col.get(0);var p=world(first.local());if(!new ChunkPos(p).equals(chunk))continue;
+            int lo=p.getY(),hi=world(col.get(col.size()-1).local()).getY(),deck=getPosition().getY()+family.deck;
+            int bottom=Math.min(hi,Math.max(lo,deck+1));int top=Math.min(max,Math.max(hi,supplied.getHeight(Heightmap.Types.WORLD_SURFACE_WG,p.getX()&15,p.getZ()&15)));
+            for(int y=bottom;y<=top;y++){var q=p.atY(y);if(expected.containsKey(q)||forbidden.contains(q)||region.getBlockState(q).isAir())continue;
+                if(!allowed.test(q)||!add(terrain,q,Blocks.AIR.defaultBlockState())){hold(chunk,"protected source headroom",q);return;}}
+            if(first.local().getY()<=family.deck&&full(first.state(),EmptyBlockGetter.INSTANCE,first.local())&&!support(region,p.below(),min,allowed,foreign,terrain,expected,stone,contacts)){
+                hold(chunk,"no native source footing",p);return;}
+        }
+        var special=new LinkedHashMap<BlockPos,SurfaceRoute.Cell>();for(var route:routes)for(var row:route.cells())if(new ChunkPos(row.pos()).equals(chunk)){
+            if(special.putIfAbsent(row.pos(),row)!=null||expected.containsKey(row.pos())||!allowed.test(row.pos())||!add(terrain,row.pos(),row.state())){hold(chunk,"typed route protected or overlap",row.pos());return;}
+        }
+        for(var row:special.values())if(row.foundation()&&!support(region,row.pos().below(),min,allowed,foreign,terrain,expected,stone,contacts)){hold(chunk,"no route footing",row.pos());return;}
+        var tops=new HashMap<Long,SurfaceRoute.Cell>();for(var row:special.values())tops.merge(key(row.pos().getX(),row.pos().getZ()),row,(a,b)->a.pos().getY()>=b.pos().getY()?a:b);
+        for(var row:tops.values())if(row.state().isAir()){
+            var p=row.pos();int top=Math.min(max,supplied.getHeight(Heightmap.Types.WORLD_SURFACE_WG,p.getX()&15,p.getZ()&15));
+            for(int y=p.getY()+1;y<=top;y++){var q=p.atY(y);if(expected.containsKey(q)||!allowed.test(q)||!add(terrain,q,Blocks.AIR.defaultBlockState())){hold(chunk,"typed route overhead protected",q);return;}}
+        }
+        // Exact authored entities are never replayed into a pre-existing native position.
+        var residents=new ArrayList<Resident>();for(var r:geom.residents()){
+            var q=world(r.local());if(!new ChunkPos(q).equals(chunk))continue;
+            if(!inside.test(q)||residentCount(proto,r,false)!=0){hold(chunk,"authored entity anchor occupied",q);return;}residents.add(r);
+        }
+        // Pair native double plants only inside the exact owned source/route
+        // footprint, never disturb a plant beyond our write ownership.
+        var touched=new LinkedHashSet<BlockPos>(terrain.keySet());touched.addAll(expected.keySet());
+        for(var q:List.copyOf(touched)){
+            var old=region.getBlockState(q);if(!(old.getBlock() instanceof DoublePlantBlock))continue;
+            var half=old.getValue(DoublePlantBlock.HALF);var pair=q.relative(half==net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER?Direction.UP:Direction.DOWN);
+            if(touched.contains(pair))continue;
+            var other=region.getBlockState(pair);if(other.getBlock()!=old.getBlock()||other.getValue(DoublePlantBlock.HALF)==half
+                    ||(!expected.keySet().stream().anyMatch(p->p.getX()==pair.getX()&&p.getZ()==pair.getZ())&&!tops.containsKey(key(pair.getX(),pair.getZ())))
+                    ||!allowed.test(pair)||!add(terrain,pair,Blocks.AIR.defaultBlockState())){hold(chunk,"native paired plant outside owned footprint",q);return;}
+        }
+        var ordered=new ArrayList<>(terrain.entrySet());ordered.sort(Comparator.<Map.Entry<BlockPos,BlockState>>comparingInt(e->full(e.getValue(),region,e.getKey())?0:1).thenComparingInt(e->e.getKey().getY()));
+        for(var row:ordered)if(!region.setBlock(row.getKey(),row.getValue(),2)&&!region.getBlockState(row.getKey()).equals(row.getValue())){hold(chunk,"terrain write rejected",row.getKey());return;}
+        if(!expected.isEmpty()){
+            var source=manager.get(new ResourceLocation(family.templateId())).orElseThrow();var clip=new BoundingBox(chunk.getMinBlockX(),writable.minY(),chunk.getMinBlockZ(),chunk.getMaxBlockX(),writable.maxY(),chunk.getMaxBlockZ());
+            var settings=new StructurePlaceSettings().setRotation(getRotation()).setRotationPivot(BlockPos.ZERO).setBoundingBox(clip)
+                    .setIgnoreEntities(false).setFinalizeEntities(true).setKeepLiquids(false).setKnownShape(true);
+            if(family.village)settings.addProcessor(dev.riftstrata.world.longnight.VillageFrameAnchor.stockProcessor());
+            if(!source.placeInWorld(region,getPosition(),getPosition(),settings,random,2)){hold(chunk,"source placement refused",getPosition());return;}
+        }
+        for(var row:terrain.entrySet())if(!expected.containsKey(row.getKey())&&!equivalent(region.getBlockState(row.getKey()),row.getValue())){hold(chunk,"terrain readback",row.getKey());return;}
+        for(var row:expected.entrySet()){
+            var p=row.getKey();var cell=row.getValue();if(!equivalent(region.getBlockState(p),cell.state())){hold(chunk,"source readback",p);return;}
+            if(cell.tag()!=null){var be=region.getBlockEntity(p);if(be==null||!cell.tag().getString("id").equals(be.saveWithFullMetadata().getString("id"))){hold(chunk,"source block entity missing",p);return;}
+                var n=be.saveWithoutMetadata();if(cell.tag().contains("LootTable",Tag.TAG_STRING)&&!cell.tag().getString("LootTable").equals(n.getString("LootTable"))
+                    ||cell.tag().contains("Items",Tag.TAG_LIST)&&!cell.tag().getList("Items",Tag.TAG_COMPOUND).equals(n.getList("Items",Tag.TAG_COMPOUND))
+                    ||cell.state().getBlock() instanceof SignBlock&&!sign(cell.tag(),n)
+                    ||cell.state().is(Blocks.SPAWNER)&&!spawner(cell.tag(),n)){hold(chunk,"source block entity data mismatch",p);return;}}
+        }
+        for(var r:residents)if(residentCount(proto,r,false)!=1||residentCount(proto,r,true)!=1){hold(chunk,"native entity readback",world(r.local()));return;}
+        for(var p:contacts)if(!bearing(region.getBlockState(p),region,p)){hold(chunk,"foundation contact lost",p);return;}
+        for(var p:touched)if(region.getBlockState(p).getBlock() instanceof StairBlock||region.getBlockState(p).getBlock() instanceof FenceBlock||region.getBlockState(p).getBlock() instanceof WallBlock||region.getBlockState(p).getBlock() instanceof LadderBlock||!region.getBlockState(p).getFluidState().isEmpty())supplied.markPosForPostprocessing(p);
+        if(!expected.isEmpty()||!terrain.isEmpty())AdaptiveSurfaceWitness.verified(region.getLevel(),supplied,this);
+        LOG.info("RIFTSTRATA_ADAPTIVE_SURFACE_NATIVE family={} root={} chunk={} source={} terrain={} contacts={} residents={}",nativeFamily(),root,chunk,expected.size(),terrain.size(),contacts.size(),residents.size());
+    }
+    private static boolean support(WorldGenRegion region,BlockPos start,int min,java.util.function.Predicate<BlockPos> allowed,List<BoundingBox> foreign,Map<BlockPos,BlockState> terrain,Map<BlockPos,Source> source,BlockState stone,Set<BlockPos> contacts){
+        var work=new ArrayList<BlockPos>();for(int y=start.getY();y>=min-1;y--){
+            var q=start.atY(y);if(foreign.stream().anyMatch(b->b.isInside(q))||region.getBlockEntity(q)!=null)return false;
+            var planned=source.containsKey(q)?source.get(q).state():terrain.get(q);if(planned!=null){if(full(planned,region,q)){for(var p:work)if(!add(terrain,p,stone))return false;return true;}return false;}
+            var old=region.getBlockState(q);if(bearing(old,region,q)){for(var p:work)if(!add(terrain,p,stone))return false;contacts.add(q);return true;}
+            if(y<min||!allowed.test(q))return false;work.add(q);
+        }return false;
+    }
+    private int residentCount(ProtoChunk chunk,Resident r,boolean exact){
+        String id=r.tag().getString("id");var q=world(r.local());var p=StructureTemplate.transform(r.pos(),Mirror.NONE,getRotation(),BlockPos.ZERO).add(getPosition().getX(),getPosition().getY(),getPosition().getZ());int count=0;
+        for(var tag:chunk.getEntities()){
+            if(!id.equals(tag.getString("id")))continue;
+            if(id.equals("minecraft:item_frame")){
+                if(tag.getInt("TileX")!=q.getX()||tag.getInt("TileY")!=q.getY()||tag.getInt("TileZ")!=q.getZ())continue;
+                if(exact&&(!tag.contains("Facing",Tag.TAG_BYTE)||tag.getByte("Facing")!=getRotation().rotate(Direction.EAST).get3DDataValue()||!neutralFrame(tag)))continue;
+            }else{
+                var pos=tag.getList("Pos",Tag.TAG_DOUBLE);if(pos.size()!=3||new Vec3(pos.getDouble(0),pos.getDouble(1),pos.getDouble(2)).distanceToSqr(p)>1e-6)continue;
+                if(exact&&(!tag.getBoolean("PersistenceRequired")&&r.tag().getBoolean("PersistenceRequired")||id.equals("minecraft:villager")&&!r.tag().getCompound("VillagerData").equals(tag.getCompound("VillagerData"))))continue;
+            }
+            if(exact&&!tag.hasUUID("UUID"))continue;count++;
+        }return count;
+    }
+    private static boolean spawner(CompoundTag source,CompoundTag actual){
+        for(String key:List.of("Delay","MinSpawnDelay","MaxSpawnDelay","SpawnCount","MaxNearbyEntities","RequiredPlayerRange","SpawnRange"))
+            if(source.contains(key)&&source.getInt(key)!=actual.getInt(key))return false;
+        return source.getCompound("SpawnData").getCompound("entity").getString("id").equals(actual.getCompound("SpawnData").getCompound("entity").getString("id"))
+            &&source.getCompound("ForgeData").getBoolean("RiftstrataLostForgeCage")==actual.getCompound("ForgeData").getBoolean("RiftstrataLostForgeCage");
+    }
+    private static boolean sign(CompoundTag a,CompoundTag b){
+        if(a.getBoolean("is_waxed")!=b.getBoolean("is_waxed"))return false;
+        try{for(String face:List.of("front_text","back_text")){
+            var x=a.getCompound(face);var y=b.getCompound(face);
+            if(!(x.contains("color",Tag.TAG_STRING)?x.getString("color"):"black").equals(y.getString("color"))||x.getBoolean("has_glowing_text")!=y.getBoolean("has_glowing_text"))return false;
+            var l=x.getList("messages",Tag.TAG_STRING);var r=y.getList("messages",Tag.TAG_STRING);if(l.size()!=4||r.size()!=4)return false;
+            for(int i=0;i<4;i++){var s=net.minecraft.network.chat.Component.Serializer.fromJson(l.getString(i));var t=net.minecraft.network.chat.Component.Serializer.fromJson(r.getString(i));if(s==null||!s.equals(t))return false;}
+        }}catch(RuntimeException invalid){return false;}return true;
+    }
+    private static boolean equivalent(BlockState observed,BlockState expected){
+        if(observed.getBlock()!=expected.getBlock())return false;
+        for(var q:expected.getValues().entrySet()){String n=q.getKey().getName();
+            if(expected.getBlock() instanceof StairBlock&&n.equals("shape"))continue;
+            if((expected.getBlock() instanceof FenceBlock||expected.getBlock() instanceof WallBlock||expected.getBlock() instanceof IronBarsBlock)&&Set.of("north","south","east","west","up").contains(n))continue;
+            if(!Objects.equals(observed.getValues().get(q.getKey()),q.getValue()))return false;
+        }return true;
+    }
+}
