@@ -21,6 +21,7 @@ import net.minecraftforge.registries.*;
 public final class ShallowPrisonStructure extends Structure {
     private static final int SALT = 1104661428; // CRC32 of riftstrata:shallow_prison
     private static final String MOD = "riftstrata";
+    private static final int COMPACT_WIDTH=19, EXTENDED_WIDTH=33, LENGTH=23;
     private static final Codec<ShallowPrisonStructure> CODEC = RecordCodecBuilder.create(i -> i.group(
         settingsCodec(i),
         StructureTemplatePool.CODEC.fieldOf("west_pool").forGetter(s -> s.west),
@@ -65,12 +66,65 @@ public final class ShallowPrisonStructure extends Structure {
             if (!avoidsStrongholds(c)) return Optional.empty();
             Rotation r=Rotation.values()[direction];
             BlockPos origin=new BlockPos(x+dx(-front,1,direction),grade-7,z+dz(-front,1,direction));
-            var bounds=element.getBoundingBox(c.structureTemplateManager(),origin,r);
-            if (bounds.getYSpan()!=10 || (direction%2==0 ? bounds.getXSpan()!=19||bounds.getZSpan()!=23 : bounds.getXSpan()!=23||bounds.getZSpan()!=19)) return Optional.empty();
+            var compactBounds=element.getBoundingBox(c.structureTemplateManager(),origin,r);
+            if (!dimensions(compactBounds,direction,COMPACT_WIDTH)) return Optional.empty();
+            // Preserve compact admission and serialized compact template IDs.
+            // Extend only if the extra footprint has native support and the
+            // exact optional rigid pool is available; never retry a seed or
+            // load a remote chunk to make an annex fit.
+            var extension=expanded(c,generator,x,grade,z,front,direction,arm,origin,r);
+            var chosen=extension.orElse(element);
+            var bounds=extension.isPresent()?chosen.getBoundingBox(c.structureTemplateManager(),origin,r):compactBounds;
             return Optional.of(new GenerationStub(new BlockPos(x,grade+1,z), builder -> builder.addPiece(
-                new PoolElementStructurePiece(c.structureTemplateManager(),element,origin,element.getGroundLevelDelta(),r,bounds))));
+                new PoolElementStructurePiece(c.structureTemplateManager(),chosen,origin,chosen.getGroundLevelDelta(),r,bounds))));
         }
         return Optional.empty();
+    }
+    private static boolean dimensions(BoundingBox bounds,int direction,int width) {
+        return bounds.getYSpan()==10 && (direction%2==0
+                ? bounds.getXSpan()==width && bounds.getZSpan()==LENGTH
+                : bounds.getXSpan()==LENGTH && bounds.getZSpan()==width);
+    }
+    private static Optional<StructurePoolElement> expanded(GenerationContext c,NoiseBasedChunkGenerator gen,
+             int x,int grade,int z,int front,int direction,int arm,BlockPos origin,Rotation rotation) {
+        String name="ancient/expansion_prison_extended_"+arm;
+        var key=ResourceKey.create(Registries.TEMPLATE_POOL,new ResourceLocation(MOD,name));
+        var holder=c.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL).getHolder(key);
+        if(holder.isEmpty()||holder.get().value().size()!=1)return Optional.empty();
+        var selected=holder.get().value().getRandomTemplate(net.minecraft.util.RandomSource.create(0L));
+        if(!(selected instanceof SinglePoolElement single) || single.getProjection()!=StructureTemplatePool.Projection.RIGID)
+            return Optional.empty();
+        var encoded=SinglePoolElement.CODEC.encodeStart(net.minecraft.resources.RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE,c.registryAccess()),single).result();
+        if(encoded.isEmpty()||!encoded.get().isJsonObject())return Optional.empty();
+        var data=encoded.get().getAsJsonObject();
+        if(!text(data,"location").equals(MOD+":"+name)||!text(data,"processors").equals("minecraft:empty")
+                ||!text(data,"projection").equals("rigid"))return Optional.empty();
+        if(!dimensions(selected.getBoundingBox(c.structureTemplateManager(),origin,rotation),direction,EXTENDED_WIDTH)
+                ||!extensionFits(c,gen,x,grade,z,front,direction))return Optional.empty();
+        return Optional.of(selected);
+    }
+    private static String text(com.google.gson.JsonObject obj,String key) {
+        var value=obj.get(key);
+        return value!=null&&value.isJsonPrimitive()&&value.getAsJsonPrimitive().isString()?value.getAsString():"";
+    }
+    // Extra 14 local columns plus the outer margin only. The compact check
+    // has already proved its original volume. Conservatively inspect all
+    // new columns, even where the authored annex is irregular or sparse.
+    // All queries are native NoiseColumn/heightmap measurements; no loading.
+    private static boolean extensionFits(GenerationContext c,NoiseBasedChunkGenerator gen,
+             int x,int grade,int z,int front,int r) {
+        for (int u=COMPACT_WIDTH-front;u<=EXTENDED_WIDTH-front;u++) for(int v=0;v<=LENGTH+1;v++) {
+            int wx=x+dx(u,v,r),wz=z+dz(u,v,r);
+            var col=gen.getBaseColumn(wx,wz,c.heightAccessor(),c.randomState());
+            boolean inside=u<EXTENDED_WIDTH-front&&v>=1&&v<=LENGTH;
+            if(inside&& (!footing(col.getBlock(grade-8))
+                    ||gen.getBaseHeight(wx,wz,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState())-1<grade-2))return false;
+            for(int h=-7;h<=1;h++){
+                var q=col.getBlock(grade+h);
+                if(!q.getFluidState().isEmpty()||q.is(Blocks.BEDROCK))return false;
+            }
+        }
+        return true;
     }
     private static boolean host(GenerationContext c,int x,int y,int z) {
         return c.validBiome().test(c.biomeSource().getNoiseBiome(x>>2,y>>2,z>>2,c.randomState().sampler()));

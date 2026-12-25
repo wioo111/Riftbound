@@ -47,6 +47,8 @@ def main():
         # Resident generation now composes all reviewed settlement overlays.
         # The library-only Watchman route remains a separate authored overlay.
         run("immersion_watchman/route.py")
+        # Optional expanded prison inherits the fully layered compact assets.
+        run("generate_prison_annex.py","--write")
 
 if __name__ == "__main__":
     main()
