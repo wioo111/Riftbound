@@ -298,3 +298,324 @@ for x,z in[(27,78),(28,78),(29,79),(36,86)]:crate(x,28,z)
 stash('orchard_tools',28,28,86,'barrel:facing=up')
 role('orchard',[21,24,54,59,38,93],'果园、采摘棚与排水沟；通向背村撤离','果篮集中在棚边，枯树根侵入排水沟，靠外墙撞开',[39,28,81],[43,28,59])
 site('orchard_wendigo','wendigo',46,28,61,'orchard','高体型生物在树冠间出现，避难可沿矮墙或村巷撤退')
+
+# Common WELL: dry masonry shaft and windlass, a real hidden second refuge exit.
+# Deck follows the old square; access opening faces the abandoned granary lane.
+box(80,14,83,85,27,89,'cobblestone')
+box(82,15,84,84,27,88,None)
+for x in range(80,86):
+ for z in range(83,90):
+    if x in (80,85)or z in(83,89):
+        if (x,z)!=(84,89):cell(x,28,z,'mossy_cobblestone_wall')
+for y in range(15,29):
+    cell(85,y,86,'cobblestone');cell(84,y,86,'ladder:facing=west')
+box(84,27,89,84,27,90,'cobblestone');box(84,28,89,84,30,90,None)
+for x in (80,85):post(x,85,28,33)
+beam_x(80,85,33,85)
+beam_x(81,84,32,86);cell(82,31,86,'chain');cell(82,30,86,'chain')
+for x in (79,86):
+    cell(x,28,84,stair('spruce','north'))
+stash('well_cache',79,28,84,'barrel:facing=up')
+role('well',[78,14,82,86,34,90],'枯井、木轴与真正地下返程梯','担水桶留在石井圈，井底干涸；避难者后来修出贴壁梯',[84,28,89],[84,15,86])
+# Well-side paths deliberately avoid the open shaft.
+way('well_approach',[(74,27,90),(78,27,90),(84,27,90),(84,27,89)],'coarse_dirt',1)
+# Storehouse forecourt branches around, rather than through, well.
+way('scribe_lane',[(70,26,94),(66,27,94),(62,27,94)],'coarse_dirt',3)
+
+# SCRIBE COTTAGE: public map room and low private rear alcove, not another farmhouse loft.
+box(48,27,86,62,27,100,'spruce_planks')
+for x,z in ((48,86),(62,86),(48,100),(62,100),(54,86),(54,100)):
+    post(x,z,28,32);cell(x,27,z,'cobblestone')
+for x in range(49,62):
+ for z in(86,100):
+    box(x,28,z,x,31,z,'light_gray_terracotta')
+for z in range(87,100):
+ for x in(48,62):box(x,28,z,x,31,z,'white_terracotta')
+box(62,28,93,62,30,95,None);door(62,28,94,'east',open_=True)
+# Wall recess and desk behind screen, rear household alcove with lower lean-to roof.
+box(48,27,90,52,27,98,'spruce_planks');box(48,28,91,48,30,97,None)
+for z in (90,98):box(44,28,z,49,30,z,'spruce_planks')
+post(44,90,28,31);post(44,98,28,31);box(44,28,91,44,30,97,'light_gray_terracotta')
+box(44,27,90,49,27,98,'spruce_planks')
+for x in range(43,50):
+ for z in range(89,100):cell(x,31+(x-43)//3,z,stair('dark_oak','east'))
+bed(46,28,94,'north','white');cell(45,28,92,'barrel');cell(47,28,97,'bookshelf')
+for x in range(50,54):cell(x,28,88,'bookshelf')
+cell(56,28,88,'cartography_table');cell(55,28,89,'lectern:facing=south')
+box(55,28,91,56,28,91,'spruce_planks');cell(55,29,91,'flower_pot')
+window(53,29,100,board=True);window(62,29,88,axis='z');window(57,29,86)
+cell(58,29,86,'spruce_planks');actors.append(dict(type='minecraft:item_frame',block=[58,29,87],facing='south',item=None,role='old cartographer neutral display frame'))
+stash('cartographer_cache',58,28,89)
+gable_z(48,62,86,100,33,'spruce')
+light(57,29,92);cell(61,30,94,'spruce_wall_sign:facing=west')
+markers.update(entry=[72,25,142],sign=[61,30,94],lectern=[55,28,89],frame=[58,29,87],cartographer_cache=[58,28,89],west_pier=[65,24,128],east_pier=[78,24,136])
+role('cartographer',[43,27,85,63,42,101],'实地图桌、公用书架和独立居住寝位','书桌迁移方向指向村北，生活床铺仍留，门板打开',[62,28,94],[70,27,94])
+
+# SMITHY: work pit, fireproof hearth, long open lean-to and actual smoke shaft.
+box(103,29,57,124,29,74,'stone')
+for x in(103,111,124):
+ for z in(57,74):cell(x,29,z,'cobblestone');post(x,z,30,35)
+beam_z(103,35,57,74);beam_z(124,34,57,74)
+box(103,30,57,124,33,57,'cobblestone');box(124,30,58,124,33,74,'cobblestone')
+# Open frontage for horses/tools, forge furnace and chimney physically positioned at rear.
+box(103,30,63,103,33,68,None)
+box(117,30,59,122,32,64,'stone_bricks')
+cell(119,31,64,'blast_furnace:facing=south');cell(120,31,64,'furnace:facing=south')
+box(118,33,59,121,39,61,'stone_bricks');box(119,39,60,120,39,60,None)
+for x in range(116,123):cell(x,29,65,'polished_andesite')
+cell(115,30,65,'anvil');cell(115,30,68,'smithing_table');cell(116,30,69,'cauldron')
+box(108,30,60,111,30,60,'spruce_planks');cell(108,31,60,'grindstone');cell(110,31,60,'flower_pot')
+for x in range(105,114):cell(x,30,72,'spruce_planks')
+stash('forge_cache',110,31,72,'barrel:facing=up')
+for x in range(102,126):
+ for z in range(56,76):
+    y=36-(x-102)//7
+    if 118<=x<=121 and 59<=z<=61:continue
+    cell(x,y,z,stair('dark_oak','west'))
+for z in(59,72):beam_x(103,124,34,z)
+role('smithy',[102,29,56,125,40,75],'铁工修补、钳具、真实炉口和炉烟出口','炉前灰渣仍在，撤离时丢下修理台和未完成的工具',[103,30,65],[97,30,65])
+site('forge_hag','night_hag',113,30,66,'smithy','在长工台和炉旁施术，门口可以侧退')
+
+# GRAIN STORE: raised dry floor, loading porch and distinct cross-gable loft.
+box(104,31,40,120,31,54,'cobblestone')
+box(105,32,41,119,32,53,'spruce_planks')
+for x in(104,120):
+ for z in(40,54):post(x,z,32,37)
+for z in(40,54):
+ box(104,32,z,120,36,z,'spruce_planks')
+for x in(104,120):box(x,32,40,x,36,54,'spruce_planks')
+for z in (49,50,51):
+    box(104,32,z,105,35,z,None);cell(103,31,z,stair('spruce','east'))
+box(106,33,41,119,36,53,None)
+for x,z in[(108,42),(111,42),(114,42),(117,42),(117,53)]:
+    box(x,33,z,x,34,z,'hay_block')
+for x in(106,107,108):cell(x,33,53,'barrel')
+stash('grain_supplies',118,33,51,'barrel:facing=up')
+beam_x(104,120,37,47)
+gable_x(104,120,40,54,38,'dark_oak')
+for x in(102,103):
+ for z in (46,53):post(x,z,32,35)
+beam_z(102,35,46,53);box(102,36,45,104,36,54,'spruce_slab')
+role('grain_store',[102,31,39,121,48,55],'抬升干燥粮仓、装货台和分仓货物','散落麦秸与未搬粮垛沿装货门，仓背板封堵',[103,32,50],[97,32,50])
+site('grain_mimic','mimic',111,33,49,'grain_store','站在粮箱背后，宽卸货口提供后退空间')
+
+# SHELTER HOUSE: low communal pantry built into the slope. Internal stair throat
+# follows a genuine two-way descending stair beneath the village.
+box(91,27,77,106,27,94,'mossy_cobblestone')
+for x in(91,106):
+ for z in(77,94):post(x,z,28,33)
+for z in(77,94):box(91,28,z,106,32,z,'mossy_cobblestone')
+for x in(91,106):box(x,28,77,x,32,94,'mossy_cobblestone')
+box(92,28,78,105,32,93,None);box(91,28,78,91,31,80,None);door(91,28,79,'west',open_=True)
+for z in (82,88):box(91,30,z,91,31,z+1,'spruce_planks')
+for x in range(91,107):
+ for z in range(76,96):cell(x,34+min(3,(x-91)//4),z,stair('spruce','east'))
+beam_z(91,33,77,94);beam_z(106,36,77,94)
+for x,z in[(92,78),(92,82),(92,86),(92,89),(103,79),(104,81)]:crate(x,28,z)
+stash('shelter_supplies',92,28,92)
+# Dragged luggage on one flank leaves the actual 3-wide stair throat visible.
+for x,z in[(102,87),(103,88),(104,88)]:cell(x,28,z,'barrel')
+cell(102,28,91,'white_carpet');cell(104,28,92,'red_carpet')
+for x in (96,100):post(x,92,28,31)
+beam_x(96,100,31,92)
+light(96,30,92,True)
+way('shelter_inside',[(91,27,79),(94,27,79),(94,27,92),(98,27,92)],'mossy_cobblestone',1,terrain=False)
+# Stairs descend north (the higher orientation is south).
+st=[]
+for z in range(92,78,-1):
+    y=27-(92-z);st.append((98,y,z))
+    for x in (97,98,99):
+        cell(x,y,z,stair('stone_brick','south')if z<92 else'mossy_cobblestone')
+        box(x,y+1,z,x,y+3,z,None)
+    for x in(96,100):
+        box(x,y,z,x,y+3,z,'stone_bricks')
+    if y<=22:box(96,y+4,z,100,y+4,z,'stone_bricks')
+routes['shelter_descent']=st
+role('shelter_house',[91,14,77,107,38,95],'公共物资棚、避难地窖主梯','搬运路线集中于地窖口，纸箱和行李堆在扶手外',[91,28,79],[98,15,79])
+
+# REFUGE: irregular joined rooms, wet-wall history and true alternate exits.
+# Full stone skin, then carve the exact inhabited L plan. Ceiling remains beneath
+# native surface; explicit AIR prevents an omitted cavern from becoming terrain.
+box(82,13,67,103,19,81,'stone_bricks')
+box(82,13,57,95,19,72,'stone_bricks')
+box(92,13,58,104,19,69,'stone_bricks')
+box(83,15,68,102,18,80,None)
+box(83,15,58,94,18,71,None)
+box(93,15,59,103,18,68,None)
+# Clear actual main stair throat after shell. Other partitions leave circulation.
+box(97,15,79,99,18,81,None)
+for x,z in [(84,68),(84,74),(84,79),(94,68),(102,67),(102,79),(94,59)]:
+    for y in(15,16):cell(x,y,z,'mossy_stone_bricks')
+# Two aligned beam bays support the roof and delimit sleeping/rations, not a plain dark box.
+for z in(70,76):
+    post(85,z,15,18);post(100,z,15,18);beam_x(85,100,18,z)
+for x,z in [(87,69),(96,65),(87,77),(100,76)]:
+    light(x,17,z,True,soul=(z==77))
+bed(85,15,69,'north','red');bed(87,15,69,'north','white');bed(86,15,75,'north','brown')
+cell(84,15,71,'spruce_planks');cell(84,16,71,'flower_pot')
+box(100,15,70,101,15,73,'spruce_planks');cell(101,16,71,'flower_pot')
+for x,z in[(101,60),(102,60),(101,63),(101,64),(93,59)]:crate(x,15,z)
+stash('refuge_rations',101,15,66);stash('refuge_keepsake',84,15,60)
+# A damaged barricade faces the church tunnel: avoid central 3-wide evacuation line.
+for x in(83,84,85,89,90):cell(x,15,59,'spruce_fence')
+for x in(83,84):cell(x,16,59,'spruce_planks')
+way('refuge_main',[(98,14,79),(98,14,73),(92,14,73),(92,14,60),(92,14,58)],'stone_bricks',1,terrain=False)
+# Optional branch to the shaft beneath the dry well. Lined passages preserve the air pocket.
+box(83,13,78,86,18,86,'stone_bricks');box(84,15,79,85,17,86,None)
+box(83,15,78,86,17,80,None)
+way('well_tunnel',[(84,14,78),(84,14,86)],'stone_bricks',1,terrain=False)
+# Reset actual ladder/backing through the intentional well mouth.
+for y in range(15,29):cell(85,y,86,'cobblestone');cell(84,y,86,'ladder:facing=west')
+routes['well_escape']=[(84,y,86)for y in range(14,27)]+[(84,27,87),(84,27,88),(84,27,89)]
+for z in(87,88,89):
+    cell(84,27,z,'cobblestone');box(84,28,z,84,30,z,None)
+# Church connection: low continuous roof and supported floor, not an inexplicable teleporter.
+box(90,13,44,94,18,59,'stone_bricks');box(91,15,45,93,17,58,None)
+box(91,15,58,93,17,59,None)
+way('refuge_to_crypt',[(92,14,58),(92,14,44)],'stone_bricks',3,terrain=False)
+for z in(47,53):light(90,16,z,soul=True)
+site('refuge_hag','night_hag',99,15,68,'refuge','狭小仓角有预警与遮挡，主走廊可撤退')
+site('refuge_watch','lampless_watchman',89,15,63,'refuge','曾经的避难值守区，玩家可退回棚内')
+role('refuge',[82,13,44,104,19,86],'避难长室、睡铺配给和两条独立返程','地下急救、拆箱和临时挡门有一致撤离方向；井路后凿',[98,15,79],[92,15,44])
+
+# CRYPT AND EAST RETURN: optional real iron gate, never blocks main route.
+box(86,13,35,101,19,45,'stone_bricks');box(87,15,36,100,18,44,None)
+box(81,13,36,86,19,42,'mossy_stone_bricks');box(82,15,37,85,18,41,None)
+box(86,15,39,86,16,39,None);door(86,15,39,'east','iron',False)
+markers['grave_gate']=[86,15,39]
+stash('crypt_relic',83,15,38);light(84,17,40,True,True)
+for x,z in[(88,37),(90,37),(94,37),(96,37)]:
+    box(x,15,z,x,15,z+2,'stone_bricks');cell(x,16,z,'stone_brick_slab')
+way('crypt_main',[(92,14,44),(99,14,44),(99,14,43)],'stone_bricks',1,terrain=False)
+# East of the nave, the 3-wide ascending route has a real exterior landing.
+ret=[]
+for z in range(43,25,-1):
+    y=14+(43-z);ret.append((99,y,z))
+    for x in(98,99,100):
+        cell(x,y,z,stair('stone_brick','north')if z<43 else'stone_bricks')
+        box(x,y+1,z,x,y+3,z,None)
+    for x in(97,101):box(x,y,z,x,y+2,z,'mossy_stone_bricks')
+    if y<=25:box(97,y+4,z,101,y+4,z,'stone_bricks')
+routes['east_crypt_return']=ret
+for x in(97,101):post(x,26,32,35,'stone_bricks')
+beam_x(97,101,35,26,'stone_bricks')
+way('crypt_exit_yard',[(99,31,26),(99,31,20),(100,31,20)],'mossy_cobblestone',1)
+site('crypt_coffin','coffin_revenant',95,15,41,'crypt','侧面墓室护卫，直路可从地窖撤回')
+role('crypt',[81,13,26,101,35,45],'石砌墓室，选配关键铁门与地面返程','封闭小墓龛与坍坏棺盖，外侧返程沿旧砌石修梯',[92,15,44],[99,32,26])
+
+# CHURCH: high narrow nave, structural buttresses and separately offset, leaning
+# bell tower. Ground route crosses nave; tower upper floor is truly accessible.
+box(72,31,22,95,31,48,'stone_bricks')
+for x in(72,95):box(x,32,22,x,38,48,'mossy_cobblestone')
+for z in(22,48):box(72,32,z,95,38,z,'stone_bricks')
+box(73,32,23,94,38,47,None)
+box(83,32,48,85,36,48,None);door(84,32,48,'south',open_=True)
+box(83,32,22,85,35,22,None);door(84,32,22,'north',open_=True)
+for z in(27,34,41,46):
+    for x in(71,96):
+        box(x,31,z,x,35,z,'mossy_stone_bricks')
+        cell(x,36,z,stair('stone_brick','east'if x==71 else'west'))
+for z in(29,38,44):
+ for x in(72,95):
+    for y in(35,36):box(x,y,z,x,y,z+1,'white_stained_glass_pane')
+    cell(x,37,z,'stone_brick_stairs:facing=north,half=top');cell(x,37,z+1,'stone_brick_stairs:facing=south,half=top')
+# Interior two banks of real pews, broad central aisle; several benches pulled to exit.
+for z in(29,33,37,41):
+    bench(76,81,32,z,'north');bench(87,92,32,z,'north')
+# Worn altar platform and distinct lit end, no blocked rear access.
+box(77,32,24,81,32,26,'polished_andesite');box(88,32,24,92,32,26,'polished_andesite')
+cell(79,33,25,'lectern:facing=south');cell(90,33,25,'candle:candles=3,lit=true')
+for x in(76,91):light(x,34,27);cell(x,33,27,'chiseled_stone_bricks')
+# Steep church roof gable, broader ridge with structural tie beams and readable eaves.
+gable_x(72,95,22,48,39,'spruce',broken=lambda x,y,z:x>=92 and 39<=z<=41)
+for z in(25,33,43):
+    beam_x(72,95,38,z)
+    for x in(74,93):post(x,z,32,38)
+for x in(78,89):
+    for z in(31,39):box(x,36,z,x,38,z,'chain');light(x,35,z,True)
+way('nave_route',[(84,31,48),(84,31,42),(84,31,32),(84,31,23),(84,31,22)],'stone_bricks',1,terrain=False)
+# Tower lower stone block, upper 1m shift on timber corbels (lean reads in silhouette).
+box(65,31,33,72,42,42,'stone_bricks');box(66,32,34,71,41,41,None)
+box(72,32,36,72,35,38,None);box(71,32,36,71,35,38,None)
+box(67,42,34,73,42,41,'spruce_planks');box(68,43,35,72,47,40,None)
+for x in(66,73):
+ for z in(33,42):post(x,z,43,47);cell(x,42,z,'spruce_planks')
+for x in(66,73):
+ for z in range(34,42):cell(x,43,z,'spruce_fence')
+for z in(33,42):
+ for x in range(67,73):cell(x,43,z,'spruce_fence')
+for z in(34,37,40):beam_x(65,73,41,z);beam_x(66,73,47,z)
+# One shifted support corbel on east side, stone footing remains original lower.
+for z in(34,37,40):cell(73,42,z,stair('stone_brick','west',True));cell(66,41,z,'spruce_log:axis=x')
+# True backed ladder; explicit clear shaft through the upper deck, real arrival.
+for y in range(32,44):
+    cell(67,y,37,'stone_bricks');cell(68,y,37,'ladder:facing=east')
+box(68,42,37,68,43,37,None);cell(68,42,37,'ladder:facing=east');cell(68,43,37,'ladder:facing=east')
+cell(67,43,37,'stone_bricks')
+for q in ((68,42,38),(69,42,38),(70,42,38)):cell(*q,'spruce_planks')
+box(68,43,38,70,45,38,None)
+# Bell hangs directly below beam; source accessible on the platform.
+beam_x(66,73,46,39);cell(70,45,39,'chain');cell(70,44,39,'bell:attachment=ceiling,facing=south')
+markers['bell']=[70,44,39]
+# Narrow roof cap stepped upward with offset eastern ridge.
+for r in range(4):
+    x0=66+r;x1=73-r;z0=33+r;z1=42-r;y=48+r
+    if x0>x1 or z0>z1:break
+    for x in range(x0,x1+1):
+        cell(x,y,z0,'dark_oak_planks');cell(x,y,z1,'dark_oak_planks')
+    for z in range(z0,z1+1):
+        cell(x0,y,z,'dark_oak_planks');cell(x1,y,z,'dark_oak_planks')
+cell(69,52,37,'spruce_fence');cell(69,53,37,'chain')
+# Interior tower connection from nave side: controlled threshold and ground landing.
+way('tower_entry',[(76,31,37),(72,31,37),(69,31,37),(68,31,37)],'stone_bricks',1,terrain=False)
+for y in range(32,44):cell(68,y,37,'ladder:facing=east')
+routes['bell_climb']=[(68,y,37)for y in range(31,43)]+[(68,42,38),(69,42,38),(70,42,38)]
+role('church',[65,31,21,96,54,49],'狭高石中殿、偏置倾斜钟楼与真实钟层','破窗、挪动长椅形成避难方向；偏移上塔由旧梁托住',[84,32,48],[84,32,22])
+site('chapel_wraith','shriek_wraith',88,32,32,'church','修道院纵向声道与侧排长椅提供预警和掩护')
+site('bell_keeper','bell_keeper',70,43,38,'church','实体钟层守卫，梯口可退，不强制坠落')
+
+# CEMETERY: differentiated headstones in plots, not a grid of identical graves.
+lowwall([(60,21),(60,7),(101,7),(106,12),(106,20)],31,(8,9,20,21,32,33,41))
+for x,z,y,style in [(66,12,31,0),(70,15,31,1),(75,9,31,2),(80,16,31,0),(90,13,31,1),(95,15,31,2),(98,9,31,0),(63,18,31,2)]:
+    box(x,y,z,x+1,y,z+2,'coarse_dirt')
+    if style==0:cell(x,y+1,z,'mossy_cobblestone_wall');cell(x+1,y+1,z,'cobblestone_slab')
+    elif style==1:cell(x,y+1,z,'chiseled_stone_bricks');cell(x,y+2,z,'stone_brick_slab')
+    else:cell(x,y+1,z,'cobblestone_wall');cell(x,y+2,z,'cobblestone_wall');cell(x,y+3,z,'stone_brick_slab')
+for x,z in[(61,8),(104,10),(94,20)]:tree(x,z,31,7,-1,True)
+stash('cemetery_ward',95,32,17,'barrel:facing=up')
+site('grave_coffin','coffin_revenant',93,32,12,'cemetery','老墓碑遮挡与东北缺墙提供绕开路线')
+role('cemetery',[59,31,6,107,42,22],'顺坡墓碑、家族墓区及真实后门道路','不同年代墓碑由苔石和旧石砖区分，边墙破口指向撤离',[84,32,22],[100,32,10])
+
+# RUINED COTTAGE: breach faces retreat direction, fallen rafters connect wall and ground.
+box(113,31,22,131,31,38,'spruce_planks')
+for x,z in((113,22),(131,22),(113,38),(131,38)):post(x,z,32,36)
+for x in range(113,132):
+    box(x,32,22,x,35,22,'light_gray_terracotta')
+    if x<124:box(x,32,38,x,35,38,'white_terracotta')
+for z in range(23,38):
+    box(113,32,z,113,35,z,'spruce_planks')
+    if z<32:box(131,32,z,131,35,z,'light_gray_terracotta')
+box(125,32,38,127,34,38,None)
+for x in range(125,130):
+    cell(x,32,36,'spruce_planks');cell(x,33,37,'spruce_stairs:facing=north')
+# Ridge surviving west section; failed southeast joints and supported fallen ends.
+gable_z(113,131,22,38,37,'spruce')
+box(125,36,32,132,46,39,None)
+beam_z(123,35,32,38);beam_x(123,128,34,36)
+for x,z,y in [(124,36,33),(125,36,32),(127,35,33),(128,35,32)]:
+    cell(x,y,z,'spruce_log:axis=x')
+bed(116,32,24,'north','white');cell(118,32,25,'barrel');cell(119,32,34,'crafting_table')
+stash('evacuation_luggage',122,32,33);cell(121,32,34,'red_carpet')
+window(115,34,22,board=True);window(113,34,29,axis='z')
+role('ruined_cottage',[112,31,21,132,47,39],'住宅与东侧开放撤离破口','屋角外倒，墙脚掉落梁与窗板，搬家行李仍散落在出口边',[126,32,38],[126,32,38])
+site('ruin_werewolf','werewolf',129,32,30,'ruined_cottage','破墙可进入也能撤退，保留围猎空间')
+
+# North-west retreat / abandoned field: low stone partitions and original
+# trail continue to boundary, no giant empty decorative lot.
+for x,z in[(29,16),(39,19),(30,37),(38,8),(55,27)]:
+    tree(x,z,int(height[x,z]),7,-1,True)
+lowwall([(27,32),(27,10),(40,10)],28,(6,7,8,20,21))
+for x,z in[(29,12),(36,16),(32,18)]:
+    cell(x,29,z,'barrel:facing=up')
+role('evacuation_path',[24,24,0,59,38,60],'顺旧果园和外墙的备用返程','本地村民从低院墙离开，家用桶沿离村方向散落',[43,28,59],[33,29,0])
+markers['return_side']=[33,29,0];markers['refuge_main']=[98,28,92];markers['refuge_exit']=[99,32,26];markers['well_exit']=[84,28,89]
