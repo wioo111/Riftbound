@@ -1,6 +1,7 @@
 """Read the shipped structure data, not a regenerated template or source-only fixture."""
 import argparse
 import gzip
+import hashlib
 import json
 from pathlib import Path
 from zipfile import ZipFile
@@ -33,6 +34,21 @@ def check(jar):
         assert path in names
         assert json.loads(z.read(path))=={"processors":[{"processor_type":"riftstrata:long_night_frame_anchor"}]}
         structure=json.loads(z.read(main+"worldgen/structure/wild_badlands_settlement.json"))
+        assert structure["type"]=="riftstrata:badlands_production_town" and structure["terrain_adaptation"]=="none"
+        assert not any(k in structure for k in ("start_pool","size","max_distance_from_center","project_start_to_heightmap"))
+        base=main+"badlands_production/"
+        source=json.loads(z.read(base+"source-manifest.json"))
+        source_dir=Path(__file__).resolve().parents[1]/"src/main/resources/data/riftstrata/badlands_production"
+        assert len(source["partsSHA"])==source["parts"]==127 and source["sourceSolids"]==2361400
+        assert z.read(base+"parts.tsv")== (source_dir/"parts.tsv").read_bytes()
+        assert z.read(base+"palette.txt")== (source_dir/"palette.txt").read_bytes()
+        assert z.read(base+"integration.json")== (source_dir/"integration.json").read_bytes()
+        for path,pin in source["partsSHA"].items():
+            b=z.read(base+path)
+            assert hashlib.sha256(b).hexdigest()==pin and gzip.decompress(b)==gzip.decompress((source_dir/path).read_bytes())
+        assert hashlib.sha256(gzip.decompress(z.read(base+"column-mask.bin.gz"))).hexdigest()==source["columnMaskSHA"]
+        for n in ("BadlandsProductionTown","BadlandsProductionPiece","BadlandsProductionAtmosphere","BadlandsProductionLateFeature"):
+            assert "dev/riftstrata/world/badlands/"+n+".class" in names
         local=structure["spawn_overrides"]["monster"]
         assert local["bounding_box"]=="piece"
         assert local["spawns"]==[{"type":id,"weight":weight,"minCount":lo,"maxCount":hi}
@@ -117,7 +133,11 @@ def check(jar):
                 assert "assets/riftstrata/sounds/"+name.split(":",1)[1]+".ogg" in names
             for lang in ("zh_cn","en_us"):
                 assert row["subtitle"] in json.loads(z.read(f"assets/riftstrata/lang/{lang}.json"))
-        print(f"PASS package: {len(valid)} active settlement variants with both ramps, exact twenty-two authored resident records and local native spawn overrides, two ordinary hunter display remnants, 12 wilderness caches, bilingual sound assets")
+        for n in ("wind","bell","chain","creak","drip","step","latch","stone"):
+            assert actual_sounds["badlands."+n]["sounds"]==["riftstrata:badlands/"+n]
+            source_audio=Path(__file__).resolve().parents[1]/"art/world/badlands/devresources/assets/badlands_test/sounds"/(n+".ogg")
+            assert z.read("assets/riftstrata/sounds/badlands/"+n+".ogg")==source_audio.read_bytes()
+        print(f"PASS package: full current 127-piece production source and {len(valid)} legacy preserved settlement variants with both ramps, exact twenty-two authored resident records and local native spawn overrides, two ordinary hunter display remnants, 12 wilderness caches, bilingual sound assets")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
