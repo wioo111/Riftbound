@@ -13,7 +13,7 @@ def put(p,a):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--confirmed-sole-java-slot',action='store_true',required=True)
     for k in ('workspace','official','forge','java','renamer','out'):p.add_argument('--'+k,type=Path,required=True)
-    p.add_argument('--controlled-flat',action='store_true',help='isolated land-only command-controlled biome; never natural evidence');p.add_argument('--receipt-sha',required=True);p.add_argument('--mode',choices=('iron','matrix','loot','no-loot'),required=True);p.add_argument('--difficulty',choices=('easy','normal','hard'),default='normal');p.add_argument('--prefix',default='');p.add_argument('--port',type=int,required=True);a=p.parse_args()
+    p.add_argument('--controlled-flat',action='store_true',help='isolated land-only command-controlled biome; never natural evidence');p.add_argument('--receipt-sha',required=True);p.add_argument('--mode',choices=('iron','matrix','loot','no-loot','response'),required=True);p.add_argument('--difficulty',choices=('easy','normal','hard'),default='normal');p.add_argument('--prefix',default='');p.add_argument('--port',type=int,required=True);a=p.parse_args()
     w=a.workspace.resolve(strict=True);need(sys.platform.startswith('linux')and a.confirmed_sole_java_slot,'Linux/sole cloud only');need(subprocess.run(['pgrep','-x','java'],stdout=subprocess.DEVNULL).returncode==1,'single cloud JVM lease')
     for k in ('official','forge','java','renamer'):
         q=getattr(a,k).resolve(strict=True);need(q.is_relative_to(w),('outside chosen workspace',q));setattr(a,k,q)
@@ -45,13 +45,13 @@ def main():
             except subprocess.TimeoutExpired:proc.terminate();proc.wait(timeout=60)
             raise RuntimeError('controlled native time limit; preserve all raw evidence')
     log=(o/'native.log');text=log.read_text(errors='replace');need(rc==0 and 'HOSTILE_QA WARM_ONLY 'in text and 'HOSTILE_QA HOLD 'not in text and 'All dimensions are saved'in text,'native HOLD / incomplete raw record; snapshot diagnostic only')
-    data=json.loads((o/'warm-35.json').read_text());need(data==[json.loads(s)for s in (o/'case-observed.jsonl').read_text().splitlines()],'native append/readback mismatch');expected=len(wanted)*(30 if a.mode=='matrix'else 1);need(len(data)==expected and {r['case']['id']for r in data}=={r['id']for r in wanted},'missing native cases')
+    data=json.loads((o/'warm-35.json').read_text());need(data==[json.loads(s)for s in (o/'case-observed.jsonl').read_text().splitlines()],'native append/readback mismatch');expected=len(wanted)*(30 if a.mode=='matrix'else 2 if a.mode=='response'else 1);need(len(data)==expected and {r['case']['id']for r in data}=={r['id']for r in wanted},'missing native cases')
     reviewed=[]
     for row in data:
         c=row['case'];unmatched,chains=classify(row['timeline'])
         got=Counter();counts=Counter({k:n-row['initialPlayerInventoryCounts'].get(k,0)for k,n in row['actualPlayerInventoryCounts'].items()});
         for v in row['actualOfferedLoot'].values():got[v['item']]+=v['count']
-        pickupVerified=bool(got)and row['creditedDeath']and row['nativeKilledRemoval']and set(row['actualPickupRequestUUIDs'])==set(row['actualOfferedLoot'])and not row['remainingDropEntities']and all(counts[k]>=n for k,n in got.items())
+        pickupVerified=bool(got)and row['creditedDeath']and row['nativeKilledRemoval']and set(row['nativeItemEntityJoinUUIDs'])==set(row['actualOfferedLoot'])and set(row['actualPickupRequestUUIDs'])==set(row['actualOfferedLoot'])and not row['remainingDropEntities']and all(counts[k]>=n for k,n in got.items())
         directOutcome='measured' if row['postArmorEvents']>0 else 'shield_observed' if row['shieldEvents'] else 'no_actual_damage_in_condition'
         reviewed.append(dict(case=c,measured=directOutcome,actualHpLoss=row['actualOwnHpLoss'],nativeAttemptGateCounts=unmatched,nativeAttemptChains=chains,playerCredit=row['creditedDeath'],pickupVerified=pickupVerified,noMobLootSuppressionObserved=a.mode=='no-loot' and row['creditedDeath']and row['nativeKilledRemoval']and not got,loot=got,blocked=row['shieldEvents'],unsafeExtraDamage=row['unrelatedHpLoss']))
     registered={x['id'].split(':',1)[1]for x in json.loads((o/'runtime-entities.json').read_text())};expectedRegistry={r['id']for r in rows}|{r['id']for r in csv.DictReader((D/'registry-difference.csv').open())};
