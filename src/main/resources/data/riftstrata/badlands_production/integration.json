@@ -1,0 +1,3936 @@
+{
+  "schema": 1,
+  "axes": "local XYZ, no world offset",
+  "size": [
+    224,
+    112,
+    224
+  ],
+  "ground_support_y": 34,
+  "sandbox_only_y_offset": 64,
+  "approach_feet": [
+    91.5,
+    35,
+    198.5
+  ],
+  "parts": [
+    {
+      "order": 0,
+      "template": "badlands_test:c0_0_0",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 1,
+      "template": "badlands_test:c1_0_0",
+      "origin": [
+        32,
+        0,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 2,
+      "template": "badlands_test:c2_0_0",
+      "origin": [
+        64,
+        0,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 3,
+      "template": "badlands_test:c3_0_0",
+      "origin": [
+        96,
+        0,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 4,
+      "template": "badlands_test:c4_0_0",
+      "origin": [
+        128,
+        0,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 5,
+      "template": "badlands_test:c5_0_0",
+      "origin": [
+        160,
+        0,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 6,
+      "template": "badlands_test:c6_0_0",
+      "origin": [
+        192,
+        0,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 7,
+      "template": "badlands_test:c0_1_0",
+      "origin": [
+        0,
+        0,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 8,
+      "template": "badlands_test:c1_1_0",
+      "origin": [
+        32,
+        0,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 9,
+      "template": "badlands_test:c2_1_0",
+      "origin": [
+        64,
+        0,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 10,
+      "template": "badlands_test:c3_1_0",
+      "origin": [
+        96,
+        0,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 11,
+      "template": "badlands_test:c4_1_0",
+      "origin": [
+        128,
+        0,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 12,
+      "template": "badlands_test:c5_1_0",
+      "origin": [
+        160,
+        0,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 13,
+      "template": "badlands_test:c6_1_0",
+      "origin": [
+        192,
+        0,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 14,
+      "template": "badlands_test:c0_2_0",
+      "origin": [
+        0,
+        0,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 15,
+      "template": "badlands_test:c1_2_0",
+      "origin": [
+        32,
+        0,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 16,
+      "template": "badlands_test:c2_2_0",
+      "origin": [
+        64,
+        0,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 17,
+      "template": "badlands_test:c3_2_0",
+      "origin": [
+        96,
+        0,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 18,
+      "template": "badlands_test:c4_2_0",
+      "origin": [
+        128,
+        0,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 19,
+      "template": "badlands_test:c5_2_0",
+      "origin": [
+        160,
+        0,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 20,
+      "template": "badlands_test:c6_2_0",
+      "origin": [
+        192,
+        0,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 21,
+      "template": "badlands_test:c0_3_0",
+      "origin": [
+        0,
+        0,
+        96
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 22,
+      "template": "badlands_test:c1_3_0",
+      "origin": [
+        32,
+        0,
+        96
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 23,
+      "template": "badlands_test:c2_3_0",
+      "origin": [
+        64,
+        0,
+        96
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 24,
+      "template": "badlands_test:c3_3_0",
+      "origin": [
+        96,
+        0,
+        96
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 25,
+      "template": "badlands_test:c4_3_0",
+      "origin": [
+        128,
+        0,
+        96
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 26,
+      "template": "badlands_test:c5_3_0",
+      "origin": [
+        160,
+        0,
+        96
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 27,
+      "template": "badlands_test:c6_3_0",
+      "origin": [
+        192,
+        0,
+        96
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 28,
+      "template": "badlands_test:c0_4_0",
+      "origin": [
+        0,
+        0,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 29,
+      "template": "badlands_test:c1_4_0",
+      "origin": [
+        32,
+        0,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 30,
+      "template": "badlands_test:c2_4_0",
+      "origin": [
+        64,
+        0,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 31,
+      "template": "badlands_test:c3_4_0",
+      "origin": [
+        96,
+        0,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 32,
+      "template": "badlands_test:c4_4_0",
+      "origin": [
+        128,
+        0,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 33,
+      "template": "badlands_test:c5_4_0",
+      "origin": [
+        160,
+        0,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 34,
+      "template": "badlands_test:c6_4_0",
+      "origin": [
+        192,
+        0,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 35,
+      "template": "badlands_test:c0_5_0",
+      "origin": [
+        0,
+        0,
+        160
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 36,
+      "template": "badlands_test:c1_5_0",
+      "origin": [
+        32,
+        0,
+        160
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 37,
+      "template": "badlands_test:c2_5_0",
+      "origin": [
+        64,
+        0,
+        160
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 38,
+      "template": "badlands_test:c3_5_0",
+      "origin": [
+        96,
+        0,
+        160
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 39,
+      "template": "badlands_test:c4_5_0",
+      "origin": [
+        128,
+        0,
+        160
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 40,
+      "template": "badlands_test:c5_5_0",
+      "origin": [
+        160,
+        0,
+        160
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 41,
+      "template": "badlands_test:c6_5_0",
+      "origin": [
+        192,
+        0,
+        160
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 42,
+      "template": "badlands_test:c0_6_0",
+      "origin": [
+        0,
+        0,
+        192
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 43,
+      "template": "badlands_test:c1_6_0",
+      "origin": [
+        32,
+        0,
+        192
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 44,
+      "template": "badlands_test:c2_6_0",
+      "origin": [
+        64,
+        0,
+        192
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 45,
+      "template": "badlands_test:c3_6_0",
+      "origin": [
+        96,
+        0,
+        192
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 46,
+      "template": "badlands_test:c4_6_0",
+      "origin": [
+        128,
+        0,
+        192
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 47,
+      "template": "badlands_test:c5_6_0",
+      "origin": [
+        160,
+        0,
+        192
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 48,
+      "template": "badlands_test:c6_6_0",
+      "origin": [
+        192,
+        0,
+        192
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 49,
+      "template": "badlands_test:c0_0_1",
+      "origin": [
+        0,
+        32,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 50,
+      "template": "badlands_test:c1_0_1",
+      "origin": [
+        32,
+        32,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 51,
+      "template": "badlands_test:c2_0_1",
+      "origin": [
+        64,
+        32,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 52,
+      "template": "badlands_test:c3_0_1",
+      "origin": [
+        96,
+        32,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 53,
+      "template": "badlands_test:c4_0_1",
+      "origin": [
+        128,
+        32,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 54,
+      "template": "badlands_test:c5_0_1",
+      "origin": [
+        160,
+        32,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 55,
+      "template": "badlands_test:c6_0_1",
+      "origin": [
+        192,
+        32,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 56,
+      "template": "badlands_test:c0_1_1",
+      "origin": [
+        0,
+        32,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 57,
+      "template": "badlands_test:c1_1_1",
+      "origin": [
+        32,
+        32,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 58,
+      "template": "badlands_test:c2_1_1",
+      "origin": [
+        64,
+        32,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 59,
+      "template": "badlands_test:c3_1_1",
+      "origin": [
+        96,
+        32,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 60,
+      "template": "badlands_test:c4_1_1",
+      "origin": [
+        128,
+        32,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 61,
+      "template": "badlands_test:c5_1_1",
+      "origin": [
+        160,
+        32,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 62,
+      "template": "badlands_test:c6_1_1",
+      "origin": [
+        192,
+        32,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 63,
+      "template": "badlands_test:c0_2_1",
+      "origin": [
+        0,
+        32,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 64,
+      "template": "badlands_test:c1_2_1",
+      "origin": [
+        32,
+        32,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 65,
+      "template": "badlands_test:c2_2_1",
+      "origin": [
+        64,
+        32,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 66,
+      "template": "badlands_test:c3_2_1",
+      "origin": [
+        96,
+        32,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 67,
+      "template": "badlands_test:c4_2_1",
+      "origin": [
+        128,
+        32,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 68,
+      "template": "badlands_test:c5_2_1",
+      "origin": [
+        160,
+        32,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 69,
+      "template": "badlands_test:c6_2_1",
+      "origin": [
+        192,
+        32,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 70,
+      "template": "badlands_test:c0_3_1",
+      "origin": [
+        0,
+        32,
+        96
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 71,
+      "template": "badlands_test:c1_3_1",
+      "origin": [
+        32,
+        32,
+        96
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 72,
+      "template": "badlands_test:c2_3_1",
+      "origin": [
+        64,
+        32,
+        96
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 73,
+      "template": "badlands_test:c3_3_1",
+      "origin": [
+        96,
+        32,
+        96
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 74,
+      "template": "badlands_test:c4_3_1",
+      "origin": [
+        128,
+        32,
+        96
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 75,
+      "template": "badlands_test:c5_3_1",
+      "origin": [
+        160,
+        32,
+        96
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 76,
+      "template": "badlands_test:c6_3_1",
+      "origin": [
+        192,
+        32,
+        96
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 77,
+      "template": "badlands_test:c0_4_1",
+      "origin": [
+        0,
+        32,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 78,
+      "template": "badlands_test:c1_4_1",
+      "origin": [
+        32,
+        32,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 79,
+      "template": "badlands_test:c2_4_1",
+      "origin": [
+        64,
+        32,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 80,
+      "template": "badlands_test:c3_4_1",
+      "origin": [
+        96,
+        32,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 81,
+      "template": "badlands_test:c4_4_1",
+      "origin": [
+        128,
+        32,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 82,
+      "template": "badlands_test:c5_4_1",
+      "origin": [
+        160,
+        32,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 83,
+      "template": "badlands_test:c6_4_1",
+      "origin": [
+        192,
+        32,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 84,
+      "template": "badlands_test:c0_5_1",
+      "origin": [
+        0,
+        32,
+        160
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 85,
+      "template": "badlands_test:c1_5_1",
+      "origin": [
+        32,
+        32,
+        160
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 86,
+      "template": "badlands_test:c2_5_1",
+      "origin": [
+        64,
+        32,
+        160
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 87,
+      "template": "badlands_test:c3_5_1",
+      "origin": [
+        96,
+        32,
+        160
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 88,
+      "template": "badlands_test:c4_5_1",
+      "origin": [
+        128,
+        32,
+        160
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 89,
+      "template": "badlands_test:c5_5_1",
+      "origin": [
+        160,
+        32,
+        160
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 90,
+      "template": "badlands_test:c6_5_1",
+      "origin": [
+        192,
+        32,
+        160
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 91,
+      "template": "badlands_test:c0_6_1",
+      "origin": [
+        0,
+        32,
+        192
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 92,
+      "template": "badlands_test:c1_6_1",
+      "origin": [
+        32,
+        32,
+        192
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 93,
+      "template": "badlands_test:c2_6_1",
+      "origin": [
+        64,
+        32,
+        192
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 94,
+      "template": "badlands_test:c3_6_1",
+      "origin": [
+        96,
+        32,
+        192
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 95,
+      "template": "badlands_test:c4_6_1",
+      "origin": [
+        128,
+        32,
+        192
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 96,
+      "template": "badlands_test:c5_6_1",
+      "origin": [
+        160,
+        32,
+        192
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 97,
+      "template": "badlands_test:c6_6_1",
+      "origin": [
+        192,
+        32,
+        192
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 98,
+      "template": "badlands_test:c0_0_2",
+      "origin": [
+        0,
+        64,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 99,
+      "template": "badlands_test:c1_0_2",
+      "origin": [
+        32,
+        64,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 100,
+      "template": "badlands_test:c2_0_2",
+      "origin": [
+        64,
+        64,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 101,
+      "template": "badlands_test:c3_0_2",
+      "origin": [
+        96,
+        64,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 102,
+      "template": "badlands_test:c4_0_2",
+      "origin": [
+        128,
+        64,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 103,
+      "template": "badlands_test:c5_0_2",
+      "origin": [
+        160,
+        64,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 104,
+      "template": "badlands_test:c6_0_2",
+      "origin": [
+        192,
+        64,
+        0
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 105,
+      "template": "badlands_test:c0_1_2",
+      "origin": [
+        0,
+        64,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 106,
+      "template": "badlands_test:c1_1_2",
+      "origin": [
+        32,
+        64,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 107,
+      "template": "badlands_test:c3_1_2",
+      "origin": [
+        96,
+        64,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 108,
+      "template": "badlands_test:c5_1_2",
+      "origin": [
+        160,
+        64,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 109,
+      "template": "badlands_test:c6_1_2",
+      "origin": [
+        192,
+        64,
+        32
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 110,
+      "template": "badlands_test:c0_2_2",
+      "origin": [
+        0,
+        64,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 111,
+      "template": "badlands_test:c2_2_2",
+      "origin": [
+        64,
+        64,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 112,
+      "template": "badlands_test:c5_2_2",
+      "origin": [
+        160,
+        64,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 113,
+      "template": "badlands_test:c6_2_2",
+      "origin": [
+        192,
+        64,
+        64
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 114,
+      "template": "badlands_test:c0_3_2",
+      "origin": [
+        0,
+        64,
+        96
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 115,
+      "template": "badlands_test:c6_3_2",
+      "origin": [
+        192,
+        64,
+        96
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 116,
+      "template": "badlands_test:c0_4_2",
+      "origin": [
+        0,
+        64,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 117,
+      "template": "badlands_test:c1_4_2",
+      "origin": [
+        32,
+        64,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 118,
+      "template": "badlands_test:c4_4_2",
+      "origin": [
+        128,
+        64,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 119,
+      "template": "badlands_test:c6_4_2",
+      "origin": [
+        192,
+        64,
+        128
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 120,
+      "template": "badlands_test:c0_5_2",
+      "origin": [
+        0,
+        64,
+        160
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 121,
+      "template": "badlands_test:c5_5_2",
+      "origin": [
+        160,
+        64,
+        160
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 122,
+      "template": "badlands_test:c6_5_2",
+      "origin": [
+        192,
+        64,
+        160
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 123,
+      "template": "badlands_test:c4_6_2",
+      "origin": [
+        128,
+        64,
+        192
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 124,
+      "template": "badlands_test:c5_6_2",
+      "origin": [
+        160,
+        64,
+        192
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 125,
+      "template": "badlands_test:c6_6_2",
+      "origin": [
+        192,
+        64,
+        192
+      ],
+      "size": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "order": 126,
+      "template": "badlands_test:c0_0_3",
+      "origin": [
+        0,
+        96,
+        0
+      ],
+      "size": [
+        32,
+        16,
+        32
+      ]
+    }
+  ],
+  "route_support_blocks": {
+    "cart": [
+      [
+        91,
+        34,
+        198
+      ],
+      [
+        84,
+        34,
+        190
+      ],
+      [
+        84,
+        36,
+        187
+      ]
+    ],
+    "cart2": [
+      [
+        113,
+        34,
+        138
+      ],
+      [
+        119,
+        34,
+        136
+      ],
+      [
+        119,
+        36,
+        133
+      ]
+    ],
+    "approach": [
+      [
+        91,
+        34,
+        198
+      ],
+      [
+        103,
+        34,
+        157
+      ],
+      [
+        104,
+        34,
+        145
+      ],
+      [
+        91,
+        34,
+        131
+      ],
+      [
+        91,
+        34,
+        123
+      ]
+    ],
+    "upper": [
+      [
+        91,
+        34,
+        123
+      ],
+      [
+        100,
+        34,
+        121
+      ],
+      [
+        100,
+        40,
+        114
+      ],
+      [
+        105,
+        40,
+        116
+      ],
+      [
+        106,
+        40,
+        109
+      ],
+      [
+        113,
+        40,
+        109
+      ],
+      [
+        125,
+        37,
+        109
+      ],
+      [
+        133,
+        37,
+        103
+      ]
+    ],
+    "kitchen": [
+      [
+        103,
+        34,
+        157
+      ],
+      [
+        76,
+        34,
+        144
+      ],
+      [
+        76,
+        34,
+        104
+      ],
+      [
+        81,
+        34,
+        103
+      ],
+      [
+        81,
+        34,
+        108
+      ],
+      [
+        91,
+        34,
+        123
+      ]
+    ],
+    "front": [
+      [
+        104,
+        34,
+        145
+      ],
+      [
+        113,
+        34,
+        121
+      ],
+      [
+        133,
+        34,
+        114
+      ],
+      [
+        133,
+        37,
+        103
+      ],
+      [
+        136,
+        37,
+        94
+      ]
+    ],
+    "west": [
+      [
+        113,
+        34,
+        121
+      ],
+      [
+        113,
+        34,
+        98
+      ],
+      [
+        131,
+        37,
+        99
+      ]
+    ],
+    "down": [
+      [
+        91,
+        34,
+        123
+      ],
+      [
+        82,
+        34,
+        120
+      ],
+      [
+        82,
+        24,
+        108
+      ],
+      [
+        100,
+        24,
+        107
+      ],
+      [
+        132,
+        24,
+        107
+      ],
+      [
+        143,
+        24,
+        90
+      ],
+      [
+        143,
+        37,
+        104
+      ],
+      [
+        133,
+        37,
+        103
+      ]
+    ],
+    "seam": [
+      [
+        100,
+        24,
+        107
+      ],
+      [
+        100,
+        14,
+        81
+      ],
+      [
+        91,
+        14,
+        77
+      ],
+      [
+        90,
+        14,
+        66
+      ],
+      [
+        110,
+        14,
+        65
+      ]
+    ],
+    "rail": [
+      [
+        100,
+        14,
+        81
+      ],
+      [
+        110,
+        14,
+        76
+      ],
+      [
+        110,
+        14,
+        65
+      ],
+      [
+        110,
+        14,
+        54
+      ],
+      [
+        110,
+        14,
+        39
+      ]
+    ],
+    "deep": [
+      [
+        110,
+        14,
+        39
+      ],
+      [
+        110,
+        14,
+        35
+      ],
+      [
+        110,
+        6,
+        25
+      ],
+      [
+        110,
+        6,
+        12
+      ],
+      [
+        110,
+        9,
+        9
+      ]
+    ],
+    "ladder": [
+      [
+        110,
+        14,
+        54
+      ],
+      [
+        115,
+        14,
+        54
+      ],
+      [
+        116,
+        38,
+        54
+      ],
+      [
+        116,
+        38,
+        64
+      ],
+      [
+        110,
+        38,
+        73
+      ],
+      [
+        110,
+        34,
+        81
+      ],
+      [
+        113,
+        34,
+        98
+      ]
+    ],
+    "pit": [
+      [
+        116,
+        38,
+        64
+      ],
+      [
+        145,
+        38,
+        55
+      ],
+      [
+        134,
+        30,
+        55
+      ],
+      [
+        125,
+        30,
+        51
+      ],
+      [
+        134,
+        22,
+        51
+      ],
+      [
+        136,
+        22,
+        45
+      ],
+      [
+        127,
+        14,
+        45
+      ],
+      [
+        127,
+        14,
+        39
+      ],
+      [
+        110,
+        14,
+        39
+      ]
+    ],
+    "trestle": [
+      [
+        145,
+        38,
+        55
+      ],
+      [
+        154,
+        38,
+        58
+      ],
+      [
+        154,
+        42,
+        49
+      ],
+      [
+        114,
+        42,
+        46
+      ],
+      [
+        56,
+        42,
+        46
+      ],
+      [
+        56,
+        38,
+        58
+      ],
+      [
+        109,
+        38,
+        64
+      ]
+    ],
+    "chapel": [
+      [
+        76,
+        34,
+        104
+      ],
+      [
+        66,
+        34,
+        100
+      ],
+      [
+        66,
+        41,
+        89
+      ],
+      [
+        66,
+        41,
+        80
+      ],
+      [
+        74,
+        41,
+        84
+      ],
+      [
+        77,
+        41,
+        83
+      ],
+      [
+        76,
+        55,
+        83
+      ]
+    ],
+    "graveyard": [
+      [
+        66,
+        41,
+        80
+      ],
+      [
+        59,
+        41,
+        75
+      ],
+      [
+        54,
+        41,
+        74
+      ]
+    ],
+    "vault": [
+      [
+        113,
+        34,
+        98
+      ],
+      [
+        100,
+        34,
+        103
+      ],
+      [
+        92,
+        34,
+        101
+      ],
+      [
+        92,
+        36,
+        92
+      ],
+      [
+        92,
+        36,
+        86
+      ],
+      [
+        87,
+        36,
+        86
+      ]
+    ],
+    "watch": [
+      [
+        104,
+        34,
+        145
+      ],
+      [
+        115,
+        34,
+        154
+      ],
+      [
+        116,
+        47,
+        154
+      ]
+    ],
+    "inn": [
+      [
+        113,
+        34,
+        121
+      ],
+      [
+        125,
+        34,
+        145
+      ],
+      [
+        125,
+        39,
+        139
+      ],
+      [
+        130,
+        39,
+        129
+      ],
+      [
+        136,
+        39,
+        129
+      ]
+    ],
+    "grocer": [
+      [
+        76,
+        34,
+        144
+      ],
+      [
+        63,
+        34,
+        139
+      ],
+      [
+        63,
+        34,
+        130
+      ],
+      [
+        60,
+        34,
+        124
+      ]
+    ],
+    "stable": [
+      [
+        76,
+        34,
+        144
+      ],
+      [
+        72,
+        34,
+        153
+      ]
+    ],
+    "forge": [
+      [
+        110,
+        34,
+        81
+      ],
+      [
+        138,
+        34,
+        80
+      ],
+      [
+        141,
+        34,
+        76
+      ]
+    ],
+    "return": [
+      [
+        110,
+        9,
+        9
+      ],
+      [
+        100,
+        6,
+        12
+      ],
+      [
+        94,
+        6,
+        14
+      ],
+      [
+        91,
+        6,
+        14
+      ],
+      [
+        76,
+        11,
+        29
+      ],
+      [
+        61,
+        16,
+        44
+      ],
+      [
+        51,
+        16,
+        54
+      ],
+      [
+        51,
+        41,
+        80
+      ],
+      [
+        54,
+        41,
+        83
+      ],
+      [
+        59,
+        41,
+        75
+      ]
+    ],
+    "freight": [
+      [
+        113,
+        34,
+        121
+      ],
+      [
+        160,
+        34,
+        100
+      ],
+      [
+        160,
+        35,
+        81
+      ],
+      [
+        164,
+        35,
+        81
+      ]
+    ]
+  },
+  "containers": [
+    {
+      "block": [
+        84,
+        37,
+        186
+      ],
+      "table": null,
+      "sample_items": [
+        [
+          "bread",
+          4
+        ],
+        [
+          "torch",
+          12
+        ],
+        [
+          "shield",
+          1
+        ]
+      ]
+    },
+    {
+      "block": [
+        85,
+        35,
+        108
+      ],
+      "table": null,
+      "sample_items": [
+        [
+          "cooked_beef",
+          5
+        ],
+        [
+          "shears",
+          1
+        ],
+        [
+          "torch",
+          8
+        ]
+      ]
+    },
+    {
+      "block": [
+        135,
+        40,
+        131
+      ],
+      "table": null,
+      "sample_items": [
+        [
+          "golden_apple",
+          1
+        ],
+        [
+          "leather_boots",
+          1
+        ]
+      ]
+    },
+    {
+      "block": [
+        59,
+        35,
+        124
+      ],
+      "table": null,
+      "sample_items": [
+        [
+          "baked_potato",
+          8
+        ],
+        [
+          "wheat",
+          6
+        ],
+        [
+          "saddle",
+          1
+        ]
+      ]
+    },
+    {
+      "block": [
+        72,
+        35,
+        154
+      ],
+      "table": null,
+      "sample_items": [
+        [
+          "lead",
+          2
+        ],
+        [
+          "leather",
+          5
+        ]
+      ]
+    },
+    {
+      "block": [
+        131,
+        38,
+        93
+      ],
+      "table": null,
+      "sample_items": [
+        [
+          "minecart",
+          2
+        ],
+        [
+          "iron_pickaxe",
+          1
+        ],
+        [
+          "bread",
+          4
+        ]
+      ]
+    },
+    {
+      "block": [
+        86,
+        37,
+        85
+      ],
+      "table": null,
+      "sample_items": [
+        [
+          "diamond",
+          3
+        ],
+        [
+          "gold_ingot",
+          8
+        ],
+        [
+          "golden_apple",
+          2
+        ],
+        [
+          "emerald",
+          10
+        ]
+      ]
+    },
+    {
+      "block": [
+        98,
+        37,
+        83
+      ],
+      "table": null,
+      "sample_items": [
+        [
+          "iron_ingot",
+          9
+        ],
+        [
+          "arrow",
+          20
+        ]
+      ]
+    },
+    {
+      "block": [
+        65,
+        35,
+        108
+      ],
+      "table": null,
+      "sample_items": [
+        [
+          "crossbow",
+          1
+        ],
+        [
+          "arrow",
+          32
+        ],
+        [
+          "iron_helmet",
+          1
+        ]
+      ]
+    },
+    {
+      "block": [
+        141,
+        35,
+        75
+      ],
+      "table": null,
+      "sample_items": [
+        [
+          "iron_ingot",
+          7
+        ],
+        [
+          "coal",
+          6
+        ],
+        [
+          "iron_pickaxe",
+          1
+        ]
+      ]
+    },
+    {
+      "block": [
+        164,
+        36,
+        80
+      ],
+      "table": null,
+      "sample_items": [
+        [
+          "raw_iron",
+          8
+        ],
+        [
+          "copper_ingot",
+          12
+        ],
+        [
+          "rail",
+          16
+        ]
+      ]
+    },
+    {
+      "block": [
+        98,
+        39,
+        66
+      ],
+      "table": null,
+      "sample_items": [
+        [
+          "minecart",
+          2
+        ],
+        [
+          "powered_rail",
+          4
+        ],
+        [
+          "redstone_torch",
+          3
+        ]
+      ]
+    },
+    {
+      "block": [
+        79,
+        25,
+        106
+      ],
+      "table": null,
+      "sample_items": [
+        [
+          "torch",
+          12
+        ],
+        [
+          "bread",
+          5
+        ],
+        [
+          "milk_bucket",
+          1
+        ]
+      ]
+    },
+    {
+      "block": [
+        145,
+        25,
+        106
+      ],
+      "table": null,
+      "sample_items": [
+        [
+          "iron_sword",
+          1
+        ],
+        [
+          "shield",
+          1
+        ],
+        [
+          "bread",
+          4
+        ]
+      ]
+    },
+    {
+      "block": [
+        90,
+        15,
+        68
+      ],
+      "table": null,
+      "sample_items": [
+        [
+          "raw_gold",
+          7
+        ],
+        [
+          "diamond_pickaxe",
+          1
+        ],
+        [
+          "torch",
+          10
+        ]
+      ]
+    },
+    {
+      "block": [
+        110,
+        10,
+        8
+      ],
+      "table": null,
+      "sample_items": [
+        [
+          "enchanted_golden_apple",
+          1
+        ],
+        [
+          "diamond",
+          5
+        ],
+        [
+          "gold_ingot",
+          8
+        ],
+        [
+          "ender_pearl",
+          3
+        ]
+      ]
+    },
+    {
+      "block": [
+        118,
+        48,
+        151
+      ],
+      "table": "riftstrata:chests/wilderness/tower",
+      "sample_items": []
+    },
+    {
+      "block": [
+        127,
+        40,
+        133
+      ],
+      "table": "riftstrata:chests/wild_badlands/inn",
+      "sample_items": []
+    },
+    {
+      "block": [
+        75,
+        56,
+        85
+      ],
+      "table": "riftstrata:chests/wilderness/chapel",
+      "sample_items": []
+    },
+    {
+      "block": [
+        58,
+        42,
+        87
+      ],
+      "table": "riftstrata:chests/wilderness/grave",
+      "sample_items": []
+    },
+    {
+      "block": [
+        74,
+        35,
+        159
+      ],
+      "table": "riftstrata:chests/wild_badlands/camp",
+      "sample_items": []
+    },
+    {
+      "block": [
+        166,
+        36,
+        91
+      ],
+      "table": "riftstrata:chests/wild_badlands/wagon",
+      "sample_items": []
+    },
+    {
+      "block": [
+        102,
+        15,
+        79
+      ],
+      "table": "riftstrata:chests/wild_badlands/mine",
+      "sample_items": []
+    },
+    {
+      "block": [
+        125,
+        15,
+        39
+      ],
+      "table": "riftstrata:chests/wilderness/mine",
+      "sample_items": []
+    },
+    {
+      "block": [
+        143,
+        25,
+        101
+      ],
+      "table": "riftstrata:chests/wilderness/hunter",
+      "sample_items": []
+    },
+    {
+      "block": [
+        119,
+        37,
+        132
+      ],
+      "table": null,
+      "sample_items": [
+        [
+          "shears",
+          1
+        ],
+        [
+          "arrow",
+          8
+        ],
+        [
+          "bread",
+          2
+        ]
+      ]
+    }
+  ],
+  "areas": {
+    "approach": {
+      "bounds_inclusive": [
+        [
+          78,
+          32,
+          171
+        ],
+        [
+          118,
+          42,
+          202
+        ]
+      ],
+      "trigger_source": "devpack/data/badlands_test/functions/watch.mcfunction",
+      "spawn_tick": null,
+      "cues": [
+        {
+          "tick": 0,
+          "sound": "wind",
+          "block": [
+            96,
+            38,
+            170
+          ]
+        },
+        {
+          "tick": 33,
+          "sound": "chain",
+          "block": [
+            102,
+            40,
+            181
+          ]
+        },
+        {
+          "tick": 78,
+          "sound": "creak",
+          "block": [
+            86,
+            36,
+            184
+          ]
+        }
+      ],
+      "edits": [],
+      "spawn_feet": []
+    },
+    "gate": {
+      "bounds_inclusive": [
+        [
+          93,
+          34,
+          142
+        ],
+        [
+          111,
+          39,
+          161
+        ]
+      ],
+      "trigger_source": "devpack/data/badlands_test/functions/watch.mcfunction",
+      "spawn_tick": 37,
+      "cues": [
+        {
+          "tick": 0,
+          "sound": "creak",
+          "block": [
+            108,
+            40,
+            158
+          ]
+        },
+        {
+          "tick": 15,
+          "sound": "chain",
+          "block": [
+            114,
+            36,
+            148
+          ]
+        },
+        {
+          "tick": 32,
+          "sound": "step",
+          "block": [
+            115,
+            35,
+            144
+          ]
+        }
+      ],
+      "edits": [],
+      "spawn_feet": [
+        {
+          "entity": "riftstrata:corpse_dog",
+          "block": [
+            114,
+            35,
+            141
+          ]
+        },
+        {
+          "entity": "riftstrata:corpse_dog",
+          "block": [
+            117,
+            35,
+            137
+          ]
+        }
+      ]
+    },
+    "window": {
+      "bounds_inclusive": [
+        [
+          84,
+          34,
+          133
+        ],
+        [
+          104,
+          38,
+          146
+        ]
+      ],
+      "trigger_source": "devpack/data/badlands_test/functions/watch.mcfunction",
+      "spawn_tick": null,
+      "cues": [
+        {
+          "tick": 0,
+          "sound": "step",
+          "block": [
+            95,
+            41,
+            127
+          ]
+        },
+        {
+          "tick": 8,
+          "sound": "step",
+          "block": [
+            92,
+            41,
+            127
+          ]
+        },
+        {
+          "tick": 14,
+          "sound": "latch",
+          "block": [
+            92,
+            43,
+            126
+          ]
+        },
+        {
+          "tick": 38,
+          "sound": "step",
+          "block": [
+            87,
+            41,
+            126
+          ]
+        }
+      ],
+      "edits": [
+        {
+          "tick": 14,
+          "block": [
+            90,
+            43,
+            125
+          ],
+          "expected": "shroomlight",
+          "replacement": "dark_oak_planks"
+        },
+        {
+          "tick": 14,
+          "block": [
+            94,
+            43,
+            125
+          ],
+          "expected": "shroomlight",
+          "replacement": "dark_oak_planks"
+        },
+        {
+          "tick": 14,
+          "block": [
+            92,
+            43,
+            127
+          ],
+          "expected": "wither_skeleton_skull:rotation=0",
+          "replacement": "air"
+        },
+        {
+          "tick": 14,
+          "block": [
+            92,
+            42,
+            127
+          ],
+          "expected": "black_wool",
+          "replacement": "air"
+        },
+        {
+          "tick": 14,
+          "block": [
+            92,
+            41,
+            127
+          ],
+          "expected": "black_wool",
+          "replacement": "air"
+        }
+      ],
+      "spawn_feet": []
+    },
+    "saloon": {
+      "bounds_inclusive": [
+        [
+          85,
+          34,
+          113
+        ],
+        [
+          102,
+          44,
+          126
+        ]
+      ],
+      "trigger_source": "devpack/data/badlands_test/functions/watch.mcfunction",
+      "spawn_tick": 28,
+      "cues": [
+        {
+          "tick": 0,
+          "sound": "creak",
+          "block": [
+            99,
+            40,
+            116
+          ]
+        },
+        {
+          "tick": 13,
+          "sound": "step",
+          "block": [
+            101,
+            41,
+            112
+          ]
+        },
+        {
+          "tick": 19,
+          "sound": "step",
+          "block": [
+            98,
+            40,
+            113
+          ]
+        },
+        {
+          "tick": 52,
+          "sound": "chain",
+          "block": [
+            87,
+            38,
+            116
+          ]
+        }
+      ],
+      "edits": [],
+      "spawn_feet": [
+        {
+          "entity": "riftstrata:ash_feather_hunter",
+          "block": [
+            101,
+            41,
+            109
+          ]
+        },
+        {
+          "entity": "riftstrata:corpse_dog",
+          "block": [
+            95,
+            35,
+            114
+          ]
+        }
+      ]
+    },
+    "alarm": {
+      "bounds_inclusive": [
+        [
+          107,
+          34,
+          113
+        ],
+        [
+          121,
+          44,
+          127
+        ]
+      ],
+      "trigger_source": "devpack/data/badlands_test/functions/watch.mcfunction",
+      "spawn_tick": 17,
+      "cues": [
+        {
+          "tick": 0,
+          "sound": "bell",
+          "block": [
+            108,
+            36,
+            121
+          ]
+        },
+        {
+          "tick": 14,
+          "sound": "latch",
+          "block": [
+            121,
+            39,
+            127
+          ]
+        }
+      ],
+      "edits": [],
+      "spawn_feet": [
+        {
+          "entity": "riftstrata:ash_feather_hunter",
+          "block": [
+            125,
+            40,
+            127
+          ]
+        },
+        {
+          "entity": "riftstrata:corpse_dog",
+          "block": [
+            116,
+            35,
+            111
+          ]
+        }
+      ]
+    },
+    "court": {
+      "bounds_inclusive": [
+        [
+          124,
+          37,
+          93
+        ],
+        [
+          145,
+          43,
+          112
+        ]
+      ],
+      "trigger_source": "devpack/data/badlands_test/functions/watch.mcfunction",
+      "spawn_tick": 28,
+      "cues": [
+        {
+          "tick": 0,
+          "sound": "latch",
+          "block": [
+            136,
+            38,
+            96
+          ]
+        },
+        {
+          "tick": 13,
+          "sound": "chain",
+          "block": [
+            142,
+            38,
+            102
+          ]
+        }
+      ],
+      "edits": [],
+      "spawn_feet": [
+        {
+          "entity": "riftstrata:ash_feather_hunter",
+          "block": [
+            136,
+            38,
+            96
+          ]
+        },
+        {
+          "entity": "riftstrata:bone_stitcher",
+          "block": [
+            141,
+            38,
+            101
+          ]
+        }
+      ]
+    },
+    "cells": {
+      "bounds_inclusive": [
+        [
+          113,
+          24,
+          89
+        ],
+        [
+          145,
+          31,
+          111
+        ]
+      ],
+      "trigger_source": "devpack/data/badlands_test/functions/watch.mcfunction",
+      "spawn_tick": 35,
+      "cues": [
+        {
+          "tick": 0,
+          "sound": "chain",
+          "block": [
+            130,
+            27,
+            103
+          ]
+        },
+        {
+          "tick": 13,
+          "sound": "step",
+          "block": [
+            132,
+            25,
+            96
+          ]
+        },
+        {
+          "tick": 22,
+          "sound": "step",
+          "block": [
+            132,
+            25,
+            92
+          ]
+        },
+        {
+          "tick": 44,
+          "sound": "chain",
+          "block": [
+            135,
+            26,
+            96
+          ]
+        }
+      ],
+      "edits": [],
+      "spawn_feet": [
+        {
+          "entity": "riftstrata:red_clad_ghost",
+          "block": [
+            132,
+            25,
+            93
+          ]
+        },
+        {
+          "entity": "riftstrata:corpse_dog",
+          "block": [
+            140,
+            25,
+            107
+          ]
+        }
+      ]
+    },
+    "chapel": {
+      "bounds_inclusive": [
+        [
+          60,
+          41,
+          73
+        ],
+        [
+          77,
+          53,
+          90
+        ]
+      ],
+      "trigger_source": "devpack/data/badlands_test/functions/watch.mcfunction",
+      "spawn_tick": 37,
+      "cues": [
+        {
+          "tick": 0,
+          "sound": "creak",
+          "block": [
+            61,
+            49,
+            76
+          ]
+        },
+        {
+          "tick": 16,
+          "sound": "bell",
+          "block": [
+            66,
+            44,
+            76
+          ]
+        },
+        {
+          "tick": 54,
+          "sound": "latch",
+          "block": [
+            68,
+            43,
+            87
+          ]
+        }
+      ],
+      "edits": [],
+      "spawn_feet": [
+        {
+          "entity": "riftstrata:bell_keeper",
+          "block": [
+            66,
+            42,
+            71
+          ]
+        },
+        {
+          "entity": "riftstrata:red_clad_ghost",
+          "block": [
+            58,
+            42,
+            74
+          ]
+        }
+      ]
+    },
+    "station": {
+      "bounds_inclusive": [
+        [
+          98,
+          38,
+          60
+        ],
+        [
+          127,
+          43,
+          76
+        ]
+      ],
+      "trigger_source": "devpack/data/badlands_test/functions/watch.mcfunction",
+      "spawn_tick": 32,
+      "cues": [
+        {
+          "tick": 0,
+          "sound": "wind",
+          "block": [
+            106,
+            43,
+            60
+          ]
+        },
+        {
+          "tick": 15,
+          "sound": "latch",
+          "block": [
+            122,
+            39,
+            65
+          ]
+        }
+      ],
+      "edits": [],
+      "spawn_feet": [
+        {
+          "entity": "riftstrata:ash_feather_hunter",
+          "block": [
+            122,
+            39,
+            65
+          ]
+        },
+        {
+          "entity": "riftstrata:corpse_dog",
+          "block": [
+            109,
+            39,
+            62
+          ]
+        }
+      ]
+    },
+    "mine": {
+      "bounds_inclusive": [
+        [
+          95,
+          14,
+          55
+        ],
+        [
+          112,
+          23,
+          95
+        ]
+      ],
+      "trigger_source": "devpack/data/badlands_test/functions/watch.mcfunction",
+      "spawn_tick": 46,
+      "cues": [
+        {
+          "tick": 0,
+          "sound": "stone",
+          "block": [
+            100,
+            17,
+            84
+          ]
+        },
+        {
+          "tick": 28,
+          "sound": "drip",
+          "block": [
+            103,
+            19,
+            87
+          ]
+        },
+        {
+          "tick": 49,
+          "sound": "chain",
+          "block": [
+            107,
+            16,
+            79
+          ]
+        }
+      ],
+      "edits": [],
+      "spawn_feet": [
+        {
+          "entity": "riftstrata:silent_miner",
+          "block": [
+            106,
+            15,
+            78
+          ]
+        },
+        {
+          "entity": "riftstrata:acid_beetle",
+          "block": [
+            109,
+            15,
+            59
+          ]
+        }
+      ]
+    },
+    "bridge": {
+      "bounds_inclusive": [
+        [
+          77,
+          41,
+          43
+        ],
+        [
+          112,
+          45,
+          48
+        ]
+      ],
+      "trigger_source": "devpack/data/badlands_test/functions/watch.mcfunction",
+      "spawn_tick": null,
+      "cues": [
+        {
+          "tick": 0,
+          "sound": "creak",
+          "block": [
+            91,
+            42,
+            46
+          ]
+        },
+        {
+          "tick": 34,
+          "sound": "stone",
+          "block": [
+            96,
+            40,
+            45
+          ]
+        },
+        {
+          "tick": 66,
+          "sound": "chain",
+          "block": [
+            122,
+            49,
+            47
+          ]
+        }
+      ],
+      "edits": [],
+      "spawn_feet": []
+    },
+    "pit": {
+      "bounds_inclusive": [
+        [
+          121,
+          14,
+          41
+        ],
+        [
+          148,
+          33,
+          56
+        ]
+      ],
+      "trigger_source": "devpack/data/badlands_test/functions/watch.mcfunction",
+      "spawn_tick": 30,
+      "cues": [
+        {
+          "tick": 0,
+          "sound": "stone",
+          "block": [
+            131,
+            18,
+            40
+          ]
+        },
+        {
+          "tick": 14,
+          "sound": "chain",
+          "block": [
+            124,
+            31,
+            50
+          ]
+        }
+      ],
+      "edits": [],
+      "spawn_feet": [
+        {
+          "entity": "riftstrata:silent_miner",
+          "block": [
+            124,
+            31,
+            50
+          ]
+        },
+        {
+          "entity": "riftstrata:acid_beetle",
+          "block": [
+            131,
+            15,
+            40
+          ]
+        }
+      ]
+    },
+    "hall": {
+      "bounds_inclusive": [
+        [
+          96,
+          6,
+          9
+        ],
+        [
+          125,
+          14,
+          25
+        ]
+      ],
+      "trigger_source": "devpack/data/badlands_test/functions/watch.mcfunction",
+      "spawn_tick": 44,
+      "cues": [
+        {
+          "tick": 0,
+          "sound": "drip",
+          "block": [
+            105,
+            7,
+            18
+          ]
+        },
+        {
+          "tick": 18,
+          "sound": "chain",
+          "block": [
+            115,
+            14,
+            20
+          ]
+        },
+        {
+          "tick": 35,
+          "sound": "stone",
+          "block": [
+            119,
+            9,
+            16
+          ]
+        },
+        {
+          "tick": 57,
+          "sound": "step",
+          "block": [
+            100,
+            7,
+            16
+          ]
+        }
+      ],
+      "edits": [],
+      "spawn_feet": [
+        {
+          "entity": "riftstrata:lampless_watchman",
+          "block": [
+            100,
+            7,
+            16
+          ]
+        },
+        {
+          "entity": "riftstrata:stele_bearer",
+          "block": [
+            120,
+            7,
+            15
+          ]
+        },
+        {
+          "entity": "riftstrata:red_clad_ghost",
+          "block": [
+            110,
+            7,
+            12
+          ]
+        }
+      ]
+    },
+    "cache": {
+      "bounds_inclusive": [
+        [
+          105,
+          7,
+          7
+        ],
+        [
+          115,
+          15,
+          14
+        ]
+      ],
+      "trigger_source": "devpack/data/badlands_test/functions/watch.mcfunction",
+      "spawn_tick": null,
+      "cues": [
+        {
+          "tick": 0,
+          "sound": "latch",
+          "block": [
+            110,
+            10,
+            8
+          ]
+        },
+        {
+          "tick": 9,
+          "sound": "stone",
+          "block": [
+            116,
+            11,
+            16
+          ]
+        },
+        {
+          "tick": 44,
+          "sound": "step",
+          "block": [
+            110,
+            7,
+            23
+          ]
+        },
+        {
+          "tick": 65,
+          "sound": "chain",
+          "block": [
+            104,
+            9,
+            23
+          ]
+        },
+        {
+          "tick": 108,
+          "sound": "step",
+          "block": [
+            99,
+            7,
+            17
+          ]
+        },
+        {
+          "tick": 136,
+          "sound": "chain",
+          "block": [
+            94,
+            9,
+            14
+          ]
+        }
+      ],
+      "edits": [
+        {
+          "tick": 56,
+          "block": [
+            105,
+            17,
+            8
+          ],
+          "expected": "soul_lantern:hanging=true",
+          "replacement": "chain"
+        },
+        {
+          "tick": 56,
+          "block": [
+            114,
+            17,
+            8
+          ],
+          "expected": "soul_lantern:hanging=true",
+          "replacement": "chain"
+        },
+        {
+          "tick": 65,
+          "block": [
+            104,
+            9,
+            23
+          ],
+          "expected": "candle:candles=3,lit=false",
+          "replacement": "candle:candles=3,lit=true"
+        },
+        {
+          "tick": 94,
+          "block": [
+            98,
+            10,
+            16
+          ],
+          "expected": "candle:candles=3,lit=false",
+          "replacement": "candle:candles=3,lit=true"
+        },
+        {
+          "tick": 97,
+          "block": [
+            100,
+            10,
+            17
+          ],
+          "expected": "chain",
+          "replacement": "lantern:hanging=true"
+        },
+        {
+          "tick": 115,
+          "block": [
+            96,
+            9,
+            13
+          ],
+          "expected": "candle:candles=3,lit=false",
+          "replacement": "candle:candles=3,lit=true"
+        },
+        {
+          "tick": 123,
+          "block": [
+            99,
+            10,
+            11
+          ],
+          "expected": "chain",
+          "replacement": "lantern:hanging=true"
+        },
+        {
+          "tick": 136,
+          "block": [
+            94,
+            11,
+            11
+          ],
+          "expected": "candle:candles=3,lit=false",
+          "replacement": "candle:candles=3,lit=true"
+        },
+        {
+          "tick": 139,
+          "block": [
+            94,
+            9,
+            13
+          ],
+          "expected": "chain",
+          "replacement": "lantern:hanging=true"
+        }
+      ],
+      "spawn_feet": []
+    }
+  }
+}
