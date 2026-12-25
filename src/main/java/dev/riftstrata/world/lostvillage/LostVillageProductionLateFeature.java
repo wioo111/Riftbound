@@ -145,6 +145,10 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
                     need(tag!=null,"source block entity missing "+p);
                     var loot=LostVillageProductionSource.metadata().caches.get(local);
                     if(loot!=null)need(tag.getString("LootTable").equals(loot.table().toString()),"source cache identity changed "+p);
+                    var deposit=LostVillageProductionSource.metadata().archaeology.get(local);
+                    if(deposit!=null)need(LostVillageProductionPiece.validArchaeologyTag(tag,deposit.table())
+                        &&chunk.getBlockState(p.below()).is(Blocks.MOSSY_COBBLESTONE),"authored unopened archaeology identity changed "+p);
+
                     var markers=LostVillageProductionSource.metadata().markers;
                     if(local.equals(markers.get("forge_cage")))need(LostVillageProductionPiece.validForgeTag(tag),"authored forge cage identity changed "+p);
                     if(local.equals(markers.get("sign")))need(LostVillageProductionPiece.validBoardTag(tag),"authored sign identity changed "+p);

@@ -186,6 +186,21 @@ public final class LostVillageProductionPiece extends StructurePiece {
                 be.setLootTable(loot.table(),region.getSeed()^q.asLong());be.setChanged();
 
             }
+            // Only the actual fresh source writer installs the unopened
+            // brushable table. Late checkers never reinstall or unpack it.
+            var archaeology=LostVillageProductionSource.metadata().archaeology.get(local);
+            if(archaeology!=null){
+                if(!s.is(Blocks.SUSPICIOUS_GRAVEL)||!supplied.getBlockState(q.below()).is(Blocks.MOSSY_COBBLESTONE)
+                    ||!(region.getBlockEntity(q) instanceof BrushableBlockEntity be))
+                    throw new IllegalStateException("authored village archaeology missing "+q);
+                long seed=region.getSeed()^q.asLong();
+                be.setLootTable(archaeology.table(),seed);be.setChanged();
+                var tag=be.saveWithFullMetadata();
+                if(!validArchaeologyTag(tag,archaeology.table())||tag.getLong("LootTableSeed")!=seed)
+                    throw new IllegalStateException("authored village archaeology payload "+q);
+                com.mojang.logging.LogUtils.getLogger().info("RIFTSTRATA_LOST_VILLAGE_ARCHAEOLOGY root={} local={} pos={} table={}",
+                    instance.root(),local,q,archaeology.table());
+            }
         }
         return sourceActors(region,supplied);
     }
@@ -230,6 +245,10 @@ public final class LostVillageProductionPiece extends StructurePiece {
             com.mojang.logging.LogUtils.getLogger().info("RIFTSTRATA_LOST_VILLAGE_RESIDENT root={} key={} type={} uuid={} pos={}",instance.root(),row.key(),row.type(),mob.getUUID(),q);
         }
         return true;
+    }
+    static boolean validArchaeologyTag(CompoundTag tag,ResourceLocation table){
+        return tag.getString("id").equals("minecraft:brushable_block")
+            &&tag.getString("LootTable").equals(table.toString())&&!tag.contains("item");
     }
     static boolean validForgeTag(CompoundTag tag){
         return tag.getString("id").equals("minecraft:mob_spawner")&&tag.getInt("Delay")==60

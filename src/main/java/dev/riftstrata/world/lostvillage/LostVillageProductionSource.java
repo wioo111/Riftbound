@@ -17,6 +17,7 @@ final class LostVillageProductionSource {
     static final int SIZE=144,HEIGHT=64,PARTS=81;
     static final String ROOT="/data/riftstrata/lost_village_production/";
     record Cache(BlockPos local,ResourceLocation table){}
+    record Archaeology(BlockPos local,ResourceLocation table){}
     record Resident(String key,ResourceLocation type,BlockPos local){}
     static InputStream open(String f)throws IOException{
         var in=LostVillageProductionSource.class.getResourceAsStream(ROOT+f);
@@ -31,6 +32,7 @@ final class LostVillageProductionSource {
     static boolean inSource(BlockPos p){return p.getX()>=0&&p.getX()<SIZE&&p.getZ()>=0&&p.getZ()<SIZE&&p.getY()>=0&&p.getY()<HEIGHT;}
     static final class Metadata {
         final byte[] mask;final String[] palette;final Map<BlockPos,Cache> caches;
+        final Map<BlockPos,Archaeology> archaeology;
         final Map<String,BlockPos> markers;final List<Resident> residents;
         Metadata()throws IOException {
             try(var gz=new GZIPInputStream(open("column-mask.bin.gz"))){mask=gz.readNBytes(SIZE*SIZE*2+1);}
@@ -52,6 +54,20 @@ final class LostVillageProductionSource {
                 if(c.put(p,new Cache(p,id))!=null)throw new IOException("duplicate source cache");
             }
             if(c.size()!=16)throw new IOException("cache count");caches=Map.copyOf(c);
+            // Preserve the two historical village brushable rewards as their
+            // own native sites. Never treat them as refillable containers.
+            var deposits=new HashMap<BlockPos,Archaeology>();
+            var expectedDeposits=Set.of(new BlockPos(70,32,17),new BlockPos(98,32,11));
+            var villageTable=new ResourceLocation("riftstrata","archaeology/village");
+            for(var e:j.getAsJsonArray("archaeology")){
+                var o=e.getAsJsonObject();var p=pos(o.get("block"));
+                var table=new ResourceLocation(o.get("table").getAsString());
+                if(!expectedDeposits.contains(p)||!table.equals(villageTable)||c.containsKey(p)
+                    ||deposits.put(p,new Archaeology(p,table))!=null)throw new IOException("source archaeology identity");
+            }
+            if(!deposits.keySet().equals(expectedDeposits))throw new IOException("source archaeology roster");
+            archaeology=Map.copyOf(deposits);
+
             var m=new HashMap<String,BlockPos>();for(var e:j.getAsJsonObject("markers").entrySet())m.put(e.getKey(),pos(e.getValue()));
             if(!m.keySet().containsAll(List.of("entry","sign","lectern","frame","cartographer_cache","grave_gate","forge_cage","forge_anvil","forge_room_min","forge_room_max","bell","return_side")))throw new IOException("source markers");
             markers=Map.copyOf(m);
