@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from pathlib import Path
-import hashlib,json,gzip,struct,sys
+import hashlib,json,gzip,struct,sys,array
 R=Path(__file__).resolve().parents[1]; A=R/'art/world/badlands'; O=R/'src/main/resources/data/riftstrata/badlands_production'
 sha=lambda b:hashlib.sha256(b).hexdigest()
 manifest={n:h for h,n in (line.split('  ',1) for line in (A/'SNAPSHOT.sha256').read_text().splitlines())}
@@ -29,7 +29,33 @@ assert all(flag or raw[i]==0 for i,flag in enumerate(coverage)), 'omitted nonzer
 rows=['# order\tx\ty\tz\tdx\tdy\tdz']
 rows += ['\t'.join(map(str,[p['order'],*p['origin'],*p['size']])) for p in index['parts']]
 out['parts.tsv']=('\n'.join(rows)+'\n').encode(); out['palette.txt']=(A/'palette.txt').read_bytes(); out['integration.json']=(A/'integration.json').read_bytes()
-out['source-manifest.json']=(json.dumps({'gridSHA':sha(raw),'paletteSHA':sha(out['palette.txt']),'integrationSHA':sha(out['integration.json']),'sourceSolids':occupied,'parts':127,'partsSHA':{n:sha(v) for n,v in out.items() if n.startswith('parts/')}},sort_keys=True,indent=2)+'\n').encode()
+# Only trim basal geologic mass hidden on every side in the exact authored grid.
+# The first exposed side/cavity, all non-geology and four original top courses remain.
+grid=array.array('H'); grid.frombytes(raw)
+if sys.byteorder!='little':grid.byteswap()
+natural_names={'stone','deepslate','andesite','diorite','granite','tuff','calcite','red_sandstone','smooth_red_sandstone','sandstone','smooth_sandstone','dirt','coarse_dirt','rooted_dirt','grass_block','clay','mud','packed_mud','sand','red_sand','gravel'}
+geology={i for i,p in enumerate(palette) if p.split(':',1)[0] in natural_names or p.split(':',1)[0].endswith('terracotta') or p.split(':',1)[0].endswith('_ore')}
+def at(x,z):return (x*224+z)*112
+mask=bytearray();trimmed=0;columns=0
+for x in range(224):
+ for z in range(224):
+  k=at(x,z);col=grid[k:k+112];high=next((y for y in range(111,-1,-1)if col[y]),-1)
+  if high<0:mask+=bytes((255,255));continue
+  basal=0
+  while basal<=high and col[basal] and col[basal] in geology:basal+=1
+  low=max(0,basal-4)
+  if x==0 or x==223 or z==0 or z==223:low=0
+  else:
+   for nx,nz in ((x-1,z),(x+1,z),(x,z-1),(x,z+1)):
+    nk=at(nx,nz);exposed=next((y for y in range(low)if not grid[nk+y]),low);low=min(low,exposed)
+  assert all(col[y] in geology and col[y] for y in range(low))
+  if low:
+   assert x not in (0,223)and z not in (0,223)
+   assert all(grid[at(nx,nz)+y] for nx,nz in ((x-1,z),(x+1,z),(x,z-1),(x,z+1))for y in range(low))
+  mask+=bytes((low,high));trimmed+=low;columns+=1
+assert len(mask)==224*224*2 and columns>0
+out['column-mask.bin.gz']=gzip.compress(mask,9,mtime=0)
+out['source-manifest.json']=(json.dumps({'gridSHA':sha(raw),'paletteSHA':sha(out['palette.txt']),'integrationSHA':sha(out['integration.json']),'sourceSolids':occupied,'visibleOrTypedSolids':occupied-trimmed,'hiddenBasalSolidRows':trimmed,'columns':columns,'columnMaskSHA':sha(mask),'parts':127,'partsSHA':{n:sha(v) for n,v in out.items() if n.startswith('parts/')}},sort_keys=True,indent=2)+'\n').encode()
 check='--check' in sys.argv
 for name,data in out.items():
  p=O/name

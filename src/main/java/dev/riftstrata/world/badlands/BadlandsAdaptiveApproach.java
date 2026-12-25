@@ -84,12 +84,15 @@ public final class BadlandsAdaptiveApproach {
     }
     public static Plan plan(BadlandsProductionTown.Instance i){return plan(i.adaptiveApproachEnd(),i.adaptiveApproachMode(),i.adaptiveApproachEndX());}
     public static boolean fits(BadlandsProductionTown.Instance i,int min,int max){
-        var p=plan(i);
-        for(var c:p.cells()){
-            var w=i.world(c.local());var q=new net.minecraft.world.level.ChunkPos(w);
-            if(w.getY()<=min||w.getY()>=max||Math.abs(q.x-i.root().x)>8||Math.abs(q.z-i.root().z)>8)return false;
+        if(!i.valid())return false;
+        int lo=i.origin().getY()+Math.min(34,i.adaptiveApproachEnd());
+        int hi=i.origin().getY()+Math.max(34,i.adaptiveApproachEnd())+3;
+        if(lo<=min||hi>=max)return false;
+        int last=i.adaptiveApproachMode()==3?255:239;
+        for(int x:new int[]{64,79})for(int z:new int[]{224,last}){
+            var q=new net.minecraft.world.level.ChunkPos(i.world(new BlockPos(x,34,z)));
+            if(Math.abs(q.x-i.root().x)>8||Math.abs(q.z-i.root().z)>8)return false;
         }
-        for(var n:p.nodes())if(i.world(n.feet()).getY()<min+1||i.world(n.feet()).getY()+1>=max)return false;
-        return p.outside().map(n->i.world(n.feet()).getY()>=min+1&&i.world(n.feet()).getY()+1<max).orElse(true);
+        return true;
     }
 }

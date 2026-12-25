@@ -31,6 +31,9 @@ final class BadlandsProductionSource {
         final String[] palette;
         final Map<BlockPos,Chest> chests;
         final Map<Integer,List<Part>> horizontal;
+        final byte[] columnMask;
+        int lower(int x,int z){return columnMask[(x*224+z)*2]&255;}
+        int upper(int x,int z){return columnMask[(x*224+z)*2+1]&255;}
         Metadata()throws IOException{
             var rows=new ArrayList<Part>();var groups=new HashMap<Integer,List<Part>>();
             for(String row:text("parts.tsv").split("\\R")){
@@ -48,6 +51,8 @@ final class BadlandsProductionSource {
             parts=List.copyOf(rows);var immutable=new HashMap<Integer,List<Part>>();
             groups.forEach((k,v)->immutable.put(k,List.copyOf(v)));horizontal=Map.copyOf(immutable);
             palette=text("palette.txt").split("\\R");if(!palette[0].equals("air"))throw new IOException("source palette");
+            try(var gz=new GZIPInputStream(open("column-mask.bin.gz"))){columnMask=gz.readNBytes(SIZE*SIZE*2+1);}
+            if(columnMask.length!=SIZE*SIZE*2)throw new IOException("source column mask");
             var containers=JsonParser.parseString(text("integration.json")).getAsJsonObject().getAsJsonArray("containers");
             var c=new HashMap<BlockPos,Chest>();int i=0;
             for(var e:containers){

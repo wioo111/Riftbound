@@ -39,7 +39,7 @@ public final class BadlandsProductionTown extends Structure {
 
     public record Instance(ChunkPos root,BlockPos origin,Rotation rotation,int version,
                            int adaptiveApproachEnd,int adaptiveApproachMode,int adaptiveApproachEndX) {
-        public Instance(ChunkPos root,BlockPos origin,Rotation rotation,int version){this(root,origin,rotation,version,GROUND,4,70);}
+        public Instance(ChunkPos root,BlockPos origin,Rotation rotation,int version){this(root,origin,rotation,version,GROUND,rotation==Rotation.NONE||rotation==Rotation.COUNTERCLOCKWISE_90?3:4,70);}
         public BlockPos world(BlockPos p){
             int x=p.getX(),z=p.getZ();
             return switch(rotation){
@@ -163,7 +163,8 @@ public final class BadlandsProductionTown extends Structure {
         if(!c.validBiome().test(c.biomeSource().getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(host.getX()),
             net.minecraft.core.QuartPos.fromBlock(host.getY()),net.minecraft.core.QuartPos.fromBlock(host.getZ()),c.randomState().sampler())))
             return new NativePlan(Verdict.CONFLICT,Optional.empty(),List.of(),q->Verdict.CLEAR);
-        var relation=new Relation(c,i);
+        Relation relation;
+        try{relation=new Relation(c,i);}catch(RuntimeException invalid){return new NativePlan(Verdict.UNKNOWN,Optional.empty(),List.of(),q->Verdict.UNKNOWN);}
         var survey=confined==null?NativeStructureProtection.begin(c):NativeStructureProtection.begin(c,confined);
         int min=c.heightAccessor().getMinBuildHeight(),max=c.heightAccessor().getMaxBuildHeight()-1;
         BoundingBox search=new BoundingBox(i.origin().getX()-32,min,i.origin().getZ()-32,
@@ -182,17 +183,8 @@ public final class BadlandsProductionTown extends Structure {
     public static Optional<Instance> nativeAdmission(GenerationContext c,ChunkGeneratorStructureState confined){return nativePlan(c,confined).instance();}
     private static final class Relation {
         final GenerationContext c;final Instance i;
-        final Map<Long,BadlandsProductionSource.Tile> tiles=new LinkedHashMap<>(6,.75f,true);
         final BadlandsAdaptiveApproach.Plan approach;
-        final net.minecraft.world.level.block.state.BlockState[] palette;
-        Relation(GenerationContext c,Instance i){
-            this.c=c;this.i=i;approach=BadlandsAdaptiveApproach.plan(i);
-            try{palette=BadlandsProductionSource.states(i.rotation());}catch(Exception e){throw new IllegalStateException(e);}
-        }
-        BadlandsProductionSource.Tile tile(int x,int z)throws java.io.IOException{
-            int lx=x&~15,lz=z&~15;long key=ChunkPos.asLong(lx,lz);var t=tiles.get(key);
-            if(t==null){t=BadlandsProductionSource.tile(lx,lz);if(tiles.size()==4)tiles.remove(tiles.keySet().iterator().next());tiles.put(key,t);}return t;
-        }
+        Relation(GenerationContext c,Instance i){this.c=c;this.i=i;approach=BadlandsAdaptiveApproach.plan(i);}
         Verdict apply(BoundingBox box){
             try{
                 // Exact approach cell and potential foundation interval after shared noise-column contact.
@@ -205,11 +197,11 @@ public final class BadlandsProductionTown extends Structure {
                 var o=i.origin();int x0=Math.max(o.getX(),box.minX()),x1=Math.min(o.getX()+223,box.maxX());
                 int z0=Math.max(o.getZ(),box.minZ()),z1=Math.min(o.getZ()+223,box.maxZ());
                 for(int wx=x0;wx<=x1;wx++)for(int wz=z0;wz<=z1;wz++){
-                    var l=i.local(new BlockPos(wx,o.getY(),wz));int x=l.getX(),z=l.getZ();var t=tile(x,z);
-                    int high=111;while(high>=0&&t.state(x,high,z)==0)high--;
-                    if(high<0)continue;int basal=0;
-                    while(basal<=high&&t.state(x,basal,z)!=0&&BadlandsProductionPiece.geological(palette[t.state(x,basal,z)]))basal++;
-                    int lower=o.getY()+Math.max(0,basal-4),upper=o.getY()+high+3;
+                    var l=i.local(new BlockPos(wx,o.getY(),wz));int x=l.getX(),z=l.getZ();
+                    int high=BadlandsProductionSource.metadata().upper(x,z),low=BadlandsProductionSource.metadata().lower(x,z);
+                    if(high==255)continue;
+                    if(low>high||high>=112)return Verdict.UNKNOWN;
+                    int lower=o.getY()+low,upper=o.getY()+high+3;
                     if(box.maxY()>=lower){
                         if(box.minY()<=upper)return Verdict.CONFLICT;
                         int natural=c.chunkGenerator().getBaseHeight(wx,wz,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());

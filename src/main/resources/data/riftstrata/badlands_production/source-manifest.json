@@ -1,5 +1,8 @@
 {
+  "columnMaskSHA": "3b99e25239bfdad431760269ed21f95a0dd4ca2f59312740486a846fd3fe73d9",
+  "columns": 50176,
   "gridSHA": "fcbfb8ed7e73de6d64ec36f89d047842a991f4d80c9773bb3fbfc2c233deb224",
+  "hiddenBasalSolidRows": 2020026,
   "integrationSHA": "2159a78cb244ff6f635ff3f674738d9d2d2846f7c0c6eb2c40b6248307de257d",
   "paletteSHA": "27effd088231796792c257c186ab6bd311e4d7654ad25c84e6c756b3f652ff6a",
   "parts": 127,
@@ -132,5 +135,6 @@
     "parts/125.bin.gz": "1a8515796fd436c77ca17a447f4693600fbf9364a8aab2c4b3366421e52c69d6",
     "parts/126.bin.gz": "1bbab44002a16d30618f89c0b688bcd7d4d7b5fab4f5a0bbf470ea5db2e500ac"
   },
-  "sourceSolids": 2361400
+  "sourceSolids": 2361400,
+  "visibleOrTypedSolids": 341374
 }
