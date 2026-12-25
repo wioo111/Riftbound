@@ -17,12 +17,12 @@ assert '.join()' not in t
 assert 'new java.util.concurrent.SynchronousQueue<>()' in t
 assert 'ThreadPoolExecutor(0,1,30' in t
 assert 'AbortPolicy()' in t
-assert 'if(java.nio.file.Files.notExists(file,java.nio.file.LinkOption.NOFOLLOW_LINKS))return RegionSlot.UNKNOWN;' in t
+assert 'if(java.nio.file.Files.notExists(file,java.nio.file.LinkOption.NOFOLLOW_LINKS))return RegionSlot.MISSING_FILE;' in t
 assert 'EMPTY_EXISTING_FILE' in t and 'postPlanNative' in t
 snapshot=t.split('private record DetachedSurveyInputs(',1)[1].split('){',1)[0]
 assert 'ServerLevel' not in snapshot and 'ChunkAccess' not in snapshot
 assert all(x in snapshot for x in ['RegistryAccess','ChunkGenerator','RandomState','StructureTemplateManager','long seed','DetachedHeight','StructureSet','ChunkPos root'])
-assert 'if(!scan.postPlanNative||scan.proposed==null||scan.presence==null||scan.presence.seen)return null;' in t
+assert 'if(!scan.postPlanNative||scan.proposed==null||scan.presence==null||scan.presence.seen||!scan.presence.absent)return null;' in t
 assert 'SURVEY_EPOCH' in w and 'state.currentSaleRoots.clear()' in w
 assert 'state.currentSaleRoots.containsKey(new SaleRoot(target,root))' in w
 assert 'job.unresolvedSurvey|=scan.unresolved;' in w
@@ -75,10 +75,10 @@ for live,metadata,native,eligible,valid,post,epoch,remembered in product(
     elif live=='UNLOADED':
         if metadata=='PRESENT' and native=='PRESENT' and valid:
             proof=True
-        elif metadata=='EMPTY' and native=='ABSENT' and eligible and valid and post:
+        elif metadata in ('MISSING','EMPTY') and native=='ABSENT' and eligible and valid and post:
             proof=True
     sale=proof and epoch and remembered
     if live in ('UNKNOWN','ABSENT') or not epoch or not remembered: assert not sale
-    if live=='UNLOADED' and metadata in ('MISSING','MALFORMED'): assert not sale
+    if live=='UNLOADED' and metadata=='MALFORMED': assert not sale
     count+=1
 print(f'PASS source contracts, {checked} actual historical asset rotations, {count} independent sale state cases; native/runtime pending')

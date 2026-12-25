@@ -50,6 +50,7 @@ public final class DistrictCombat {
     static void need(boolean b,String why){if(!b)throw new IllegalStateException(why);}
     void row(String text){timeline.add(ticks+":"+text);System.out.println("DISTRICT_COMBAT "+ticks+" "+text);}
     public DistrictCombat(){
+        if(Boolean.getBoolean("districtcombat.donor")){need(System.getProperty("districtcombat.receipt")==null,"choose only one private fixture mode");new MarineDonor();return;}
         if(System.getProperty("districtcombat.receipt")==null)return;
         var bus=MinecraftForge.EVENT_BUS;
         bus.addListener(this::start);bus.addListener(this::tick);bus.addListener(EventPriority.LOWEST,this::damage);

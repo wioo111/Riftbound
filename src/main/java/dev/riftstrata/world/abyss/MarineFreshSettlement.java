@@ -75,7 +75,9 @@ public final class MarineFreshSettlement {
     private static final class Top extends Feature<NoneFeatureConfiguration>{
         Top(){super(NoneFeatureConfiguration.CODEC);}
         @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> c){
-            if(!(c.level() instanceof WorldGenRegion region))return false;var q=region.getCenter();var supplied=region.getChunk(q.x,q.z,ChunkStatus.CARVERS,false);
+            if(!(c.level() instanceof WorldGenRegion region))return false;
+            synchronized(MarineFreshSettlement.class){if(PENDING.isEmpty())return false;}
+            var q=region.getCenter();var supplied=region.getChunk(q.x,q.z,ChunkStatus.CARVERS,false);
             if(supplied==null||supplied.getClass()!=ProtoChunk.class||supplied.isUpgrading()||supplied.isOldNoiseGeneration())return false;
             Pending p;synchronized(MarineFreshSettlement.class){p=PENDING.get(key(supplied));if(p==null||p.top)return false;p.top=true;}
             if(!exact(p.identity,region.getLevel(),supplied)||!repair(region,supplied,p.cells,MAX_EDITS,"feature")){synchronized(MarineFreshSettlement.class){PENDING.remove(key(supplied));}return false;}
