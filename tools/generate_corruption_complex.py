@@ -70,11 +70,11 @@ def template(raw,variant):
                 grade(x+OFFSET[0],hz+side+OFFSET[2],33,roof=False,pad=True)
     def cavern(cx,cz,y,rx,rz,phase,maxh,ground,shell):
         pts=boxmask(cx,cz,rx,rz,phase)
+        height={(x,z):3+int(max(0,1-((x-cx)**2*rz*rz+(z-cz)**2*rx*rx)/(rx*rx*rz*rz))*maxh) for x,z in pts}
         for x,z in pts:
             dx=x-cx;dz=z-cz
             edge=any((x+a,z+b)not in pts for a,b in DIR)
-            r=(dx*dx*rz*rz+dz*dz*rx*rx)/(rx*rx*rz*rz)
-            h=3+int(max(0,1-r)*maxh)
+            h=height[x,z]
             put((x,y-1,z),'tuff');put((x,y,z),ground)
             for k in range(1,h+1):put((x,y+k,z),shell if edge or k==h else 'air')
             # A few exposed bands track the contour of the existing shell,
@@ -82,6 +82,14 @@ def template(raw,variant):
             if edge and (x*7+z*11+phase)%11<3:
                 for k in range(1,min(h,3)+1):put((x,y+k,z),'crying_obsidian' if k==2 else 'polished_deepslate')
             if not edge:walk[x,z]=y
+        # The actual stepped dome layers connect through full side shoulders.
+        # Keep at least three blocks from floor to the first shell block.
+        # Borders of the later exact three-wide route remain cut and supported.
+        for x,z in pts:
+            h=height[x,z]
+            nearby=[height[x+a,z+b] for a,b in DIR if (x+a,z+b) in height]
+            if nearby:
+                for k in range(max(3,min(nearby)),h):put((x,y+k,z),shell)
         return pts
     north=cavern(60,18,33,16,13,variant,8,'deepslate_bricks','tuff')
     west=cavern(18,60,25,14,16,2+variant,8,'cobbled_deepslate','riftstrata:corruption_rock')
@@ -199,6 +207,49 @@ def template(raw,variant):
     # cannot seal either preserved shaft. Do not replace archived source solids.
     for hx,hz in ((55,55),(65,64)):
         for y in (34,35):put((hx,y,hz),'air',pad=True)
+    # Different uses are physically legible at player height. Every piece
+    # must sit on an existing exact solid floor and occupy air with no old
+    # cell or known route/caches/actor anchor replaced. Shape differences,
+    # not a common prefab, give each former room its own story.
+    reserved={p for p in LOOT.values()} | {p for _,p in BIRTHS}
+    def furnishing(x,y,z,name,props=None,height=1):
+        # y is actual feet height; no independent workbench system is added.
+        for dy in range(height):
+            p=(x,y+dy,z)
+            if p in old or any(abs(p[0]-q[0])<=2 and abs(p[2]-q[2])<=2 and abs(p[1]-q[1])<=2 for q in reserved):return False
+            if p not in new or new[p][0][b'Name'][1]!=b'minecraft:air':return False
+        below=new.get((x,y-1,z))
+        if below is None or below[0][b'Name'][1] in (b'minecraft:air',b'minecraft:water',b'minecraft:soul_lantern'):return False
+        for dy in range(height):put((x,y+dy,z),name,props)
+        return True
+    # North chapel: broken benches face the single lowered stone altar,
+    # with asymmetrical side rubble and a lost congregation rather than pillars alone.
+    for z in (13,19,25):
+        for x in (*range(51,55),*range(66,70)):
+            furnishing(x,34,z,'dark_oak_stairs',{'facing':'north','half':'bottom','shape':'straight','waterlogged':'false'})
+    for x in (58,59,61,62):furnishing(x,34,10,'chiseled_deepslate')
+    # Archive: reading tables, low stone desks and genuine book stacks in two
+    # blind alcoves, not another duplicate circular combat room.
+    for z in range(48,55):
+        for x in (94,109):furnishing(x,26,z,'bookshelf',height=2)
+    for x in (96,104,106):furnishing(x,26,60,'lectern',{'facing':'north','has_book':'false','powered':'false'})
+    for x,z in ((98,62),(104,62),(109,68)):furnishing(x,26,z,'polished_deepslate_slab',{'type':'bottom','waterlogged':'false'})
+    # Timber works: actual repair stations and sorting foot space with the
+    # rail leading past them; ore and damaged equipment read as useful history.
+    for x,z,name,props in ((40,18,'anvil',{'facing':'north'}),(39,23,'stonecutter',{'facing':'west'}),(41,20,'crafting_table',{}),(31,19,'raw_iron_block',{}),(41,25,'raw_copper_block',{})):
+        furnishing(x,26,z,name,props)
+    # Ward beds became improvised quarantine pallets. Use visible wool and
+    # stone thresholds rather than inaccessible/interactable false bed halves.
+    for x,z in ((79,18),(89,18),(79,26),(89,26)):
+        for dz in (0,1):furnishing(x,26,z+dz,'white_wool')
+        furnishing(x,26,z+2,'spruce_slab',{'type':'bottom','waterlogged':'false'})
+    # Cistern plumbing grows from the edge of the known enclosed water pocket;
+    # the mandatory return path remains clear. The lower gallery has real
+    # excavation faces and fragments of timber support.
+    for x,z in ((77,75),(77,78),(85,75),(85,80)):
+        furnishing(x,18,z,'oxidized_cut_copper',height=2)
+    for x,z in ((27,80),(40,84),(32,78),(39,88)):
+        furnishing(x,18,z,'raw_iron_block')
     # Preserve functional loot and rewards, off the main route where the
     # player can stand and open. Native vanilla barrel NBT with real table.
     for name,p in LOOT.items():
