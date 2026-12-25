@@ -575,7 +575,7 @@ site('chapel_wraith','shriek_wraith',88,32,32,'church','修道院纵向声道与
 site('bell_keeper','bell_keeper',70,43,38,'church','实体钟层守卫，梯口可退，不强制坠落')
 
 # CEMETERY: differentiated headstones in plots, not a grid of identical graves.
-lowwall([(60,21),(60,7),(101,7),(106,12),(106,20)],31,(8,9,20,21,32,33,41))
+lowwall([(60,21),(60,7),(101,7),(106,7),(106,12),(106,20)],31,(8,9,20,21,32,33,41))
 for x,z,y,style in [(66,12,31,0),(70,15,31,1),(75,9,31,2),(80,16,31,0),(90,13,31,1),(95,15,31,2),(98,9,31,0),(63,18,31,2)]:
     box(x,y,z,x+1,y,z+2,'coarse_dirt')
     if style==0:cell(x,y+1,z,'mossy_cobblestone_wall');cell(x+1,y+1,z,'cobblestone_slab')
