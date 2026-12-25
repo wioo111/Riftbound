@@ -10,7 +10,7 @@ assert 'extends PoolElementStructurePiece' in piece and 'getElement()' in piece 
 assert all(t in piece for t in ('ChunkStatus.CARVERS,false','ImposterProtoChunk','isOldNoiseGeneration','no exact native reference','foreign metadata unavailable','nativeTerrain','source readback','residentCount','stockProcessor()','getAllReferences','StructurePlaceSettings','setKnownShape(true)','AdaptiveSurfaceWitness.verified'))
 assert 'setIgnoreEntities(false)' in piece and 'setFinalizeEntities(true)' in piece and 'setKeepLiquids(false)' in piece
 assert 'r.getMinBlockX()' in piece and 'r.getMinBlockZ()' in piece and 'neutralFrame(tag)' in piece
-assert 'NativeStructureProtection.begin(c' in structure and 'survey.checkStock' in structure and 'protection::relation' in structure
+assert 'NativeStructureProtection.begin(c' in structure and 'survey.checkStock' in structure and 'survey.checkHigher' in structure and 'protection::relation' in structure
 assert 'JigsawPlacement.addPieces' in structure and 'stub.position()' in structure and 'c.validBiome()'in structure and 'r.move(0,y-original,0)'in structure
 assert 'var raw=JigsawPlacement.addPieces' in structure and 'gate()?0:-5' in structure and 'gate()?16:48' in structure
 assert 'startPool.value().size()==1' in structure and 'canonicalPool()' in structure

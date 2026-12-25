@@ -108,22 +108,8 @@ public final class AdaptiveBuriedSites {
                 if(result!=NativeStructureProtection.Verdict.CLEAR)return result==NativeStructureProtection.Verdict.CONFLICT?AdaptiveStockSurfaceStructure.Plan.absent():AdaptiveStockSurfaceStructure.Plan.unknown();
             }
             String own=family.waystation()?"riftstrata:ancient_waystations":family.ice()?"riftstrata:full_ice_temple":"riftstrata:"+family.id;
-            var higher=new TreeMap<String,Integer>(Map.of("riftstrata:far_rift_gate",6,"riftstrata:wild_badlands_settlement",15,"riftstrata:abyss_trench",8,"riftstrata:ancient_waystations",8,"riftstrata:corruption_rift",8,"riftstrata:crimson_nest",8,"riftstrata:expansion_mine",8,"riftstrata:long_night_villages",8,"riftstrata:ancient_watchtowers",3));
-            if(family.waystation()){
-                higher.keySet().retainAll(Set.of("riftstrata:far_rift_gate","riftstrata:wild_badlands_settlement","riftstrata:abyss_trench"));
-            }else if(family.corruption()){
-                higher.remove("riftstrata:expansion_mine");higher.remove("riftstrata:long_night_villages");higher.remove("riftstrata:ancient_watchtowers");
-                higher.remove("riftstrata:crimson_nest");if(family.purple())higher.remove("riftstrata:corruption_rift");
-            }
-            else if(family.mine()){higher.remove("riftstrata:expansion_mine");higher.remove("riftstrata:long_night_villages");higher.remove("riftstrata:ancient_watchtowers");}
-            else if(!family.library())higher.put("riftstrata:shallow_library",8);
-            if(family.ice()||family.micro())higher.put("riftstrata:expansion_prison",8);
-            if(family.micro())higher.put("riftstrata:full_ice_temple",8);
-            if(own.equals("riftstrata:expansion_corrupt_altar")){higher.put("riftstrata:expansion_prison",8);higher.put("riftstrata:full_ice_temple",8);higher.put("riftstrata:shallow_ice_temple",8);}
-            for(var e:higher.entrySet()){
-                var result=survey.checkDirected(own,e.getKey(),protection.searchBounds(),e.getValue(),plan.logicalBoxes(),protection::relation,NativeStructureProtection::knownDirected);
-                if(result!=NativeStructureProtection.Verdict.CLEAR)return result==NativeStructureProtection.Verdict.CONFLICT?AdaptiveStockSurfaceStructure.Plan.absent():AdaptiveStockSurfaceStructure.Plan.unknown();
-            }
+            var result=survey.checkHigher(own,protection.searchBounds(),plan.logicalBoxes(),protection::relation);
+            if(result!=NativeStructureProtection.Verdict.CLEAR)return result==NativeStructureProtection.Verdict.CONFLICT?AdaptiveStockSurfaceStructure.Plan.absent():AdaptiveStockSurfaceStructure.Plan.unknown();
             return plan;
         }catch(RuntimeException unavailable){return AdaptiveStockSurfaceStructure.Plan.unknown();}
     }
