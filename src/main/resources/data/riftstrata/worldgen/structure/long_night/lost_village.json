@@ -1,9 +1,7 @@
 {
-  "type": "riftstrata:adaptive_stock_surface",
+  "type": "riftstrata:lost_village_production",
   "biomes": "#riftstrata:has_structure/long_night/lost_village",
   "step": "surface_structures",
   "spawn_overrides": {},
-  "terrain_adaptation": "none",
-  "start_pool": "riftstrata:long_night/lost_village",
-  "family": "lost_village"
+  "terrain_adaptation": "none"
 }
