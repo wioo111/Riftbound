@@ -255,7 +255,7 @@ public final class VillageWaypointTrades {
         if(event.getEntity() instanceof ServerPlayer visitor
                 && !(visitor instanceof net.minecraftforge.common.util.FakePlayer))
             rememberOpenOffers(level,visitor,merchant,origin,tier);
-        var candidates=readyCharts(level,merchant,origin,tier);
+        var candidates=readyCharts(level,merchant,origin,tier,event.getEntity() instanceof ServerPlayer sp?sp:null);
         if (candidates.isEmpty() && !merchant.getPersistentData().getBoolean(OFFER_FLAG)) {
             showAreaLead(event,level,origin,crystalCapable); return;
         }
@@ -270,7 +270,7 @@ public final class VillageWaypointTrades {
         else if (crystalCapable && !offered.contains(CRYSTAL)) showCrystalQuestion(event,level,origin);
     }
 
-    private static List<VillageWayfinding.MerchantChart> readyCharts(ServerLevel level,AbstractVillager merchant,BlockPos origin,int tier){
+    private static List<VillageWayfinding.MerchantChart> readyCharts(ServerLevel level,AbstractVillager merchant,BlockPos origin,int tier,@javax.annotation.Nullable ServerPlayer visitor){
         ResourceLocation preferred = contextual(level, origin);
         boolean ringTier=merchant instanceof Villager && tier>=4;
         var charts = VillageWayfinding.routes().stream().filter(r -> r.level() <= tier)
@@ -282,14 +282,15 @@ public final class VillageWaypointTrades {
         // Novices otherwise have only the purple route. The existing warm queue
         // already surveys tier-two routes; let a genuine one serve as a starter
         // if purple is not saleable yet, without inventing a target.
-        if (tier != 1 || !(merchant instanceof Villager) || !charts.isEmpty()) return charts;
-        return VillageWayfinding.routes().stream().filter(r -> r.level() == 2)
+        if (tier != 1 || !(merchant instanceof Villager) || !charts.isEmpty()) return visitor==null?charts:VillageWayfinding.preferUnclaimed(visitor,origin,charts);
+        var novice=VillageWayfinding.routes().stream().filter(r -> r.level() == 2)
             .map(route -> VillageWayfinding.merchantChart(level, origin, route.target()))
             .flatMap(java.util.Optional::stream)
             .sorted(java.util.Comparator
                 .comparingDouble((VillageWayfinding.MerchantChart c) -> horizontalDistance(origin,c.anchor()))
                 .thenComparing(c -> c.route().target().toString()))
-            .limit(1).toList();
+            .toList();
+        return (visitor==null?novice:VillageWayfinding.preferUnclaimed(visitor,origin,novice)).stream().limit(1).toList();
     }
 
     private static java.util.Set<ResourceLocation> offeredTargets(MerchantOffers offers){
@@ -326,7 +327,7 @@ public final class VillageWaypointTrades {
                 && !offered.contains(VillageWayfinding.CORRUPTION)
                 && VillageWayfinding.CORRUPTION.equals(chart.route().target());
             if(offered.size()>=slots&&!latePurple)continue;
-            VillageWayfinding.newMerchantRow(level,origin,chart.route().target(),merchant instanceof WanderingTrader).ifPresent(offer->{
+            VillageWayfinding.newMerchantRow(level,chart,merchant instanceof WanderingTrader).ifPresent(offer->{
                 // Native Villager.updateSpecialPrices runs before the screen opens.
                 // A late row receives exactly the original session's calculation;
                 // never rerun it over existing offers or reset a live discount.
@@ -375,9 +376,10 @@ public final class VillageWaypointTrades {
             var old=rows.get(n);
             var oldMap=old.getResult();
             var target=VillageWayfinding.mapTarget(oldMap);
-            if(target==null||ready.stream().noneMatch(c->c.route().target().equals(target))
-                    ||old.getClass()!=MerchantOffer.class||WayfindingMerchantCheckout.currentlySaleable(level,oldMap))continue;
-            var replacement=VillageWayfinding.newMerchantExplorationMap(level,origin,target);
+            if(target==null||old.getClass()!=MerchantOffer.class||WayfindingMerchantCheckout.currentlySaleable(level,oldMap))continue;
+            var candidate=ready.stream().filter(c->c.route().target().equals(target)).findFirst();
+            if(candidate.isEmpty())continue;
+            var replacement=VillageWayfinding.issueMerchantMap(level,candidate.get());
             if(replacement.isEmpty())continue;
             var tag=old.createTag();
             tag.put("sell",replacement.get().save(new net.minecraft.nbt.CompoundTag()));
@@ -441,7 +443,7 @@ public final class VillageWaypointTrades {
         var offered=offeredTargets(offers);
         if(idlePayments(menu)){
             int size=offers.size();
-            var ready=readyCharts(level,merchant,watch.origin,watch.tier);
+            var ready=readyCharts(level,merchant,watch.origin,watch.tier,player);
             // Never change inputs, a selected result, row order, or any vanilla row.
             // One native row per bounded turn; even a full route roster can recover.
             boolean repaired=repairOne(level,watch.origin,offers,ready,watch.probe++,1);

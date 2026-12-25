@@ -80,24 +80,29 @@ public final class VillageWayfinding {
     }
 
     public static Optional<ItemStack> newMerchantExplorationMap(ServerLevel level, BlockPos origin, ResourceLocation target) {
-        return merchantChart(level,origin,target).flatMap(c->{
-            if(c.surveyRoot()==null)return Wayfinding.saleEntrance(level,target,c.anchor())
-                    ?Optional.of(createMap(level,new Chart(c.route(),c.anchor()))):Optional.empty();
-            if(!Wayfinding.saleAnchor(level,c.route().target(),c.surveyRoot(),c.anchor()))return Optional.empty();
-            var map=createMap(level,new Chart(c.route(),c.anchor()));
-            var proof=map.getOrCreateTagElement(MAP_TAG);
-            proof.putString("kind","planned_structure");proof.putLong("root",c.surveyRoot());proof.putBoolean("sourceAnchor",true);
-            map.setHoverName(Component.translatable("riftstrata.wayfinding.map.planned",Component.translatable(c.route().nameKey())));
-            return Optional.of(map);
-        });
+        return merchantChart(level,origin,target).flatMap(c->issueMerchantMap(level,c));
     }
-
-    /** This is the actual native row used by the merchant's trade list. The vanilla merchant
-     * subsequently applies reputation, hero, demand and stock; never create a map for an unverified route. */
+    public static Optional<ItemStack> issueMerchantMap(ServerLevel level,MerchantChart c){
+        ResourceLocation target=c.route().target();if(!c.route().equals(ROUTES.get(target)))return Optional.empty();
+        if(c.surveyRoot()==null)return Wayfinding.saleEntrance(level,target,c.anchor())
+                ?Optional.of(createMap(level,new Chart(c.route(),c.anchor()))):Optional.empty();
+        if(!Wayfinding.saleAnchor(level,target,c.surveyRoot(),c.anchor()))return Optional.empty();
+        var map=createMap(level,new Chart(c.route(),c.anchor()));
+        var proof=map.getOrCreateTagElement(MAP_TAG);
+        proof.putString("kind","planned_structure");proof.putLong("root",c.surveyRoot());proof.putBoolean("sourceAnchor",true);
+        map.setHoverName(Component.translatable("riftstrata.wayfinding.map.planned",Component.translatable(c.route().nameKey())));
+        return Optional.of(map);
+    }
+    public static List<MerchantChart> preferUnclaimed(net.minecraft.server.level.ServerPlayer visitor,BlockPos origin,List<MerchantChart> charts){
+        return TownRewardHistory.preferred(visitor,origin,charts);
+    }
+    /** Recheck and issue the same selected route, preserving vanilla prices and the nearest still-usable alternate entrance. */
+    public static Optional<net.minecraft.world.item.trading.MerchantOffer> newMerchantRow(ServerLevel level,MerchantChart chart,boolean wandering){
+        var route=chart.route();return issueMerchantMap(level,chart).map(map->new net.minecraft.world.item.trading.MerchantOffer(
+                new ItemStack(Items.EMERALD,route.emeralds()),new ItemStack(Items.COMPASS),map,wandering?1:4,5,.05f));
+    }
     public static Optional<net.minecraft.world.item.trading.MerchantOffer> newMerchantRow(ServerLevel level,BlockPos origin,ResourceLocation target,boolean wandering){
-        var route=ROUTES.get(target);if(route==null)return Optional.empty();
-        return newMerchantExplorationMap(level,origin,target).map(map->new net.minecraft.world.item.trading.MerchantOffer(
-            new ItemStack(Items.EMERALD,route.emeralds()),new ItemStack(Items.COMPASS),map,wandering?1:4,5,.05f));
+        return merchantChart(level,origin,target).flatMap(chart->newMerchantRow(level,chart,wandering));
     }
 
     public static boolean isSurvey(ItemStack map) {

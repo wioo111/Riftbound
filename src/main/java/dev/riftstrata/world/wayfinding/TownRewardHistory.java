@@ -66,10 +66,12 @@ final class TownRewardHistory {
         if(survey&&!tag.contains("root",Tag.TAG_LONG))return false;
         return report(p,target,survey?tag.getLong("root"):null,BlockPos.of(tag.getLong("anchor")),survey&&!tag.getBoolean("sourceAnchor"));
     }
-    static boolean report(ServerPlayer p,ResourceLocation target,@Nullable Long root,BlockPos at,boolean legacyCenter){
-        if(!TOWN.equals(target)||at==null||!p.serverLevel().dimension().equals(Level.OVERWORLD))return false;
-        var l=p.serverLevel();var rows=p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getList(ROWS,Tag.TAG_COMPOUND);
-        if(rows.isEmpty()||rows.size()>LIMIT)return false;
+    private record Known(boolean earned,java.util.Set<BlockPos> entries){}
+    private static Known known(ServerPlayer p,ResourceLocation target,@Nullable Long root,BlockPos at,boolean legacyCenter){
+        var l=p.serverLevel();
+        if(!TOWN.equals(target)||at==null||!l.dimension().equals(Level.OVERWORLD))return new Known(false,java.util.Set.of());
+        var rows=p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getList(ROWS,Tag.TAG_COMPOUND);
+        if(rows.isEmpty()||rows.size()>LIMIT)return new Known(false,java.util.Set.of());
         boolean earned=false;var completed=new HashSet<BlockPos>();
         for(int j=0;j<rows.size();j++){
             var row=rows.getCompound(j);if(!valid(row,l.getSeed()))continue;
@@ -78,8 +80,25 @@ final class TownRewardHistory {
             if(entry.equals(at))earned=true;
             else if(legacyCenter&&root!=null){var c=new ChunkPos(root);if(at.equals(new BlockPos(c.getMiddleBlockX(),64,c.getMiddleBlockZ())))earned=true;}
         }
-        if(!earned)return false;
-        var next=Wayfinding.nextUnrecordedEntrance(l,p.blockPosition(),target,completed);
+        return new Known(earned,completed);
+    }
+    /** Only influences optional NEW rows. Other players' shared merchant stock, prices and previous uses are never rewritten. */
+    static java.util.List<VillageWayfinding.MerchantChart> preferred(ServerPlayer p,BlockPos vendor,java.util.List<VillageWayfinding.MerchantChart> charts){
+        if(charts.isEmpty())return charts;
+        var fresh=new java.util.ArrayList<VillageWayfinding.MerchantChart>();VillageWayfinding.MerchantChart revisited=null;
+        for(var chart:charts){
+            var target=chart.route().target();if(!TOWN.equals(target)){fresh.add(chart);continue;}
+            var prior=known(p,target,chart.surveyRoot(),chart.anchor(),false);
+            if(!prior.earned()){fresh.add(chart);continue;}
+            var other=Wayfinding.nextUnrecordedEntrance(p.serverLevel(),vendor,target,prior.entries());
+            if(other.isPresent())fresh.add(new VillageWayfinding.MerchantChart(chart.route(),other.get().position(),null));
+            else revisited=chart;
+        }
+        if(revisited!=null)fresh.add(revisited);return java.util.List.copyOf(fresh);
+    }
+    static boolean report(ServerPlayer p,ResourceLocation target,@Nullable Long root,BlockPos at,boolean legacyCenter){
+        var prior=known(p,target,root,at,legacyCenter);if(!prior.earned())return false;
+        var next=Wayfinding.nextUnrecordedEntrance(p.serverLevel(),p.blockPosition(),target,prior.entries());
         if(next.isPresent())DirectionCue.point(p,next.get().position(),Component.translatable("riftstrata.wayfinding.field.seal_next_town"),ParticleTypes.END_ROD);
         else p.displayClientMessage(Component.translatable("riftstrata.wayfinding.field.seal_to_court"),true);
         return true;
