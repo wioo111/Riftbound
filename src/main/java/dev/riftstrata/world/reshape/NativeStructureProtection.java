@@ -137,6 +137,8 @@ public final class NativeStructureProtection {
             plan=((NativeCorruptionRifts)member).nativePlan(context,state);
         }else if(id.equals("riftstrata:crimson_nest")&&member.getClass()==dev.riftstrata.world.CrimsonNestStructure.class){
             plan=((dev.riftstrata.world.CrimsonNestStructure)member).nativePlan(context,state);
+        }else if(id.equals("riftstrata:ancient_waystation")&&member.getClass()==dev.riftstrata.world.ancient.AncientWaystationStructure.class){
+            plan=((dev.riftstrata.world.ancient.AncientWaystationStructure)member).nativePlan(context,state);
         }else return DirectedStart.unknown();
         return switch(plan.status()){
             case ABSENT -> DirectedStart.absent();
