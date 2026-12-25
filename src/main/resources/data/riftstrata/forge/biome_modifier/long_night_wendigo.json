@@ -7,7 +7,10 @@
     "minecraft:old_growth_spruce_taiga",
     "minecraft:grove",
     "minecraft:dark_forest",
-    "minecraft:forest"
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:windswept_forest"
   ],
   "spawners": {
     "type": "riftstrata:wendigo",

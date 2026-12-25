@@ -378,7 +378,8 @@ def rig_for(identifier,palette,h,windup):
         g.save(2.7, 3.6 if floating else 2.9)
 
 BIOMES={
- "wendigo":["taiga","snowy_taiga","old_growth_pine_taiga","old_growth_spruce_taiga","grove","dark_forest","forest"],
+ "wendigo":["taiga","snowy_taiga","old_growth_pine_taiga","old_growth_spruce_taiga","grove","dark_forest","forest",
+            "birch_forest","old_growth_birch_forest","windswept_forest"],
  "wraith":["dark_forest","swamp","snowy_plains","taiga"],
  "coffin_revenant":["plains","snowy_plains","taiga","meadow","desert","savanna","badlands","wooded_badlands","eroded_badlands"],
  "werewolf":["forest","birch_forest","dark_forest","plains","meadow","taiga"],
