@@ -24,6 +24,8 @@ def width(x):
 def keel(x):return max(0,12-x,x-78)
 def half(x,y):return min(width(x),max(1,width(x)*(y+3)//16))
 def put(b,x,y,z,name,nbt=None,**props):b.put(x,y,z,name,nbt,**props)
+def wet_sign(b,x,y,z,lines,rotation='8'):
+    b.sign(x,y,z,lines,rotation);_,nbt=b.blocks[x,y,z];b.put(x,y,z,'spruce_sign',nbt,rotation=rotation,waterlogged='true')
 def inside(x,y,z,margin=0):return 2<=x<=85 and y>=keel(x) and abs(z-Z)<=half(x,y)-margin
 
 def hull(b):
@@ -206,8 +208,8 @@ def returns(b):
       for x,z,mat in ((cx-1,14,L),(cx+3,18,A)):
        for y in (7,12,18,27):put(b,x,y,z,mat)
       # Adjacent deck signs explain mechanic, not merely colour.
-      b.sign(cx-2,19,16,['下潜井 ↓','SINK','侧口可离开','Side exit'],'8')
-      b.sign(cx+4,19,16,['上浮井 ↑','RISE','沿气泡上浮','Bubble ascent'],'8')
+      wet_sign(b,cx-5,19,16,['下潜井 ↓','SINK','侧口可离开','Side exit'],'8')
+      wet_sign(b,cx+4,19,16,['上浮井 ↑','RISE','沿气泡上浮','Bubble ascent'],'8')
 
 def loot(b):
     for x,y,z,table in REWARDS:
@@ -219,7 +221,7 @@ def loot(b):
     # Existing genuine archaeology event/loot route, no invented coordinate clue.
     q=(31,8,11);assert b.blocks[q][0][0]=='minecraft:water' and b.blocks[(31,7,11)][0][0] not in ('minecraft:air','minecraft:water')
     b.put(*q,'suspicious_sand',abyss.tagmap({'id':abyss.strtag('minecraft:brushable_block'),'LootTable':abyss.strtag('riftstrata:archaeology/wreck')}))
-    b.sign(30,8,11,['沉积货物','Buried cargo','轻刷寻找线索','Brush gently'],'8')
+    wet_sign(b,30,8,11,['沉积货物','Buried cargo','轻刷寻找线索','Brush gently'],'8')
     for x,y,z in HERMITS:
       assert b.blocks.get((x,y,z),(('',),None))[0][0]=='minecraft:water',(x,y,z,'resident water')
       assert b.blocks.get((x,y-1,z),(('',),None))[0][0] not in ('minecraft:water','minecraft:air','minecraft:bubble_column',''),(x,y,z,'resident footing')

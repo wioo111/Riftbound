@@ -268,7 +268,7 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
             fill=Blocks.DEEPSLATE_BRICKS.defaultBlockState();var lowest=new HashMap<Integer,Integer>();
             for(int i=0;i<r.packed().length;i++){int p=r.packed()[i],key=p&16383,y=(p>>>14)&63;var old=lowest.get(key);if(old==null||y<((r.packed()[old]>>>14)&63))lowest.put(key,i);}
             for(int row:lowest.values()){var state=rowState(r,row);var pos=rowPos(r.packed()[row]);if(!state.isAir()&&state.getFluidState().isEmpty()&&state.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE,pos))out.add(new Foot(pos,fill));}
-            for(var p:FacilityAccessPlan.feet(FacilityAccessPlan.cells(role,accessA,accessB)))out.add(new Foot(local(p.getX(),p.getY(),p.getZ()),fill));
+            for(var p:FacilityAccessPlan.feet(role,accessA,accessB))out.add(new Foot(local(p.getX(),p.getY(),p.getZ()),fill));
             return out;
         } // authored court y10 ring and center are solid, never fill the shaft's route.
         for(int i=0;i<r.packed().length;i++)if(((r.packed()[i]>>>14)&63)==0){var s=rowState(r,i);if(!s.isAir()&&s.getFluidState().isEmpty())out.add(new Foot(rowPos(r.packed()[i]),fill));}

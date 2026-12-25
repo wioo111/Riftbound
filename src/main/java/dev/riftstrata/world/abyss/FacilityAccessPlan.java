@@ -62,7 +62,7 @@ public final class FacilityAccessPlan {
         for(int lane=0;lane<=2;lane++)for(int d=3;d<=4;d++)for(int y=top;y<=top+1;y++)set(cells,p,lane,d,y,AIR);
         set(cells,p,-1,3,top-1,Blocks.SEA_LANTERN.defaultBlockState());set(cells,p,3,3,top-1,Blocks.SHROOMLIGHT.defaultBlockState());
     }
-    public static Map<BlockPos,BlockState> cells(MarineAdaptivePiece.Role role,int a,int b){
+    private static Map<BlockPos,BlockState> routeCells(MarineAdaptivePiece.Role role,int a,int b){
         if(!facility(role)||Math.abs((long)a)>383||Math.abs((long)b)>383)throw new IllegalArgumentException("facility grade");
         var ports=ports(role);var cells=new LinkedHashMap<BlockPos,BlockState>();
         if(role==SUPPLY){if(a<5||b<5)throw new IllegalArgumentException("wet shaft top");wet(cells,ports.get(0),a);wet(cells,ports.get(1),b);}
@@ -73,12 +73,22 @@ public final class FacilityAccessPlan {
         }
         return Collections.unmodifiableMap(cells);
     }
+    public static Map<BlockPos,BlockState> cells(MarineAdaptivePiece.Role role,int a,int b){
+        var route=new LinkedHashMap<>(routeCells(role,a,b));
+        if(role==LIFT)for(int q:FacilityLiftSealMask.CELLS){
+            var p=new BlockPos(q&31,(q>>>5)&31,(q>>>10)-1);
+            // The two exact native owned approach portals and their shell take precedence.
+            route.putIfAbsent(p,Blocks.GLASS.defaultBlockState());
+        }
+        return Collections.unmodifiableMap(route);
+    }
+    public static Set<BlockPos> feet(MarineAdaptivePiece.Role role,int a,int b){return feet(routeCells(role,a,b));}
     public static Set<BlockPos> feet(Map<BlockPos,BlockState> cells){
         var by=new LinkedHashMap<Long,BlockPos>();
         for(var e:cells.entrySet()){
             var p=e.getKey();var s=e.getValue();if(s.isAir()||!s.getFluidState().isEmpty()||s.is(Blocks.LADDER))continue;
             long k=((long)p.getX()<<32)|Integer.toUnsignedLong(p.getZ());var old=by.get(k);if(old==null||p.getY()<old.getY())by.put(k,p);
         }
-        return Set.copyOf(by.values());
+        return Collections.unmodifiableSet(new LinkedHashSet<>(by.values()));
     }
 }

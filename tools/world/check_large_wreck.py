@@ -42,6 +42,9 @@ if __name__=='__main__':
       p=(x,y,z);assert bes[p]['LootTable'][1]=='riftstrata:chests/abyss/'+name
       assert any(add(p,d) in seen for d in D),(p,'unreachable')
       assert cells[x,y-1,z] not in SAFE
+    for p,s in cells.items():
+      if s=='spruce_sign':assert cells.get((p[0],p[1]-1,p[2])) not in SAFE|{None},(p,'unsupported sign')
+    for p in ((31,19,16),(40,19,16),(64,19,16),(73,19,16),(30,8,11)):assert props[p]['waterlogged']=='true'
     assert bes[(31,8,11)]['id'][1]=='minecraft:brushable_block' and bes[(31,8,11)]['LootTable'][1]=='riftstrata:archaeology/wreck'
     assert cells[31,7,11] not in SAFE
     entities=t['entities'][1];assert len(entities)==len(g.HERMITS)==6

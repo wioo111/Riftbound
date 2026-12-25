@@ -286,7 +286,7 @@ def root_alias(root_id):
     pal=t['palette'][1];rows=t['blocks'][1]
     occupied={tuple(map(number,b['pos'][1])):b for b in rows}
     def key(p):return p['Name'][1],tuple(sorted((k,v[1]) for k,v in p.get('Properties',(None,{}))[1].items()))
-    keys=[key(p) for p in pal];extra=[];added=[];changes=[];changed=set()
+    keys=[key(p) for p in pal];extra=[];added=[];changes=[];changed=set();new_bes={}
     path={(x,y,z):abyss.state(W) for x in range(14,17) for y in range(36,39) for z in range(14,29)}
     path.update({(x,y,z):abyss.state(W) for x in range(3,17) for y in (36,37) for z in (13,14,15)})
     # Exact existing lift-to-bell and raft shoreline omissions; no old source cell replaced.
@@ -304,6 +304,10 @@ def root_alias(root_id):
        for y in (26,27):path[x,y,z]=abyss.state(W)
     for x in (13,17):
       path[x,25,22]=abyss.state(S if x==13 else L)
+      q=(x,26,22);path[q]=abyss.state('spruce_sign',rotation='0',waterlogged='true')
+      lines=['上浮井 ↑','RISE ↑','沿上升气泡','Soul sand'] if x==13 else ['下潜井 ↓','SINK ↓','侧口可脱离','Side exit']
+      text={'messages':abyss.seq(8,*[abyss.msg(line,True) for line in lines]),'color':abyss.strtag('white'),'has_glowing_text':abyss.byte(1)}
+      new_bes[q]=abyss.tagmap({'id':abyss.strtag('minecraft:sign'),'front_text':abyss.tagmap(text),'back_text':abyss.tagmap(text),'is_waxed':abyss.byte(1)})
     for q,k in sorted(path.items()):
         if k not in keys:
           keys.append(k);n,props=k;entry={'Name':abyss.strtag(n)}
@@ -313,7 +317,10 @@ def root_alias(root_id):
           old=occupied[q];prior=keys[number(old['state'][1])][0]
           assert q in cut and 'nbt' not in old and prior in {'minecraft:tuff','minecraft:cobbled_deepslate','minecraft:deepslate_tiles'},(root_id,q,prior)
           end=old['state'][3];changes.append((end-4,end,number_to_bytes(keys.index(k))));changed.add(q)
-        else:added.append(abyss.payload(10,{'pos':abyss.seq(3,*q),'state':abyss.integer(keys.index(k))}))
+        else:
+          entry={'pos':abyss.seq(3,*q),'state':abyss.integer(keys.index(k))}
+          if q in new_bes:entry['nbt']=new_bes[q]
+          added.append(abyss.payload(10,entry))
     assert changed==cut,(root_id,changed^cut)
     for field,count,values in (('palette',len(pal),extra),('blocks',len(rows),added)):
       at,new=put_state(raw,field,count+len(values));changes.extend(((at,at+4,new),(t[field][3],t[field][3],b''.join(values))))
