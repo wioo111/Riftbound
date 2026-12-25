@@ -7,11 +7,14 @@ function initializeCoreMod() {
     var V=Java.type('org.objectweb.asm.tree.VarInsnNode');
     var M=Java.type('org.objectweb.asm.tree.MethodInsnNode');
     var I=Java.type('org.objectweb.asm.tree.InsnNode');
+    var F=Java.type('org.objectweb.asm.tree.FieldInsnNode');
     var C='net/minecraft/world/inventory/AbstractContainerMenu';
     var H='dev/riftstrata/world/badlands/BadlandsRewardTransfer';
     var P='Lnet/minecraft/world/entity/player/Player;';
     var K='Lnet/minecraft/world/inventory/ClickType;';
     var D='(II'+K+P+')V';
+    var B='net/minecraft/world/level/block/entity/RandomizableContainerBlockEntity';
+    var R='Lnet/minecraft/resources/ResourceLocation;';
     return {riftstrataBadlandsNativeReward:{target:{type:'CLASS',name:C.replace(/\//g,'.')},transformer:function(node){
         var name=A.mapMethod('m_150399_'),original=null;
         for(var n=0;n<node.methods.size();n++){
@@ -28,5 +31,20 @@ function initializeCoreMod() {
         ins.add(new V(O.ALOAD,0));ins.add(new V(O.ALOAD,4));ins.add(new V(O.ALOAD,5));
         ins.add(new M(O.INVOKESTATIC,H,'after','(L'+C+';'+P+'Ljava/lang/Object;)V',false));ins.add(new I(O.RETURN));
         wrap.maxStack=5;wrap.maxLocals=6;node.methods.add(wrap);return node;
+    }},riftstrataBadlandsActualLoot:{target:{type:'CLASS',name:B.replace(/\//g,'.')},transformer:function(node){
+        var name=A.mapMethod('m_59640_'),field=A.mapField('f_59605_'),desc='('+P+')V',original=null;
+        for(var n=0;n<node.methods.size();n++){
+            var m=node.methods.get(n);
+            if(m.name===name&&m.desc===desc){if(original!==null)throw new Error('ambiguous native unpack target');original=m;}
+        }
+        if(original===null)throw new Error('missing native unpack target');
+        original.name='riftstrata$nativeUnpackLoot';
+        var wrap=new Method(O.ASM9,original.access,name,desc,original.signature,null),ins=wrap.instructions;
+        ins.add(new V(O.ALOAD,0));ins.add(new V(O.ALOAD,0));ins.add(new F(O.GETFIELD,B,field,R));
+        ins.add(new M(O.INVOKESTATIC,H,'beforeLoot','(L'+B+';'+R+')Ljava/lang/Object;',false));ins.add(new V(O.ASTORE,2));
+        ins.add(new V(O.ALOAD,0));ins.add(new V(O.ALOAD,1));ins.add(new M(O.INVOKESPECIAL,B,original.name,desc,false));
+        ins.add(new V(O.ALOAD,0));ins.add(new V(O.ALOAD,0));ins.add(new F(O.GETFIELD,B,field,R));ins.add(new V(O.ALOAD,2));
+        ins.add(new M(O.INVOKESTATIC,H,'afterLoot','(L'+B+';'+R+'Ljava/lang/Object;)V',false));ins.add(new I(O.RETURN));
+        wrap.maxStack=3;wrap.maxLocals=3;node.methods.add(wrap);return node;
     }}};
 }
