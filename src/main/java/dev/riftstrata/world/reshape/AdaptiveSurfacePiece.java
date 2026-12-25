@@ -443,8 +443,8 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
                 if(y==min||!nativeTerrain(old)){unavailable=true;return;}put(bits,y);
             }
         }
-        private BitSet profile(long key,int x,int z){
-            if(columns.containsKey(key))return columns.get(key);var bits=new BitSet(max-min+1);var rows=sourceColumn(source,x,z);var specials=routeColumns.get(key);
+        private BitSet profile(long key,int x,int z,List<Source> rows,List<SurfaceRoute.Cell> specials){
+            var cached=columns.get(key);if(cached!=null)return cached;var bits=new BitSet(max-min+1);
             if(rows==null&&specials==null&&!floatingFloors.containsKey(key)&&!microColumns.containsKey(key))return bits;
             if(microColumns.containsKey(key))for(var p:microColumns.get(key))put(bits,p.getY());
             if(family.floating()){
@@ -455,20 +455,32 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
                 if(specials!=null)for(var row:specials){put(bits,row.pos().getY());if(row.foundation())for(int y=row.pos().getY()-2;y<row.pos().getY();y++)put(bits,y);}
                 columns.put(key,bits);return bits;
             }
-            var p=new BlockPos(x,0,z);var gen=context.chunkGenerator();var col=gen.getBaseColumn(x,z,context.heightAccessor(),context.randomState());
-            int top=gen.getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,context.heightAccessor(),context.randomState())-1;
+            // A buried authored interior has no surface-headroom query.
+            // Preserve exactly the old source/route bits and footing predicate,
+            // obtaining native terrain only when an unchanged consumer needs it.
+            boolean sourceFoot=rows!=null&&(family.mineComplex()||family.royalCourt()||rows.get(0).local().getY()<=family.deck)
+                &&full(rows.get(0).state(),EmptyBlockGetter.INSTANCE,rows.get(0).local());
+            boolean sourceClear=rows!=null&&!family.buried(),routeFoot=false;
+            SurfaceRoute.Cell highest=null;
+            if(specials!=null)for(var row:specials){
+                if(row.foundation())routeFoot=true;
+                if(highest==null||highest.pos().getY()<row.pos().getY())highest=row;
+            }
+            boolean routeClear=!family.mine()&&highest!=null&&highest.state().isAir();
+            var p=new BlockPos(x,0,z);var gen=context.chunkGenerator();
+            var col=sourceFoot||sourceClear||routeFoot?gen.getBaseColumn(x,z,context.heightAccessor(),context.randomState()):null;
+            int top=sourceClear||routeClear?gen.getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,context.heightAccessor(),context.randomState())-1:min-1;
             if(rows!=null){
                 int lo=world(rows.get(0).local()).getY(),hi=world(rows.get(rows.size()-1).local()).getY();
                 int cut=Math.min(hi,Math.max(lo,getPosition().getY()+family.deck+1));
                 for(var row:rows)put(bits,world(row.local()).getY());
                 if(family.buried()&&mouthColumn(rows.get(0).local()))for(int y=getPosition().getY()+family.deck+1;y<=getPosition().getY()+family.deck+3;y++)put(bits,y);
-                if(!family.buried())for(int y=cut;y<=Math.min(max,Math.max(hi,top));y++)if(!col.getBlock(y).isAir())put(bits,y);
-                if((family.mineComplex()||family.royalCourt()||rows.get(0).local().getY()<=family.deck)&&full(rows.get(0).state(),EmptyBlockGetter.INSTANCE,rows.get(0).local()))footing(bits,col,p,lo);
+                if(sourceClear)for(int y=cut;y<=Math.min(max,Math.max(hi,top));y++)if(!col.getBlock(y).isAir())put(bits,y);
+                if(sourceFoot)footing(bits,col,p,lo);
             }
             if(specials!=null){
-                SurfaceRoute.Cell highest=null;
-                for(var row:specials){put(bits,row.pos().getY());if(row.foundation())footing(bits,col,p,row.pos().getY());if(highest==null||highest.pos().getY()<row.pos().getY())highest=row;}
-                if(!family.mine()&&highest!=null&&highest.state().isAir())for(int y=highest.pos().getY()+1;y<=Math.min(max,top);y++)put(bits,y);
+                for(var row:specials){put(bits,row.pos().getY());if(row.foundation())footing(bits,col,p,row.pos().getY());}
+                if(routeClear)for(int y=highest.pos().getY()+1;y<=Math.min(max,top);y++)put(bits,y);
             }
             columns.put(key,bits);return bits;
         }
@@ -477,8 +489,9 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
             var b=getBoundingBox();if(foreign.maxX()<b.minX()||foreign.minX()>b.maxX()||foreign.maxZ()<b.minZ()||foreign.minZ()>b.maxZ()||foreign.maxY()<min||foreign.minY()>max)return NativeStructureProtection.Verdict.CLEAR;
             int low=Math.max(min,foreign.minY())-min,high=Math.min(max,foreign.maxY())-min;
             for(int x=Math.max(b.minX(),foreign.minX());x<=Math.min(b.maxX(),foreign.maxX());x++)for(int z=Math.max(b.minZ(),foreign.minZ());z<=Math.min(b.maxZ(),foreign.maxZ());z++){
-                long key=key(x,z);if(sourceColumn(source,x,z)==null&&!routeColumns.containsKey(key)&&!floatingFloors.containsKey(key)&&!microColumns.containsKey(key))continue;
-                var bits=profile(key,x,z);if(unavailable)return NativeStructureProtection.Verdict.UNKNOWN;int hit=bits.nextSetBit(low);
+                long key=key(x,z);var rows=sourceColumn(source,x,z);var specials=routeColumns.get(key);
+                if(rows==null&&specials==null&&!floatingFloors.containsKey(key)&&!microColumns.containsKey(key))continue;
+                var bits=profile(key,x,z,rows,specials);if(unavailable)return NativeStructureProtection.Verdict.UNKNOWN;int hit=bits.nextSetBit(low);
                 if(hit>=0&&hit<=high)return NativeStructureProtection.Verdict.CONFLICT;
             }
             return NativeStructureProtection.Verdict.CLEAR;
@@ -671,9 +684,10 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         var tileColumns=localColumns(geom,chunk);
         java.util.function.Predicate<BlockPos> inside=p->new ChunkPos(p).equals(chunk)&&p.getY()>=min&&p.getY()<=max&&writable.isInside(p)
             &&p.getX()>=shape.minX()&&p.getX()<=shape.maxX()&&p.getZ()>=shape.minZ()&&p.getZ()<=shape.maxZ()&&region.getBlockEntity(p)==null&&foreign.stream().noneMatch(b->b.isInside(p));
-        var expected=new LinkedHashMap<BlockPos,Source>();var terrain=new LinkedHashMap<BlockPos,BlockState>();var contacts=new HashSet<BlockPos>();var forbidden=new HashSet<BlockPos>();
+        int sourceRows=0;for(var col:tileColumns)sourceRows+=col.size();
+        var expected=new LinkedHashMap<BlockPos,Source>(Math.max(16,(int)(sourceRows/.75F)+1));var terrain=new LinkedHashMap<BlockPos,BlockState>();var contacts=new HashSet<BlockPos>();var forbidden=new HashSet<BlockPos>();
         for(var p:geom.voids())forbidden.add(world(p));
-        for(var col:tileColumns)for(var cell:col){var q=world(cell.local());if(!new ChunkPos(q).equals(chunk)){hold(chunk,"inverse source clip mismatch",q);return;}expected.put(q,new Source(cell.local(),cell.state().rotate(getRotation()),cell.tag()));}
+        for(var col:tileColumns)for(var cell:col){var q=world(cell.local());if(!new ChunkPos(q).equals(chunk)){hold(chunk,"inverse source clip mismatch",q);return;}var rotated=cell.state().rotate(getRotation());expected.put(q,rotated==cell.state()?cell:new Source(cell.local(),rotated,cell.tag()));}
         var allowed=(java.util.function.Predicate<BlockPos>)(p->inside.test(p)&&!forbidden.contains(p)&&replaceable(region.getBlockState(p)));
         var stone=Blocks.COBBLESTONE.defaultBlockState();
         for(var row:expected.entrySet()){
@@ -700,10 +714,12 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         for(var col:tileColumns){
             var first=col.get(0);var p=world(first.local());if(!new ChunkPos(p).equals(chunk)){hold(chunk,"inverse source clip mismatch",p);return;}
             int lo=p.getY(),hi=world(col.get(col.size()-1).local()).getY(),deck=getPosition().getY()+family.deck;
-            int bottom=Math.min(hi,Math.max(lo,deck+1));int top=family.floating()?Math.min(max,hi+2):Math.min(max,Math.max(hi,supplied.getHeight(Heightmap.Types.WORLD_SURFACE_WG,p.getX()&15,p.getZ()&15)));
             if(family.buried()&&mouthColumn(first.local()))for(int y=deck+1;y<=deck+3;y++){var q=p.atY(y);if(expected.containsKey(q)||region.getBlockState(q).isAir())continue;if(!allowed.test(q)||!add(terrain,q,Blocks.AIR.defaultBlockState())){hold(chunk,"buried stair mouth headroom",q);return;}}
-            if(!family.buried())for(int y=bottom;y<=top;y++){var q=p.atY(y);if(expected.containsKey(q)||forbidden.contains(q)||region.getBlockState(q).isAir())continue;
-                if(!allowed.test(q)||!add(terrain,q,Blocks.AIR.defaultBlockState())){hold(chunk,"protected source headroom",q);return;}}
+            if(!family.buried()){
+                int bottom=Math.min(hi,Math.max(lo,deck+1));int top=family.floating()?Math.min(max,hi+2):Math.min(max,Math.max(hi,supplied.getHeight(Heightmap.Types.WORLD_SURFACE_WG,p.getX()&15,p.getZ()&15)));
+                for(int y=bottom;y<=top;y++){var q=p.atY(y);if(expected.containsKey(q)||forbidden.contains(q)||region.getBlockState(q).isAir())continue;
+                    if(!allowed.test(q)||!add(terrain,q,Blocks.AIR.defaultBlockState())){hold(chunk,"protected source headroom",q);return;}}
+            }
             if(!family.floating()&&(family.mineComplex()||family.royalCourt()||first.local().getY()<=family.deck)&&full(first.state(),EmptyBlockGetter.INSTANCE,first.local())&&!support(region,p.below(),min,allowed,foreign,terrain,expected,stone,contacts)){
                 hold(chunk,"no native source footing",p);return;}
         }
@@ -737,7 +753,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
             var half=old.getValue(DoublePlantBlock.HALF);var pair=q.relative(half==net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER?Direction.UP:Direction.DOWN);
             if(touched.contains(pair))continue;
             var other=region.getBlockState(pair);if(other.getBlock()!=old.getBlock()||other.getValue(DoublePlantBlock.HALF)==half
-                    ||(!expected.keySet().stream().anyMatch(p->p.getX()==pair.getX()&&p.getZ()==pair.getZ())&&!tops.containsKey(key(pair.getX(),pair.getZ())))
+                    ||(sourceColumn(geom,pair.getX(),pair.getZ())==null&&!tops.containsKey(key(pair.getX(),pair.getZ())))
                     ||!allowed.test(pair)||!add(terrain,pair,Blocks.AIR.defaultBlockState())){hold(chunk,"native paired plant outside owned footprint",q);return;}
         }
         var ordered=new ArrayList<>(terrain.entrySet());ordered.sort(Comparator.<Map.Entry<BlockPos,BlockState>>comparingInt(e->full(e.getValue(),region,e.getKey())?0:1).thenComparingInt(e->e.getKey().getY()));

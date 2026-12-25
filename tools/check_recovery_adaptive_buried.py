@@ -7,13 +7,13 @@ sys.path.insert(0,str(R/'tools/world'))
 from check_abyss import nbt_lite
 j=R/'src/main/java/dev/riftstrata/world'
 piece=(j/'reshape/AdaptiveSurfacePiece.java').read_text();helper=(j/'reshape/AdaptiveBuriedSites.java').read_text()
-assert 'if(!family.buried())for(int y=cut' in piece and 'if(!family.buried())for(int y=bottom' in piece
+assert 'if(sourceClear)for(int y=cut' in piece and 'if(!family.buried()){' in piece
 assert 'rootOrigin(r,turn)' in piece and 'rootOrigin(root,getRotation())' in piece
 assert 'survey.checkStock' in helper and 'survey.checkHigher' in helper and 'SurfaceRoute.adapt' in helper
 assets=[('expansion_prison_extended_0',9,7,33,10,5255,6),('expansion_prison_extended_1',14,7,33,10,5255,6),('expansion_corrupt_altar_0',5,13,19,17,5263,0),('expansion_corrupt_altar_1',13,13,19,17,5263,0),('library_courtyard_0',9,7,19,8,3496,1),('library_courtyard_1',14,7,19,8,3496,1)]
 def rot(x,z,r):return [(x,z),(-z,x),(-x,-z),(z,-x)][r]
 report=[];cases=0
-assert 'if(!family.mine()&&highest' in piece and 'routeCells(route,family)' in piece and 'exact former mine side opening' in piece
+assert 'boolean routeClear=!family.mine()&&highest' in piece and 'routeCells(route,family)' in piece and 'exact former mine side opening' in piece
 for name,front,deck,w,h,n,residents in assets:
  a=nbt_lite(gzip.decompress((D/'structures/ancient'/f'{name}.nbt').read_bytes()))
  assert a['size']==[w,h,23] and len(a['blocks'])==n and len(a['entities'])==residents
