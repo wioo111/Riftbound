@@ -11,6 +11,9 @@ import net.minecraft.world.entity.vehicle.MinecartChest;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.*;
 import net.minecraft.world.phys.AABB;
@@ -30,6 +33,26 @@ final class FieldRouteLoot {
         Map.entry("minecraft:chests/ruined_portal","far_rift_ring"),
         Map.entry("minecraft:chests/ancient_city","ancient_waystation"));
     private FieldRouteLoot(){}
+    // Vanilla splits stock to fill at most its available cells. A clue must never push an original item off the end.
+    // Count the real filled slots without touching a still-sealed inventory or invoking its unpack twice.
+    static boolean hasRoom(RandomizableContainerBlockEntity chest,ObjectArrayList<ItemStack> loot){
+        if(!(chest instanceof ChestBlockEntity)&&!(chest instanceof BarrelBlockEntity))return false;
+        var saved=chest.saveWithoutMetadata();
+        if(saved.contains("LootTable"))return false;
+        var items=saved.getList("Items",Tag.TAG_COMPOUND);
+        return spare(loot,chest.getContainerSize()-items.size(),chest.getMaxStackSize());
+    }
+    static boolean spare(ObjectArrayList<ItemStack> loot,int slots,int cap){
+        if(slots<1||cap<1)return false;
+        for(var item:loot){
+            if(item.isEmpty())continue;
+            int max=Math.min(cap,item.getMaxStackSize());if(max<1)return false;
+            long need=1L+(item.getCount()-1L)/max;
+            if(need>=slots)return false;
+            slots-=(int)need;
+        }
+        return true;
+    }
     static boolean apply(ObjectArrayList<ItemStack> loot,LootContext ctx){
         var table=ctx.getQueriedLootTableId();if(table==null)return false;
         String name=SOURCES.get(table.toString());if(name==null)return false;
@@ -43,9 +66,13 @@ final class FieldRouteLoot {
         var c=level.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);if(c==null)return true;
         if(name.equals("expansion_mine")){
             // Vanilla mine rewards come from cart entities, not imaginary barrels along rails.
-            if(level.getEntitiesOfClass(MinecartChest.class,new AABB(at),v->v.isAlive()&&v.position().distanceToSqr(vec)<1).isEmpty())return true;
+            var carts=level.getEntitiesOfClass(MinecartChest.class,new AABB(at),v->v.isAlive()&&v.position().distanceToSqr(vec)<1);
+            if(carts.size()!=1)return true;
+            var cart=carts.get(0);if(cart.getLootTable()!=null)return true;
+            int empty=0;for(var stack:cart.getItemStacks())if(stack.isEmpty())empty++;
+            if(!spare(loot,empty,cart.getMaxStackSize()))return true;
             if(level.getBiome(at).is(BiomeTags.IS_BADLANDS))name="wild_badlands_settlement";
-        }else if(!(c.getBlockEntity(at) instanceof RandomizableContainerBlockEntity))return true;
+        }else if(!(c.getBlockEntity(at) instanceof RandomizableContainerBlockEntity chest)||!hasRoom(chest,loot))return true;
         var target=new ResourceLocation("riftstrata",name);
         // No permanent 'seen' flag or progress gate. A lost record can be found again at another place.
         if(loot.stream().anyMatch(stack->target.equals(VillageWayfinding.fieldTarget(stack))))return true;
