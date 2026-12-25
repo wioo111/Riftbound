@@ -38,7 +38,7 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
     private static final Map<LevelChunkSection,Receipt> completed=Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<ServerLevel,ArrayDeque<Ready>> pending=Collections.synchronizedMap(new WeakHashMap<>());
     private record Change(BlockPos pos,BlockState before,BlockState target){}
-    private record Plan(List<Change> edits,Map<BlockPos,BlockState> snapshot,int checked){}
+    private record Plan(List<Change> edits,Map<BlockPos,BlockState> snapshot,int checked,Map<Long,Bearing> bearings){}
     private record Bearing(int low,int high){}
     private record Receipt(LostVillageProductionWitness.Witness initial,List<BoundingBox> foreign,Map<Structure,Set<Long>> references,
                            Map<Long,Bearing> bearings,Set<BlockPos> routeCells){}
@@ -64,20 +64,22 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
     private static boolean authoredColumn(LostVillageProductionStructure.Instance i,BlockPos local){
         return local.getX()>=0&&local.getX()<144&&local.getZ()>=0&&local.getZ()<144;
     }
-    private static Receipt withActualProtection(ChunkAccess target,Receipt receipt){
-        var bearings=new HashMap<Long,Bearing>();
-        for(var row:receipt.initial().footings().entrySet()){
-            var bottom=row.getKey();int y=row.getValue();
-            for(;y>=target.getMinBuildHeight();y--)if(LostVillageProductionPiece.stable(target.getBlockState(bottom.atY(y)),bottom.atY(y)))break;
-            need(y>=target.getMinBuildHeight(),"missing actual protected bearing "+bottom);
-            bearings.put(column(bottom),new Bearing(y,bottom.getY()-1));
+    private static Receipt withActualProtection(ChunkAccess target,Receipt receipt,Plan plan){
+        // Retain the exact stable native contact discovered BEFORE filling,
+        // including an extension below the earlier contact. A re-scan after
+        // fill would stop at our own masonry and lose the actual bearing.
+        var bearings=plan.bearings();
+        need(bearings.size()==receipt.initial().footings().size(),"incomplete actual protected bearings");
+        for(var old:receipt.initial().footings().entrySet()){
+            var bottom=old.getKey();var b=bearings.get(column(bottom));
+            need(b!=null&&b.low()<=old.getValue()&&b.high()==bottom.getY()-1&&LostVillageProductionPiece.stable(target.getBlockState(bottom.atY(b.low())),bottom.atY(b.low())),"missing actual protected bearing "+bottom);
         }
         var i=receipt.initial().instance();var at=i.local(new BlockPos(target.getPos().getMiddleBlockX(),i.origin().getY(),target.getPos().getMiddleBlockZ()));
         var route=new HashSet<BlockPos>();
         if(!authoredColumn(i,at))for(var c:LostVillageApproach.plan(i).cells()){
             var q=i.world(c.local());if(new ChunkPos(q).equals(target.getPos()))route.add(q);
         }
-        return new Receipt(receipt.initial(),receipt.foreign(),receipt.references(),Map.copyOf(bearings),Set.copyOf(route));
+        return new Receipt(receipt.initial(),receipt.foreign(),receipt.references(),bearings,Set.copyOf(route));
     }
     /** Called only for external-center WorldGenRegion.setBlock, with that exact
      * already-supplied target. Do not acquire any world or neighbor chunk.
@@ -124,6 +126,7 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
     private static final class Builder {
         final ChunkAccess chunk;final Receipt receipt;final boolean border;final int cap;
         final Map<BlockPos,Change> edits=new LinkedHashMap<>();final Map<BlockPos,BlockState> snapshot=new LinkedHashMap<>();
+        final Map<Long,Bearing> bearings=new HashMap<>();
         int checked;
         Builder(ChunkAccess chunk,Receipt receipt,boolean border,int cap){this.chunk=chunk;this.receipt=receipt;this.border=border;this.cap=cap;}
         boolean in(BlockPos p){return new ChunkPos(p).equals(chunk.getPos())&&(!border||boundary(p));}
@@ -175,6 +178,7 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
                 chain.add(q);
             }
             need(stableY>=chunk.getMinBuildHeight(),"no rooted final footing "+bottom);
+            bearings.put(column(bottom),new Bearing(stableY,bottom.getY()-1));
             // Exact grounded falling sediment is physically safe; do not replace stable natural land
             // or add arbitrary pillars if the earlier contact still supports the source.
             boolean gap=false;
@@ -191,7 +195,7 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
                 add(q,old,target);
             }
         }
-        Plan done(){return new Plan(List.copyOf(edits.values()),Map.copyOf(snapshot),checked);}
+        Plan done(){return new Plan(List.copyOf(edits.values()),Map.copyOf(snapshot),checked,Map.copyOf(bearings));}
     }
     private static Plan plan(ChunkAccess chunk,Receipt receipt,boolean border,int cap)throws Exception{
         var i=receipt.initial().instance();var b=new Builder(chunk,receipt,border,cap);
@@ -211,7 +215,10 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
         }else{
             for(var row:LostVillageApproach.plan(i).cells()){var q=row.local();b.check(i.world(q),row.state().rotate(i.rotation()),q);}
         }
-        for(var e:receipt.initial().footings().entrySet())b.footing(e.getKey(),e.getValue(),tile,palette);
+        for(var e:receipt.initial().footings().entrySet()){
+            var previous=receipt.bearings().get(column(e.getKey()));
+            b.footing(e.getKey(),previous==null?e.getValue():Math.min(e.getValue(),previous.low()),tile,palette);
+        }
         return b.done();
     }
     private static boolean unchanged(ChunkAccess chunk,Plan p,Receipt r){
@@ -245,7 +252,7 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
             }
             for(var e:applied)need(chunk.getBlockState(e.pos()).equals(e.target()),"native late readback "+e.pos());
             if(!applied.isEmpty())need(plan(chunk,r,false,TOP_CAP).edits().isEmpty(),"late final source/footing still divergent");
-            var protectedReceipt=withActualProtection(chunk,r);
+            var protectedReceipt=withActualProtection(chunk,r,p);
             LostVillageProductionWitness.noteLate(chunk,w);
             var k=LostVillageProductionWitness.key(chunk);if(k!=null)completed.put(k,protectedReceipt);
             LOG.info("RIFTSTRATA_LOST_VILLAGE_LATE_READBACK root={} chunk={} checked={} edits={}",w.instance().root(),center,p.checked(),applied.size());
