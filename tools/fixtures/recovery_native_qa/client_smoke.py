@@ -15,7 +15,7 @@ def main():
     assert list((game/'mods').iterdir())==[game/'mods/riftstrata-complete.jar']
     archive=v.old_synthetic_archive.resolve(strict=True);assert archive.is_relative_to(WORK.resolve())
     donor=checked_clone(archive,v.archive_sha,game/'saves/NativeQA');assert donor['cleanSave']
-    (game/'config').mkdir();(game/'config/fml.toml').write_text('versionCheck=false\n');(game/'options.txt').write_text('onboardAccessibility:false\nrenderDistance:3\nsimulationDistance:3\nmaxFps:20\nenableVsync:false\nfullscreen:false\nautoJump:false\nlang:en_us\nsoundCategory_master:0.0\n')
+    (game/'config').mkdir();(game/'config/fml.toml').write_text('versionCheck=false\n');(game/'options.txt').write_text('onboardAccessibility:false\nrenderDistance:3\nsimulationDistance:5\nmaxFps:20\nenableVsync:false\nfullscreen:false\nautoJump:false\nlang:en_us\nsoundCategory_master:0.0\n')
     cr=json.loads((D/'client-runtime-receipt.json').read_bytes());mc=json.loads((D/'metadata/1.20.1-version.json').read_bytes());fg=json.loads((D/'metadata/forge-version.json').read_bytes());idx=json.loads((D/'assets/indexes/5.json').read_bytes())
     assert cr['minecraft']==MC and cr['forge']==F and len(cr['visual'])==len(cr['visualRequests'])>1
     for k,h in cr['visual'].items():

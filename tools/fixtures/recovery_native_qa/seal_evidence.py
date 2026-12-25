@@ -43,6 +43,9 @@ def main():
     else:
         files={k:out/k for k in ('compile-classpath.txt','mapped.jar','official-receipt.json','private-complete.jar','official-build.log','observer-compile.log','observer-built/observer-manifest.json','observer-built/observer-srg.jar')if(out/k).is_file()}
         for k in ('cache-receipt.json','jdk-receipt.json','gradle-receipt.json','gecko-receipt.json','forge-receipt.json','server-runtime-receipt.json','renamer-receipt.json'):files['provenance/'+k]=WORK/k
+        for d in sorted(out.glob('density-*')):
+            for k in ('SpawnDensity.java','javac.log','fart.log','observer-manifest.json','observer-srg.jar','classes/META-INF/mods.toml'):
+                if (d/k).is_file():files[d.name+'/'+k]=d/k
         if a.failed_build:
             assert re.fullmatch('[a-f0-9]{12}',a.failed_build)
             f=WORK/('actual-'+a.failed_build)/'official-build.log';assert 'BUILD FAILED'in f.read_text();files['failed-build-'+a.failed_build+'.log']=f
