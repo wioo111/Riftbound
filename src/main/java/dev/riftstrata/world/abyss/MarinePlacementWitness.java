@@ -52,6 +52,12 @@ public final class MarinePlacementWitness {
         var answer=new Layout(type,List.copyOf(ps),HexFormat.of().formatHex(md.digest()));layouts.put(st,answer);return answer;
         }catch(NoSuchAlgorithmException e){throw new IllegalStateException(e);}
     }
+    private static int rosterIndex(StructureStart st,Layout layout,MarineAdaptivePiece p){
+        int ix=layout.pieces().indexOf(Piece.of(p));
+        if(ix<0)return -1;
+        if(p.role()!=MarineAdaptivePiece.Role.WRECK)return ix;
+        return st.getPieces().get(ix) instanceof MarineAdaptivePiece original&&original.wreckTops().equals(p.wreckTops())?ix:-1;
+    }
     /** Writer calls only after foreign-overlap guard and exact local source/readback (or genuinely empty clip). */
     public static void note(WorldGenRegion region,ProtoChunk chunk,MarineAdaptivePiece p){
         if(chunk.getClass()!=ProtoChunk.class||chunk.isUpgrading()||chunk.isOldNoiseGeneration()||chunk.getStatus().isOrAfter(ChunkStatus.FULL)||!p.validMarine())return;
@@ -61,7 +67,7 @@ public final class MarinePlacementWitness {
         if(q.toLong()!=root&&!chunk.getReferencesForStructure(target).contains(root))return;
         var c=region.getChunk(x,z,ChunkStatus.STRUCTURE_STARTS,false);if(c==null)return;
         var st=c.getStartForStructure(target);var l=exact(st,t);if(l==null||st.getChunkPos().toLong()!=root)return;
-        int ix=l.pieces().indexOf(Piece.of(p));long need=l.need(q);if(ix<0||(need&(1L<<ix))==0)return;
+        int ix=rosterIndex(st,l,p);long need=l.need(q);if(ix<0||(need&(1L<<ix))==0)return;
         var id=new Id(region.getLevel().dimension().location().toString(),t,root,q.toLong(),l.digest());
         synchronized(rows){if(rejected.contains(k))return;var r=rows.computeIfAbsent(k,u->new HashMap<>());if(!r.containsKey(id)&&r.size()>=MAX)return;
             var prev=r.get(id);r.put(id,new Progress((prev!=null&&prev.need()==need?prev.done():0)|(1L<<ix),need));}
@@ -76,7 +82,7 @@ public final class MarinePlacementWitness {
         var root=st.getChunkPos();var resident=level.getChunkSource().getChunkNow(root.x,root.z);
         if(resident==null||resident.getStartForStructure(target)!=st)return false;
         if(!root.equals(chunk.getPos())&&!chunk.getReferencesForStructure(target).contains(root.toLong()))return false;
-        var l=exact(st,t);if(l==null)return false;long need=l.need(chunk.getPos());if(need==0)return false;
+        var l=exact(st,t);if(l==null||rosterIndex(st,l,p)<0)return false;long need=l.need(chunk.getPos());if(need==0)return false;
         var id=new Id(level.dimension().location().toString(),t,root.toLong(),chunk.getPos().toLong(),l.digest());
         synchronized(rows){var r=rows.get(key(chunk));var pr=r==null?null:r.get(id);return pr!=null&&pr.need()==need&&pr.complete();}
     }
