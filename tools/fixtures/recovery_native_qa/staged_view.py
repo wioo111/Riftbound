@@ -34,9 +34,13 @@ def edits(blob,patch):
             while (tt:=u8()):k=name();val(tt,path+(k,))
         else:raise ValueError(t)
     t=u8();assert t==10;name();val(t,());assert stream.read()==b''and touched==set(patch);return bytes(out)
-def prepare(world,receipt,receipt_sha,rev):
+def prepare(world,receipt,receipt_sha,rev,diagnostic=False):
     receipt=receipt.resolve(strict=True);assert digest(receipt)==receipt_sha and receipt.is_relative_to(WORK.resolve())and not world.exists()
-    r=json.loads(receipt.read_bytes());assert r['bind']['source']==rev and r['mode']in('physical','cold')and r['passed'] and r['clean']
+    r=json.loads(receipt.read_bytes());assert r['bind']['source']==rev and r['mode']in('physical','cold')and (r['passed']or diagnostic) and r['clean']
+    if not r['passed']:
+        forensics=receipt.parent/'failed-independent-cold-anvil.json';f=json.loads(forensics.read_bytes())
+        assert diagnostic and f['diagnosticOnly']and not f['passed']and f['nativeReceiptSHA']==receipt_sha and f['root']==r['root'] and f['actualSavedPieces']==r['pieceCount']
+        assert f['exactFull']==len(r['footprint'])==f['expectedFootprint'] and f['checked']==r['witnessAudit']['expected']==r['witnessAudit']['observed'] and r['witnessAudit']['missing']==0
     orig=receipt.parent/'RecoveryBadlandsSynthetic';before=tree(orig);assert before==r['worldFiles']
     ar=receipt.parents[1]/'first-fixed-seed-authored-world.json';art=json.loads(ar.read_bytes());desc=art['descriptor'];assert r['witnessSHA']==art['tsvSHA'] and r['digest']==desc['digest']
     ox,oy,oz=desc['origin'];rot=desc['rotation']
@@ -52,4 +56,4 @@ def prepare(world,receipt,receipt_sha,rev):
     patch={('Data','SpawnX'):(3,x),('Data','SpawnY'):(3,y),('Data','SpawnZ'):(3,z),('Data','SpawnAngle'):(5,yaw),('Data','GameRules','spawnRadius'):(8,'0')}
     new=edits(raw,patch);after=nbt_lite(new)['Data'];expect=dict(old,SpawnX=x,SpawnY=y,SpawnZ=z,SpawnAngle=yaw,GameRules={**old['GameRules'],'spawnRadius':'0'})
     assert after==expect;p.write_bytes(gzip.compress(new,mtime=0));snap=tree(world);assert {k for k in snap if snap[k]!=before[k]}=={'level.dat'}and tree(orig)==before
-    return dict(source=rev,coldNativeReceipt=receipt_sha,nativeRoot=r['root'],expectedFeet=[x,y,z],yaw=yaw,actualSupport=state(y-1),clearSkyThroughY=319,changedCopyFiles=['level.dat'],unchangedOriginal=tree(orig)==before,scope='staged road spawn for visual inspection only; no general arrival or physical walking claim')
+    return dict(source=rev,diagnosticOnly=bool(diagnostic),nativePhysicalPassed=bool(r['passed']),coldNativeReceipt=receipt_sha,nativeRoot=r['root'],expectedFeet=[x,y,z],yaw=yaw,actualSupport=state(y-1),clearSkyThroughY=319,changedCopyFiles=['level.dat'],unchangedOriginal=tree(orig)==before,scope='staged road spawn for visual inspection only; no general arrival or physical walking claim')
