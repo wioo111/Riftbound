@@ -65,83 +65,20 @@ public final class ShallowLibraryStructure extends Structure {
     public static void register(IEventBus bus){TYPES.register(bus);}
     @Override public StructureType<?> type(){return TYPE.get();}
 
-    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
-        if(!pool.unwrapKey().map(k->k.location().equals(POOL)).orElse(false))return Optional.empty();
-        int ox=c.chunkPos().getMinBlockX()-1, oz=c.chunkPos().getMinBlockZ()+2;
-        // Replay only the data-independent part of vanilla Jigsaw's fresh context stream:
-        // one rotation, then its indexed draw into two equal entries. Actual Jigsaw identity,
-        // rotation and resulting world bounding box are independently checked below.
-        var preview=new WorldgenRandom(new LegacyRandomSource(0));
-        preview.setLargeFeatureSeed(c.seed(),c.chunkPos().x,c.chunkPos().z);
-        Rotation turn=Rotation.getRandom(preview);
-        int variant=preview.nextInt(2), x=variant==0?9:14;
-        BlockPos outward=point(ox,0,oz,x,-1,turn);
-        int deck=surface(c,outward), y=deck-8;
-        if(deck<64||y-1<c.heightAccessor().getMinBuildHeight()||deck+2>=c.heightAccessor().getMaxBuildHeight())return Optional.empty();
-        var center=point(ox,y+1,oz,9,11,turn);
-        if(!c.validBiome().test(c.biomeSource().getNoiseBiome(center.getX()>>2,center.getY()>>2,center.getZ()>>2,c.randomState().sampler())))
-            return Optional.empty();
-        for(int u=x-1;u<=x+1;u++) for(int z=-4;z<=0;z++){
-            var p=point(ox,y,oz,u,z,turn);var column=column(c,p);
-            if(!dryAir(column,deck)||!dryAir(column,deck+1)||z<0&&!foot(column,deck-1,p))return Optional.empty();
-        }
-        // Exclusion structure starts read the same bounded native generation context and
-        // consume their own random stream. No chunk lookup/force-load or world edits.
-        try {
-            if(!protectedSets(c,ox,y,oz,turn))return Optional.empty();
-        } catch (RuntimeException unreadableProtection) {
-            return Optional.empty();
-        }
-        // A single open roof cell is required above the seven-step stair run.
-        // Keep that opening and its immediate surface surroundings away from natural fluid.
-        for(int u=x-1;u<=x+1;u++) for(int z=3;z<=5;z++){
-            var p=point(ox,y,oz,u,z,turn);
-            var col=column(c,p);
-            for(int yy=deck;yy<=deck+2;yy++) if(!col.getBlock(yy).getFluidState().isEmpty()) return Optional.empty();
-        }
-        Set<BlockPos> closedRoof=null;
-        int slightDips=0, perimeterDips=0;
-        for(int u=0;u<19;u++)for(int z=0;z<23;z++){
-            var p=point(ox,y,oz,u,z,turn);
-            // The nine-point sampler is useful for shortlist ranking, never an acceptance check.
-            int height=surface(c,p)-deck;
-            if(height < -1 || height > 3)return Optional.empty();
-            boolean dip=height == -1;
-            if(dip){
-                // One-block terrain contour only under a verified solid courtyard roof;
-                // never use this allowance on the throat, bespoke terrain, or a large open side.
-                if(variant!=1 || !(c.chunkGenerator() instanceof NoiseBasedChunkGenerator noise)
-                        || !noise.stable(NoiseGeneratorSettings.OVERWORLD)
-                        || (u>=x-1&&u<=x+1&&z<=7) || ++slightDips>64
-                        || ((u==0||u==18||z==0||z==22)&&++perimeterDips>4))return Optional.empty();
-                if(closedRoof==null)closedRoof=closedRoof(c,variant);
-                if(!closedRoof.contains(new BlockPos(u,7,z)))return Optional.empty();
-            }
-            var column=column(c,p);
-            if(!foot(column,y-1,p))return Optional.empty();
-            for(int yy=y;yy<deck;yy++){
-                var b=column.getBlock(yy);var key=BuiltInRegistries.BLOCK.getKey(b.getBlock());
-                if(!b.getFluidState().isEmpty() || !key.getNamespace().equals("minecraft")
-                        || (!ENVELOPE.contains(key.getPath()) && !(dip&&yy==deck-1&&b.isAir())))
-                    return Optional.empty();
-            }
-        }
-        var start=new BlockPos(ox,y+1,oz);
-        var result=JigsawPlacement.addPieces(c,pool,Optional.empty(),1,start,false,Optional.empty(),32);
-        if(result.isEmpty())return Optional.empty();
-        var stub=result.get();var builder=stub.getPiecesBuilder();var pieces=builder.build().pieces();
-        if(pieces.size()!=1||!(pieces.get(0) instanceof PoolElementStructurePiece root)
-            ||!(root.getElement() instanceof SinglePoolElement element)||!root.getJunctions().isEmpty()
-            ||!root.getPosition().equals(new BlockPos(ox,y,oz))||root.getRotation()!=turn)return Optional.empty();
-        var bounds=root.getBoundingBox();
-        if(bounds.getYSpan()!=8||!((bounds.getXSpan()==19&&bounds.getZSpan()==23)||(bounds.getXSpan()==23&&bounds.getZSpan()==19)))
-            return Optional.empty();
-        var codec=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(JsonOps.INSTANCE,c.registryAccess()),element).result();
-        if(codec.isEmpty()||!codec.get().isJsonObject())return Optional.empty();
-        var json=codec.get().getAsJsonObject();
-        if(!str(json.get("location")).equals(START+variant)||!str(json.get("processors")).equals("minecraft:empty")
-                ||!str(json.get("projection")).equals("rigid"))return Optional.empty();
-        return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
+    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){return AdaptiveStockSurfaceStructure.stub(nativePlan(c,null));}
+    public AdaptiveStockSurfaceStructure.Plan nativePlan(GenerationContext c,ChunkGeneratorStructureState confined){
+        if(!(c.chunkGenerator() instanceof NoiseBasedChunkGenerator generator)||!generator.stable(NoiseGeneratorSettings.OVERWORLD)
+                ||!pool.unwrapKey().map(k->k.location().equals(POOL)).orElse(false)||pool.value().size()!=2)return AdaptiveStockSurfaceStructure.Plan.unknown();
+        int ox=c.chunkPos().getMinBlockX()-1,oz=c.chunkPos().getMinBlockZ()+2;
+        var preview=new WorldgenRandom(new LegacyRandomSource(0));preview.setLargeFeatureSeed(c.seed(),c.chunkPos().x,c.chunkPos().z);var turn=Rotation.getRandom(preview);int arm=preview.nextInt(2);
+        int originalGrade=surface(c,point(ox,0,oz,arm==0?9:14,-1,turn))-1;
+        var selected=JigsawPlacement.addPieces(c,pool,Optional.empty(),1,new BlockPos(ox,originalGrade-6,oz),false,Optional.empty(),32);
+        if(selected.isEmpty())return AdaptiveStockSurfaceStructure.Plan.unknown();
+        var stub=selected.get();var pieces=stub.getPiecesBuilder().build().pieces();
+        if(pieces.size()!=1||!(pieces.get(0) instanceof PoolElementStructurePiece root)||!root.getJunctions().isEmpty()
+                ||root.getRotation()!=turn||!root.getPosition().equals(new BlockPos(ox,originalGrade-7,oz)))return AdaptiveStockSurfaceStructure.Plan.unknown();
+        if(!c.validBiome().test(c.biomeSource().getNoiseBiome(stub.position().getX()>>2,stub.position().getY()>>2,stub.position().getZ()>>2,c.randomState().sampler())))return AdaptiveStockSurfaceStructure.Plan.absent();
+        return AdaptiveBuriedSites.plan(c,arm==0?AdaptiveSurfacePiece.Family.LIBRARY_W:AdaptiveSurfacePiece.Family.LIBRARY_E,root.getElement(),turn,originalGrade,confined);
     }
     private static Set<BlockPos> closedRoof(GenerationContext c,int variant){
         var template=c.structureTemplateManager().get(new ResourceLocation(START+variant));
