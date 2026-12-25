@@ -1232,6 +1232,21 @@ final class WayfindingTargets {
     private record DetachedHeight(int getMinBuildHeight,int getHeight)
             implements net.minecraft.world.level.LevelHeightAccessor {}
     private record DetachedPlan(boolean placementEligible,@Nullable StructureStart start){}
+    // The only consumer is the detached executor's single worker. A warm ring shares one
+    // registry-derived placement state, not one registry rebuild per candidate. A GC or
+    // the worker's 30s idle expiry releases it; never retain a ServerLevel or ChunkAccess.
+    private record PlacementContext(net.minecraft.core.RegistryAccess registry,
+            net.minecraft.world.level.chunk.ChunkGenerator generator,net.minecraft.world.level.levelgen.RandomState random,
+            long seed,net.minecraft.world.level.chunk.ChunkGeneratorStructureState state){}
+    private static final ThreadLocal<java.lang.ref.WeakReference<PlacementContext>> PLAN_CONTEXT=new ThreadLocal<>();
+    private static net.minecraft.world.level.chunk.ChunkGeneratorStructureState placementState(DetachedSurveyInputs input){
+        var ref=PLAN_CONTEXT.get();var old=ref==null?null:ref.get();
+        if(old!=null&&old.registry()==input.registry()&&old.generator()==input.generator()&&old.random()==input.random()&&old.seed()==input.seed())return old.state();
+        var state=net.minecraft.world.level.chunk.ChunkGeneratorStructureState.createForNormal(input.random(),input.seed(),
+                input.generator().getBiomeSource(),input.registry().registryOrThrow(Registries.STRUCTURE_SET).asLookup());
+        PLAN_CONTEXT.set(new java.lang.ref.WeakReference<>(new PlacementContext(input.registry(),input.generator(),input.random(),input.seed(),state)));
+        return state;
+    }
     private record DetachedSurveyInputs(net.minecraft.core.RegistryAccess registry,
             net.minecraft.world.level.chunk.ChunkGenerator generator,
             net.minecraft.world.level.levelgen.RandomState random,
@@ -1259,8 +1274,7 @@ final class WayfindingTargets {
                     &&level.getServer().getWorldData().worldGenOptions().generateStructures();
         }
         DetachedPlan plan(){
-            var state=net.minecraft.world.level.chunk.ChunkGeneratorStructureState.createForNormal(random,seed,
-                    generator.getBiomeSource(),registry.registryOrThrow(Registries.STRUCTURE_SET).asLookup());
+            var state=placementState(this);
             if(state.possibleStructureSets().stream().noneMatch(h->h.value()==set)
                     ||!set.placement().isStructureChunk(state,root.x,root.z))return new DetachedPlan(false,null);
             if(set.structures().size()==1)return new DetachedPlan(true,generate(structure));
