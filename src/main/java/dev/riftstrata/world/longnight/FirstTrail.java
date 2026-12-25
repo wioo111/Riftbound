@@ -106,13 +106,16 @@ public final class FirstTrail {
         boolean same=verified.dimension().equals(level.dimension())&&verified.position()!=null
                 && verified.position().distSqr(p)<=48*48&&clue.bounds().isInside(verified.position())
                 &&(verified.surveyRoot()==null||verified.surveyRoot()==clue.nativeRoot());
-        if (same&&verified.status()==Wayfinding.Status.ENTRANCE) {
-            DirectionCue.point(player,verified.position(),Component.translatable(PREFIX+near),ParticleTypes.ASH);
-        } else if(same&&verified.status()==Wayfinding.Status.AREA&&"generated_structure_area".equals(verified.evidence())) {
+        // The directory answer must still correspond to this exact resident
+        // structure root at the physical candidate, not another same-type site.
+        var observed=same?Wayfinding.observedOverworldSite(level,clue.logicalTarget(),verified.position(),clue.nativeRoot()):null;
+        if (observed!=null&&observed.status()==Wayfinding.Status.ENTRANCE) {
+            DirectionCue.point(player,observed.position(),Component.translatable(PREFIX+near),ParticleTypes.ASH);
+        } else if(observed!=null&&observed.status()==Wayfinding.Status.AREA&&"generated_structure_area".equals(observed.evidence())) {
             // Only an actual resolver-confirmed generated area gets a horizontal
             // bearing. Native detached predictions and unrelated roots cannot
             // masquerade as nearby ruins just because a start bounds exists.
-            DirectionCue.pointArea(player,verified.position(),Component.translatable(PREFIX+near),ParticleTypes.ASH);
+            DirectionCue.pointArea(player,observed.position(),Component.translatable(PREFIX+near),ParticleTypes.ASH);
         } else player.displayClientMessage(Component.translatable(PREFIX+fallback),true);
     }
 
