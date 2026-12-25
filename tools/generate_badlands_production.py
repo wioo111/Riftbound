@@ -62,4 +62,13 @@ for name,data in out.items():
  if check: assert p.read_bytes()==data,name
  else:p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(data)
 assert set(str(p.relative_to(O)).replace('\\','/')for p in O.rglob('*') if p.is_file())==set(out)
+# Restore only this scene's eight exact source sounds, never re-encode or modify shared index.
+audio=R/'src/main/resources/assets/riftstrata/sounds/badlands'; a_src=A/'devresources/assets/badlands_test/sounds'
+for n in ('wind','bell','chain','creak','drip','step','latch','stone'):
+ rel=f'devresources/assets/badlands_test/sounds/{n}.ogg'; data=(A/rel).read_bytes()
+ assert sha(data)==manifest[rel] and data.startswith(b'OggS'),rel
+ target=audio/f'{n}.ogg'
+ if check:assert target.read_bytes()==data,rel
+ else:audio.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
+assert {p.stem for p in audio.glob('*.ogg')}=={'wind','bell','chain','creak','drip','step','latch','stone'}
 print('BADLANDS_PRODUCTION_SOURCE', 'CHECK' if check else 'EXPORT',len(index['parts']),occupied,len(out),'bytes',sum(map(len,out.values())))

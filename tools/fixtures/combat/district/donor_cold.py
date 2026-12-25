@@ -39,8 +39,31 @@ def transformed(piece,point):
     x,y,z=point;r=piece['rotation'];need(r in ('NONE','COUNTERCLOCKWISE_90'),'unsupported marine rotation '+r)
     return (piece['PosX']+(x if r=='NONE' else z),piece['PosY']+y,piece['PosZ']+(z if r=='NONE' else -x))
 
+def require_roster(pieces):
+    root=pieces[0];u=root['MarineAsset'].split(':')[1];need(u in ('abyss/trench_living_route','abyss/thermal_living_route','abyss/trench_living_wreck_pocket_route'),'stock route variants only')
+    cx,cy,cz=root['PosX']+15,root['PosY'],root['PosZ']+14;need((cx,cz)==(ROOT[0]*16+8,ROOT[1]*16+8),'root not centered in native origin')
+    actual=[(p['MarineRole'],p['MarineAsset'].split(':')[1],p['rotation'],p['PosX']-cx,p['PosY']-cy,p['PosZ']-cz)for p in pieces]
+    for sign in (-1,1):
+        exp=[('ROOT',u,'NONE',-15,0,-14)];cs=[(0,27),(40*sign,67),(80*sign,27),(40*sign,-13),(80*sign,-53)];ks=[(40*sign,27),(80*sign,67),(80*sign,-13),(40*sign,-53)]
+        def add(role,name,x,y,z,rot='NONE'):exp.append((role,'abyss/district/'+name,rot,x,y,z))
+        for (x,z),name in zip(cs,('archive','market','foundry','ossuary','relay')):
+            add('BODY','body_'+name,x-12,12,z-12)
+            for dx,dz in ((5,5),(19,5),(5,19),(19,19)):add('SHAFT','shaft_'+('up'if dx==5 else 'down'),x-14+dx,23,z-14+dz)
+        for c,n,k in zip(cs,cs[1:],ks):
+            def face(p):return ('w'if p[0]<k[0]else'e')if p[0]!=k[0]else('n'if p[1]<k[1]else's')
+            add('TURN','turn_'+face(c)+face(n),k[0]-2,13,k[1]-2)
+            for x,z in (c,n):
+                if x==k[0]:
+                    lo=min(z+(13 if z<k[1]else -13),k[1]+(-3 if z<k[1]else 3));add('GALLERY','gallery',x-2,13,lo)
+                    for i in (5,12,19):add('MARKER','marker',x+4,13,lo+i)
+                else:
+                    need(z==k[1],'nonstraight routing');lo=min(x+(13 if x<k[0]else -13),k[0]+(-3 if x<k[0]else 3));add('GALLERY','gallery',lo,13,z+2,'COUNTERCLOCKWISE_90')
+                    for i in (5,12,19):add('MARKER','marker',lo+i,13,z+4)
+        if actual==exp:return sign
+    raise ValueError('serialized start diverges from both 62-part native layouts')
+
 def exact_geometry(jar,pieces):
-    out={};feet=set();hist=Counter();asset_hashes={};tables={};bbs=[];v0=pieces[0]
+    out={};feet=set();hist=Counter();asset_hashes={};tables={};bbs=[];require_roster(pieces)
     for piece in pieces:
         role=piece['MarineRole'];asset=piece['MarineAsset'];need(asset.startswith('riftstrata:abyss/'),'foreign template')
         k=asset.split(':',1)[1]

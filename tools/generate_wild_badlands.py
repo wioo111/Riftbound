@@ -389,12 +389,11 @@ def generated(b):
     full = "riftstrata:"+name
     out = {
         f"worldgen/structure/{name}.json": {
-            "type":"minecraft:jigsaw","biomes":"#riftstrata:has_structure/"+name,
+            # Current root uses exact full published source. Retain all legacy
+            # template/pool IDs below for already serialized native starts.
+            "type":"riftstrata:badlands_production_town","biomes":"#riftstrata:has_structure/"+name,
             "step":"surface_structures","spawn_overrides":{"monster":{"bounding_box":"piece","spawns":[
-                {"type":id,"weight":weight,"minCount":lo,"maxCount":hi} for id,weight,lo,hi in RESIDENT_SPAWNS]}},"terrain_adaptation":"beard_thin",
-            "start_pool":"riftstrata:"+template,"size":1,"start_height":{"absolute":-6},
-            "project_start_to_heightmap":"WORLD_SURFACE_WG","max_distance_from_center":48,
-            "use_expansion_hack":False},
+                {"type":id,"weight":weight,"minCount":lo,"maxCount":hi} for id,weight,lo,hi in RESIDENT_SPAWNS]}},"terrain_adaptation":"none"},
         f"worldgen/structure_set/{name}.json": {
             "structures":[{"structure":full,"weight":1}],
             "placement":{"type":"minecraft:random_spread","spacing":48,"separation":20,"salt":25701337,

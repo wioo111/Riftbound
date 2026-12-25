@@ -805,7 +805,7 @@ final class WayfindingTargets {
         if(family!=null&&type instanceof AdaptiveStockSurfaceStructure stock)return stock.matchesFamily(family);
         if(type==null||target.structure()==null)return false;
         String expected=switch(target.structure().getPath()){
-            case "expansion_mine"->"cave_mine";case "shallow_ice_temple"->"micro_ice_temple";
+            case "corruption_rift"->"adaptive_corruption_rift";case "expansion_mine"->"cave_mine";case "shallow_ice_temple"->"micro_ice_temple";
             case "shallow_library"->"shallow_library";case "expansion_prison"->"shallow_prison";
             case "expansion_corrupt_altar"->"surface_corrupt_altar";case "crimson_nest"->"crimson_nest";
             case "facility/abandoned_farm"->"abandoned_farm";case "far_rift_relay"->"far_rift_relay";
@@ -882,6 +882,70 @@ final class WayfindingTargets {
         return route.mode()==SurfaceRoute.Mode.WET?waterFoot(level,outside)&&waterFoot(level,outside.relative(route.forward()))
                 :villageWalkable(level,outside);
     }
+    /** Follow the selected original source shaft rather than a nearby look-alike.
+     * A source or route chunk which did not finish its fresh writer cannot attest a route. */
+    private static @Nullable BlockPos buriedMouth(ServerLevel l,AdaptiveSurfacePiece p,SurfaceRoute r){
+        var fs=p.nativeFamily();
+        boolean purple=fs.equals("purple_w")||fs.equals("purple_e"),
+                crimson=fs.equals("crimson_w")||fs.equals("crimson_e"),
+                micro=fs.equals("micro_ice_w")||fs.equals("micro_ice_e");
+        boolean mine=fs.equals("mine_w")||fs.equals("mine_e");
+        if(!mine&&!micro&&!purple&&!crimson)return null;
+        var seen=new HashSet<ChunkPos>();
+        java.util.function.Predicate<BlockPos> witnessed=at->{
+            var c=new ChunkPos(at);if(seen.contains(c))return true;
+            if(!surfaceWitness(l,p,at))return false;
+            seen.add(c);return true;
+        };
+        if(mine){
+            // Original front, rear and west-variant side openings are not interchangeable.
+            var ports=fs.equals("mine_w")?new int[][]{{8,-1,0,1},{8,23,0,-1},{19,15,-1,0}}
+                    :new int[][]{{12,-1,0,1},{8,23,0,-1}};
+            for(var q:ports){
+                if(!r.start().equals(p.world(new BlockPos(q[0],0,q[1]))))continue;
+                var front=p.world(new BlockPos(q[0]+q[2],1,q[1]+q[3]));
+                if(!is(l,front.below(),Blocks.DEEPSLATE_BRICKS))continue;
+                for(int n=1;n<=3;n++){
+                    var feet=p.world(new BlockPos(q[0]+n*q[2],1,q[1]+n*q[3]));
+                    if(!witnessed.test(feet)||!walkable(l,feet))return null;
+                }
+                return front;
+            }
+            return null;
+        }
+        int x=micro&&fs.equals("micro_ice_w")?2:9;
+        // head X/Z, authored top/bottom Y, outward source deck X/Z, length, ladder facing.
+        int[][] heads=purple?new int[][]{{10,7,25,9,1,0,21,0},{20,16,25,9,-1,0,21,1}}
+                :crimson?new int[][]{{14,4,110,94,0,1,27,2},{20,25,110,94,0,-1,26,3}}
+                :new int[][]{{x,3,5,1,0,-1,4,fs.equals("micro_ice_w")?0:2}};
+        var faces=new net.minecraft.core.Direction[]{net.minecraft.core.Direction.EAST,net.minecraft.core.Direction.WEST,
+                net.minecraft.core.Direction.SOUTH,net.minecraft.core.Direction.NORTH};
+        for(var h:heads){
+            var end=p.world(new BlockPos(h[0]+h[4]*h[6],h[2],h[1]+h[5]*h[6]));
+            var head=p.world(new BlockPos(h[0],h[2],h[1]));
+            if(!end.equals(r.start()))continue;
+            var facing=p.getRotation().rotate(faces[h[7]]);
+            for(int n=1;n<h[6];n++){
+                var floor=p.world(new BlockPos(h[0]+n*h[4],h[2],h[1]+n*h[5]));
+                if(!witnessed.test(floor)||!is(l,floor,purple?Blocks.COBBLED_DEEPSLATE:crimson?Blocks.MUD_BRICKS:Blocks.PACKED_ICE)
+                        ||!walkable(l,floor.above()))return null;
+            }
+            if(!witnessed.test(head)||!air(l,head.above())||!air(l,head.above(2)))return null;
+            for(int y=h[3];y<=h[2];y++){
+                var at=p.world(new BlockPos(h[0],y,h[1]));
+                var state=existing(l,at);var back=at.relative(facing.getOpposite());
+                if(state==null||!state.is(Blocks.LADDER)||state.getValue(net.minecraft.world.level.block.LadderBlock.FACING)!=facing
+                        ||!witnessed.test(back)||!footing(l,back))return null;
+            }
+            var bottom=p.world(new BlockPos(h[0],h[3],h[1]));
+            for(var d:net.minecraft.core.Direction.Plane.HORIZONTAL){
+                var out=bottom.relative(d);
+                if(p.authoredBox().isInside(out)&&witnessed.test(out)&&walkable(l,out))return head;
+            }
+        }
+        return null;
+    }
+
     private static @Nullable BlockPos adaptiveSurfaceEntrance(ServerLevel level,Target target,AdaptiveSurfacePiece piece,BlockPos origin){
         BlockPos best=null;
         for(var route:piece.approaches()){
@@ -908,6 +972,10 @@ final class WayfindingTargets {
             }
             if(entry!=null&&inner!=null&&surfaceWitness(level,piece,entry)&&surfaceWitness(level,piece,inner)
                     &&adaptiveRouteOpen(level,piece,route))best=nearest(origin,best,entry);
+            if(entry==null&&route.external()){
+                var buried=buriedMouth(level,piece,route);
+                if(buried!=null&&adaptiveRouteOpen(level,piece,route))best=nearest(origin,best,buried);
+            }
         }
         return best;
     }
@@ -1302,10 +1370,10 @@ final class WayfindingTargets {
         if("riftstrata:adaptive_surface_piece".equals(piece.getString("id"))){
             if(!currentSurfaceType(level,t))return null;
             var identity=AdaptiveSurfacePiece.storedIdentity(piece).filter(id->id.root().equals(candidate)
-                    &&id.nativeFamily().equals(modernFamily(t))).orElse(null);
+                    &&id(id.family().id).equals(t.structure())&&(modernFamily(t)==null||id.nativeFamily().equals(modernFamily(t)))).orElse(null);
             if(identity==null)return null;
             var context=net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext.fromLevel(level);
-            if(AdaptiveSurfacePiece.readStored(context,candidate,modernFamily(t),piece).isEmpty())return null;
+            if(AdaptiveSurfacePiece.readStored(context,candidate,identity.nativeFamily(),piece).isEmpty())return null;
             var site=new BlockPos(candidate.getMiddleBlockX(),64,candidate.getMiddleBlockZ());
             var center=identity.authoredBox().getCenter();
             if(level.isOutsideBuildHeight(site)||level.isOutsideBuildHeight(center)
