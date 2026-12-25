@@ -124,6 +124,22 @@ def sorting():
   for z in (-43,-29):beam(m,x,z,9,14);m.lamp(x,13,z)
  for x,z in ((-43,-32),(-39,-32),(-31,-32),(-27,-32)):m.put(x,9,z,'blast_furnace',{'facing':'south','lit':'false'})
  deck(m,-48,-40,-48,-43,11,'dark_oak_planks');ramp(m,(-51,-45),(-48,-45),9,11)
+ # Actual three ore grading bays in the northern hall, low divider
+ # walls funnel material to the furnace side while the rail lane remains open.
+ for x0,x1 in ((-47,-43),(-39,-35),(-31,-27)):
+  for x in range(x0,x1+1):
+   m.put(x,9,-45,'cobbled_deepslate');m.put(x,9,-44,'deepslate_iron_ore'if x%2 else'deepslate')
+  for x in (x0,x1):
+   for z in (-44,-42,-41):
+    m.put(x,9,z,'deepslate_bricks')
+   m.put(x,10,-44,'stripped_dark_oak_log',{'axis':'y'})
+  for x in range(x0,x1+1):
+   m.put(x,11,-44,'stripped_dark_oak_log',{'axis':'x'})
+ for x,z in ((-46,-40),(-38,-40),(-30,-40)):m.put(x,9,z,'blast_furnace',{'facing':'south','lit':'false'})
+ # Real lateral sorting ledge and drop bins behind the raised tool deck.
+ for x,z in product(range(-24,-19),range(-48,-42)):m.step(x,10,z,'dark_oak_planks')
+ ramp(m,(-24,-41),(-24,-43),8,10)
+ m.node('ore grading station',-36,9,-39);m.node('loading ledge',-22,11,-45)
  m.cache('sorted ore',-45,9,-33,'ore');m.cache('mezzanine tools',-42,12,-46,'tools')
  m.actor('iron_mask_prisoner',-22,9,-34);m.node('upper sorting deck',-44,12,-45);m.node('sorting lane',-35,9,-34)
  return m
@@ -139,6 +155,19 @@ def railhead():
  ramp(m,(56,-31),(59,-31),17,19)
  for x,z,n in ((37,-40,'anvil'),(40,-40,'smithing_table'),(43,-40,'grindstone'),(37,-37,'crafting_table')):
   props={'facing':'south'}if n=='anvil'else{'face':'floor','facing':'south'}if n=='grindstone'else None;m.put(x,17,z,n,props)
+ # Actual loading platform distinct from the sorting/furnace hall:
+ # recessed loading rails with a higher plank deck and two stopping bays.
+ for z in range(-49,-42):
+  for x in range(61,68):m.step(x,18,z,'dark_oak_planks')
+ ramp(m,(60,-44),(62,-44),16,18)
+ for z in (-48,-44):
+  for x in range(62,67):m.put(x,19,z,'stripped_dark_oak_log',{'axis':'x'})
+ for x,z in ((61,-49),(67,-49),(61,-43),(67,-43)):
+  beam(m,x,z,19,22);m.put(x,23,z,'cut_copper')
+ for x in range(61,68):m.put(x,23,-49,'stripped_dark_oak_log',{'axis':'x'})
+ for z in range(-43,-40):m.put(50,17,z,'powered_rail',{'shape':'north_south','powered':'false','waterlogged':'false'})
+ for x,z in ((53,-48),(53,-44),(53,-40)):m.put(x,17,z,'dark_oak_planks')
+ m.node('raised dispatch platform',64,19,-46)
  m.cache('rail dispatch',37,17,-38,'rail');m.cache('upper loading stores',65,20,-33,'ore')
  m.actor('lampless_watchman',43,17,-44);m.node('rail platform',49,17,-35);m.node('load gallery',64,20,-32)
  return m
@@ -156,6 +185,28 @@ def east_gallery():
  for x in (30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46):
   for z in (14,15,16):m.step(x,0,z)
  for x,z in ((35,0),(42,8),(63,20),(65,30)):beam(m,x,z,-7,19);m.lamp(x,4,z)
+ # Distinct extraction galleries built into the tall eastern cliff:
+ # low, stepped mineral alcoves and visible quarry buttress above them.
+ for x,z in product(range(65,71),range(16,21)):m.step(x,0,z,'polished_deepslate')
+ for x in (69,70,71):
+  for z in range(16,21):
+   for y in range(-7,1):m.put(x,y,z,'deepslate')
+   for y in range(1+(71-x),5+(71-x)):
+    m.put(x,y,z,'deepslate_iron_ore'if (y+z)%4==0 else'deepslate')
+ for z in (16,20):
+  for y in range(1,6):m.put(67,y,z,'chiseled_deepslate'if y==5 else'deepslate_bricks')
+ for z in range(16,21):m.put(67,5,z,'deepslate_bricks')
+ for y in range(1,5):m.put(69,y,18,'deepslate_copper_ore'if y%2 else'deepslate')
+ # Lower alternate quarry shelf is an actual stepped walk, with a
+ # buttressed ore face rooted to the lower hall slab, not a plain wall.
+ for x,z in product(range(64,70),range(27,34)):m.step(x,-5,z,'polished_deepslate')
+ ramp(m,(63,30),(66,30),-8,-5,3)
+ for x,z in product(range(68,71),range(27,34)):
+  for y in range(-7,-5):m.put(x,y,z,'deepslate')
+  for y in range(-4+(70-x),2):m.put(x,y,z,'deepslate_iron_ore'if (y+z)%5==0 else'deepslate')
+ for x,z in ((64,27),(64,33),(68,27),(68,33)):beam(m,x,z,-4,5)
+ for z in range(27,34):m.put(68,5,z,'stripped_dark_oak_log',{'axis':'z'})
+ m.node('mid cliff ore face',66,1,18);m.node('lower quarry ledge',66,-4,31)
  m.cache('switchback reserve',64,1,22,'tools');m.cache('bottom stores',60,-7,32,'ore')
  m.actor('acid_beetle',57,1,20);m.actor('corrosion_wing',58,-7,29)
  for p in ((50,17,-7),(38,9,0),(47,1,15),(50,-7,34)):m.node('switch_'+str(p),*p)
@@ -202,6 +253,28 @@ def ore_hall():
    if z%5==0:m.put(x,-10,z,'deepslate_copper_ore')
  for x,z in ((-49,42),(-39,49),(-29,57),(-21,64)):beam(m,x,z,-11,-6);m.lamp(x,-7,z)
  for z in range(40,65):m.put(-34,-11,z,'rail',{'shape':'north_south','waterlogged':'false'})
+ # Actual ore extraction cul-de-sacs with stepped exposed mineral
+ # faces, short timber-supported headings and an elevated loading bay.
+ # Breaks the source's square floor while keeping every lateral bypass.
+ for x,z in product(range(-54,-50),range(41,48)):
+  if x==-51 and z in (44,45,46):continue
+  for y in range(-11,-7+(x+54)):
+   m.put(x,y,z,'deepslate_iron_ore'if (y+z+x)%5==0 else'deepslate')
+ for z in (42,47):
+  for y in range(-11,-6):m.put(-50,y,z,'stripped_dark_oak_log',{'axis':'y'})
+ for z in range(42,48):m.put(-50,-6,z,'stripped_dark_oak_log',{'axis':'z'})
+ for x,z in product(range(-45,-40),range(63,68)):m.step(x,-10,z,'dark_oak_planks')
+ ramp(m,(-43,61),(-43,63),-12,-10)
+ for x in (-44,-43,-42):m.cells.pop((x,-13,61),None) # first stair sits on original native floor footprint
+ for x,z in ((-45,67),(-41,67),(-45,64),(-41,64)):
+  beam(m,x,z,-9,-6);m.put(x,-5,z,'deepslate_bricks')
+ for x in range(-45,-40):m.put(x,-5,67,'stripped_dark_oak_log',{'axis':'x'})
+ for x,z in ((-44,66),(-42,66)):m.put(x,-9,z,'deepslate_copper_ore')
+ for x,z in product(range(-25,-20),range(40,44)):
+  for y in range(-11,-8):m.put(x,y,z,'deepslate_copper_ore'if (x+y+z)%4==0 else'deepslate')
+ for x in range(-25,-20):m.put(x,-7,44,'stripped_dark_oak_log',{'axis':'x'})
+ for x in (-25,-21):beam(m,x,44,-11,-8)
+ m.node('western rock-cut ore mouth',-49,-11,45);m.node('raised ore loading bay',-43,-9,64)
  m.cache('ore face reserve',-51,-11,59,'ore');m.cache('rear support stock',-21,-11,60,'tools')
  m.actor('silent_miner',-43,-11,51);m.actor('crag_burrower',-22,-11,48)
  m.node('ore bypass',-34,-11,54);m.node('rear mining face',-24,-11,63)

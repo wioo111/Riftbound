@@ -18,7 +18,7 @@
             72
           ]
         ],
-        "standing": 11349,
+        "standing": 11217,
         "sourceCaches": 15,
         "sourceActors": 12
       },
@@ -147,6 +147,16 @@
             ]
           },
           "nodes": {
+            "ore grading station": [
+              -36,
+              9,
+              -39
+            ],
+            "loading ledge": [
+              -22,
+              11,
+              -45
+            ],
             "upper sorting deck": [
               -44,
               12,
@@ -158,7 +168,7 @@
               -34
             ]
           },
-          "sha256": "4dc6710f5061574a7ff291aabb434443d08e0536b5943d77db7f3d5f2ec363ad"
+          "sha256": "6c11a3eee422b61e041ffc2c639dd56044e0118bdc33678bbfbef52a4d164a0a"
         },
         {
           "asset": "riftstrata:reshape/mine/northeast_rail_platform",
@@ -196,6 +206,11 @@
             ]
           },
           "nodes": {
+            "raised dispatch platform": [
+              64,
+              19,
+              -46
+            ],
             "rail platform": [
               49,
               17,
@@ -207,7 +222,7 @@
               -32
             ]
           },
-          "sha256": "fc78800fc94a59045651b6923857df6221df5637d3bcb65b703849d82876f28e"
+          "sha256": "c1c106b30fa2bc789e072b4ee8138b931248570297aab9c6d597e1fedc046b28"
         },
         {
           "asset": "riftstrata:reshape/mine/eastern_switchback_gallery",
@@ -253,6 +268,16 @@
             ]
           },
           "nodes": {
+            "mid cliff ore face": [
+              66,
+              1,
+              18
+            ],
+            "lower quarry ledge": [
+              66,
+              -4,
+              31
+            ],
             "switch_(50, 17, -7)": [
               50,
               17,
@@ -274,7 +299,7 @@
               34
             ]
           },
-          "sha256": "e1752341697ca14d259b16af2d62401ecbb67b256d9fae58f4285d29df41f34c"
+          "sha256": "ce6c558c8a3aa5e6e4e3dbba93eb9d4ab0ccb6c3a5abfab01dbb86fb756163bc"
         },
         {
           "asset": "riftstrata:reshape/mine/south_deep_shaft",
@@ -379,6 +404,16 @@
             ]
           },
           "nodes": {
+            "western rock-cut ore mouth": [
+              -49,
+              -11,
+              45
+            ],
+            "raised ore loading bay": [
+              -43,
+              -9,
+              64
+            ],
             "ore bypass": [
               -34,
               -11,
@@ -390,7 +425,7 @@
               63
             ]
           },
-          "sha256": "c7ceec3a629f8cf7f0e324071dee9f111f4d30a7f5edafde1d2b595654f83869"
+          "sha256": "f70a0565a970d5293e5d89f35eaf532feee7d8362d2404bfd0949b3b7d37e7e7"
         },
         {
           "asset": "riftstrata:reshape/mine/southeast_deep_chamber",
@@ -817,7 +852,7 @@
             72
           ]
         ],
-        "standing": 11289,
+        "standing": 11157,
         "sourceCaches": 15,
         "sourceActors": 12
       },
@@ -946,6 +981,16 @@
             ]
           },
           "nodes": {
+            "ore grading station": [
+              -36,
+              9,
+              -39
+            ],
+            "loading ledge": [
+              -22,
+              11,
+              -45
+            ],
             "upper sorting deck": [
               -44,
               12,
@@ -957,7 +1002,7 @@
               -34
             ]
           },
-          "sha256": "4dc6710f5061574a7ff291aabb434443d08e0536b5943d77db7f3d5f2ec363ad"
+          "sha256": "6c11a3eee422b61e041ffc2c639dd56044e0118bdc33678bbfbef52a4d164a0a"
         },
         {
           "asset": "riftstrata:reshape/mine/northeast_rail_platform",
@@ -995,6 +1040,11 @@
             ]
           },
           "nodes": {
+            "raised dispatch platform": [
+              64,
+              19,
+              -46
+            ],
             "rail platform": [
               49,
               17,
@@ -1006,7 +1056,7 @@
               -32
             ]
           },
-          "sha256": "fc78800fc94a59045651b6923857df6221df5637d3bcb65b703849d82876f28e"
+          "sha256": "c1c106b30fa2bc789e072b4ee8138b931248570297aab9c6d597e1fedc046b28"
         },
         {
           "asset": "riftstrata:reshape/mine/eastern_switchback_gallery",
@@ -1052,6 +1102,16 @@
             ]
           },
           "nodes": {
+            "mid cliff ore face": [
+              66,
+              1,
+              18
+            ],
+            "lower quarry ledge": [
+              66,
+              -4,
+              31
+            ],
             "switch_(50, 17, -7)": [
               50,
               17,
@@ -1073,7 +1133,7 @@
               34
             ]
           },
-          "sha256": "e1752341697ca14d259b16af2d62401ecbb67b256d9fae58f4285d29df41f34c"
+          "sha256": "ce6c558c8a3aa5e6e4e3dbba93eb9d4ab0ccb6c3a5abfab01dbb86fb756163bc"
         },
         {
           "asset": "riftstrata:reshape/mine/south_deep_shaft",
@@ -1178,6 +1238,16 @@
             ]
           },
           "nodes": {
+            "western rock-cut ore mouth": [
+              -49,
+              -11,
+              45
+            ],
+            "raised ore loading bay": [
+              -43,
+              -9,
+              64
+            ],
             "ore bypass": [
               -34,
               -11,
@@ -1189,7 +1259,7 @@
               63
             ]
           },
-          "sha256": "c7ceec3a629f8cf7f0e324071dee9f111f4d30a7f5edafde1d2b595654f83869"
+          "sha256": "f70a0565a970d5293e5d89f35eaf532feee7d8362d2404bfd0949b3b7d37e7e7"
         },
         {
           "asset": "riftstrata:reshape/mine/southeast_deep_chamber",
