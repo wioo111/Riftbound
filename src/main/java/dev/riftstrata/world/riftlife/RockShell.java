@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -38,6 +39,7 @@ public final class RockShell extends PathfinderMob implements GeoEntity {
     private static final RawAnimation GUARD = RawAnimation.begin().thenLoop("guard");
     private final AnimatableInstanceCache animations = GeckoLibUtil.createInstanceCache(this);
     private int guardTicks,recovery;
+    private boolean scaleChosen;
     private int phaseAge, restUntil, vibrationUntil, nextRest, alarmUntil, nextVoice;
     static float stableSize(long id){return .9F+.2F*Math.floorMod(id,1001)/1000F;}
     public float bodyScale(){return entityData==null||!entityData.hasItem(SIZE)?1F:entityData.get(SIZE);}
@@ -82,6 +84,34 @@ public final class RockShell extends PathfinderMob implements GeoEntity {
         entityData.define(POSTURE,ACTIVE);entityData.define(SIZE,1F);
     }
 
+    @Override public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        if (scaleChosen) tag.putFloat("RockShellScale", bodyScale());
+        else tag.remove("RockShellScale");
+    }
+
+    @Override public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        float saved = tag.getFloat("RockShellScale");
+        scaleChosen = tag.contains("RockShellScale", 5) && Float.isFinite(saved);
+        entityData.set(SIZE, scaleChosen ? Math.max(.9F, Math.min(1.1F, saved)) : 1F);
+    }
+
+    private void chooseScale() {
+        if (scaleChosen) return;
+        scaleChosen = true; // keep a safe 1.0 fallback across reload, as with the wreck hermit
+        float wanted = stableSize(getUUID().getLeastSignificantBits());
+        var fit = EntityDimensions.scalable(.94F*wanted, .75F*wanted).makeBoundingBox(position());
+        // Include the one-block collision-shape search margin, rejecting unloaded boundaries.
+        var margin = fit.inflate(1.0);
+        double maxX = margin.maxX - 1e-5, maxZ = margin.maxZ - 1e-5;
+        if (!level().hasChunkAt(BlockPos.containing(margin.minX, margin.minY, margin.minZ))
+                || !level().hasChunkAt(BlockPos.containing(margin.minX, margin.minY, maxZ))
+                || !level().hasChunkAt(BlockPos.containing(maxX, margin.minY, margin.minZ))
+                || !level().hasChunkAt(BlockPos.containing(maxX, margin.minY, maxZ))) return;
+        if (level().noCollision(this, fit)) entityData.set(SIZE, wanted);
+    }
+
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new Goal() {
@@ -114,7 +144,7 @@ public final class RockShell extends PathfinderMob implements GeoEntity {
     }
     @Override protected void customServerAiStep(){
         super.customServerAiStep();
-        if(tickCount==1)entityData.set(SIZE,stableSize(getUUID().getLeastSignificantBits()));
+        chooseScale();
         if(recovery>0)--recovery;
         if(guardTicks>0&&(--guardTicks==0||isInWater())){
             guardTicks=0;recovery=75;entityData.set(TUCKED,false);

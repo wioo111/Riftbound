@@ -5,6 +5,7 @@ import gzip
 import json
 import struct
 from pathlib import Path
+from exploration_reward_loot import with_bonus
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
 DATA = ROOT / "data/riftstrata"
@@ -357,9 +358,9 @@ def loot(name, items):
             spec["functions"] = [{"function": M+"set_count","count": {"type": M+"uniform",
                                     "min": minimum, "max": maximum}}]
         return spec
-    json_file(DATA / "loot_tables/chests" / f"{name}.json", {
+    json_file(DATA / "loot_tables/chests" / f"{name}.json", with_bonus(name, {
         "type": M+"chest", "pools":[{"rolls":{"type":M+"uniform","min":2,"max":3},
-                                   "entries":[entry(x) for x in items]}]})
+                                   "entries":[entry(x) for x in items]}]}))
 
 
 def main():

@@ -21,14 +21,14 @@ import net.minecraft.world.phys.Vec3;
 
 abstract class LongNightBeast extends WildMonster {
     enum Profile {
-        WENDIGO("wendigo", 26,.29,6,17, 24,36, 9),
-        WRAITH("wraith", 18,.24,4,15, 22,30, 4),
-        COFFIN("coffin_revenant", 25,.22,5,11, 16,28, 2.7),
-        WOLF("werewolf", 27,.29,6,15, 17,34, 6),
-        MIMIC("mimic", 17,.25,4,13, 22,34, 4.5),
-        HAG("night_hag", 19,.22,4,14, 28,38, 7),
-        DROWNER("drowner", 20,.23,4,13, 18,42, 3.0),
-        SHRIEKER("shriek_wraith", 17,.23,3,14, 30,65, 8);
+        WENDIGO("wendigo", 34,.29,9,17, 24,36, 9),
+        WRAITH("wraith", 24,.24,7,15, 22,30, 2.48),
+        COFFIN("coffin_revenant", 32,.22,8,11, 16,28, 2.48),
+        WOLF("werewolf", 34,.29,9,15, 17,34, 6),
+        MIMIC("mimic", 23,.25,7,13, 22,34, 2.48),
+        HAG("night_hag", 24,.22,5,14, 28,38, 7),
+        DROWNER("drowner", 25,.23,7,13, 18,42, 2.8),
+        SHRIEKER("shriek_wraith", 21,.23,5,14, 30,65, 8);
         final String id; final double health,speed,damage,range,reach; final int windup,recovery;
         Profile(String id,double health,double speed,double damage,double range,int windup,int recovery,double reach) {
             this.id=id; this.health=health; this.speed=speed; this.damage=damage; this.range=range;
@@ -71,6 +71,7 @@ abstract class LongNightBeast extends WildMonster {
     protected void release(LivingEntity target, Vec3 direction) { hitNear(target,2.48); }
     protected void duringWindup(LivingEntity target) {}
     protected boolean wantsAttack() { return true; }
+    protected double attackStartRange() { return profile().reach; }
     protected boolean continuousSight() { return true; }
     protected boolean toleratesGlass() { return false; }
     final boolean visibleForAction(LivingEntity target, double range) {
@@ -133,7 +134,7 @@ abstract class LongNightBeast extends WildMonster {
                     cue("action",.7f);
                     release(victim,facing);
                 }
-            } else if (visibleForAction(target,profile().reach)) {
+            } else if (visibleForAction(target,attackStartRange())) {
                 getNavigation().stop();
                 getLookControl().setLookAt(target,35,25);
                 committed=target;
@@ -199,6 +200,26 @@ abstract class LongNightBeast extends WildMonster {
         private static final net.minecraft.network.syncher.EntityDataAccessor<Byte> TREE_FACE =
                 net.minecraft.network.syncher.SynchedEntityData.defineId(Wendigo.class,net.minecraft.network.syncher.EntityDataSerializers.BYTE);
         private long traceUntil;
+        private Vec3 completedEnd;
+        private double completedHorizontalSq;
+        private int completedTick=Integer.MIN_VALUE;
+        private boolean completedGroundedNav;
+        @Override public void tick(){
+            if(level().isClientSide){super.tick();return;}
+            Vec3 before=position();
+            boolean groundedBefore=onGround()&&hurtTime==0, navBefore=!getNavigation().isDone();
+            super.tick();
+            completedEnd=position();
+            completedHorizontalSq=completedEnd.subtract(before).horizontalDistanceSqr();
+            completedTick=tickCount;
+            completedGroundedNav=groundedBefore&&onGround()&&hurtTime==0&&(navBefore||!getNavigation().isDone())
+                    &&Math.abs(completedEnd.y-before.y)<=1.25;
+        }
+        boolean walkedLastTick(){
+            return completedEnd!=null&&completedTick==tickCount-1&&completedGroundedNav&&onGround()
+                    &&!preparing()&&!isPassenger()&&hurtTime==0&&completedHorizontalSq>=.0025&&completedHorizontalSq<=1
+                    &&position().distanceToSqr(completedEnd)<=1e-6;
+        }
         @Override protected void defineSynchedData(){super.defineSynchedData();entityData.define(TREE,java.util.Optional.empty());entityData.define(BONES,java.util.Optional.empty());entityData.define(TREE_FACE,(byte)0);}
         java.util.Optional<BlockPos> treeTrace(){return entityData.get(TREE);}
         java.util.Optional<BlockPos> boneTrace(){return entityData.get(BONES);}
@@ -283,11 +304,25 @@ abstract class LongNightBeast extends WildMonster {
     static final class Wraith extends LongNightBeast {
         private Vec3 fleeFrom;
         private int fleeTicks;
+        // The actual manifest sample lasts .43s (at the existing pitch range
+        // its longest playback fits inside 10t); avoid an overlapping alert.
+        private long lastManifest=Long.MIN_VALUE;
         Wraith(EntityType<? extends Monster> type,Level level){super(type,level);}
         @Override Profile profile(){return Profile.WRAITH;}
         @Override public MobType getMobType(){return MobType.UNDEAD;}
+        private void revealThreat(){
+            boolean wasInvisible=isInvisible();
+            setInvisible(false);
+            if(wasInvisible){
+                lastManifest=level().getGameTime();
+                WraithPresence.manifested(this);
+            }
+        }
         @Override protected void announce(LivingEntity t){
-            setInvisible(false); WraithPresence.manifested(this); super.announce(t);
+            revealThreat();
+            long now=level().getGameTime();
+            if(lastManifest==Long.MIN_VALUE || now-lastManifest>=12)super.announce(t);
+            else triggerAnim("body","listen"); // same real windup animation, no stacked audio
         }
         @Override public boolean hurt(DamageSource source,float value){
             if(source.getDirectEntity() instanceof dev.riftstrata.world.wildweapons.WildArrow arrow
@@ -298,9 +333,13 @@ abstract class LongNightBeast extends WildMonster {
         }
         @Override protected boolean wantsAttack() { return fleeTicks <= 0; }
         void revealAndRetreat(Vec3 at){fleeFrom=at; fleeTicks=40; setInvisible(false); interrupt(60); setTarget(null); cue("alert",.7f);}
+        @Override public void tick(){
+            super.tick();
+            // ServerLevel snapshots xo/zo before tick; sample completed native travel.
+            if(!level().isClientSide)WraithPresence.tick(this);
+        }
         @Override protected void customServerAiStep(){
             super.customServerAiStep();
-            WraithPresence.tick(this);
             if(fleeTicks>0){
                 if(--fleeTicks%9==0){
                     Vec3 offset=position().subtract(fleeFrom).multiply(1,0,1).normalize().scale(5);
@@ -312,11 +351,20 @@ abstract class LongNightBeast extends WildMonster {
             }
             if(tickCount%10==0){
                 var target=getTarget();
-                setInvisible(target!=null && !preparing() && !recovering() && distanceToSqr(target)>20);
+                boolean hide=target!=null && !preparing() && !recovering() && distanceToSqr(target)>20;
+                if(hide)setInvisible(true);
+                else if(isInvisible()){
+                    // A real near, visible threat may become apparent just
+                    // before the original attack range; a lost or hidden
+                    // target instead restores normal visibility silently.
+                    if(visible(target,Math.sqrt(20)))revealThreat();
+                    else setInvisible(false);
+                }
             }
         }
     }
     static final class Coffin extends LongNightBeast {
+        private final CoffinPresence presence=new CoffinPresence();
         Coffin(EntityType<? extends Monster> type,Level level){super(type,level);}
         @Override Profile profile(){return Profile.COFFIN;}
         @Override public MobType getMobType(){return MobType.UNDEAD;}
@@ -326,13 +374,18 @@ abstract class LongNightBeast extends WildMonster {
             if(axe || fire) interrupt(44);
             else if(!recovering() && !preparing() && source.getSourcePosition()!=null){
                 Vec3 relative=source.getSourcePosition().subtract(position()).multiply(1,0,1).normalize();
-                if(Vec3.directionFromRotation(0,yBodyRot).dot(relative)>.45){CoffinPresence.guardKnock(this);return false;}
+                if(Vec3.directionFromRotation(0,yBodyRot).dot(relative)>.45){presence.guardKnock(this);return false;}
             }
             boolean hit=super.hurt(source,value);
-            if(axe||fire)CoffinPresence.breakCue(this,fire);
+            if(axe||fire)presence.breakCue(this,fire);
             return hit;
         }
-        @Override protected void customServerAiStep(){super.customServerAiStep();CoffinPresence.walk(this);}
+        @Override public void tick(){
+            super.tick();
+            // ServerLevel snapshots xo/zo before tick; native travel occurs after
+            // customServerAiStep. Only the completed move can leave a trail.
+            if(!level().isClientSide)presence.walk(this);
+        }
     }
     static final class Mimic extends LongNightBeast {
         static final int MASK=0, LURE=1, TURN=2, EXPOSED=3;
@@ -344,7 +397,8 @@ abstract class LongNightBeast extends WildMonster {
             IDLE=loop("idle"), WALK=loop("walk"), LEFT_IDLE=loop("idle_left"), LEFT_WALK=loop("walk_left"), LURE_POSE=loop("lure"),
             OPEN_IDLE=loop("exposed_idle"), CRAWL=loop("crawl"),
             DEATH_OPEN=software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlayAndHold("death_exposed");
-        private final SoundMemory footfalls=new SoundMemory(this,SoundMemory.Category.STEP,SoundMemory.Category.ACTION);
+        // Door/animal samples are owned by MimicEcho; unrelated ACTION must not replace a real STEP.
+        private final SoundMemory footfalls=new SoundMemory(this,true,SoundMemory.Category.STEP);
         private final net.minecraft.world.level.gameevent.DynamicGameEventListener<SoundMemory> ears =
             new net.minecraft.world.level.gameevent.DynamicGameEventListener<>(footfalls);
         private MimicEcho.Voice heard, opening;
@@ -355,6 +409,9 @@ abstract class LongNightBeast extends WildMonster {
         private java.util.UUID witness;
         private float lockedYaw;
         private int stationary, priorMoving;
+        // A true accepted player STEP must accompany the observed walk/stop.
+        // Transient only: no additional listener, persistence or timing system.
+        private long witnessStepAt=Long.MIN_VALUE, motionAfter;
         private boolean extraStep, sheepReply;
 
         Mimic(EntityType<? extends Monster> type,Level level){super(type,level);}
@@ -386,13 +443,31 @@ abstract class LongNightBeast extends WildMonster {
         }
         // Keep the baseline village pressure goal; native player combat now begins after the staged reveal.
         @Override void visibleTargets() {}
-        @Override protected boolean wantsAttack(){return form()==EXPOSED || form()==MASK && getTarget() instanceof Villager;}
+        boolean wantsAttack(LivingEntity prospective){return form()==EXPOSED || form()==MASK && prospective instanceof Villager;}
+        @Override protected boolean wantsAttack(){return wantsAttack(getTarget());}
         @Override protected software.bernie.geckolib.core.animation.RawAnimation deathAnimation(){
             return isDeadOrDying() && form()==EXPOSED?DEATH_OPEN:super.deathAnimation();
         }
         private boolean validWitness(Player p,double range){
             return p!=null && validPlayer(p) && p.level()==level() && p.onGround()
                 && distanceToSqr(p)<=range*range && hasLineOfSight(p);
+        }
+        private boolean quietWitness(Player p){
+            return p.isCrouching() || dev.riftstrata.world.relics.WildRelics.movementNoiseMultiplier(p)<1;
+        }
+        private boolean realWitnessStep(@javax.annotation.Nullable SoundMemory.Cue step, Player p){
+            return step!=null && step.category()==SoundMemory.Category.STEP && p.getUUID().equals(step.emitter());
+        }
+        private void resetObservedMotion(Player p,long now){
+            lastFoot=p.position();
+            moved=0; priorMoving=stationary=0;
+            witnessStepAt=Long.MIN_VALUE;
+            // Do not reuse a STEP accepted before quiet movement or a jump.
+            motionAfter=now+1;
+        }
+        private boolean recentWitnessStep(long now,int ticks){
+            return witnessStepAt!=Long.MIN_VALUE && witnessStepAt>=motionAfter
+                    && now>=witnessStepAt && now-witnessStepAt<=ticks;
         }
         boolean hasMimicWitness(java.util.UUID player){return form()!=MASK && player.equals(witness);}
         boolean hearMimicSource(MimicEcho.Voice sample,int id,Vec3 at){
@@ -414,6 +489,7 @@ abstract class LongNightBeast extends WildMonster {
         }
         private void abort(long now,int cooloff){
             witness=null; lastFoot=null; heard=null; opening=null;
+            witnessStepAt=Long.MIN_VALUE; motionAfter=now+1;
             muteUntil=now+cooloff;
             setTarget(null);
             form(MASK,now);
@@ -429,7 +505,9 @@ abstract class LongNightBeast extends WildMonster {
                 Player p=level().getNearestPlayer(this,12);
                 if (!validWitness(p,12) || p.distanceToSqr(this)<2.0) return;
                 var step=footfalls.current(now);
-                boolean trueFoot=step!=null && step.category()==SoundMemory.Category.STEP && p.getUUID().equals(step.emitter());
+                boolean quiet=quietWitness(p);
+                if(quiet)motionAfter=now+1;
+                boolean trueFoot=realWitnessStep(step,p) && !quiet && step.time()>=motionAfter;
                 // Only MimicEcho can record a door: its real vanilla open/close
                 // sound is checked against the loaded door at emission. Generic ACTION
                 // also covers impacts, anvil, broken blocks and containers, not door identity.
@@ -441,6 +519,10 @@ abstract class LongNightBeast extends WildMonster {
                 lockedYaw=net.minecraft.util.Mth.wrapDegrees((float)Math.toDegrees(
                     Math.atan2(p.getZ()-getZ(),p.getX()-getX()))+90f);
                 lastFoot=p.position(); moved=0; stationary=priorMoving=0;
+                // The initial sound is a distinct lure. Only a fresh STEP
+                // observed after entering LURE can qualify the later extra step.
+                motionAfter=now+1;
+                witnessStepAt=Long.MIN_VALUE;
                 extraStep=sheepReply=false;
                 setTarget(null);
                 form(LURE,now);
@@ -458,23 +540,35 @@ abstract class LongNightBeast extends WildMonster {
                     }
                     return;
                 }
-                if (age>=3 && age%2==0) {
-                    moved=p.position().subtract(lastFoot).horizontalDistanceSqr();
-                    lastFoot=p.position();
-                    if(moved>.011) {priorMoving=Math.min(12,priorMoving+1); stationary=0;}
-                    else if (moved<.0025) stationary++;
-                    else stationary=0;
+                boolean quiet=quietWitness(p);
+                if(quiet)resetObservedMotion(p,now);
+                else {
+                    if(age>=3 && age%2==0) {
+                        moved=p.position().subtract(lastFoot).horizontalDistanceSqr();
+                        lastFoot=p.position();
+                        // A discontinuity is not an ordinary observed two-tick walk.
+                        if(moved>2.25)resetObservedMotion(p,now);
+                        else if(moved>.011) {priorMoving=Math.min(12,priorMoving+1); stationary=0;}
+                        else if(moved<.0025) stationary++;
+                        else stationary=0;
+                    }
+                    var step=footfalls.current(now);
+                    if(realWitnessStep(step,p) && step.time()>=motionAfter && step.time()<=now
+                            && step.time()>witnessStepAt && now-step.time()<=20)
+                        witnessStepAt=step.time();
                 }
-                if(!extraStep && priorMoving>=2 && stationary>=2 && age>=8){
+                if(!quiet && !extraStep && priorMoving>=2 && stationary>=2 && age>=8
+                        && recentWitnessStep(now,20)){
                     extraStep=true;
                     voice(MimicEcho.Voice.STEP.key,.67f);
                 }
-                if (extraStep && !sheepReply && stationary>=5 && opening==MimicEcho.Voice.SHEEP) {
+                if (!quiet && extraStep && !sheepReply && stationary>=5 && opening==MimicEcho.Voice.SHEEP
+                        && now<heardUntil && recentWitnessStep(now,30)) {
                     sheepReply=true;
                     voice(MimicEcho.Voice.SHEEP.key,.64f);
                 }
                 boolean close=distanceToSqr(p)<=4.5*4.5;
-                if((extraStep && (opening!=MimicEcho.Voice.SHEEP || sheepReply) && stationary>=8 && close)
+                if((extraStep && (opening!=MimicEcho.Voice.SHEEP || sheepReply || now>=heardUntil) && stationary>=8 && close)
                         || (close && age>=40)) {
                     boolean turned=(getUUID().getLeastSignificantBits()&1L)==0L;
                     form(TURN,now);
@@ -559,7 +653,7 @@ abstract class LongNightBeast extends WildMonster {
         }
         private boolean visibleForHag(LivingEntity p){ return visibleForAction(p,profile().reach); }
         @Override protected void release(LivingEntity t,Vec3 direction){
-            if(visibleForHag(t) && t.hurt(damageSources().indirectMagic(this,this),4f))
+            if(visibleForHag(t) && t.hurt(damageSources().indirectMagic(this,this),(float)profile().damage))
                 t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,30));
         }
     }
@@ -591,13 +685,19 @@ abstract class LongNightBeast extends WildMonster {
             if(victim==null || victim.isBlocking() || !visible(victim,2.8)) return;
             if (!(level() instanceof net.minecraft.server.level.ServerLevel server)) return;
             BlockPos wet=LongNightHabitat.nearbyShallowWater(server,blockPosition());
-            if(wet==null)return;
-            Vec3 pull=Vec3.atCenterOf(wet).subtract(victim.position()).multiply(1,0,1).normalize().scale(.38);
-            if(hitNear(victim,2.8)){victim.push(pull.x,.03,pull.z);victim.hurtMarked=true;}
+            if (!hitNear(victim,2.8)) return;
+            if (wet != null) {
+                Vec3 pull=Vec3.atCenterOf(wet).subtract(victim.position()).multiply(1,0,1).normalize().scale(.38);
+                victim.push(pull.x,.03,pull.z);victim.hurtMarked=true;
+            }
         }
     }
     static final class Shrieker extends LongNightBeast {
         private final ShriekerImmersion immersion=new ShriekerImmersion();
+        private boolean closeAfterUnansweredCall;
+        @Override protected double attackStartRange() {
+            return closeAfterUnansweredCall ? 2.3 : super.attackStartRange();
+        }
         @Override protected void announce(LivingEntity target){super.announce(target);immersion.begin(this);}
         @Override protected void duringWindup(LivingEntity target){immersion.during(this);}
         @Override protected void customServerAiStep(){super.customServerAiStep();immersion.tick(this);}
@@ -611,7 +711,9 @@ abstract class LongNightBeast extends WildMonster {
         @Override public boolean hurt(DamageSource s,float n){if(preparing() && s.getEntity()!=null)interrupt(50);return super.hurt(s,n);}
         @Override protected void release(LivingEntity victim,Vec3 direction){
             if(!(level() instanceof net.minecraft.server.level.ServerLevel server) || !visible(victim,9))return;
-            immersion.recruit(this,victim);
+            // Keep its first distant rally. If no creature actually responds,
+            // close on the player after recovery instead of screaming harmlessly forever.
+            closeAfterUnansweredCall = immersion.recruit(this,victim) == 0;
             hitNear(victim,2.3);
         }
     }

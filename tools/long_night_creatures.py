@@ -378,7 +378,8 @@ def rig_for(identifier,palette,h,windup):
         g.save(2.7, 3.6 if floating else 2.9)
 
 BIOMES={
- "wendigo":["taiga","snowy_taiga","old_growth_pine_taiga","old_growth_spruce_taiga","grove","dark_forest"],
+ "wendigo":["taiga","snowy_taiga","old_growth_pine_taiga","old_growth_spruce_taiga","grove","dark_forest","forest",
+            "birch_forest","old_growth_birch_forest","windswept_forest"],
  "wraith":["dark_forest","swamp","snowy_plains","taiga"],
  "coffin_revenant":["plains","snowy_plains","taiga","meadow","desert","savanna","badlands","wooded_badlands","eroded_badlands"],
  "werewolf":["forest","birch_forest","dark_forest","plains","meadow","taiga"],
@@ -388,6 +389,43 @@ BIOMES={
  "drowner":["river","frozen_river","swamp","mangrove_swamp","beach"],
  "shriek_wraith":["dripstone_caves","lush_caves","deep_dark"],
 }
+
+# Keep specialist creatures in singletons. Wraiths alone may appear in a small
+# pair: ordinary surface nights need a native encounter even away from villages
+# and forest edges, but still share the vanilla MONSTER cap and placement rules.
+SPAWNS={
+ "wendigo":(96,1,1), "wraith":(96,1,2), "coffin_revenant":(32,1,1),
+ "werewolf":(52,1,1), "mimic":(56,1,1), "night_hag":(36,1,1),
+ "drowner":(68,1,1), "shriek_wraith":(56,1,1),
+}
+WRAITH_SURFACE_BIOMES=(
+    "plains","sunflower_plains","meadow","savanna","savanna_plateau","windswept_savanna",
+    "desert","badlands","wooded_badlands","eroded_badlands","ice_spikes",
+    "forest","birch_forest","old_growth_birch_forest","old_growth_pine_taiga",
+    "old_growth_spruce_taiga","snowy_taiga","grove","windswept_forest","mangrove_swamp",
+)
+WRAITH_SURFACE_SPAWN=(144,1,2)
+NIGHT_HAG_WOODLAND=("forest","birch_forest","dark_forest","old_growth_birch_forest",
+                    "old_growth_pine_taiga","old_growth_spruce_taiga")
+
+def spawn_resources(identifier,target=DATA):
+    """Generate only ecological rows, independently of audio, loot and models."""
+    biomes=list(BIOMES[identifier])
+    if identifier=="night_hag":
+        biomes.extend(b for b in NIGHT_HAG_WOODLAND if b not in biomes)
+    weight,minimum,maximum=SPAWNS[identifier]
+    dump(target/f"forge/biome_modifier/long_night_{identifier}.json",{
+        "type":"forge:add_spawns","biomes":[f"minecraft:{biome}" for biome in biomes],
+        "spawners":{"type":f"riftstrata:{identifier}","weight":weight,"minCount":minimum,"maxCount":maximum}})
+    if identifier=="wraith":
+        assert not set(BIOMES[identifier]).intersection(WRAITH_SURFACE_BIOMES)
+        tag="long_night_wraith_surface"
+        dump(target/f"tags/worldgen/biome/{tag}.json",
+             {"replace":False,"values":[f"minecraft:{b}" for b in WRAITH_SURFACE_BIOMES]})
+        w,min_count,max_count=WRAITH_SURFACE_SPAWN
+        dump(target/"forge/biome_modifier/long_night_wraith_surface.json",{
+            "type":"forge:add_spawns","biomes":f"#riftstrata:{tag}",
+            "spawners":{"type":"riftstrata:wraith","weight":w,"minCount":min_count,"maxCount":max_count}})
 
 def generate(with_audio=False):
     en,zh,sounds={},{},{}
@@ -404,14 +442,14 @@ def generate(with_audio=False):
         if identifier=="mimic":
             mimic_immersion.fragments()
             if with_audio: mimic_immersion.audio()
+        guaranteed = "minecraft:" + {"wendigo": "bone", "wraith": "string", "coffin_revenant": "bone", "werewolf": "leather", "mimic": "rotten_flesh", "night_hag": "string", "drowner": "rotten_flesh", "shriek_wraith": "string"}[identifier]
         item="minecraft:string" if identifier in {"wraith","night_hag","shriek_wraith"} else "minecraft:bone" if identifier in {"wendigo","coffin_revenant"} else "minecraft:rotten_flesh"
         dump(DATA / f"loot_tables/entities/{identifier}.json", {"type":"minecraft:entity","pools":[
+            {"rolls":1,"entries":[{"type":"minecraft:item","name":guaranteed}],"conditions":[{"condition":"minecraft:killed_by_player"}]},
             {"rolls":1,"entries":[{"type":"minecraft:item","name":item}],"conditions":[
                 {"condition":"minecraft:killed_by_player"},
                 {"condition":"minecraft:random_chance_with_looting","chance":.25,"looting_multiplier":.075}]}]})
-        dump(DATA / f"forge/biome_modifier/long_night_{identifier}.json",{"type":"forge:add_spawns",
-            "biomes":[f"minecraft:{biome}" for biome in BIOMES[identifier]],
-            "spawners":{"type":f"riftstrata:{identifier}","weight": 4 if identifier in {"coffin_revenant","mimic","night_hag"} else 2,"minCount":1,"maxCount":1}})
+        spawn_resources(identifier)
     from immersion_drowner import generate as drowner
     drowner.generate(); drowner.fragments()
     if with_audio: drowner.audio()

@@ -1,0 +1,14 @@
+{
+  "actualUid": "05e75384-15f8-4d08-9fd4-56fd49a4925f",
+  "coldEntity": {
+    "id": "riftstrata:drowner",
+    "Pos": [
+      71.96236506347208,
+      63.0,
+      368.5
+    ],
+    "Health": 20.0
+  },
+  "naturalShoreColumnsUnchanged": 55,
+  "scope": "actual same native entity and original terrain, no transient AI claim"
+}

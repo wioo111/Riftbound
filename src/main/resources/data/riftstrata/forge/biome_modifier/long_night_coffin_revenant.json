@@ -13,7 +13,7 @@
   ],
   "spawners": {
     "type": "riftstrata:coffin_revenant",
-    "weight": 4,
+    "weight": 32,
     "minCount": 1,
     "maxCount": 1
   }

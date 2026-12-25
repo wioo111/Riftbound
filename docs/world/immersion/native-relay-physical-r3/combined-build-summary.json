@@ -1,0 +1,34 @@
+{
+  "classes": 738,
+  "combined_members": 2562,
+  "complete_bytes": 9310755,
+  "complete_sha": "a5c9e3b8a9727c79c8a941aedfce0af65697944c2e1103d2cd6a52e5e8203da9",
+  "crc": true,
+  "full_srg_parity": true,
+  "full_srg_sha": "46b01cbde050e0c2abec511beecc0a4733a49c97e20ab14452c79e2f10c60752",
+  "groups": [
+    {
+      "candidate": "641d161d202317b28714167172b90d9c90e938ef89364b12c5769991c87104f2",
+      "changed": [
+        "data/riftstrata/forge/biome_modifier/long_night_wendigo.json"
+      ]
+    },
+    {
+      "candidate": "585cab87871d259315a4cd8cfbc2317bebc31c2071bca6d147bc66ff6d2191f7",
+      "changed": [
+        "dev/riftstrata/world/farrift/FarRiftPortal.class"
+      ]
+    }
+  ],
+  "head": "3848e3c2ac835aa841b15ad5d07b1119ad273770cff905292bead1be314a75d2",
+  "individual_overlay_member_parity": true,
+  "java_sources": 347,
+  "mapped_parity": true,
+  "mapped_sha": "6e0723380ded8184fc32a7a1acdb5096cddd3a696fbca54231f1c0012c98d5c5",
+  "prior_base": "c0af90ed5e8beba4fbde558b690deeabe3a688d0b8753b4f4424387be6766271",
+  "scope": "private regression only; Wendigo coverage change verified, ecological encounter not observed (0/0); relay actual test governed by separate receipt; no release",
+  "ship": false,
+  "source_manifest": "5468ea27cdd36d00a7f1e5bfef96c9d1845eb14afab58f5f1aa570aac61cc210",
+  "all_tested_overlays_count": 67,
+  "exact_retained_debug_only_count": 40
+}

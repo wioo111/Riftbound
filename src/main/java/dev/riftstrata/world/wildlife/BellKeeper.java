@@ -44,7 +44,7 @@ public final class BellKeeper extends WildMonster {
 
     public BellKeeper(EntityType<? extends Monster> type, Level level) { super(type, level); }
     @Override public net.minecraft.world.entity.MobType getMobType() { return net.minecraft.world.entity.MobType.UNDEAD; }
-    static AttributeSupplier.Builder attributes() { return basic(20, .26, 3, 12); }
+    static AttributeSupplier.Builder attributes() { return basic(26, .26, 6, 12); }
 
     @Override public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
         super.addAdditionalSaveData(tag);

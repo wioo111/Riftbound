@@ -33,6 +33,7 @@ public final class LongNightVillages {
     public static final BlockPos CARTOGRAPHER_CACHE = new BlockPos(19,6,12);
     public static final BlockPos GRAVE_GATE = new BlockPos(7,2,17);
     private static final List<ResourceLocation> TYPES = List.of(DECLINING,LOST,CURSED);
+    private static final List<ResourceLocation> LOST_ONLY = List.of(LOST);
 
     private LongNightVillages() {}
     private static ResourceLocation id(String name) {
@@ -55,12 +56,18 @@ public final class LongNightVillages {
         }
     }
     public static Optional<Site> siteAt(ServerLevel level,BlockPos pos) {
+        return siteAt(level,pos,TYPES);
+    }
+    public static Optional<Site> lostSiteAt(ServerLevel level,BlockPos pos) {
+        return siteAt(level,pos,LOST_ONLY);
+    }
+    private static Optional<Site> siteAt(ServerLevel level,BlockPos pos,List<ResourceLocation> types) {
         if (level.dimension()!=Level.OVERWORLD || level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos)) return Optional.empty();
         var source=level.getChunkSource();
         var chunk=source.getChunkNow(pos.getX()>>4,pos.getZ()>>4);
         if (chunk==null) return Optional.empty();
         var registry=level.registryAccess().registryOrThrow(Registries.STRUCTURE);
-        for (var id:TYPES) {
+        for (var id:types) {
             var structure=registry.get(id);
             if (structure==null) continue;
             var direct=pieceAt(structure,chunk.getStartForStructure(structure),pos,chunk.getPos().toLong());

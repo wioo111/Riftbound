@@ -1,0 +1,61 @@
+{
+  "base": "a5c9e3b8a9727c79c8a941aedfce0af65697944c2e1103d2cd6a52e5e8203da9",
+  "candidate": "dfef112f701303e3df1d9d3606ffbae53aaf62ffbcf28007db7ff53ce707fc77",
+  "classes": 738,
+  "crc": true,
+  "members": 2562,
+  "new_overlay": {
+    "dev/riftstrata/boss/courtlord/CourtLord.class": "f0b7d59eff8174054fdcf7f30ccd1edf8b87d31acf3dac463f4a9b3ff50ba00e"
+  },
+  "retained_debug": {
+    "dev/riftstrata/boss/courtlord/CourtLord$AimCue.class": {
+      "changes": [
+        {
+          "fresh": 104,
+          "method": "values()[Ldev/riftstrata/boss/courtlord/CourtLord$AimCue;",
+          "offset": 1029,
+          "old": 89,
+          "pc": 0
+        },
+        {
+          "fresh": 104,
+          "method": "valueOf(Ljava/lang/String;)Ldev/riftstrata/boss/courtlord/CourtLord$AimCue;",
+          "offset": 1077,
+          "old": 89,
+          "pc": 0
+        },
+        {
+          "fresh": 107,
+          "method": "<init>(Ljava/lang/String;IF)V",
+          "offset": 1127,
+          "old": 92,
+          "pc": 0
+        },
+        {
+          "fresh": 104,
+          "method": "$values()[Ldev/riftstrata/boss/courtlord/CourtLord$AimCue;",
+          "offset": 1202,
+          "old": 89,
+          "pc": 0
+        },
+        {
+          "fresh": 105,
+          "method": "<clinit>()V",
+          "offset": 1306,
+          "old": 90,
+          "pc": 0
+        },
+        {
+          "fresh": 104,
+          "method": "<clinit>()V",
+          "offset": 1310,
+          "old": 89,
+          "pc": 59
+        }
+      ],
+      "fresh": "6b4d5f407e9c507ae41ceb526d9046763a9a7e692435d65eeb5fff5f7b101fd3",
+      "normalized": "865d8fcb80ead34653714ddd3679b70bfb0609fb3a1188e87430f52e86126866",
+      "old": "74638ddc16b43f43780fb9a65c33804826b4e427466ac1f9f8c348409dc441e2"
+    }
+  }
+}

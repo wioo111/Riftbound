@@ -79,27 +79,59 @@ final class NightHagImmersion {
             private Path route;
             private BlockPos seat;
             private long riseUntil, restUntil, routeUntil;
+            private int seatCursor;
             {setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}
             @Override public boolean canUse(){
                 if(!(mob.level() instanceof ServerLevel level) || needsRise(mob) || mob.recovering()
                         || !mob.onGround() || level.getGameTime()<nextSit || !level.isNight())return false;
                 nextSit=level.getGameTime()+80;
-                tree=nearbyTree(level,mob.blockPosition());
-                if(tree==null)return false;
-                for(Direction dir:Direction.Plane.HORIZONTAL){
-                    BlockPos p=tree.relative(dir);
-                    if(!floor(level,p))continue;
-                    if(mob.distanceToSqr(Vec3.atBottomCenterOf(p))<=.7){
-                        seat=p;route=null;return true;
+                // A real nearby trunk can have no safe seat. Keep the same
+                // four-block loaded search, filtering footing before path work.
+                // Spread at most four attempts across distinct trunks first.
+                tree=null;seat=null;route=null;
+                var candidates=new java.util.ArrayList<java.util.List<BlockPos>>();
+                var trunks=new java.util.ArrayList<BlockPos>();
+                BlockPos origin=mob.blockPosition();
+                for(int radius=1;radius<=4;radius++) for(int x=-radius;x<=radius;x++) for(int z=-radius;z<=radius;z++){
+                    if(Math.max(Math.abs(x),Math.abs(z))!=radius)continue;
+                    BlockPos trunk=origin.offset(x,0,z);
+                    if(!level.hasChunkAt(trunk)||!(level.getBlockState(trunk).is(BlockTags.LOGS)
+                            ||level.getBlockState(trunk.above()).is(BlockTags.LOGS)))continue;
+                    var seats=new java.util.ArrayList<BlockPos>(4);
+                    for(Direction dir:Direction.Plane.HORIZONTAL){
+                        BlockPos p=trunk.relative(dir);
+                        if(!floor(level,p))continue;
+                        if(mob.distanceToSqr(Vec3.atBottomCenterOf(p))<=.7){
+                            tree=trunk;seat=p;seatCursor=0;return true;
+                        }
+                        seats.add(p);
                     }
+                    if(!seats.isEmpty()){trunks.add(trunk);candidates.add(seats);}
+                }
+                var ordered=new java.util.LinkedHashMap<BlockPos,BlockPos>();
+                for(int round=0;round<4;round++)for(int index=0;index<candidates.size();index++){
+                    var seats=candidates.get(index);
+                    if(round<seats.size())ordered.putIfAbsent(seats.get(round),trunks.get(index));
+                }
+                if(ordered.isEmpty()){seatCursor=0;return false;}
+                var entries=new java.util.ArrayList<>(ordered.entrySet());
+                int start=Math.floorMod(seatCursor,entries.size());
+                int attempts=Math.min(4,entries.size());
+                for(int i=0;i<attempts;i++){
+                    var choice=entries.get((start+i)%entries.size());
+                    BlockPos p=choice.getKey();
+                    // Vanilla PathNavigationRegion uses getChunkNow, and
+                    // every realized path node must still be loaded.
                     Path path=mob.getNavigation().createPath(p,0);
                     if(path==null || !path.canReach() || path.getNodeCount()>16)continue;
                     boolean loaded=true;
-                    for(int i=0;i<path.getNodeCount();i++){
-                        var n=path.getNode(i); if(!level.hasChunkAt(new BlockPos(n.x,n.y,n.z))){loaded=false;break;}
+                    for(int j=0;j<path.getNodeCount();j++){
+                        var n=path.getNode(j); if(!level.hasChunkAt(new BlockPos(n.x,n.y,n.z))){loaded=false;break;}
                     }
-                    if(loaded){seat=p;route=path;return true;}
+                    if(loaded){tree=choice.getValue();seat=p;route=path;seatCursor=0;return true;}
                 }
+                // Failed scans advance through every distinct seat over time.
+                seatCursor=(start+attempts)%entries.size();
                 return false;
             }
             @Override public boolean canContinueToUse(){

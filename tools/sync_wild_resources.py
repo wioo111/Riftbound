@@ -83,7 +83,9 @@ def night_fragment(filename):
         overlay_species(result,load(TOOLS/folder/filename),prefix=prefix)
     for cue,pair in {"howl":("A distant howl","远处狼嗥"),"growl":("Werewolf snarls","狼人低吼"),"scrape":("Claws scrape the ground","狼爪刨土")}.items():
         sound=f"night.werewolf.{cue}"; key=f"subtitles.riftstrata.{sound}"
-        if filename=="sounds.json":result[sound]={"subtitle":key,"sounds":[f"riftstrata:wild/werewolf/{cue}"]}
+        if filename=="sounds.json":
+            source=f"riftstrata:wild/werewolf/{cue}"
+            result[sound]={"subtitle":key,"sounds":[{"name":source,"attenuation_distance":28} if cue=="howl" else source]}
         else:result[key]=pair[0 if filename=="en_us.json" else 1]
     for cue,pair in {"knock":("Coffin knocks from within","棺内闷响"),"creak":("Wooden hinge creaks","木轴吱响"),"splinter":("Wood splinters","棺木崩裂")}.items():
         sound=f"night.coffin_revenant.{cue}";key=f"subtitles.riftstrata.{sound}"

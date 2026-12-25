@@ -20,7 +20,7 @@
   ],
   "spawners": {
     "type": "riftstrata:night_hag",
-    "weight": 4,
+    "weight": 36,
     "minCount": 1,
     "maxCount": 1
   }

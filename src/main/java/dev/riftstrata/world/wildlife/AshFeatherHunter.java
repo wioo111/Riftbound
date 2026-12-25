@@ -36,7 +36,7 @@ public final class AshFeatherHunter extends WildMonster {
     private Crossbow crossbow;
     private long reloadUntil, nextFeather;
     public AshFeatherHunter(EntityType<? extends Monster> type, Level level) { super(type, level); }
-    static AttributeSupplier.Builder attributes() { return basic(17, .24, 2, 16); }
+    static AttributeSupplier.Builder attributes() { return basic(22, .24, 4, 16); }
     @Override protected void defineSynchedData(){super.defineSynchedData();entityData.define(POSE,CROUCH);}
     @Override protected void registerGoals() {
         commonGoals(true); visibleTargets();
@@ -176,7 +176,7 @@ public final class AshFeatherHunter extends WildMonster {
             Vec3 lead=target.getDeltaMovement().scale(flightTicks);
             if(lead.lengthSqr()>4)lead=lead.normalize().scale(2);
             delta=delta.add(lead).add(0,delta.horizontalDistance()*.07,0);
-            arrow.setBaseDamage(2);arrow.setShotFromCrossbow(true);
+            arrow.setBaseDamage(3.25);arrow.setShotFromCrossbow(true);
             arrow.shoot(delta.x,delta.y,delta.z,1.85F,3.5F);
             boolean spawned=server.addFreshEntity(arrow);
             fireAt=0;committed=null;reloadUntil=now+42;releaseAt=now;soughtCover=false;soughtPeek=false;peekUntil=0;

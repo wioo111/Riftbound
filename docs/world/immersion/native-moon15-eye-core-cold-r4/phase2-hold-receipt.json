@@ -1,0 +1,402 @@
+{
+  "phase": 2,
+  "passed": false,
+  "raw": "ac6a81852836f7e0a2855f166e655a1b5e33c0438a3062de9b6f0bb8f2b877e1",
+  "prod": "a5c9e3b8a9727c79c8a941aedfce0af65697944c2e1103d2cd6a52e5e8203da9",
+  "fixture": "b6fc1d39de5d7a9677591a89eb1d5ee12ac03c66c8d12ca157856894f01f77a7",
+  "java_exit": 0,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "marks": [
+    "MOON15PHASE JOIN_ORIGINAL phase=2 actor=15151500-2026-4000-8000-000000001504 pos=(18.500089968142614, 161.0, -31.444629362005934)",
+    "MOON15PHASE COLD_MATCH phase=2 mask=3 eyes=0=950b4b00-4677-4094-a4eb-6fbabbc4c93e,1=e40b99a4-c60b-49e1-9534-4627164a6150 grace=0 rootHP=170",
+    "MOON15PHASE NATIVE_MASK phase=2 mask=3 organs=[0.0, 0.0, 7.0]",
+    "MOON15PHASE BOW_RELEASE phase=2 target=2 arrows=51 shots=1",
+    "MOON15PHASE NATIVE_MASK phase=2 mask=7 organs=[0.0, 0.0, 0.0]",
+    "MOON15PHASE CHECKPOINT_READY phase=2 mask=7 eyes=0=950b4b00-4677-4094-a4eb-6fbabbc4c93e,1=e40b99a4-c60b-49e1-9534-4627164a6150,2=fb10097b-2c6f-4131-a192-3b73723d65fe grace=0 corePickable=true",
+    "MOON15PHASE RESULT_HOLD java.lang.IllegalStateException: actual collision-free supported move BlockPos{x=17, y=161, z=18}"
+  ],
+  "before": {
+    "DIM-1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM-1/data/raids.dat": "74531fb8d4bef299adc19528939768bb301c0e69581e968f6238cf2315c7ae9b",
+    "DIM1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM1/data/raids_end.dat": "74531fb8d4bef299adc19528939768bb301c0e69581e968f6238cf2315c7ae9b",
+    "DIM1/entities/r.-1.-1.mca": "e8d0b22a30fc3ede5d713bede5d273d3e4eedcfe5a843f5a7bbbc19e59b957f1",
+    "DIM1/entities/r.-1.0.mca": "5ae7b43e325273ef347a8a1f7a2ecbffb933763c2f1dde6dc6d52c4b1ccd69f2",
+    "DIM1/entities/r.0.-1.mca": "65f1e328d048425b635f799ec13cc258670b0408492dd8bf8458a3d6b7eb64b1",
+    "DIM1/entities/r.0.0.mca": "421750415278ffdddd4401cb087affea19b922b4b910652cc5bddcae7a75a213",
+    "DIM1/poi/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DIM1/poi/r.-1.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DIM1/poi/r.0.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DIM1/poi/r.0.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DIM1/region/r.-1.-1.mca": "e4814804a7cf1fe79b5f83f9ca507c7431f5ef4ebf45f6f52d92ff415421ff09",
+    "DIM1/region/r.-1.0.mca": "c35eaf8c9aede75c51f96510d9079293f5a8527142adc8233b83b7e885bb03f3",
+    "DIM1/region/r.0.-1.mca": "44a61bba60c7418b6381f9d09f198f114947151783ec3db8b902a9e32f9adab9",
+    "DIM1/region/r.0.0.mca": "e50a490af510385aa1ebdde2dbffeda4919b7404dfc6401b7445f8fcb962714d",
+    "advancements/011ef73d-a78f-46f3-9f1c-5fc9f19ee2ed.json": "d71d158af2b1b2bc03ab7f23f3a71caabd5944e9d3a7a45ee4f3578704074882",
+    "advancements/15151500-2026-4000-8000-000000001504.json": "3dee1510d520833a680c556ad72e94b8c333008c148b3f4d3f5e2a6eff7e06c6",
+    "advancements/15151500-2026-4000-8000-000000001505.json": "bb8fa34db1cee4c50062ba9266041bdf6c6d32ce8959c1210cdfc64b3b342430",
+    "data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "data/raids.dat": "74531fb8d4bef299adc19528939768bb301c0e69581e968f6238cf2315c7ae9b",
+    "data/random_sequences.dat": "ffafdfe07476739306432fe985c4b5e086e7508f482a0b9dfae6eb5df891b1be",
+    "data/riftstrata_blood_night.dat": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+    "dimensions/riftstrata/far_rift/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "dimensions/riftstrata/far_rift/data/raids.dat": "74531fb8d4bef299adc19528939768bb301c0e69581e968f6238cf2315c7ae9b",
+    "entities/r.-1.0.mca": "73ad617b980b61dd20e4d6243b110e606a1fc6c26cba9e37e6617438a76da708",
+    "entities/r.0.0.mca": "8a919c6eaea3b471bb5608b9a067dddd166827f1716ec72dbbef79d114773f6c",
+    "entities/r.10.1.mca": "7f2338596ac93c0cc7c8c4111da8aa87ba20cb5080330e32a3dbb6ae982950bb",
+    "entities/r.11.1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "level.dat": "d05886c5717d453c6f1a775b4bbd1bc4c5aaf7b4a1fae26494847e58c8d8b4d5",
+    "level.dat_old": "0cb8f485d7ffc3c2ebb4abc9cc7694f1760314bc1bf1a5c36e6767320b7115a6",
+    "playerdata/011ef73d-a78f-46f3-9f1c-5fc9f19ee2ed.dat": "c4321001bd6656a5213bcdf5df24086dce669120c46010d8788d27d73357220e",
+    "playerdata/15151500-2026-4000-8000-000000001504.dat": "8892555bae29f715f05f39dfcb3d61e447c550f689c388a31e1b66adf8c542f7",
+    "playerdata/15151500-2026-4000-8000-000000001504.dat_old": "8892555bae29f715f05f39dfcb3d61e447c550f689c388a31e1b66adf8c542f7",
+    "playerdata/15151500-2026-4000-8000-000000001505.dat": "c149fc9f89b20b6bfa2f946881d7f66c4af96f04f63b4d0ce3a750d1513e5b46",
+    "poi/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-1.0.mca": "6cd891a6fdda0241d25463ed722604a94c2bcda21c9cfc4fd195ad83e9418318",
+    "poi/r.-1.1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.0.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.0.0.mca": "1f51a309916f727e673a53f171976974e7d19bddfefe83f8db6accdb67bd09a0",
+    "poi/r.0.1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.10.1.mca": "848ac8d8c726f630731e9ea4a9ec40a5e92c4c785a8d49fa91858e40adc131f6",
+    "region/r.-1.-1.mca": "3d5ef293e17ffe5030304fe62cb26f83834b651d1174e056886ff18fad646e35",
+    "region/r.-1.0.mca": "1b8101fab4dfedc01ea1083a729151e4acadb8f93ba2d4c8a60776b08a66cbd4",
+    "region/r.-1.1.mca": "28c2d704d559ecf9e0006fbbc95c58c0eb3384a77a69ecb174884e8631d75546",
+    "region/r.0.-1.mca": "a4777b1138f891ffb55d57433d8e800b29c2532f7709ba1b23e16f4b3ff14255",
+    "region/r.0.0.mca": "fb32525f6116a43631eb3ce1093366fe53c62bd9f32ef888eb0c0bae5c54487c",
+    "region/r.0.1.mca": "7341e17ee901b471b11f4ee435259a652270c2034f81def76762f6dee5e569a8",
+    "region/r.10.1.mca": "fdc45bce92956a164977164c77ccf8ad33028e154a6e8959225ac0a8c6846beb",
+    "region/r.11.1.mca": "327f2d0e9755d18f92962e8000ce90393810ea110d9044602d8ec402af880dfc",
+    "serverconfig/forge-server.toml": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+    "stats/011ef73d-a78f-46f3-9f1c-5fc9f19ee2ed.json": "93e2513b1f8cf1ab12916e3a51fa48108915311ab9a74b660d5cbebef4c61517",
+    "stats/15151500-2026-4000-8000-000000001504.json": "bca0f4db8b94fad65132bde164258ccba8fdb2d3cc48b39173440b9d91b726de",
+    "stats/15151500-2026-4000-8000-000000001505.json": "723ebf09cfcc586d85cc3e640df5167b4253d77d7b5d3fc0e3b30fd000db5731"
+  },
+  "after": {
+    "DIM-1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM-1/data/raids.dat": "73d0fe4e867ed5ab636d2cf40dda254fe9a93ace88cc492e8ac37278f5a56cfc",
+    "DIM1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM1/data/raids_end.dat": "73d0fe4e867ed5ab636d2cf40dda254fe9a93ace88cc492e8ac37278f5a56cfc",
+    "DIM1/entities/r.-1.-1.mca": "0c8fcd5006ae8930daa93ddd078f8cb321fad93335289913748b8e1e01405053",
+    "DIM1/entities/r.-1.0.mca": "2e13833e7941e81a1d5553b021f2c4e461ded867a626b15c4ed21ad61837cb40",
+    "DIM1/entities/r.0.-1.mca": "b182e95b7d25d3d3a8ca14035b67520c77824bcb6648a632e24eeeae85019489",
+    "DIM1/entities/r.0.0.mca": "4a0923e6380285fad212ec92b0d1355677d13a05aeaa6e085e38a2fc545e478f",
+    "DIM1/poi/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DIM1/poi/r.-1.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DIM1/poi/r.0.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DIM1/poi/r.0.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DIM1/region/r.-1.-1.mca": "78d9047d97f2282463fa0936d575eeea8a726c10beb11f90946730296f640123",
+    "DIM1/region/r.-1.0.mca": "2e0144c1fd0350d57676d328135c2b34e69c1b177a36780d5f5f0f9df58d8bad",
+    "DIM1/region/r.0.-1.mca": "4d1f512e0ff672466b844661502459a24decf014a4d8a061888fef2dc8dcfd67",
+    "DIM1/region/r.0.0.mca": "c4bf9f2d1963b42c59aa8f1cbc7715864813cee0be1663cfbf9e37a9972b8219",
+    "advancements/011ef73d-a78f-46f3-9f1c-5fc9f19ee2ed.json": "d71d158af2b1b2bc03ab7f23f3a71caabd5944e9d3a7a45ee4f3578704074882",
+    "advancements/15151500-2026-4000-8000-000000001504.json": "3dee1510d520833a680c556ad72e94b8c333008c148b3f4d3f5e2a6eff7e06c6",
+    "advancements/15151500-2026-4000-8000-000000001505.json": "bb8fa34db1cee4c50062ba9266041bdf6c6d32ce8959c1210cdfc64b3b342430",
+    "data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "data/raids.dat": "73d0fe4e867ed5ab636d2cf40dda254fe9a93ace88cc492e8ac37278f5a56cfc",
+    "data/random_sequences.dat": "ffafdfe07476739306432fe985c4b5e086e7508f482a0b9dfae6eb5df891b1be",
+    "data/riftstrata_blood_night.dat": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+    "dimensions/riftstrata/far_rift/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "dimensions/riftstrata/far_rift/data/raids.dat": "73d0fe4e867ed5ab636d2cf40dda254fe9a93ace88cc492e8ac37278f5a56cfc",
+    "entities/r.-1.0.mca": "ddb28d3780ca2cc585b9ba53e09d2a8115715752650a66bc0c75de46c1eeb341",
+    "entities/r.0.0.mca": "ccc9bd421d45bdec109a47f72e3ee2b2fb7c15d7b4effa4486bd5a1c52eb905c",
+    "entities/r.10.1.mca": "7f2338596ac93c0cc7c8c4111da8aa87ba20cb5080330e32a3dbb6ae982950bb",
+    "entities/r.11.1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "level.dat": "70c003528aa8b9d63bebdbd58e498c8a2fbe5d7cc6a549d8908f09c9353b9a5e",
+    "level.dat_old": "cb6bb6451f11c29d0af0d277cc2dd8c0010cca08539b6a154523064bd76054fb",
+    "playerdata/011ef73d-a78f-46f3-9f1c-5fc9f19ee2ed.dat": "c4321001bd6656a5213bcdf5df24086dce669120c46010d8788d27d73357220e",
+    "playerdata/15151500-2026-4000-8000-000000001504.dat": "e10005e65b7285cec0843b35ed949d893b82129f47cfa146749fdc256c9c227c",
+    "playerdata/15151500-2026-4000-8000-000000001504.dat_old": "e10005e65b7285cec0843b35ed949d893b82129f47cfa146749fdc256c9c227c",
+    "playerdata/15151500-2026-4000-8000-000000001505.dat": "c149fc9f89b20b6bfa2f946881d7f66c4af96f04f63b4d0ce3a750d1513e5b46",
+    "poi/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-1.0.mca": "6cd891a6fdda0241d25463ed722604a94c2bcda21c9cfc4fd195ad83e9418318",
+    "poi/r.-1.1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.0.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.0.0.mca": "1f51a309916f727e673a53f171976974e7d19bddfefe83f8db6accdb67bd09a0",
+    "poi/r.0.1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.10.1.mca": "848ac8d8c726f630731e9ea4a9ec40a5e92c4c785a8d49fa91858e40adc131f6",
+    "region/r.-1.-1.mca": "2d81c4448c89bf2b54c8fa733abef5deab5c86ceedc3d6c1230b2f1732d657a3",
+    "region/r.-1.0.mca": "7eb99c905bbcf213c29b4c8573bbf2fed3a3bc5e85381d446927bae5263d2b49",
+    "region/r.-1.1.mca": "3e7cbb6910992dc1538a9fe3af73b2407e12df6dc50f6ac7b23ace45c9d4689e",
+    "region/r.0.-1.mca": "88c3cefc2d0077dc61ab78509dbc8fedf93cde3d5d6b4630b499647c7f39668c",
+    "region/r.0.0.mca": "b6bff839f0eea9520a95fa315a793e86d10d1195db76b4b34ecb2794bfb7b4f5",
+    "region/r.0.1.mca": "85de3da0d0e2694fe35bb540d4c54c2a961f80f4e4799c761196f64c3fcc8e6b",
+    "region/r.10.1.mca": "fdc45bce92956a164977164c77ccf8ad33028e154a6e8959225ac0a8c6846beb",
+    "region/r.11.1.mca": "327f2d0e9755d18f92962e8000ce90393810ea110d9044602d8ec402af880dfc",
+    "serverconfig/forge-server.toml": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+    "stats/011ef73d-a78f-46f3-9f1c-5fc9f19ee2ed.json": "93e2513b1f8cf1ab12916e3a51fa48108915311ab9a74b660d5cbebef4c61517",
+    "stats/15151500-2026-4000-8000-000000001504.json": "9bc1dcd5b571d8222a3b79a6c39d8283b969787fd19996a4498cf07c0c45125e",
+    "stats/15151500-2026-4000-8000-000000001505.json": "723ebf09cfcc586d85cc3e640df5167b4253d77d7b5d3fc0e3b30fd000db5731"
+  },
+  "original_unchanged": true,
+  "source_unchanged": true,
+  "force": [],
+  "cold": {
+    "root": "49ed25dc-6b80-46fd-ba28-3caeaa87c5fa",
+    "health": 170.0,
+    "mask": 7,
+    "organs": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "grace": 0,
+    "parentEyes": {
+      "0": "950b4b00-4677-4094-a4eb-6fbabbc4c93e",
+      "1": "e40b99a4-c60b-49e1-9534-4627164a6150",
+      "2": "fb10097b-2c6f-4131-a192-3b73723d65fe"
+    },
+    "actualEyes": {
+      "1": "e40b99a4-c60b-49e1-9534-4627164a6150",
+      "2": "fb10097b-2c6f-4131-a192-3b73723d65fe",
+      "0": "950b4b00-4677-4094-a4eb-6fbabbc4c93e"
+    },
+    "allEyes": 3
+  },
+  "actor": {
+    "Brain": {
+      "memories": {}
+    },
+    "HurtByTimestamp": 352,
+    "ForgeData": {},
+    "SleepTimer": 0,
+    "Attributes": [
+      {
+        "Base": 4.0,
+        "Name": "minecraft:generic.attack_speed"
+      },
+      {
+        "Base": 0.0,
+        "Name": "minecraft:generic.armor_toughness"
+      },
+      {
+        "Base": 0.0,
+        "Name": "forge:step_height_addition"
+      },
+      {
+        "Base": 0.0,
+        "Name": "minecraft:generic.armor"
+      },
+      {
+        "Base": 1.0,
+        "Name": "minecraft:generic.attack_damage"
+      },
+      {
+        "Base": 20.0,
+        "Modifiers": [
+          {
+            "Amount": 20.0,
+            "Operation": 0,
+            "UUID": [
+              1180864204,
+              -1164949795,
+              -1715510655,
+              938546638
+            ],
+            "Name": "Riftstrata life crystals"
+          }
+        ],
+        "Name": "minecraft:generic.max_health"
+      },
+      {
+        "Base": 0.10000000149011612,
+        "Name": "minecraft:generic.movement_speed"
+      },
+      {
+        "Base": 0.08,
+        "Name": "forge:entity_gravity"
+      }
+    ],
+    "Invulnerable": 0,
+    "FallFlying": 0,
+    "PortalCooldown": 0,
+    "AbsorptionAmount": 0.0,
+    "abilities": {
+      "invulnerable": 0,
+      "mayfly": 0,
+      "instabuild": 0,
+      "walkSpeed": 0.10000000149011612,
+      "mayBuild": 1,
+      "flying": 0,
+      "flySpeed": 0.05000000074505806
+    },
+    "FallDistance": 0.0,
+    "recipeBook": {
+      "recipes": [
+        "minecraft:iron_nugget_from_blasting",
+        "minecraft:crafting_table",
+        "minecraft:dispenser",
+        "minecraft:iron_nugget_from_smelting"
+      ],
+      "isBlastingFurnaceFilteringCraftable": 0,
+      "isSmokerGuiOpen": 0,
+      "isFilteringCraftable": 0,
+      "toBeDisplayed": [
+        "minecraft:iron_nugget_from_blasting",
+        "minecraft:crafting_table",
+        "minecraft:dispenser",
+        "minecraft:iron_nugget_from_smelting"
+      ],
+      "isFurnaceGuiOpen": 0,
+      "isFurnaceFilteringCraftable": 0,
+      "isGuiOpen": 0,
+      "isSmokerFilteringCraftable": 0,
+      "isBlastingFurnaceGuiOpen": 0
+    },
+    "CanUpdate": 1,
+    "DeathTime": 0,
+    "XpSeed": 761285650,
+    "ForgeCaps": {
+      "riftstrata:player_progression": {
+        "currentMana": 200.0,
+        "lifeCrystals": 10,
+        "manaCrystals": 9
+      }
+    },
+    "XpTotal": 0,
+    "UUID": [
+      353703168,
+      539377664,
+      -2147483648,
+      5380
+    ],
+    "playerGameType": 0,
+    "seenCredits": 0,
+    "Motion": [
+      0.0,
+      -0.0784000015258789,
+      0.0
+    ],
+    "Health": 31.733455657958984,
+    "foodSaturationLevel": 0.0,
+    "Air": 300,
+    "OnGround": 1,
+    "Dimension": "minecraft:the_end",
+    "Rotation": [
+      -22.312246322631836,
+      -0.2523754835128784
+    ],
+    "XpLevel": 0,
+    "warden_spawn_tracker": {
+      "warning_level": 0,
+      "ticks_since_last_warning": 2693,
+      "cooldown_ticks": 0
+    },
+    "Score": 0,
+    "Pos": [
+      16.895437654034108,
+      161.0,
+      18.482678544867248
+    ],
+    "Fire": -20,
+    "XpP": 0.0,
+    "EnderItems": [],
+    "DataVersion": 3465,
+    "foodLevel": 17,
+    "foodExhaustionLevel": 2.299999237060547,
+    "HurtTime": 0,
+    "SelectedItemSlot": 3,
+    "Inventory": [
+      {
+        "Slot": 0,
+        "id": "riftstrata:life_crystal",
+        "Count": 1
+      },
+      {
+        "Slot": 1,
+        "id": "minecraft:iron_sword",
+        "Count": 1,
+        "tag": {
+          "Damage": 2
+        }
+      },
+      {
+        "Slot": 2,
+        "id": "riftstrata:mana_crystal",
+        "Count": 1
+      },
+      {
+        "Slot": 3,
+        "id": "minecraft:bow",
+        "Count": 1,
+        "tag": {
+          "Damage": 13,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:power"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 4,
+        "id": "minecraft:arrow",
+        "Count": 51
+      },
+      {
+        "Slot": 100,
+        "id": "minecraft:diamond_boots",
+        "Count": 1,
+        "tag": {
+          "Damage": 23,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 101,
+        "id": "minecraft:diamond_leggings",
+        "Count": 1,
+        "tag": {
+          "Damage": 23,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 102,
+        "id": "minecraft:diamond_chestplate",
+        "Count": 1,
+        "tag": {
+          "Damage": 23,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 103,
+        "id": "minecraft:diamond_helmet",
+        "Count": 1,
+        "tag": {
+          "Damage": 23,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      }
+    ],
+    "foodTickTimer": 0
+  },
+  "checkpointSHA": null,
+  "physical": false
+}

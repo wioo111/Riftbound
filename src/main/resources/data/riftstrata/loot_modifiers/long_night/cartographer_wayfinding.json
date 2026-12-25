@@ -1,0 +1,21 @@
+{
+  "type": "riftstrata:village_trail",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "minecraft:chests/village/village_cartographer"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "riftstrata:chests/long_night/cartographer"
+        }
+      ]
+    }
+  ],
+  "item": "minecraft:written_book",
+  "chance": 0.08,
+  "cartographer": true
+}

@@ -33,16 +33,23 @@ import net.minecraftforge.fml.common.Mod;
 public final class Wayfinding {
     public enum Status { ENTRANCE, AREA, UNAVAILABLE }
     /** AREA positions are horizontal leads only, never walking/teleport destinations. */
-    public record Result(Status status, ResourceKey<Level> dimension, @Nullable BlockPos position, String evidence) {
+    public record Result(Status status, ResourceKey<Level> dimension, @Nullable BlockPos position, String evidence,
+                         @Nullable Long surveyRoot) {
+        public Result(Status status, ResourceKey<Level> dimension, @Nullable BlockPos position, String evidence) {
+            this(status,dimension,position,evidence,null);
+        }
         public Result {
             if ((status == Status.UNAVAILABLE) != (position == null)) throw new IllegalArgumentException("position/status");
             if (position != null) position = position.immutable();
+            if (surveyRoot != null && (status != Status.AREA || !Level.OVERWORLD.equals(dimension)))
+                throw new IllegalArgumentException("survey root/status");
         }
     }
 
     private static final int REGION_SHIFT = 7, LOCAL_RADIUS = 5;
     private static final int MAX_JOBS = 6, MAX_CACHE = 64, WORK_PER_TICK = 4;
     private static final int MAX_RANGE = 3072;
+    private static final int STORED_OUTER_RING_TICKS = 2400;
     private static final long MAX_WORK_NANOS = 750_000L, AREA_RECHECK = Long.MIN_VALUE;
     private static final int POSITIVE_TICKS = 600, AREA_TICKS = 1600, MISS_TICKS = 120, FOLLOW_TICKS = 24_000;
     private static final Map<ServerLevel, State> LEVELS = new WeakHashMap<>();
@@ -67,6 +74,11 @@ public final class Wayfinding {
         final Map<Long, Set<Key>> areaByChunk = new HashMap<>();
         final Map<Key, Job> active = new HashMap<>();
         final ArrayDeque<Job> queue = new ArrayDeque<>();
+        // Native cancellation is not a guarantee that IOWorker stopped a queued read.
+        // Retain ownership through both path and native phases, even after a
+        // requesting job times out. Only detached, completed work is reclaimable.
+        // No callback captures this level.
+        final Set<WayfindingTargets.AbyssScan> abyssInFlight = new java.util.LinkedHashSet<>();
         final Map<Anchor, Long> recentChecks = new LinkedHashMap<>();
         final ArrayDeque<Anchor> recheck = new ArrayDeque<>();
     }
@@ -75,7 +87,13 @@ public final class Wayfinding {
         final BlockPos origin;
         final WayfindingTargets.Target target;
         int step;
+        long storedOuterRingStarted = -1;
         Result best;
+        @Nullable int[] genericSurveyOrder;
+        @Nullable WayfindingTargets.AbyssScan abyssScan;
+        void detachAbyssScan(){
+            if(abyssScan!=null){abyssScan.detach();abyssScan=null;}
+        }
         Job(Key key, BlockPos origin, WayfindingTargets.Target target) {
             this.key = key;
             this.origin = origin.immutable();
@@ -95,6 +113,9 @@ public final class Wayfinding {
         var remembered = state.directory.closest(level,target,origin);
         if (remembered != null) return remembered;
         var answer = state.answers.get(key);
+        if (answer != null && answer.result().surveyRoot()!=null
+                && !state.directory.surveyUsable(WayfindingTargets.surveyId(spec),answer.result().surveyRoot()))
+            return unavailable(level,"area_recheck");
         if (answer != null && level.getGameTime() < answer.until()
                 && (answer.result().position() == null || level.getWorldBorder().isWithinBounds(answer.result().position())
                 && !state.directory.invalid(target,answer.result().position())))
@@ -239,22 +260,26 @@ public final class Wayfinding {
     }
 
     private static boolean candidateNowLoaded(ServerLevel level, Result result) {
-        if (!"placement_candidate".equals(result.evidence())) return false;
-        var pos = new ChunkPos(result.position());
+        if (!"placement_candidate".equals(result.evidence()) && !"detached_corruption_plan".equals(result.evidence())
+                && !"stored_corruption_site".equals(result.evidence())
+                && !"detached_structure_plan".equals(result.evidence()) && !"stored_structure_site".equals(result.evidence())) return false;
+        var pos = result.surveyRoot()==null ? new ChunkPos(result.position()) : new ChunkPos(result.surveyRoot());
         return level.getChunkSource().getChunkNow(pos.x,pos.z) != null;
     }
 
     private static void unindex(State state, Key key) {
         var removed = state.answers.remove(key);
         if (removed == null || !nearLoadCanImprove(removed.result())) return;
-        var pos = new ChunkPos(removed.result().position());
+        var pos = removed.result().surveyRoot()==null ? new ChunkPos(removed.result().position()) : new ChunkPos(removed.result().surveyRoot());
         var keys = state.areaByChunk.get(pos.toLong());
         if (keys != null && keys.remove(key) && keys.isEmpty()) state.areaByChunk.remove(pos.toLong());
     }
 
     private static boolean nearLoadCanImprove(Result result) {
         return result.status() == Status.AREA && ("placement_candidate".equals(result.evidence())
-                || "generated_structure_area".equals(result.evidence()));
+                || "generated_structure_area".equals(result.evidence())
+                || "detached_corruption_plan".equals(result.evidence()) || "stored_corruption_site".equals(result.evidence())
+                || "detached_structure_plan".equals(result.evidence()) || "stored_structure_site".equals(result.evidence()));
     }
 
     private static void remember(State state, Key key, Result result, long until) {
@@ -262,7 +287,7 @@ public final class Wayfinding {
         if (state.answers.size() >= MAX_CACHE) unindex(state,state.answers.keySet().iterator().next());
         state.answers.put(key, new Cached(result, until));
         if (nearLoadCanImprove(result))
-            state.areaByChunk.computeIfAbsent(new ChunkPos(result.position()).toLong(), ignored -> new HashSet<>()).add(key);
+            state.areaByChunk.computeIfAbsent(result.surveyRoot()==null?new ChunkPos(result.position()).toLong():result.surveyRoot(), ignored -> new HashSet<>()).add(key);
     }
 
     @SubscribeEvent public static void arrived(ChunkEvent.Load event) {
@@ -277,6 +302,9 @@ public final class Wayfinding {
                 state.directory.observeLandmarkRoot(target,pos.toLong(),
                         WayfindingTargets.witnessedLandmarkCenter(level,target,chunk));
         }
+        if(state!=null && Level.OVERWORLD.equals(level.dimension()))
+            for(var target:WayfindingTargets.SURVEY_TARGETS) if(state.directory.hasSurvey(target,pos.toLong()))
+                state.directory.observeSurvey(target,pos.toLong(),WayfindingTargets.hasSurveyRoot(level,target,chunk));
         if (state == null || state.areaByChunk.isEmpty()) return;
         long now=level.getGameTime();
         // This only drops confidence in stale coarse results. It does not request, inspect or generate any chunk.
@@ -295,7 +323,9 @@ public final class Wayfinding {
     @SubscribeEvent public static void tick(TickEvent.LevelTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)) return;
         var state = LEVELS.get(level);
-        if (state == null || state.queue.isEmpty() && state.recheck.isEmpty() && state.crystalObservation == null) return;
+        if(state==null)return;
+        state.abyssInFlight.removeIf(WayfindingTargets.AbyssScan::reclaimable);
+        if(state.queue.isEmpty() && state.recheck.isEmpty() && state.crystalObservation==null)return;
         long begin = System.nanoTime();
         var edited = state.recheck.pollFirst();
         if (edited != null) revalidate(level,state,edited);
@@ -309,9 +339,20 @@ public final class Wayfinding {
         }
         for (int count = observation == null ? 0 : 1; count < WORK_PER_TICK && !state.queue.isEmpty(); count++) {
             var job = state.queue.removeFirst();
-            if (step(level, job)) {
+            // A detached native structure plan can be more expensive than a normal
+            // cache check. At most one such step every four level ticks, in the
+            // existing queue; never search or read metadata inside a trade action.
+            boolean surveySlot = WayfindingTargets.surveyId(job.target)!=null
+                && job.step >= (LOCAL_RADIUS*2+1)*(LOCAL_RADIUS*2+1);
+            if (surveySlot && Math.floorMod(level.getGameTime(),4)!=0) {
+                state.queue.addLast(job); continue;
+            }
+            if (step(level, state, job)) {
+                job.detachAbyssScan();
                 state.active.remove(job.key);
                 var answer = job.best == null ? unavailable(level, job.target.feature() ? "feature_no_fixed_entrance" : "no_evidence_in_range") : job.best;
+                if (answer.surveyRoot()!=null && !rememberSurvey(level,WayfindingTargets.surveyId(job.target),answer.surveyRoot()))
+                    answer=unavailable(level,"no_evidence_in_range");
                 int life = switch (answer.status()) {
                     case ENTRANCE -> POSITIVE_TICKS;
                     case AREA -> AREA_TICKS;
@@ -327,7 +368,7 @@ public final class Wayfinding {
                 // ChunkEvent can invalidate the not-yet-indexed answer. Publish just the recheck signal.
                 remember(state, job.key, answer, candidateNowLoaded(level,answer) ? AREA_RECHECK : level.getGameTime() + life);
             } else state.queue.addLast(job);
-            if (System.nanoTime() - begin >= MAX_WORK_NANOS) break;
+            if (surveySlot || System.nanoTime() - begin >= MAX_WORK_NANOS) break;
         }
     }
 
@@ -383,6 +424,7 @@ public final class Wayfinding {
                 && horizontalDistance(origin,result.position()) <= 48L * 48) {
             state.directory.note(target,result.position(),result.evidence(),false);
             state.following.remove(player.getUUID());
+            arrivalCue(player,target,result.position());
         }
     }
 
@@ -400,6 +442,28 @@ public final class Wayfinding {
         }
     }
 
+    /** Read-only local state guard for optional passive first landmark cues. */
+    public static boolean hasActiveFollow(ServerPlayer player) {
+        var state=LEVELS.get(player.serverLevel());
+        var follow=state==null?null:state.following.get(player.getUUID());
+        return follow!=null&&player.serverLevel().getGameTime()<follow.until();
+    }
+
+    /** Complete only the player's explicit follow; the accepted native proof is already in the directory. */
+    private static void arrivalCue(ServerPlayer player, ResourceLocation target,BlockPos at) {
+        var spec=WayfindingTargets.get(target);
+        if (spec==null || player.isRemoved() || !player.isAlive() || player.isCreative() || player.isSpectator()
+                || player instanceof net.minecraftforge.common.util.FakePlayer
+                || !player.serverLevel().dimension().equals(spec.dimension())
+                || horizontalDistance(player.blockPosition(),at)>48L*48
+                || player.blockPosition().distSqr(at)>72L*72) return;
+        var route=VillageWayfinding.routes().stream().filter(r->r.target().equals(target)).findFirst();
+        if(route.isEmpty())return;
+        if(SummonSensing.traceApproach(player,target.getPath(),at))return;
+        DirectionCue.point(player,at,net.minecraft.network.chat.Component.translatable("riftstrata.summon_sensing.entrance",
+                net.minecraft.network.chat.Component.translatable(route.get().shortKey())),net.minecraft.core.particles.ParticleTypes.END_ROD);
+    }
+
     @SubscribeEvent public static void movedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         var oldLevel = player.getServer().getLevel(event.getFrom());
@@ -415,7 +479,15 @@ public final class Wayfinding {
     }
 
     @SubscribeEvent public static void unload(LevelEvent.Unload event) {
-        if (event.getLevel() instanceof ServerLevel level) LEVELS.remove(level);
+        if(event.getLevel() instanceof ServerLevel level){
+            var removed=LEVELS.remove(level);
+            if(removed!=null){
+                removed.active.values().forEach(Job::detachAbyssScan);
+                // The native level closes its own IOWorker. Detach all level state;
+                // outstanding native scans carry only their selective NBT visitor.
+                removed.abyssInFlight.clear();
+            }
+        }
     }
 
     @SubscribeEvent public static void broken(BlockEvent.BreakEvent event) {
@@ -445,10 +517,31 @@ public final class Wayfinding {
         });
     }
 
-    private static boolean step(ServerLevel level, Job job) {
+    private static boolean step(ServerLevel level, State state, Job job) {
         // Look at nearby loaded chunks only. Never touch absent chunks, including referenced roots.
         int localSide = LOCAL_RADIUS * 2 + 1, localCount = localSide * localSide;
         if (job.target.structure() == null) localCount = 0;
+        if(job.storedOuterRingStarted>=0 && level.getGameTime()-job.storedOuterRingStarted>=STORED_OUTER_RING_TICKS){
+            job.detachAbyssScan();
+            return true;
+        }
+        if(job.abyssScan!=null){
+            var scan=job.abyssScan;
+            // The deadline spans both preflight and native phases. A timed-out
+            // request can complete naturally but never gets a later native dispatch.
+            if(level.getGameTime()-scan.startedTick()>=120){
+                job.detachAbyssScan();
+                return true;
+            }
+            if(!scan.future().isDone())return false;
+            if(!scan.nativeStarted && WayfindingTargets.advanceAbyssScan(level,job.target,scan))
+                return false; // same owned slot, a second server-thread survey phase
+            var lead=WayfindingTargets.finishAbyssScan(level,job.target,job.origin,scan);
+            job.detachAbyssScan();
+            if(lead!=null && horizontalDistance(job.origin,lead.position())<=(long)MAX_RANGE*MAX_RANGE)
+                offer(job,lead);
+            return distantComplete(job,job.step-1-localCount);
+        }
         int i = job.step++;
         if (i < localCount) {
             int[] offset = ringOffset(i);
@@ -465,9 +558,29 @@ public final class Wayfinding {
             return true;
         }
         if (distant == 0 && job.best != null) return true; // genuine generated area outranks a prediction
-        if (distant >= 25) return true;
-        int[] offset = ringOffset(distant);
-        var lead = WayfindingTargets.potential(level, job.target, job.origin, offset[0], offset[1]);
+        if (distant >= 25) {
+            // Extend only an unresolved stored-only search. The original near-ring
+            // positive, detached planning and telescope behavior remain unchanged.
+            if (!WayfindingTargets.storedOnlySurvey(job.target) || distant >= 49) return true;
+            if (distant == 25) {
+                if (job.best != null) return true;
+                job.storedOuterRingStarted = level.getGameTime();
+            }
+        }
+        int offsetIndex=distant;
+        if(distant>0&&WayfindingTargets.genericSurvey(job.target)){
+            int first=distant<=8?1:9,last=distant<=8?8:24;
+            if(distant==first)job.genericSurveyOrder=WayfindingTargets.genericSurveyRingOrder(level,job.target,job.origin,first,last);
+            if(job.genericSurveyOrder!=null)offsetIndex=job.genericSurveyOrder[distant-first];
+        }
+        int[] offset = ringOffset(offsetIndex);
+        if(WayfindingTargets.storedOnlySurvey(job.target) && state.abyssInFlight.size()>=MAX_JOBS)
+            return true; // ordinary bounded result/miss; never dispatch a seventh native read
+        var lead = WayfindingTargets.potential(level, job.target, job.origin, offset[0], offset[1],job.best,scan->{
+            state.abyssInFlight.add(scan);
+            job.abyssScan=scan;
+        });
+        if(job.abyssScan!=null)return false; // one launch, poll this exact candidate on a future survey slot
         if (lead != null && horizontalDistance(job.origin, lead.position()) <= (long)MAX_RANGE * MAX_RANGE) {
             offer(job, lead);
         }
@@ -477,6 +590,7 @@ public final class Wayfinding {
     }
 
     private static boolean distantComplete(Job job, int distant) {
+        if (distant == 48 && WayfindingTargets.storedOnlySurvey(job.target)) return true;
         return job.best != null && (job.best.status() == Status.ENTRANCE || distant == 24
                 || distant == 8 && (!isTelescopeLandmark(job) || confirmedStructure(job.best)));
     }
@@ -492,9 +606,53 @@ public final class Wayfinding {
         return new int[]{-ring, ring - k + 3 * side};
     }
 
+    static boolean withinRange(BlockPos a, BlockPos b) {
+        return horizontalDistance(a,b)<=(long)MAX_RANGE*MAX_RANGE;
+    }
+
     static long horizontalDistance(BlockPos a, BlockPos b) {
         long x = (long)a.getX() - b.getX(), z = (long)a.getZ() - b.getZ();
         return x * x + z * z;
+    }
+
+    // Only the explicit survey routes use site surveys. This is loaded-only
+    // validation of previously witnessed/planned roots; never a terrain lookup.
+    public static boolean surveyUsable(ServerLevel level,ResourceLocation target,long root) {
+        if(!WayfindingTargets.isSurveyTarget(target) || !level.getServer().isSameThread() || !Level.OVERWORLD.equals(level.dimension())
+                || !level.getServer().getWorldData().worldGenOptions().generateStructures()) return false;
+        var pos=new ChunkPos(root);
+        var site=new BlockPos(pos.getMiddleBlockX(),64,pos.getMiddleBlockZ());
+        if(level.isOutsideBuildHeight(site) || !level.getWorldBorder().isWithinBounds(site)) return false;
+        var state=LEVELS.get(level);
+        if(state==null || !state.directory.surveyUsable(target,root)) return false;
+        var c=level.getChunkSource().getChunkNow(pos.x,pos.z);
+        if(c==null) return true;
+        boolean actual=WayfindingTargets.hasSurveyRoot(level,target,c);
+        if(state.directory.hasSurvey(target,root)) state.directory.observeSurvey(target,root,actual);
+        return actual && state.directory.surveyUsable(target,root);
+    }
+
+    static boolean rememberSurvey(ServerLevel level,ResourceLocation target,long root) {
+        var state=LEVELS.get(level);
+        if(state==null || !surveyUsable(level,target,root)) return false;
+        return state.directory.rememberSurvey(target,root);
+    }
+
+    public static boolean knownSurvey(ServerLevel level,ResourceLocation target,long root) {
+        var state=LEVELS.get(level);
+        return state!=null && state.directory.hasSurvey(target,root) && surveyUsable(level,target,root);
+    }
+
+    private static int surveyRank(Result r) {
+        return "generated_structure_area".equals(r.evidence())?3:
+            ("stored_corruption_site".equals(r.evidence())||"stored_structure_site".equals(r.evidence()))?2:
+            ("detached_corruption_plan".equals(r.evidence())||"detached_structure_plan".equals(r.evidence()))?1:0;
+    }
+
+    static boolean skipGenericSurveyMetadata(@Nullable Result best,BlockPos origin,BlockPos site){
+        if(best==null||best.status()!=Status.AREA)return false;
+        int rank=surveyRank(best);
+        return rank>2 || rank==2 && horizontalDistance(origin,site)>=horizontalDistance(origin,best.position());
     }
 
     private static boolean isTelescopeLandmark(Job job) {
@@ -509,6 +667,11 @@ public final class Wayfinding {
     private static void offer(Job job, @Nullable Result result) {
         if (result == null) return;
         var old = job.best;
+        if(old!=null && WayfindingTargets.surveyId(job.target)!=null && old.status()==Status.AREA
+                && result.status()==Status.AREA && surveyRank(old)!=surveyRank(result)) {
+            if(surveyRank(result)>surveyRank(old)) job.best=result;
+            return;
+        }
         if (old != null && isTelescopeLandmark(job) && old.status() == Status.AREA && result.status() == Status.AREA
                 && confirmedStructure(old) != confirmedStructure(result)) {
             if (confirmedStructure(result)) job.best = result;

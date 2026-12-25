@@ -121,6 +121,8 @@ def generate():
         add_optional_recess(candidate)
         from generate_dungeon_room_variants import apply_build_room
         apply_build_room("expansion_prison",variant,candidate)
+        from rework_dungeon_spaces import apply_build
+        apply_build("expansion_prison",variant,candidate)
         geom(candidate,variant)
         name=f'expansion_prison_{variant}'
         candidate.write(name)

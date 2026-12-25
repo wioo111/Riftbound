@@ -67,7 +67,7 @@ public final class CorpseDog extends WildMonster {
         goalSelector.addGoal(5,new FollowHunter());
     }
     @Override public net.minecraft.world.entity.MobType getMobType() { return net.minecraft.world.entity.MobType.UNDEAD; }
-    static AttributeSupplier.Builder attributes() { return basic(14, .29, 3, 10); }
+    static AttributeSupplier.Builder attributes() { return basic(18, .29, 6, 10); }
     @Override protected void registerGoals() {
         commonGoals(true); visibleTargets();goalSelector.addGoal(1,new YieldStitcher());goalSelector.addGoal(2,bite=new Bite());
     }

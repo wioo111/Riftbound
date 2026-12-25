@@ -1,0 +1,194 @@
+{
+  "base": "c0af90ed5e8beba4fbde558b690deeabe3a688d0b8753b4f4424387be6766271",
+  "candidate": "585cab87871d259315a4cd8cfbc2317bebc31c2071bca6d147bc66ff6d2191f7",
+  "classes": 738,
+  "crc": true,
+  "members": 2562,
+  "new_overlay": {
+    "dev/riftstrata/world/farrift/FarRiftPortal.class": "affcd805edf89a4bae485a9ad1b1c3f42343fa7f7a6a211b075d8a891589c58b"
+  },
+  "retained_debug": {
+    "dev/riftstrata/world/farrift/FarRiftPortal$ResonanceFrame.class": {
+      "changes": [
+        {
+          "fresh": 626,
+          "method": "values()[Ldev/riftstrata/world/farrift/FarRiftPortal$ResonanceFrame;",
+          "offset": 1003,
+          "old": 430,
+          "pc": 0
+        },
+        {
+          "fresh": 626,
+          "method": "valueOf(Ljava/lang/String;)Ldev/riftstrata/world/farrift/FarRiftPortal$ResonanceFrame;",
+          "offset": 1051,
+          "old": 430,
+          "pc": 0
+        },
+        {
+          "fresh": 626,
+          "method": "<init>(Ljava/lang/String;I)V",
+          "offset": 1096,
+          "old": 430,
+          "pc": 0
+        },
+        {
+          "fresh": 626,
+          "method": "$values()[Ldev/riftstrata/world/farrift/FarRiftPortal$ResonanceFrame;",
+          "offset": 1165,
+          "old": 430,
+          "pc": 0
+        },
+        {
+          "fresh": 626,
+          "method": "<clinit>()V",
+          "offset": 1249,
+          "old": 430,
+          "pc": 0
+        }
+      ],
+      "fresh": "dd9f0c3ef4300b1c5d1cc08d253d973c11ef4e125d13ebc50350dccfb6a95c4a",
+      "normalized": "d1cbfe024afcaa9f12e0d65bdb80ff3a681f201cd62d48e35395cfac9e87038b",
+      "old": "dff42facdddb6c9c8c19e3792181aac15d979c5ea8d212b596d635309e3b44c2"
+    },
+    "dev/riftstrata/world/farrift/FarRiftPortal$ReturnRoute.class": {
+      "changes": [
+        {
+          "fresh": 356,
+          "method": "values()[Ldev/riftstrata/world/farrift/FarRiftPortal$ReturnRoute;",
+          "offset": 2180,
+          "old": 160,
+          "pc": 0
+        },
+        {
+          "fresh": 356,
+          "method": "valueOf(Ljava/lang/String;)Ldev/riftstrata/world/farrift/FarRiftPortal$ReturnRoute;",
+          "offset": 2228,
+          "old": 160,
+          "pc": 0
+        },
+        {
+          "fresh": 356,
+          "method": "<init>(Ljava/lang/String;I)V",
+          "offset": 2273,
+          "old": 160,
+          "pc": 0
+        },
+        {
+          "fresh": 361,
+          "method": "withOriginalGateAvailable(Z)Ldev/riftstrata/world/farrift/FarRiftPortal$ReturnRoute;",
+          "offset": 2351,
+          "old": 165,
+          "pc": 0
+        },
+        {
+          "fresh": 366,
+          "method": "availableReturnGate(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/LevelHeightAccessor;Lnet/minecraft/world/level/border/WorldBorder;)Z",
+          "offset": 2428,
+          "old": 170,
+          "pc": 0
+        },
+        {
+          "fresh": 370,
+          "method": "relayPaired(Lnet/minecraft/nbt/CompoundTag;)Z",
+          "offset": 2522,
+          "old": 174,
+          "pc": 0
+        },
+        {
+          "fresh": 371,
+          "method": "relayPaired(Lnet/minecraft/nbt/CompoundTag;)Z",
+          "offset": 2526,
+          "old": 175,
+          "pc": 33
+        },
+        {
+          "fresh": 370,
+          "method": "relayPaired(Lnet/minecraft/nbt/CompoundTag;)Z",
+          "offset": 2530,
+          "old": 174,
+          "pc": 44
+        },
+        {
+          "fresh": 375,
+          "method": "keylessAtSavedDeparture(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Z",
+          "offset": 2634,
+          "old": 179,
+          "pc": 0
+        },
+        {
+          "fresh": 376,
+          "method": "keylessAtSavedDeparture(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Z",
+          "offset": 2638,
+          "old": 180,
+          "pc": 9
+        },
+        {
+          "fresh": 377,
+          "method": "keylessAtSavedDeparture(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Z",
+          "offset": 2642,
+          "old": 181,
+          "pc": 19
+        },
+        {
+          "fresh": 381,
+          "method": "spawnPhase(Ljava/lang/String;)Z",
+          "offset": 2716,
+          "old": 185,
+          "pc": 0
+        },
+        {
+          "fresh": 385,
+          "method": "keepsPair(Ljava/lang/String;)Z",
+          "offset": 2790,
+          "old": 189,
+          "pc": 0
+        },
+        {
+          "fresh": 390,
+          "method": "choose(ZZZ)Ldev/riftstrata/world/farrift/FarRiftPortal$ReturnRoute;",
+          "offset": 2873,
+          "old": 194,
+          "pc": 0
+        },
+        {
+          "fresh": 391,
+          "method": "choose(ZZZ)Ldev/riftstrata/world/farrift/FarRiftPortal$ReturnRoute;",
+          "offset": 2877,
+          "old": 195,
+          "pc": 8
+        },
+        {
+          "fresh": 392,
+          "method": "choose(ZZZ)Ldev/riftstrata/world/farrift/FarRiftPortal$ReturnRoute;",
+          "offset": 2881,
+          "old": 196,
+          "pc": 16
+        },
+        {
+          "fresh": 356,
+          "method": "$values()[Ldev/riftstrata/world/farrift/FarRiftPortal$ReturnRoute;",
+          "offset": 2942,
+          "old": 160,
+          "pc": 0
+        },
+        {
+          "fresh": 357,
+          "method": "<clinit>()V",
+          "offset": 3026,
+          "old": 161,
+          "pc": 0
+        },
+        {
+          "fresh": 356,
+          "method": "<clinit>()V",
+          "offset": 3030,
+          "old": 160,
+          "pc": 39
+        }
+      ],
+      "fresh": "81e841765cae74981752198854dcc773ce224754ded5c0acd72e37aa2a9883c7",
+      "normalized": "58905621b2c13529b2594fc1ab157f66dff837e652090f1a87048215f667e10e",
+      "old": "cc0aa232ce78c197dc0ea16c9762d880644e3857075d0ee5a71308ab358802da"
+    }
+  }
+}

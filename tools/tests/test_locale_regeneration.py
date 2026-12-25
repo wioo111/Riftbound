@@ -21,6 +21,8 @@ class LocaleRegenerationTest(unittest.TestCase):
         shutil.copytree(ROOT / "tools", self.root / "tools")
         shutil.copytree(ROOT / "art", self.root / "art")
         shutil.copytree(ROOT / "src/main/resources", self.root / "src/main/resources")
+        # Wilderness composition validates actual Java registry declarations.
+        shutil.copytree(ROOT / "src/main/java", self.root / "src/main/java")
         self.paths = [self.root / LANG / lang for lang in FILES]
 
     def snapshot(self):

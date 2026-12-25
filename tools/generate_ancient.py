@@ -9,6 +9,7 @@ import io
 import json
 import struct
 import zlib
+from exploration_reward_loot import with_bonus
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources/data/riftstrata"
 AIR = "air"
@@ -409,7 +410,7 @@ def loot(name,entries):
                 "minecraft:feather_falling"
              ]}]}
         ]})
-    j("loot_tables/chests/ancient/"+name+".json",{"type":"minecraft:chest","pools":pools})
+    j("loot_tables/chests/ancient/"+name+".json",with_bonus("ancient/"+name, {"type":"minecraft:chest","pools":pools}))
 
 def watchtower():
     # Detached old survey tower; both entries and deck are accessible with vanilla movement.

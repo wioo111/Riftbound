@@ -42,7 +42,11 @@ final class ShriekerImmersion {
             if(!level.hasChunkAt(new BlockPos(x<<4,(int)Math.floor(from.y),z<<4)))return false;
         return !SoundMemory.occludedByWool(level,from,to);
     }
-    private static boolean ordinary(Monster mob){
+    private static boolean ordinary(Monster mob, LivingEntity victim){
+        // A responder has no assigned target yet: test the Mimic against the
+        // prospective victim, never bypass its native reveal or village pressure.
+        if(mob instanceof LongNightBeast.Mimic mimic && !mimic.wantsAttack(victim))return false;
+        if(mob instanceof LongNightBeast.Wraith wraith && (!wraith.wantsAttack() || wraith.recovering()))return false;
         if(mob instanceof LongNightBeast.Coffin coffin && !CoffinPresence.canAnswerShriek(coffin))return false;
         var key=ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
         return mob instanceof WildMonster || key!=null && "minecraft".equals(key.getNamespace())
@@ -104,7 +108,7 @@ final class ShriekerImmersion {
         for(var ally:level.getEntitiesOfClass(Monster.class,mob.getBoundingBox().inflate(10),
                 m->m!=mob && !(m instanceof LongNightBeast.Shrieker)
                     && m.isAlive() && !m.isNoAi() && m.getTarget()==null
-                    && m.hasLineOfSight(victim) && mob.distanceToSqr(m)<100 && ordinary(m))){
+                    && m.hasLineOfSight(victim) && mob.distanceToSqr(m)<100 && ordinary(m,victim))){
             if(recent.containsKey(ally.getUUID()) || !clear(level,mob,from,ally.getEyePosition()))continue;
             ally.setTarget(victim);
             if(ally.getTarget()!=victim)continue;

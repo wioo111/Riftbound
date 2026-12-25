@@ -9,6 +9,16 @@
           "name": "minecraft:chests/village/village_cartographer"
         }
       ]
+    },
+    {
+      "name": "riftstrata_exploration_long_night_cartographer_survey",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:compass"
+        }
+      ]
     }
   ]
 }

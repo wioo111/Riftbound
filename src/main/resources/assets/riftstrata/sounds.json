@@ -983,7 +983,10 @@
   "night.werewolf.howl": {
     "subtitle": "subtitles.riftstrata.night.werewolf.howl",
     "sounds": [
-      "riftstrata:wild/werewolf/howl"
+      {
+        "name": "riftstrata:wild/werewolf/howl",
+        "attenuation_distance": 28
+      }
     ]
   },
   "night.werewolf.growl": {

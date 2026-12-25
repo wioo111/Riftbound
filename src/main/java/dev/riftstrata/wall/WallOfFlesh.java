@@ -16,13 +16,16 @@ import net.minecraft.world.BossEvent;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.monster.MagmaCube;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -57,6 +60,9 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
     private Vec3 telegraph;
     private Player quarry;
     private int retreatAge;
+    private boolean assistSpent;
+    private UUID assistId; // transient: a cold reload never restores an assistant
+    private long assistUntil;
 
     public WallOfFlesh(EntityType<? extends WallOfFlesh> type, Level level) {
         super(type, level);
@@ -122,6 +128,7 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
         super.customServerAiStep();
         if (server.getDifficulty()==Difficulty.PEACEFUL) { leave(server);return; }
         faceLane();
+        maintainAssist(server);
         bar.setProgress(getHealth()/getMaxHealth());
         setDeltaMovement(Vec3.ZERO);
         if (tickCount % 10 == 0 || !targetable(quarry)) {
@@ -147,6 +154,7 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
             && rhythm.mode()!=WallRules.Move.SECOND_WINDUP;
         rhythm=next.next();
         if (rhythm.mode()==WallRules.Move.RETREAT) {
+            clearAssist(server);
             if (++retreatAge>=22) leave(server);
             return;
         }
@@ -159,7 +167,10 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
             if (targetable(quarry) && marked.distanceToSqr(lowMouth)>1.0e-8)
                 server.playSound(null,BlockPos.containing(lowMouth),WallContent.WARNING.get(),SoundSource.HOSTILE,.80f,.78f);
         }
-        if (next.secondPulse()) shoot(server,true);
+        if (next.secondPulse()) {
+            shoot(server,true);
+            attemptAssist(server,quarry);
+        }
         if (canMove && speed>0) move(MoverType.SELF,direction.scale(speed));
     }
     private Vec3 signal(ServerLevel level,Vec3 from,Vec3 target,boolean cast) {
@@ -202,14 +213,103 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
             triggerAnim("wall","hurt");
         return hit;
     }
-    private void leave(ServerLevel server) { discard(); }
+    /** One real small vanilla Nether ally, after the first committed rage
+     * double strike. Never searches or requests chunks beyond six local sites. */
+    private void attemptAssist(ServerLevel level,Player player) {
+        if (assistSpent || owner==null || !owner.equals(player==null?null:player.getUUID())
+                || !targetable(player) || distanceToSqr(player)>16*16
+                || !WallContent.ownsEncounter(level,getUUID())) return;
+        assistSpent=true; // even obstruction or a Forge veto cannot cause repeated attempts
+        var cube=new EphemeralAssist(level);
+        cube.setSize(1,true); // no vanilla slime split at size 1
+        var base=player.blockPosition();
+        var left=heading.getCounterClockWise();
+        for(int back:new int[]{0,2,4})for(int side:new int[]{-3,3}){
+            BlockPos at=base.relative(heading.getOpposite(),back).relative(left,side);
+            if(!level.getWorldBorder().isWithinBounds(at))continue;
+            var chunk=level.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);
+            if(chunk==null||level.isOutsideBuildHeight(at.below())||level.isOutsideBuildHeight(at.above()))continue;
+            var floor=chunk.getBlockState(at.below());
+            if(!(floor.is(Blocks.NETHERRACK)||floor.is(Blocks.BASALT)||floor.is(Blocks.BLACKSTONE))
+                    ||!floor.isFaceSturdy(level,at.below(),Direction.UP)
+                    ||!chunk.getBlockState(at).isAir()||!chunk.getBlockState(at.above()).isAir())continue;
+            Vec3 place=Vec3.atBottomCenterOf(at);
+            if(player.distanceToSqr(place)<6.25||player.distanceToSqr(place)>36||distanceToSqr(place)>18*18)continue;
+            cube.moveTo(place.x,place.y,place.z,heading.toYRot(),0);
+            // The bottom rests exactly on the verified solid floor. Keep the
+            // lateral/top clearance margin, not a volume inside that support.
+            AABB box=cube.getBoundingBox().inflate(.08,0,.08).expandTowards(0,.08,0);
+            if(box.intersects(getBoundingBox())||!passage(level,box,cube)||level.containsAnyLiquid(box)
+                    ||!chunksPresent(level,new AABB(cube.getEyePosition(),player.getEyePosition()).inflate(.1))
+                    ||!cube.hasLineOfSight(player))continue;
+            WallContent.markAssist(cube,getUUID(),owner);
+            if(level.addFreshEntity(cube)){
+                assistId=cube.getUUID();assistUntil=level.getGameTime()+160;
+                cube.setTarget(player); // native AI and ordinary target events remain authoritative
+                level.playSound(null,at,net.minecraft.sounds.SoundEvents.MAGMA_CUBE_SQUISH_SMALL,SoundSource.HOSTILE,.7f,.85f);
+            }
+            return; // one actual admission attempt, including a native event veto
+        }
+    }
+    boolean keepsAssist(MagmaCube cube,UUID player) {
+        return isAlive()&&rhythm.mode()!=WallRules.Move.RETREAT&&owner!=null&&owner.equals(player)
+                &&cube.getUUID().equals(assistId)&&cube.getPersistentData().getUUID(WallContent.ASSIST_PARENT).equals(getUUID())
+                &&cube.getPersistentData().getUUID(WallContent.ASSIST_PLAYER).equals(player)&&cube.distanceToSqr(this)<=24*24
+                &&level() instanceof ServerLevel level&&level.isPositionEntityTicking(blockPosition())
+                &&level.areEntitiesLoaded(new net.minecraft.world.level.ChunkPos(blockPosition()).toLong())
+                &&level.getGameTime()<assistUntil&&cube.tickCount<160
+                &&WallContent.ownsEncounter(level,getUUID())&&targetable(level.getPlayerByUUID(player));
+    }
+    /** Uses the unchanged vanilla entity type, attributes, packets, AI and renderer.
+     * The server-only instance owns only this encounter's lifetime/contact guard;
+     * its tagged vanilla disk form is rejected by WallContent.assistJoin. */
+    private static final class EphemeralAssist extends MagmaCube {
+        EphemeralAssist(ServerLevel level){super(EntityType.MAGMA_CUBE,level);}
+        private WallOfFlesh validParent(){
+            if(!(level() instanceof ServerLevel world)||world.getDifficulty()==Difficulty.PEACEFUL||!WallContent.isAssist(this))return null;
+            var tag=getPersistentData();
+            var found=world.getEntity(tag.getUUID(WallContent.ASSIST_PARENT));
+            return found instanceof WallOfFlesh wall&&wall.keepsAssist(this,tag.getUUID(WallContent.ASSIST_PLAYER))?wall:null;
+        }
+        @Override public void tick(){
+            if(validParent()==null){discard();return;}
+            super.tick();
+        }
+        private boolean mayContact(LivingEntity victim){
+            return victim instanceof Player&&validParent()!=null
+                &&victim.getUUID().equals(getPersistentData().getUUID(WallContent.ASSIST_PLAYER));
+        }
+        @Override public void playerTouch(Player player){
+            if(mayContact(player))super.playerTouch(player);
+        }
+        @Override protected void dealDamage(LivingEntity victim){
+            if(mayContact(victim))super.dealDamage(victim);
+        }
+    }
+    private void maintainAssist(ServerLevel level) {
+        if(assistId==null)return;
+        if(!(level.getEntity(assistId) instanceof MagmaCube cube)||!WallContent.isAssist(cube)){
+            assistId=null;return; // absent helper is rejected if it later loads from disk
+        }
+        if(!cube.isAlive()||level.getGameTime()>=assistUntil||cube.tickCount>=160
+                ||!keepsAssist(cube,owner))clearAssist(level);
+    }
+    void clearAssist(ServerLevel level) {
+        UUID id=assistId;assistId=null;
+        if(id!=null&&level.getEntity(id) instanceof MagmaCube cube&&WallContent.isAssist(cube)
+                &&cube.getPersistentData().getUUID(WallContent.ASSIST_PARENT).equals(getUUID()))
+            cube.discard();
+    }
+    private void leave(ServerLevel server) { clearAssist(server);discard(); }
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);tag.putInt("WallHeading",heading.get2DDataValue());
         if(owner!=null)tag.putUUID("WallOwner",owner);
+        if(assistSpent)tag.putBoolean("WallAssistSpent",true);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);heading=Direction.from2DDataValue(tag.getInt("WallHeading"));
         owner=tag.hasUUID("WallOwner") ? tag.getUUID("WallOwner") : null;
+        assistSpent=tag.getBoolean("WallAssistSpent");assistId=null;assistUntil=0;
         rhythm=WallRules.initial(); telegraph=null; retreatAge=0; faceLane();
     }
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {

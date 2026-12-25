@@ -16,11 +16,12 @@
         {
           "type": "minecraft:item",
           "name": "riftstrata:blind_eye",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 2
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
         }
       ]
     },
@@ -30,7 +31,7 @@
         {
           "type": "minecraft:item",
           "name": "riftstrata:silverlight_arrow",
-          "weight": 2,
+          "weight": 3,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -43,7 +44,7 @@
         },
         {
           "type": "minecraft:empty",
-          "weight": 3
+          "weight": 2
         }
       ]
     }

@@ -142,10 +142,7 @@ def audio(target=ASSET):
             with wave.open(str(wav),'wb') as f:f.setparams((1,2,sr,0,'NONE','not compressed'));f.writeframes(out.tobytes())
             subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-c:a','libvorbis','-q:a','4',str(dest)],check=True)
 def habitat(target=ROOT/'src/main/resources/data/riftstrata'):
-    biomes=list(prior.BIOMES[ID])
-    for b in ('forest','birch_forest','dark_forest','old_growth_birch_forest','old_growth_pine_taiga','old_growth_spruce_taiga'):
-        if b not in biomes:biomes.append(b)
-    base.dump(target/'forge/biome_modifier'/f'long_night_{ID}.json',{'type':'forge:add_spawns','biomes':['minecraft:'+b for b in biomes],'spawners':{'type':'riftstrata:'+ID,'weight':4,'minCount':1,'maxCount':1}})
+    prior.spawn_resources(ID,target)
 def fragments():
     en={};zh={};sounds={}
     for cue,(_,english,chinese) in CUES.items():

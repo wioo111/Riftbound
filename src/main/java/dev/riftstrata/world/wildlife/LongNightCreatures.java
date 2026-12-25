@@ -57,7 +57,9 @@ public final class LongNightCreatures {
         };
         for (String cue : cues) {
             String name = "night." + id + "." + cue;
-            SOUND.put(name, SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation("riftstrata", name))));
+            SOUND.put(name, SOUNDS.register(name, () -> name.equals("night.werewolf.howl")
+                    ? SoundEvent.createFixedRangeEvent(new ResourceLocation("riftstrata", name),29F)
+                    : SoundEvent.createVariableRangeEvent(new ResourceLocation("riftstrata", name))));
         }
     }
     private LongNightCreatures() {}

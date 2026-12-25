@@ -54,7 +54,7 @@ public final class ChartMaintenance {
 
     private static BlockPos validSettled(ServerLevel level,ItemStack map,ResourceLocation target,BlockPos old) {
         var proof=map.getTagElement(VillageWayfinding.MAP_TAG);
-        if (!target.equals(VillageWayfinding.mapTarget(map)) || proof==null
+        if (VillageWayfinding.isSurvey(map) || !target.equals(VillageWayfinding.mapTarget(map)) || proof==null
                 || !level.dimension().location().toString().equals(proof.getString("dimension"))
                 || !proof.contains("anchor",Tag.TAG_LONG)) return null;
         var position=BlockPos.of(proof.getLong("anchor"));
@@ -62,6 +62,7 @@ public final class ChartMaintenance {
     }
 
     private static boolean demolished(ServerLevel level,ItemStack old,ResourceLocation target) {
+        if(VillageWayfinding.isSurvey(old))return false;
         var proof=old.getTagElement(VillageWayfinding.MAP_TAG);
         return proof!=null && proof.contains("anchor",Tag.TAG_LONG)
                 && level.dimension().location().toString().equals(proof.getString("dimension"))

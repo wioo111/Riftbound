@@ -25,7 +25,7 @@ public final class AcidBeetle extends WildMonster {
     private Vec3 lastImmersionPosition;
     private int slitherTicks;
     public AcidBeetle(EntityType<? extends Monster> type, Level level) { super(type, level); }
-    static AttributeSupplier.Builder attributes() { return basic(15, .245, 2, 11); }
+    static AttributeSupplier.Builder attributes() { return basic(20, .245, 6, 11); }
     @Override protected void registerGoals() { commonGoals(true); visibleTargets(); goalSelector.addGoal(2, new Spit()); }
     @Override public void aiStep() {
         super.aiStep();
@@ -69,7 +69,7 @@ public final class AcidBeetle extends WildMonster {
         if (!level().isClientSide && deathTime == 0 && rupture == 0) { rupture = RUPTURE_TICKS; cue("alert", .75F); ventWarning(); }
     }
     @Override protected void tickDeath() {
-        if (!level().isClientSide && rupture > 0 && --rupture == 0) acid(position(), 2.05, 2);
+        if (!level().isClientSide && rupture > 0 && --rupture == 0) acid(position(), 2.05, 4);
         super.tickDeath();
     }
     // Only an explicitly accepted, still-pending death burst may survive a chunk
@@ -96,8 +96,22 @@ public final class AcidBeetle extends WildMonster {
         cue("action", .65F);
         var area = new net.minecraft.world.phys.AABB(impact, impact).inflate(radius, 1.1, radius);
         for (Player p : level().getEntitiesOfClass(Player.class, area, this::validPlayer))
-            if (p.position().distanceToSqr(impact) <= radius * radius && hasLineOfSight(p))
+            if (p.position().distanceToSqr(impact) <= radius * radius && hasLineOfSight(p)
+                    && splashVisible(server,impact.add(0,.3,0),p))
                 p.hurt(damageSources().mobAttack(this), damage);
+    }
+    // Preserve the attacker LOS and radius, but the actual impact particles must
+    // also have a real collider-free route to the player's body. No remote reads.
+    private boolean splashVisible(ServerLevel server,Vec3 from,Player player) {
+        Vec3 to=player.getBoundingBox().getCenter();
+        var lo=net.minecraft.core.BlockPos.containing(Math.min(from.x,to.x),Math.min(from.y,to.y),Math.min(from.z,to.z));
+        var hi=net.minecraft.core.BlockPos.containing(Math.max(from.x,to.x),Math.max(from.y,to.y),Math.max(from.z,to.z));
+        if(server.isOutsideBuildHeight(lo)||server.isOutsideBuildHeight(hi)
+                ||!server.getWorldBorder().isWithinBounds(lo)||!server.getWorldBorder().isWithinBounds(hi)
+                ||!server.hasChunksAt(lo.offset(-1,0,-1),hi.offset(1,0,1)))return false;
+        return server.clip(new net.minecraft.world.level.ClipContext(from,to,
+                net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE,this)).getType()==net.minecraft.world.phys.HitResult.Type.MISS;
     }
     private final class Spit extends Goal {
         private long ready, spitAt, detourAt;
@@ -133,7 +147,7 @@ public final class AcidBeetle extends WildMonster {
                                     point.x, point.y, point.z, 1, 0, 0, 0, 0);
                         }
                     }
-                    if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS) acid(end, 1.7, 3);
+                    if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS) acid(end, 1.7, (int)getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE));
                     predicted = null; ready = now + 52;
                 }
                 return;

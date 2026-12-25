@@ -29,3 +29,6 @@ subprocess.run([sys.executable,str(tools/'sync_crafts_resources.py')],env=env,ch
 
 # #68 exact existing dungeon room geometry; final idempotent overlay after loot/craft sources.
 subprocess.run([sys.executable,str(tools/'generate_dungeon_room_variants.py'),'--apply'],env=env,check=True)
+
+# Player-tested route reward layer; never edits vanilla tables or world state.
+subprocess.run([sys.executable,str(tools/"exploration_reward_loot.py"),"--apply"],env=env,check=True)

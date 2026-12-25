@@ -1,0 +1,345 @@
+{
+  "arm": "B",
+  "production": "6ce36b917c93f6ef44ed568c554b2b6596006343d2e04e021a5e72497d364210",
+  "fixture": "b61ee134a1fa37c6fd440c1fb620ef9c28d5ccda1f5c1e769b0022eb518bc383",
+  "raw": "12a608fc721e3f8603462d5ff0afdf4720cb8ad2ad26f285143ecf09c25830f1",
+  "proof": [
+    "FOREST293297 CONTROLLED one spectator admission at real forest stand, one native Mimic will be controlled initial only; original sheep and terrain untouched",
+    "FOREST293297 CONTROLLED_MIMIC uuid=c5332121-749d-4972-ae51-3fb10e92d0ab pos=(-174.5, 64.0, 224.5) no AI, memory or target writes",
+    "FOREST293297 ACTUAL_ORIGINAL_SHEEP_EMISSION tick=10163 uuid=df7f529a-7d0e-4a5d-9a46-25d6affb1efb id=109 at=(-170.32782184014243, 63.0, 224.66247293923448)",
+    "FOREST293297 ACTUAL_ACCEPTED_OR_REFRESHED_SHEEP tick=10163 id=109 expires=10403 nativeNow=10163",
+    "FOREST293297 CASE_RESULT arm=B mimic_fresh HOLD java.lang.IllegalStateException: first actual fresh ordinary witness feasible opened=-1 expiry=-1 actualQualified=false earlyTurn=false initialEvents=[] initialPackets=0 replyEvents=[] replyPackets=0 extraEvents=[] extraPackets=0 actualSteps=0 controlledMob=c5332121-749d-4972-ae51-3fb10e92d0ab",
+    "FOREST293297 MIMIC297_FRESH_STOP"
+  ],
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "coldForce": {
+    "overworld": [],
+    "DIM-1": [],
+    "DIM1": [],
+    "dimensions/riftstrata/far_rift": []
+  },
+  "removedLegacyQATickets": {
+    "removedOnlyFromClone": "dimensions/riftstrata/far_rift/data/chunks.dat",
+    "sha256": "ead8a990cbc46af3156d1b64f62837a50991581e108a4da5562ba55b4881314f",
+    "bytes": 155,
+    "coordinates": [
+      [
+        9,
+        -8
+      ],
+      [
+        9,
+        -7
+      ],
+      [
+        9,
+        -6
+      ],
+      [
+        9,
+        -5
+      ],
+      [
+        9,
+        -4
+      ],
+      [
+        9,
+        -3
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        10,
+        -7
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        10,
+        -5
+      ],
+      [
+        10,
+        -4
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        11,
+        -8
+      ],
+      [
+        11,
+        -7
+      ],
+      [
+        11,
+        -6
+      ],
+      [
+        11,
+        -5
+      ],
+      [
+        11,
+        -4
+      ],
+      [
+        11,
+        -3
+      ],
+      [
+        12,
+        -8
+      ],
+      [
+        12,
+        -7
+      ],
+      [
+        12,
+        -6
+      ],
+      [
+        12,
+        -5
+      ],
+      [
+        12,
+        -4
+      ],
+      [
+        12,
+        -3
+      ],
+      [
+        13,
+        -8
+      ],
+      [
+        13,
+        -7
+      ],
+      [
+        13,
+        -6
+      ],
+      [
+        13,
+        -5
+      ],
+      [
+        13,
+        -4
+      ],
+      [
+        13,
+        -3
+      ],
+      [
+        14,
+        -8
+      ],
+      [
+        14,
+        -7
+      ],
+      [
+        14,
+        -6
+      ],
+      [
+        14,
+        -5
+      ],
+      [
+        14,
+        -4
+      ],
+      [
+        14,
+        -3
+      ]
+    ],
+    "originalMotherTree": "516d7bf933acc26d00daa11ca0a8ecc4841cd69b6206359c22e5462c6171b810",
+    "cloneStartupTree": "c3981d94d5cacbb50bbbada57e1c704c6b41e37f2536dc2886dc59ba9998a209",
+    "cloneFiles": 95,
+    "allOtherFilesByteIdentical": true,
+    "matchingHistoricalQACommand": "forceload add 154 -117 233 -38",
+    "historicalLog": "Riftstrata-restored/docs/crafts/evidence/0.19.1/ecology-closure/raw-native-final-two.log",
+    "historicalLogSha": "4fb49ccdae7b668a7e3100f77d2ea300814214becc5cd334be2bcc39a8f9ef1d",
+    "scope": "historical matching explicit QA command, donor lineage not assumed beyond exact stored saved data"
+  },
+  "donor_unchanged": true,
+  "passed": false,
+  "cases": {
+    "mimic_fresh": "HOLD"
+  },
+  "initialSheep": [
+    {
+      "uuid": "702c8fa9-40bd-41cf-bc68-1f2ea47678b2",
+      "id": "minecraft:sheep",
+      "Pos": [
+        -176.55000001192093,
+        65.0,
+        222.49545328923708
+      ],
+      "Age": 0,
+      "Health": 8.0,
+      "OnGround": 1
+    },
+    {
+      "uuid": "df7f529a-7d0e-4a5d-9a46-25d6affb1efb",
+      "id": "minecraft:sheep",
+      "Pos": [
+        -170.32782184014243,
+        63.0,
+        224.66247293923448
+      ],
+      "Age": 0,
+      "Health": 8.0,
+      "OnGround": 1
+    }
+  ],
+  "coldSheep": [
+    {
+      "uuid": "702c8fa9-40bd-41cf-bc68-1f2ea47678b2",
+      "id": "minecraft:sheep",
+      "Pos": [
+        -176.55000001192093,
+        65.0,
+        222.49545328923708
+      ],
+      "Age": 0,
+      "Health": 8.0,
+      "OnGround": 1
+    },
+    {
+      "uuid": "df7f529a-7d0e-4a5d-9a46-25d6affb1efb",
+      "id": "minecraft:sheep",
+      "Pos": [
+        -170.32782184014243,
+        63.0,
+        224.66247293923448
+      ],
+      "Age": 0,
+      "Health": 8.0,
+      "OnGround": 1
+    }
+  ],
+  "world_after": {
+    "DIM-1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM-1/data/raids.dat": "57d1539597cab6b1c0ce338c88d4af2be0a753f51f6202e2e0a5f2b614f9f01a",
+    "DIM1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM1/data/raids_end.dat": "57d1539597cab6b1c0ce338c88d4af2be0a753f51f6202e2e0a5f2b614f9f01a",
+    "advancements/29729700-0000-4000-8000-000000000224.json": "e4d7fd3f309dd29b084d2a62ca32a797b207774237970419a14bb317f12549c0",
+    "advancements/35000000-0000-4000-8000-000000000037.json": "7c710c1b4248595edcf2907121452c0464e27ae692e3eeefffa88fedf66b6d73",
+    "advancements/6b458fee-ded2-4a59-80be-c3617df4e275.json": "c3e83eb7844f05a60e1c7da7278b526989cbadde476c73a55e664929ad57ad01",
+    "data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "data/chunks.dat": "4f9e967c9c3efa779b3e027e60db35020ef3a380e32be321623495da2f43d2dd",
+    "data/raids.dat": "57d1539597cab6b1c0ce338c88d4af2be0a753f51f6202e2e0a5f2b614f9f01a",
+    "data/random_sequences.dat": "5726a31266151f0ffc8dd86f4d60066dafd4be0fb1e02777b05dc9ba8ec818ab",
+    "data/riftstrata_blood_night.dat": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+    "data/riftstrata_tidal_echo.dat": "8ae4efc90d948364dacefde9ebaed02dcd059d3ecc26069d0c3c20f29b94d556",
+    "dimensions/riftstrata/far_rift/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "dimensions/riftstrata/far_rift/data/raids.dat": "c1dc2d90ecf2e254bec96b3cbc5cea4cf9428bb434754481631e82baf2a3dda6",
+    "dimensions/riftstrata/far_rift/entities/r.-1.-1.mca": "f9332716dcc334c7d228e59598b3d1e3f9b797c1de0e80a3e73f443ad0ec60ba",
+    "dimensions/riftstrata/far_rift/entities/r.-1.0.mca": "566548a139f83411894ab44252987f66aa9e3122975d389dd44413fbd502892a",
+    "dimensions/riftstrata/far_rift/entities/r.0.-1.mca": "85bad1f527035388a62b95ce9e9686e17072297306c5487509ea8575f5b010c9",
+    "dimensions/riftstrata/far_rift/entities/r.0.0.mca": "24f84f5bd9e51f006f5fe7d55429f702ceabc6f8a7ea1c1170a5694a32b111f9",
+    "dimensions/riftstrata/far_rift/poi/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/poi/r.-1.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/poi/r.0.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/poi/r.0.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/region/r.-1.-1.mca": "e11b74a3af02fc0195a53efeee5d21664cd23ee254e78842d4583c99c711344f",
+    "dimensions/riftstrata/far_rift/region/r.-1.0.mca": "a93b1c3f9384794d8ec7c6dc6ac718586929e614e0cccec54263ca856ee506fd",
+    "dimensions/riftstrata/far_rift/region/r.0.-1.mca": "d01e9a4be69be0b8e3fa4a254895bdfa6d76ca9311ae5b31e6b4ce9f5414efc5",
+    "dimensions/riftstrata/far_rift/region/r.0.0.mca": "ddbcab7e18d7a87d6bff35d8dc6d6efe5564ae0d51f0a827ac7b9826ea226c55",
+    "entities/r.-1.-1.mca": "b3444863b179d84b9a5a947a68ca56ae6e108c95969c45f80207b731f0ee1a13",
+    "entities/r.-1.0.mca": "d654e603c0ed7834ea1e4f4162cbecfc9ec7a0acf81df59f30b3c0f957d6bc45",
+    "entities/r.-1.1.mca": "7a956416cbc3711fd2e7216804fd52eae5ac594bac87d9fa2a7e6671b7b24654",
+    "entities/r.-1.5.mca": "2efb562e6f5ab3fe503cab15156f5dded5fbf427864a4c8b4b5908694439b5f9",
+    "entities/r.-1.6.mca": "4f5d5f0796111ba4f32bb77cd5cdd32bbb38015729dcbddec44980ae8b59f7b5",
+    "entities/r.-2.-1.mca": "2411613fcfbb5227feaa89ff94f39444b7a72623a0e10bdb5eb9d381ac7f5aca",
+    "entities/r.-2.0.mca": "253b9543a08df69c3a2b024689aaee2885df9c7dbb517f56c4404e2d4260f03c",
+    "entities/r.0.-1.mca": "906d16f1357e29b8042922c6b1fa14a57508baa8694c86cd49707b0f14b3a817",
+    "entities/r.0.-2.mca": "58dfaac597129ce8a0f2bbb3bb94cba1d4c73e7353fb471c272ce1e9b6d74f99",
+    "entities/r.0.0.mca": "cef206e10174abe437c24cc24e31aed485104c5d4c7e4594a5e6af3b0e8df724",
+    "entities/r.0.5.mca": "f22ef0354da589ea710f7800e4533326f19deccf2e6301b270095d7a3bad5f43",
+    "entities/r.0.6.mca": "95a8f42adedbe14778cd2fa680dbbf6dfa184976274b570d26d92d04072030e9",
+    "entities/r.10.1.mca": "e6e5c9fa5596009004183984d2891032cc817d6551b6c2ddccaa213e06c8f921",
+    "entities/r.11.1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "entities/r.11.3.mca": "d339f0b81920ca1e8a344f66044e4dde7ef57a168cb90a98231959810bf07da0",
+    "entities/r.5.-2.mca": "ccc2b08209d973fe5e5446a0490e2c44cd48686ddb619d4b90632184cc5af90e",
+    "entities/r.6.-2.mca": "bd4087425b10280e19f9c6b3c97eb62f8bf8fc15174c873986f18358932e584d",
+    "level.dat": "332d782c14cd07a9159c122a65aec57f1f26035bd3862394400bcc5cb1a21d90",
+    "level.dat_old": "99e297cbbab8e4f97bc60ee958b26bbae27565356c015a2e1776349020a510e0",
+    "playerdata/29729700-0000-4000-8000-000000000224.dat": "2bc909f0f62ec365bc71c5516aa0d1a7f6c0fd1fbd44e0b3a6856cd4d94716a9",
+    "playerdata/35000000-0000-4000-8000-000000000037.dat": "cf28d5d68fb15246f9454eab1732289039f5d0dc5a5e5cad9292d852c6382c26",
+    "playerdata/6b458fee-ded2-4a59-80be-c3617df4e275.dat": "dc60fbfa0108dfa2dba97e968782c5783dffb5f7bb93c00f033f039b39069e1e",
+    "playerdata/6b458fee-ded2-4a59-80be-c3617df4e275.dat_old": "e4bba11daa58c0bd672f75afaa06f78b025984ad50c26f1e32a1623d77f00d22",
+    "poi/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-1.0.mca": "ccff1d762c3d6f73235f174794e945499bbd1fffa1d47dfdd559661591e4cda2",
+    "poi/r.-1.1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-1.5.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-1.6.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-2.-1.mca": "e62034000ba6035d2ee2129d5eb8b05e441acbc9220299eff45760aaaf615cbe",
+    "poi/r.0.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.0.-2.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.0.0.mca": "adc46d5fbd87df83c3bc1e4dcd097277a918eb58dc5dab2bdeac519df6045041",
+    "poi/r.0.1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.0.5.mca": "04dd4694c56195c31332b500314567be62a02c02a3ee611712f22dcdbafaa20d",
+    "poi/r.0.6.mca": "6c1da3807892c941398253ae22e44fda84c7c54647c863da7b62dbcec89ee791",
+    "poi/r.1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.1.-2.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.10.1.mca": "fa132f915b821b59b716774970742ed103ffc64467c803e6d18162b16bfe2b83",
+    "poi/r.6.-1.mca": "f30250bcc84e59f2d73c93dc3fefe70c24d3750512bc0479efc0a7e4d88e3ca8",
+    "poi/r.6.-2.mca": "ab7b61142f2c21661b6c5886c4e5dae6778132d1d13328038995210cfcf3c918",
+    "region/r.-1.-1.mca": "04dd0f327db877081d9d28bce209ac4156b5f9d5ab5af7eb1f6b06d5a31b07a6",
+    "region/r.-1.0.mca": "1bd681c6667844df38c1b7aa41937aaabcc00b7e38335d00ce394367f11cb905",
+    "region/r.-1.1.mca": "c431758c787dde9dde22c25f9a059727e307d870413fad12b490b8382c75dff2",
+    "region/r.-1.5.mca": "ad67b27ccf6c489ec69135672fb29088ff38dee165b942ea12fe1210a988b402",
+    "region/r.-1.6.mca": "efd80039979e3791a2aa00fb10b4a5f538b2e1ba323064c5084182bbaebf5847",
+    "region/r.-2.-1.mca": "b5afb054e2e9f428e2c9a990bbf1d969dbdf2dd89d41e6730e9be93fda39bb5e",
+    "region/r.-2.0.mca": "576ae4efb80f663cb07000d447e67123d6ca51128dcd9da292b54b21e90511c8",
+    "region/r.0.-1.mca": "90849d40cf21c57c9b645a137c5eff9aea7d861d3dd95b5446d7bd4a98cb5362",
+    "region/r.0.-2.mca": "08afa7f7a69bb61bad913635eed0b9a0ecaafd6032fc5b7e90377d569d16c5ec",
+    "region/r.0.0.mca": "a8839fb9c0b9e99706907fcf04ecdf5514991bbd52a2a7a87f030d72cbcb2319",
+    "region/r.0.1.mca": "5f54e37b7d71ced36163c1541b00554df11012e66d65a6d46d8847e5a05440b1",
+    "region/r.0.5.mca": "32f53c9e2993353949efa01e2b3815246adee95129d47baf68820c95753cd73c",
+    "region/r.0.6.mca": "de74780c13894918b810278968a0227f8d34537cdf926cb3f8cd5b68b256a9de",
+    "region/r.1.-1.mca": "7d4a672d3ddbd61e42f61de1820b28f7da9ae9379280351f92667dcccefe05e3",
+    "region/r.1.-2.mca": "ebc25ae63515c9726c7016cb4183585eec5a1b42b81234af7f94d68830c2d1ac",
+    "region/r.10.1.mca": "a8135551165ae6f9ea02898a828e3f3fd4f6b87a2c01488fafdcf19121ae8f25",
+    "region/r.10.2.mca": "ab46c66d4f1b26f018897f42d60ba65beaeedb3e7c02b8c6f8ee993c0bf5f5fc",
+    "region/r.11.1.mca": "b51badf918d64434a8a8f13a2d624fc695e960c9ce880d2bb84cd7258bb01173",
+    "region/r.11.2.mca": "0da16732e65ef9d79301933c6624d4305e524bc575864a94dd84fd75f144958a",
+    "region/r.11.3.mca": "994ffdb314899088139801c549294c3b9d9433ced35a649ab050f52aef0c35f1",
+    "region/r.11.4.mca": "55d45838020a181232f3865d1d616f1557dc652fd0a1c5f4302616c76a8233ad",
+    "region/r.12.3.mca": "3618ea7d772d101c06500b35f028ac4c5160c92c67cc64a3117d68dcbfe76a9a",
+    "region/r.12.4.mca": "b8653028eb81522caba54b2ce1b42affcf49036b486cb3c0362268e880f9ba66",
+    "region/r.5.-1.mca": "7a38236ad7054fb0df975345a42b79425354d1220b479dba79d794df0597c7d6",
+    "region/r.5.-2.mca": "8ba8b9adfebd15a9a3bf527c000db69a888b0c34a97bc5f304e5be016b78bf57",
+    "region/r.6.-1.mca": "55ea9899a77b873dfb0ea8c03e195ef84bd6453e4428b202cd06968eb4f79b4c",
+    "region/r.6.-2.mca": "c4cf62dc3a18f98276db9995b92111a2fe145fe2991fe4e1f53c2ff7fd3a1c49",
+    "serverconfig/forge-server.toml": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+    "stats/29729700-0000-4000-8000-000000000224.json": "94cf369bf9285c6076e2cd02c5f3e890ac82b852ce9be9353e8f0cdda5e659c0",
+    "stats/35000000-0000-4000-8000-000000000037.json": "5818fa4c9c61135fda7a003d3091789ef4cd2971b9ba48b7e84f304968d10274",
+    "stats/6b458fee-ded2-4a59-80be-c3617df4e275.json": "a2ff5c9c610e4dc42577764bee2c1097d6dc480566441b8e115bc55e4dd6788d"
+  }
+}

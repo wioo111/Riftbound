@@ -3,6 +3,7 @@ package dev.riftstrata.world.landforms;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.QuartPos;
+import net.minecraft.util.RandomSource;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biomes;
@@ -28,17 +29,23 @@ final class HydrothermalSeep extends Feature<NoneFeatureConfiguration> {
             ||!(c.chunkGenerator() instanceof NoiseBasedChunkGenerator generator)
             ||!generator.stable(NoiseGeneratorSettings.OVERWORLD))return false;
         var pos=c.origin();var center=level.getCenter();
-        if(pos.getY()<18||pos.getY()>46||!MineralSeepPlan.contained(pos.getX(),pos.getZ(),center.x,center.z))
+        boolean highCap=pos.getY()>46;
+        if(pos.getY()<18||pos.getY()>46+CappedThermalVentPlan.MAX_DESCENT||!MineralSeepPlan.contained(pos.getX(),pos.getZ(),center.x,center.z))
             return false;
         var chunk=level.getChunk(center.x,center.z);
         if(chunk.getClass()!=ProtoChunk.class||chunk.isUpgrading()||chunk.isOldNoiseGeneration()
             ||!chunk.getAllStarts().isEmpty()||!chunk.getAllReferences().isEmpty())return false;
-        int turn=c.random().nextInt(4);
+        // The original mineral draw is unchanged. A formerly rejected high roof
+        // must not advance the feature's supplied random stream at all.
+        int turn=highCap ? RandomSource.create(level.getLevel().getSeed() ^ pos.asLong() ^ 0x56454e543631L).nextInt(4)
+                : c.random().nextInt(4);
         // Recover the original #112/#120 bed-only vent only where its genuine
         // short natural caps and old side approaches are both proven. Otherwise
         // preserve the current inert habitat and its exact random draw/order.
         if(CappedThermalVentPlan.contained(pos.getX(),pos.getZ(),center.x,center.z,turn)
                 && tryCappedBelow(level,(ProtoChunk)chunk,pos,turn)) return true;
+        // The high admission is for a real cap over an old-band water layer only.
+        if(highCap)return false;
         if(!MineralSeepPlan.approachesContained(pos.getX(),pos.getZ(),center.x,center.z,turn))return false;
         if(!MineralSeepPlan.ready(turn, cell->{
             var s=chunk.getBlockState(at(pos,cell));

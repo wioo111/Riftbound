@@ -1,6 +1,7 @@
 package dev.riftstrata.world.underground;
 
 import dev.riftstrata.world.wildlife.AcidBeetle;
+import dev.riftstrata.combat.RayFlight;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -66,6 +67,15 @@ final class CorrosionRoost {
             Vec3 location=hanging(wing,roof);
             double distance=location.distanceToSqr(wing.position());
             if(distance>100)break;
+            // APPROACH flies straight to its roof. Reject an obstructed route
+            // before ranking its otherwise suitable endpoint.
+            if(distance>.0004){
+                Vec3 travel=location.subtract(wing.position());
+                AABB transit=wing.getBoundingBox().expandTowards(travel);
+                if(!level.hasChunksAt(BlockPos.containing(transit.minX-1,transit.minY,transit.minZ-1),
+                        BlockPos.containing(transit.maxX+1,transit.maxY,transit.maxZ+1))
+                        ||!RayFlight.clear(wing,travel))break;
+            }
             double colony=beetles.stream().filter(b->b.getY()<location.y)
                 .mapToDouble(b->b.position().distanceToSqr(location)).min().orElse(100);
             double ranking=distance+.17*Math.min(100,colony);

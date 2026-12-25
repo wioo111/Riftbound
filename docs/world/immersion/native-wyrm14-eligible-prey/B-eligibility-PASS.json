@@ -1,0 +1,109 @@
+{
+  "scope": "actual cold old caller and one disclosed new teammate; native movement and actual prey eligibility/retreat, no GUI or natural discovery claim",
+  "production": "997424f9ca2fff197d86bbea500f1925a9084ff8da9bcd637d5dd0a6e2255d5e",
+  "observer": "6b5576b5ecd3af7b21c3a2d2579619b592244b771fca99ff00b0af03c4eb1b63",
+  "startup": [
+    7659660,
+    7660572
+  ],
+  "raw": "48759a750e9cb56ef4affc3941e2f1fc6bfcc78c0751a425b298587e1dfa3f80",
+  "proof": [
+    "WYRM14PREY COLD_SAME_ACTOR_AND_SECOND origin=(-455.5, 46.0, -391.5) second=(-433.5, 46.0, -391.5)",
+    "WYRM14PREY BASELINE_CALLER_PRIORITY tick=16 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=RECOVER head=(-445.7120304624442, 44.10065645689078, -391.36505582545993) oldPos=(-455.5, 46.0, -391.5) oldWet=true oldUnder=true oldDepth=17.0 oldEligible=true secondPos=(-433.5, 46.0, -391.5) secondWet=true secondUnder=true secondDepth=17.0 secondEligible=true selected=14141400-0000-4000-8000-000000000015 oldAir=176 secondAir=285",
+    "WYRM14PREY SHALLOW_CALLER_WITH_ELIGIBLE_TEAMMATE tick=68 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=DIVE head=(-450.96510121010175, 49.355789652539976, -388.0015389345957) oldPos=(-455.5, 60.5, -391.5) oldWet=true oldUnder=true oldDepth=2.5 oldEligible=false secondPos=(-433.5, 46.0, -391.5) secondWet=true secondUnder=true secondDepth=17.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=124 secondAir=233",
+    "WYRM14PREY SHALLOW_CALLER_WITH_ELIGIBLE_TEAMMATE tick=69 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=DIVE head=(-450.8737484496993, 49.44286294714858, -387.9807013914325) oldPos=(-455.5, 60.5, -391.5) oldWet=true oldUnder=true oldDepth=2.5 oldEligible=false secondPos=(-433.5, 46.0, -391.5) secondWet=true secondUnder=true secondDepth=17.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=123 secondAir=232",
+    "WYRM14PREY SHALLOW_CALLER_WITH_ELIGIBLE_TEAMMATE tick=70 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=DIVE head=(-450.7856205730299, 49.507120911842925, -387.96786591669127) oldPos=(-455.5, 60.5, -391.5) oldWet=true oldUnder=true oldDepth=2.5 oldEligible=false secondPos=(-433.5, 46.0, -391.5) secondWet=true secondUnder=true secondDepth=17.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=122 secondAir=231",
+    "WYRM14PREY SHALLOW_CALLER_WITH_ELIGIBLE_TEAMMATE tick=71 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=DIVE head=(-450.7000300643287, 49.55350640840605, -387.96129752231013) oldPos=(-455.5, 60.5, -391.5) oldWet=true oldUnder=true oldDepth=2.5 oldEligible=false secondPos=(-433.5, 46.0, -391.5) secondWet=true secondUnder=true secondDepth=17.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=121 secondAir=230",
+    "WYRM14PREY SHALLOW_CALLER_WITH_ELIGIBLE_TEAMMATE tick=72 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=DIVE head=(-450.616436229606, 49.58589129885728, -387.95963741403415) oldPos=(-455.5, 60.5, -391.5) oldWet=true oldUnder=true oldDepth=2.5 oldEligible=false secondPos=(-433.5, 46.0, -391.5) secondWet=true secondUnder=true secondDepth=17.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=120 secondAir=229",
+    "WYRM14PREY SHALLOW_CALLER_WITH_ELIGIBLE_TEAMMATE tick=73 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=DIVE head=(-450.53441374563806, 49.60730851569918, -387.9618214310541) oldPos=(-455.5, 60.5, -391.5) oldWet=true oldUnder=true oldDepth=2.5 oldEligible=false secondPos=(-433.5, 46.0, -391.5) secondWet=true secondUnder=true secondDepth=17.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=119 secondAir=228",
+    "WYRM14PREY SHALLOW_CALLER_WITH_ELIGIBLE_TEAMMATE tick=74 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=DIVE head=(-449.9239006059144, 49.48332234922465, -388.0823915724531) oldPos=(-455.5, 60.5, -391.5) oldWet=true oldUnder=true oldDepth=2.5 oldEligible=false secondPos=(-433.5, 46.0, -391.5) secondWet=true secondUnder=true secondDepth=17.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=118 secondAir=227",
+    "WYRM14PREY SHALLOW_CALLER_WITH_ELIGIBLE_TEAMMATE tick=75 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=DIVE head=(-449.0914213907734, 49.29826676175721, -388.25268388609135) oldPos=(-455.5, 60.5, -391.5) oldWet=true oldUnder=true oldDepth=2.5 oldEligible=false secondPos=(-433.5, 46.0, -391.5) secondWet=true secondUnder=true secondDepth=17.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=117 secondAir=226",
+    "WYRM14PREY SHALLOW_CALLER_WITH_ELIGIBLE_TEAMMATE tick=76 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=DIVE head=(-448.16571642395706, 49.087562017472756, -388.44385951207005) oldPos=(-455.5, 60.5, -391.5) oldWet=true oldUnder=true oldDepth=2.5 oldEligible=false secondPos=(-433.5, 46.0, -391.5) secondWet=true secondUnder=true secondDepth=17.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=116 secondAir=225",
+    "WYRM14PREY SHALLOW_CALLER_WITH_ELIGIBLE_TEAMMATE tick=77 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=DIVE head=(-447.2008566414371, 48.86608462732515, -388.64380612923173) oldPos=(-455.5, 60.5, -391.5) oldWet=true oldUnder=true oldDepth=2.5 oldEligible=false secondPos=(-433.5, 46.0, -391.5) secondWet=true secondUnder=true secondDepth=17.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=115 secondAir=224",
+    "WYRM14PREY SHALLOW_CALLER_WITH_ELIGIBLE_TEAMMATE tick=78 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=DIVE head=(-446.2195518363216, 48.64008272591502, -388.8474365626903) oldPos=(-455.5, 60.5, -391.5) oldWet=true oldUnder=true oldDepth=2.5 oldEligible=false secondPos=(-433.5, 46.0, -391.5) secondWet=true secondUnder=true secondDepth=17.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=114 secondAir=223",
+    "WYRM14PREY SHALLOW_CALLER_WITH_ELIGIBLE_TEAMMATE tick=79 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=DIVE head=(-445.231340121716, 48.41218052977463, -389.0526141989935) oldPos=(-455.5, 60.5, -391.5) oldWet=true oldUnder=true oldDepth=2.5 oldEligible=false secondPos=(-433.5, 46.0, -391.5) secondWet=true secondUnder=true secondDepth=17.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=113 secondAir=222",
+    "WYRM14PREY NO_ELIGIBLE_PLAYER_RETREAT tick=131 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=RETREAT head=(-436.62959304165213, 51.11505042439246, -396.73615144138984) oldPos=(-455.5, 62.85, -391.5) oldWet=true oldUnder=false oldDepth=0.14999999999999858 oldEligible=false secondPos=(-433.5, 60.5, -391.5) secondWet=true secondUnder=true secondDepth=2.5 secondEligible=false selected=none oldAir=300 secondAir=170",
+    "WYRM14PREY NO_ELIGIBLE_PLAYER_RETREAT tick=132 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=RETREAT head=(-436.6083658065803, 51.07057573692768, -396.8253907378837) oldPos=(-455.5, 62.85, -391.5) oldWet=true oldUnder=false oldDepth=0.14999999999999858 oldEligible=false secondPos=(-433.5, 60.5, -391.5) secondWet=true secondUnder=true secondDepth=2.5 secondEligible=false selected=none oldAir=300 secondAir=169",
+    "WYRM14PREY NO_ELIGIBLE_PLAYER_RETREAT tick=133 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=RETREAT head=(-436.59049457150377, 50.98915136008945, -396.90052141035767) oldPos=(-455.5, 62.85, -391.5) oldWet=true oldUnder=false oldDepth=0.14999999999999858 oldEligible=false secondPos=(-433.5, 60.5, -391.5) secondWet=true secondUnder=true secondDepth=2.5 secondEligible=false selected=none oldAir=300 secondAir=168",
+    "WYRM14PREY NO_ELIGIBLE_PLAYER_RETREAT tick=134 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=RETREAT head=(-436.5754486432804, 50.87741518647583, -396.9637744927873) oldPos=(-455.5, 62.85, -391.5) oldWet=true oldUnder=false oldDepth=0.14999999999999858 oldEligible=false secondPos=(-433.5, 60.5, -391.5) secondWet=true secondUnder=true secondDepth=2.5 secondEligible=false selected=none oldAir=300 secondAir=167",
+    "WYRM14PREY NO_ELIGIBLE_PLAYER_RETREAT tick=135 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=RETREAT head=(-436.562781294447, 50.74081408209476, -397.01702802743347) oldPos=(-455.5, 62.85, -391.5) oldWet=true oldUnder=false oldDepth=0.14999999999999858 oldEligible=false secondPos=(-433.5, 60.5, -391.5) secondWet=true secondUnder=true secondDepth=2.5 secondEligible=false selected=none oldAir=300 secondAir=166",
+    "WYRM14PREY NO_ELIGIBLE_PLAYER_RETREAT tick=136 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=RETREAT head=(-436.55211645983763, 50.58381716946124, -397.061862992258) oldPos=(-455.5, 62.85, -391.5) oldWet=true oldUnder=false oldDepth=0.14999999999999858 oldEligible=false secondPos=(-433.5, 60.5, -391.5) secondWet=true secondUnder=true secondDepth=2.5 secondEligible=false selected=none oldAir=300 secondAir=165",
+    "WYRM14PREY NO_ELIGIBLE_PLAYER_RETREAT tick=137 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=RETREAT head=(-436.5431375483767, 50.41009103901226, -397.0996103361465) oldPos=(-455.5, 62.85, -391.5) oldWet=true oldUnder=false oldDepth=0.14999999999999858 oldEligible=false secondPos=(-433.5, 60.5, -391.5) secondWet=true secondUnder=true secondDepth=2.5 secondEligible=false selected=none oldAir=300 secondAir=164",
+    "WYRM14PREY NO_ELIGIBLE_PLAYER_RETREAT tick=138 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=RETREAT head=(-436.5355780307708, 50.222643649524805, -397.13139054825166) oldPos=(-455.5, 62.85, -391.5) oldWet=true oldUnder=false oldDepth=0.14999999999999858 oldEligible=false secondPos=(-433.5, 60.5, -391.5) secondWet=true secondUnder=true secondDepth=2.5 secondEligible=false selected=none oldAir=300 secondAir=163",
+    "WYRM14PREY DEEP_TEAMMATE_RETURN_SAMPLE tick=158 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=RECOVER head=(-434.6387610765631, 50.337060079599425, -396.63661962921174) oldPos=(-455.5, 62.85, -391.5) oldWet=true oldUnder=false oldDepth=0.14999999999999858 oldEligible=false secondPos=(-433.5, 55.0, -391.5) secondWet=true secondUnder=true secondDepth=8.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=300 secondAir=143",
+    "WYRM14PREY DEEP_TEAMMATE_RETURN_SAMPLE tick=159 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=RECOVER head=(-434.5088966135316, 50.444082043482126, -396.59789812120357) oldPos=(-455.5, 62.85, -391.5) oldWet=true oldUnder=false oldDepth=0.14999999999999858 oldEligible=false secondPos=(-433.5, 55.0, -391.5) secondWet=true secondUnder=true secondDepth=8.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=300 secondAir=142",
+    "WYRM14PREY DEEP_TEAMMATE_RETURN_SAMPLE tick=160 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=RECOVER head=(-434.37912044061255, 50.55344779308513, -396.55977728938035) oldPos=(-455.5, 62.85, -391.5) oldWet=true oldUnder=false oldDepth=0.14999999999999858 oldEligible=false secondPos=(-433.5, 55.0, -391.5) secondWet=true secondUnder=true secondDepth=8.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=300 secondAir=141",
+    "WYRM14PREY DEEP_TEAMMATE_RETURN_SAMPLE tick=161 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=RECOVER head=(-434.24953206152844, 50.66487890496589, -396.5222168051258) oldPos=(-455.5, 62.85, -391.5) oldWet=true oldUnder=false oldDepth=0.14999999999999858 oldEligible=false secondPos=(-433.5, 55.0, -391.5) secondWet=true secondUnder=true secondDepth=8.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=300 secondAir=140",
+    "WYRM14PREY DEEP_TEAMMATE_RETURN_SAMPLE tick=162 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=RECOVER head=(-434.1202110109041, 50.778133069459194, -396.48514832185776) oldPos=(-455.5, 62.85, -391.5) oldWet=true oldUnder=false oldDepth=0.14999999999999858 oldEligible=false secondPos=(-433.5, 55.0, -391.5) secondWet=true secondUnder=true secondDepth=8.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=300 secondAir=139",
+    "WYRM14PREY DEEP_TEAMMATE_RETURN_SAMPLE tick=163 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=RECOVER head=(-433.99122100314554, 50.89299820995216, -396.44847913607043) oldPos=(-455.5, 62.85, -391.5) oldWet=true oldUnder=false oldDepth=0.14999999999999858 oldEligible=false secondPos=(-433.5, 55.0, -391.5) secondWet=true secondUnder=true secondDepth=8.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=300 secondAir=138",
+    "WYRM14PREY DEEP_TEAMMATE_RETURN_SAMPLE tick=164 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=RECOVER head=(-433.86261355051727, 51.00928781345909, -396.41209574327564) oldPos=(-455.5, 62.85, -391.5) oldWet=true oldUnder=false oldDepth=0.14999999999999858 oldEligible=false secondPos=(-433.5, 55.0, -391.5) secondWet=true secondUnder=true secondDepth=8.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=300 secondAir=137",
+    "WYRM14PREY DEEP_TEAMMATE_RETURN_SAMPLE tick=165 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 move=RECOVER head=(-433.7344311224537, 51.1268372061771, -396.37586728552526) oldPos=(-455.5, 62.85, -391.5) oldWet=true oldUnder=false oldDepth=0.14999999999999858 oldEligible=false secondPos=(-433.5, 55.0, -391.5) secondWet=true secondUnder=true secondDepth=8.0 secondEligible=true selected=14141400-0000-4000-8000-000000000016 oldAir=300 secondAir=136",
+    "WYRM14PREY PASS arm=B actualOldMoves=61 actualSecondMoves=72 boss=3ae4facd-d002-4bd5-9e77-c9a5d3426159 HP=20.0/20.0 noForce=true transport=ordinaryMovePackets",
+    "WYRM14PREY STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": true,
+  "reason": "native-case",
+  "saved_tree": [
+    69,
+    "9459fea9470620396c212a90d8f7174d1024ddc884498a4c6b1f828fd0a53b6a"
+  ],
+  "donor_tree": [
+    65,
+    "71d758bb20039f147d183592622fc45bdfc0016c1c32bcc2e82f5ed9b11b1fd9"
+  ],
+  "donor_unchanged": true,
+  "actors": {
+    "14141400-0000-4000-8000-000000000015": {
+      "Health": 20.0,
+      "Air": 300,
+      "Pos": [
+        -455.5,
+        62.85,
+        -391.5
+      ],
+      "Dimension": "minecraft:overworld",
+      "playerGameType": 0,
+      "Inventory": [
+        {
+          "Slot": 0,
+          "id": "riftstrata:abyssal_conch",
+          "Count": 1
+        }
+      ]
+    },
+    "14141400-0000-4000-8000-000000000016": {
+      "Health": 20.0,
+      "Air": 135,
+      "Pos": [
+        -433.5,
+        55.0,
+        -391.5
+      ],
+      "Dimension": "minecraft:overworld",
+      "playerGameType": 0,
+      "Inventory": []
+    }
+  },
+  "adults": [
+    {
+      "uuid": "3ae4facd-d002-4bd5-9e77-c9a5d3426159",
+      "health": 280.0,
+      "phase": 1,
+      "pos": [
+        -433.6067098982928,
+        51.24550056074309,
+        -396.3396488760496
+      ]
+    }
+  ],
+  "force": []
+}

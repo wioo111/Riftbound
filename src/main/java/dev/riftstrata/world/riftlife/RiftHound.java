@@ -152,8 +152,8 @@ public final class RiftHound extends Monster implements GeoEntity {
     public RiftHound(EntityType<? extends RiftHound> type, Level level) { super(type, level); }
 
     static AttributeSupplier.Builder attributes() {
-        return createMonsterAttributes().add(Attributes.MAX_HEALTH, 14).add(Attributes.MOVEMENT_SPEED, .275)
-                .add(Attributes.ATTACK_DAMAGE, 3).add(Attributes.FOLLOW_RANGE, 12);
+        return createMonsterAttributes().add(Attributes.MAX_HEALTH, 20).add(Attributes.MOVEMENT_SPEED, .275)
+                .add(Attributes.ATTACK_DAMAGE, 6).add(Attributes.FOLLOW_RANGE, 12);
     }
 
     static boolean canSpawn(EntityType<RiftHound> type, ServerLevelAccessor level,

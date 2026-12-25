@@ -87,7 +87,7 @@ public final class BoneStitcher extends WildMonster {
     }
     public BoneStitcher(EntityType<? extends Monster> type, Level level) { super(type, level); }
     @Override public net.minecraft.world.entity.MobType getMobType() { return net.minecraft.world.entity.MobType.UNDEAD; }
-    static AttributeSupplier.Builder attributes() { return basic(16, .24, 4, 9); }
+    static AttributeSupplier.Builder attributes() { return basic(21, .24, 7, 9); }
     @Override protected void registerGoals() { commonGoals(false); visibleTargets(); leap=new Leap();goalSelector.addGoal(2,leap);goalSelector.addGoal(6,new BonePatrol()); }
     @Override RawAnimation resting() { return CROUCH; }
     private final class Leap extends Goal {

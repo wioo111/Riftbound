@@ -1,0 +1,161 @@
+{
+  "scope": "fresh fixed root seed3069 actual natural relay cue plus legitimate lever interaction and unpaired refusal; not paired travel or GUI",
+  "arm": "B",
+  "production": "a5c9e3b8a9727c79c8a941aedfce0af65697944c2e1103d2cd6a52e5e8203da9",
+  "observer": "0776bb0254fd8d77b55e37df45f576ce9a381e4da1156a8d6b7bddea228cc2fe",
+  "startup": [
+    7788580,
+    7792204
+  ],
+  "raw": "9b0bd46a22d66b09050a4fa3695e8087b90e0ec2b4f556ff9d23139459c19f55",
+  "proof": [
+    "RELAYPHYSICAL CONTROLLED one actual spectator admission to known seed3069 root(-72,7), ordinary player tickets only, no forced generation command, no paired-trip claim",
+    "RELAYPHYSICAL NATURAL_ROOT seed3069 [-72, 7] actual BoundingBox{minX=-1144, minY=69, minZ=120, maxX=-1138, maxY=72, maxZ=126} center=BlockPos{x=-1141, y=70, z=123} actual stand=BlockPos{x=-1139, y=70, z=123} controlled ordinary shard1/lever1 only",
+    "RELAYPHYSICAL REAL_RAY BlockPos{x=-1141, y=70, z=123} east dist=1.7191858555747102 item=0 air",
+    "RELAYPHYSICAL REAL_INTERACT result=PASS",
+    "RELAYPHYSICAL EMPTY_MISSING [LEVER_ITEM -1140.5,72.25,123.5 count=8, ANCHORED_CHIME -1140.5,72.5,123.5]",
+    "RELAYPHYSICAL REAL_RAY BlockPos{x=-1141, y=70, z=123} east dist=1.7191858555747102 item=0 air",
+    "RELAYPHYSICAL REAL_INTERACT result=PASS",
+    "RELAYPHYSICAL REAL_RAY BlockPos{x=-1141, y=70, z=123} east dist=1.7191858555747102 item=1 amethyst_shard",
+    "RELAYPHYSICAL REAL_INTERACT result=SUCCESS",
+    "RELAYPHYSICAL SHARD_MISSING [LEVER_ITEM -1140.5,72.25,123.5 count=8, ANCHORED_CHIME -1140.5,72.5,123.5]",
+    "RELAYPHYSICAL REAL_RAY BlockPos{x=-1141, y=71, z=123} up dist=1.9051818693776192 item=1 lever",
+    "RELAYPHYSICAL REAL_INTERACT result=CONSUME",
+    "RELAYPHYSICAL NATIVE_LEVER_PLACED BlockPos{x=-1141, y=72, z=123}",
+    "RELAYPHYSICAL REAL_RAY BlockPos{x=-1141, y=70, z=123} east dist=1.7191858555747102 item=0 air",
+    "RELAYPHYSICAL REAL_INTERACT result=PASS",
+    "RELAYPHYSICAL OFF_SWITCH [OFF_SWITCH_SPARK -1140.5,72.35,123.5 count=6, ANCHORED_CHIME -1140.5,72.5,123.5]",
+    "RELAYPHYSICAL REAL_RAY BlockPos{x=-1141, y=72, z=123} east dist=1.834768802301808 item=0 air",
+    "RELAYPHYSICAL REAL_INTERACT result=CONSUME",
+    "RELAYPHYSICAL NATIVE_LAMP_ON",
+    "RELAYPHYSICAL REAL_RAY BlockPos{x=-1141, y=70, z=123} east dist=1.7191858555747102 item=0 air",
+    "RELAYPHYSICAL REAL_INTERACT result=PASS",
+    "RELAYPHYSICAL UNPAIRED_EMPTY [BAR {\"translate\":\"riftstrata.far_rift.relay_unpaired\"}]",
+    "RELAYPHYSICAL REAL_RAY BlockPos{x=-1141, y=70, z=123} east dist=1.7191858555747102 item=1 amethyst_shard",
+    "RELAYPHYSICAL REAL_INTERACT result=SUCCESS",
+    "RELAYPHYSICAL RELAY_CUE_PASS arm=B genuineRoot=[-72, 7] center=BlockPos{x=-1141, y=70, z=123} leverConsumed=1 shardRetained=1 actualLamp=true noPair=true HP=20.0 allPacketTrace=[LEVER_ITEM -1140.5,72.25,123.5 count=8, ANCHORED_CHIME -1140.5,72.5,123.5, LEVER_ITEM -1140.5,72.25,123.5 count=8, ANCHORED_CHIME -1140.5,72.5,123.5, OFF_SWITCH_SPARK -1140.5,72.35,123.5 count=6, ANCHORED_CHIME -1140.5,72.5,123.5, BAR {\"translate\":\"riftstrata.far_rift.relay_unpaired\"}] last=[BAR {\"translate\":\"riftstrata.far_rift.relay_unpaired\"}]",
+    "RELAYPHYSICAL COMPLETE_FOR_STOP"
+  ],
+  "coldNative": {
+    "center": [
+      -1141,
+      70,
+      123
+    ],
+    "piece": {
+      "BB": [
+        -1144,
+        69,
+        120,
+        -1138,
+        72,
+        126
+      ],
+      "PosZ": 120,
+      "PosX": -1144,
+      "pool_element": {
+        "location": "riftstrata:far_rift/relay",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 69,
+      "rotation": "NONE",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 1,
+      "junctions": []
+    },
+    "blocks": {
+      "-1": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "0": {
+        "Name": "minecraft:lodestone"
+      },
+      "1": {
+        "Properties": {
+          "lit": "true"
+        },
+        "Name": "minecraft:redstone_lamp"
+      },
+      "2": {
+        "Properties": {
+          "face": "floor",
+          "powered": "true",
+          "facing": "west"
+        },
+        "Name": "minecraft:lever"
+      }
+    },
+    "actorPos": [
+      -1138.5,
+      70.0,
+      123.5
+    ],
+    "dimension": "riftstrata:far_rift",
+    "HP": 20.0,
+    "inventory": [
+      {
+        "Slot": 0,
+        "id": "minecraft:amethyst_shard",
+        "Count": 1
+      }
+    ],
+    "forgeData": {},
+    "physical": true
+  },
+  "coldTree": "20499f2ee98bafbb9ac3df4aad2b0d39a5453e542ebf0d40c9380cd489398ce1",
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "coldForce": {
+    "overworld": [],
+    "DIM-1": [],
+    "DIM1": [],
+    "dimensions/riftstrata/far_rift": []
+  },
+  "passed": true,
+  "world_after": {
+    "DIM-1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM-1/data/raids.dat": "63ae1b31aa77e74bb6865d6d804356864d26e35030257ae5430f572db3e0a9cc",
+    "DIM1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM1/data/raids_end.dat": "63ae1b31aa77e74bb6865d6d804356864d26e35030257ae5430f572db3e0a9cc",
+    "advancements/974e83a1-271c-4025-ad8c-caf5fb312462.json": "079cdaa05c7ea4b479af35aebec58ec5987e057cf804738e1f943eef7329d79a",
+    "data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "data/raids.dat": "63ae1b31aa77e74bb6865d6d804356864d26e35030257ae5430f572db3e0a9cc",
+    "data/riftstrata_blood_night.dat": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+    "dimensions/riftstrata/far_rift/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "dimensions/riftstrata/far_rift/data/raids.dat": "63ae1b31aa77e74bb6865d6d804356864d26e35030257ae5430f572db3e0a9cc",
+    "dimensions/riftstrata/far_rift/entities/r.-3.0.mca": "28a4a20f5dca826cba36b2ebaf022fbc49dde1c8c173a6f7ea3bd18171cc209d",
+    "dimensions/riftstrata/far_rift/poi/r.-3.0.mca": "f4ce5500ce9c60e42e9c4a75844aca3d7c5a534bdfd64353d5c5ec4129f669e9",
+    "dimensions/riftstrata/far_rift/region/r.-2.-1.mca": "e1f6d50232a104dc3fd8a9d911649fb8f27d6cc6f5381dce3675daff3a7cb69b",
+    "dimensions/riftstrata/far_rift/region/r.-2.0.mca": "eb81ab7d47fdeb930510c0306a143dedd36207410c0171ffbefabb2c38777302",
+    "dimensions/riftstrata/far_rift/region/r.-3.-1.mca": "2b7132e6e1d7876fed26f82d72f069bd8ae3b22c01a509a86e2294f338db9863",
+    "dimensions/riftstrata/far_rift/region/r.-3.0.mca": "e406edd93b326a05c7bc623ed8cee646a0d2cd3357a801e7ac90a195bd9d8577",
+    "entities/r.-1.-1.mca": "78cc77856fbd1106b3a38b1bceabe5e4c802dd061afb1ae02da959fa69d84258",
+    "entities/r.-1.0.mca": "5d8e675e51f969a61004e7bf758e5fcfd071675dcf1bdeb01cfeb5e74dc7d2b4",
+    "entities/r.0.-1.mca": "d84ae6f7196c56389cadbb3a1e9f50e9d6217a638a594ecc73224bbdc48154d4",
+    "entities/r.0.0.mca": "abce555db51187b6503ce9161d66496e85ce7a17238528a7bf7ee55ad150eeb1",
+    "level.dat": "0bdd9808170e1163a6d72a19bb3e93cb5a3355c939961d5c05a849c4cd5c910d",
+    "level.dat_old": "a5d8f3f1f699a11fe163be1fcee948884cb5c4e4faea26ee9a807114f5c81efd",
+    "playerdata/974e83a1-271c-4025-ad8c-caf5fb312462.dat": "fd81aea76955e8d4c3be02a423ea17f67d9b8cedd32ef9a2ee2e45ce9b60b44b",
+    "poi/r.-1.-1.mca": "e5dbf566758e18381fcb414f3491a298da826e979fc449a8d324b310f8899e18",
+    "poi/r.-1.0.mca": "36275103175c095809a90bcc80994db9539d81c54ee3fe7fdda9cdcdff0fd3e3",
+    "poi/r.0.-1.mca": "f906032c4a67889abb61e51b51c89add9e6cfa1ce7e3c3318a04ac81ffe091a7",
+    "poi/r.0.0.mca": "8c523bd9f5da91bfa2801bd2f915334fa97c50002bf17313dacd75d27390d97a",
+    "region/r.-1.-1.mca": "50511cb1b7dbf04989dccd54e2f9fde66f89f9c9cd0fdc7514f041b886441e80",
+    "region/r.-1.0.mca": "560cd10bd4e2cad075cdf0cae7a28375c45ca31898233307257865db28c4fe35",
+    "region/r.0.-1.mca": "1eb1b09feb781dedf9553592ea4a44270bb8c0a4c319308e28ae1cc61f06b66c",
+    "region/r.0.0.mca": "f53d0bafc9e3efe0fd3cb2c84c468d77a0c7ff514ac30464b930717fcd853ffd",
+    "serverconfig/forge-server.toml": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+    "stats/974e83a1-271c-4025-ad8c-caf5fb312462.json": "745df329c4e57ba096ba35234eac676cd5f08e25e8d65b84775a23b0c1dc7399"
+  }
+}

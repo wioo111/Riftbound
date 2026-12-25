@@ -114,24 +114,30 @@ public final class FirstTrail {
     }
 
     private static Optional<SiteClue> nearestKnownSite(ServerLevel level,BlockPos p,Set<ResourceLocation> targets) {
-        // One look in this already-loaded chunk on each type of first contact.
+        // First contact happens only once per wood/mining advancement. Check
+        // already-loaded columns in the same 18-block margin used by nearest().
         var chunks=level.getChunkSource();
-        var chunk=chunks.getChunkNow(p.getX()>>4,p.getZ()>>4);
-        if (chunk==null) return Optional.empty();
         var registry=level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         SiteClue best=null;
         for (var key:targets) {
             var structure=registry.get(key);
             if (structure==null) continue;
-            best=nearest(best,key,chunk.getStartForStructure(structure),p);
-            var references=chunk.getReferencesForStructure(structure);
-            if (references.size()>8) continue;
-            for (var it=references.iterator();it.hasNext();) {
-                long ref=it.nextLong();
-                if (ref==chunk.getPos().toLong()) continue;
-                var startChunk=chunks.getChunkNow(ChunkPos.getX(ref),ChunkPos.getZ(ref));
-                if (startChunk!=null) best=nearest(best,key,startChunk.getStartForStructure(structure),p);
-            }
+            var visitedRoots=new java.util.HashSet<Long>();
+            for(int cx=(p.getX()-18)>>4;cx<=(p.getX()+18)>>4;cx++)
+                for(int cz=(p.getZ()-18)>>4;cz<=(p.getZ()+18)>>4;cz++) {
+                    var chunk=chunks.getChunkNow(cx,cz);
+                    if(chunk==null)continue;
+                    if(visitedRoots.add(chunk.getPos().toLong()))
+                        best=nearest(best,key,chunk.getStartForStructure(structure),p);
+                    var references=chunk.getReferencesForStructure(structure);
+                    if(references.size()>8)continue;
+                    for(var it=references.iterator();it.hasNext();) {
+                        long ref=it.nextLong();
+                        if(!visitedRoots.add(ref))continue;
+                        var startChunk=chunks.getChunkNow(ChunkPos.getX(ref),ChunkPos.getZ(ref));
+                        if(startChunk!=null)best=nearest(best,key,startChunk.getStartForStructure(structure),p);
+                    }
+                }
         }
         return Optional.ofNullable(best);
     }

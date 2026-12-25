@@ -1,0 +1,317 @@
+{
+  "passed": false,
+  "prod": "cdbf952e0a5f0efef2c4dcdcee72c46168440c6d95e69c71e20678b2a125af97",
+  "fixture": "75aa0b17ed6ad455aff3a728b152903929e87eb058a99a0500d6658978e41919",
+  "raw": "409afafde56c885618110119e8026f5eddfc95f5ae5ba032790e296b93406ae3",
+  "java_exit": 0,
+  "eof": true,
+  "reason": "observer",
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "force": [],
+  "marks": [
+    "BLOODCLOCK START ordinary native fresh clocks day=0 game=0 spawn=BlockPos{x=-32, y=66, z=0} spectator daytime, no time/rules writes",
+    "BLOODCLOCK NATURAL_STAND read-only loaded=BlockPos{x=-20, y=66, z=0} dry height samples=5 from native spawn=BlockPos{x=-32, y=66, z=0}",
+    "BLOODCLOCK CLOCK continuous game=1000 day=1000 samples=999",
+    "BLOODCLOCK CLOCK continuous game=2000 day=2000 samples=1999",
+    "BLOODCLOCK CLOCK continuous game=3000 day=3000 samples=2999",
+    "BLOODCLOCK CLOCK continuous game=4000 day=4000 samples=3999",
+    "BLOODCLOCK CLOCK continuous game=5000 day=5000 samples=4999",
+    "BLOODCLOCK CLOCK continuous game=6000 day=6000 samples=5999",
+    "BLOODCLOCK CLOCK continuous game=7000 day=7000 samples=6999",
+    "BLOODCLOCK CLOCK continuous game=8000 day=8000 samples=7999",
+    "BLOODCLOCK CLOCK continuous game=9000 day=9000 samples=8999",
+    "BLOODCLOCK CLOCK continuous game=10000 day=10000 samples=9999",
+    "BLOODCLOCK CLOCK continuous game=11000 day=11000 samples=10999",
+    "BLOODCLOCK ADMISSION ordinary survival at natural sky stand=(-19.5, 66.0, 0.5) actual day=11000 controlled ordinary gear shield and 4 apples only, no combat/world/time writes",
+    "BLOODCLOCK ACTUAL_PHASE NONE game=11001 day=11001",
+    "BLOODCLOCK ACTUAL_PHASE OMEN game=11500 day=11500",
+    "BLOODCLOCK ACTUAL_CUE key=riftstrata.world_event.blood.warn time=11500 game=11500",
+    "BLOODCLOCK ACTUAL_OMEN_SOUND_PACKET game=11500 day=11500 volume=0.6",
+    "BLOODCLOCK CLOCK continuous game=12000 day=12000 samples=11999",
+    "BLOODCLOCK CLOCK continuous game=13000 day=13000 samples=12999",
+    "BLOODCLOCK ACTUAL_PHASE RISING game=13000 day=13000",
+    "BLOODCLOCK RISING_PULSE game=13000 day=13000 before=0 after=1 new=0",
+    "BLOODCLOCK ACTUAL_CUE key=riftstrata.world_event.blood.start time=13000 game=13000",
+    "BLOODCLOCK RISING_PULSE game=13200 day=13200 before=1 after=2 new=0",
+    "BLOODCLOCK RISING_PULSE game=13400 day=13400 before=2 after=3 new=0",
+    "BLOODCLOCK RISING_PULSE game=13600 day=13600 before=3 after=4 new=0",
+    "BLOODCLOCK RISING_PULSE game=13800 day=13800 before=4 after=4 new=0",
+    "BLOODCLOCK CLOCK continuous game=14000 day=14000 samples=13999",
+    "BLOODCLOCK RISING_PULSE game=14000 day=14000 before=4 after=4 new=0",
+    "BLOODCLOCK RISING_PULSE game=14200 day=14200 before=4 after=4 new=0",
+    "BLOODCLOCK RISING_PULSE game=14400 day=14400 before=4 after=4 new=0",
+    "BLOODCLOCK RISING_PULSE game=14600 day=14600 before=3 after=4 new=0",
+    "BLOODCLOCK RISING_PULSE game=14800 day=14800 before=4 after=4 new=0",
+    "BLOODCLOCK CLOCK continuous game=15000 day=15000 samples=14999",
+    "BLOODCLOCK RISING_PULSE game=15000 day=15000 before=4 after=4 new=0",
+    "BLOODCLOCK RESULT_HOLD java.lang.IllegalStateException: bounded natural rising observation ended without all actual samples; no reroll"
+  ],
+  "actualGameTime": 15001,
+  "actualDayTime": 15001,
+  "clockOK": true,
+  "savedBloodState": {
+    "Due": 0,
+    "Next": 1,
+    "BloodClockMoving": 1,
+    "Manual": 1,
+    "Expires": 2,
+    "BloodClockOffset": 0
+  },
+  "actor": {
+    "Brain": {
+      "memories": {}
+    },
+    "HurtByTimestamp": 14990,
+    "ForgeData": {
+      "RiftstrataBloodNightSeenDay": 0,
+      "RiftstrataBloodNightSeen": 2
+    },
+    "SleepTimer": 0,
+    "Attributes": [
+      {
+        "Base": 0.10000000149011612,
+        "Name": "minecraft:generic.movement_speed"
+      },
+      {
+        "Base": 0.0,
+        "Name": "forge:step_height_addition"
+      },
+      {
+        "Base": 20.0,
+        "Name": "minecraft:generic.max_health"
+      },
+      {
+        "Base": 0.0,
+        "Name": "minecraft:generic.armor_toughness"
+      },
+      {
+        "Base": 0.08,
+        "Name": "forge:entity_gravity"
+      },
+      {
+        "Base": 0.0,
+        "Name": "minecraft:generic.armor"
+      }
+    ],
+    "Invulnerable": 0,
+    "FallFlying": 0,
+    "PortalCooldown": 0,
+    "AbsorptionAmount": 0.0,
+    "abilities": {
+      "invulnerable": 0,
+      "mayfly": 0,
+      "instabuild": 0,
+      "walkSpeed": 0.10000000149011612,
+      "mayBuild": 1,
+      "flying": 0,
+      "flySpeed": 0.05000000074505806
+    },
+    "FallDistance": 0.0,
+    "recipeBook": {
+      "recipes": [
+        "minecraft:crafting_table"
+      ],
+      "isBlastingFurnaceFilteringCraftable": 0,
+      "isSmokerGuiOpen": 0,
+      "isFilteringCraftable": 0,
+      "toBeDisplayed": [
+        "minecraft:crafting_table"
+      ],
+      "isFurnaceGuiOpen": 0,
+      "isFurnaceFilteringCraftable": 0,
+      "isGuiOpen": 0,
+      "isBlastingFurnaceGuiOpen": 0,
+      "isSmokerFilteringCraftable": 0
+    },
+    "CanUpdate": 1,
+    "DeathTime": 0,
+    "XpSeed": 0,
+    "ForgeCaps": {
+      "riftstrata:player_progression": {
+        "currentMana": 20.0,
+        "lifeCrystals": 0,
+        "manaCrystals": 0
+      }
+    },
+    "XpTotal": 0,
+    "UUID": [
+      658666496,
+      539377664,
+      -2147483648,
+      10050
+    ],
+    "playerGameType": 0,
+    "seenCredits": 0,
+    "Motion": [
+      0.0,
+      -0.0784000015258789,
+      0.0
+    ],
+    "Health": 17.943601608276367,
+    "foodSaturationLevel": 0.0,
+    "Air": 300,
+    "OnGround": 1,
+    "Dimension": "minecraft:overworld",
+    "Rotation": [
+      -54.16472625732422,
+      -8.877399444580078
+    ],
+    "XpLevel": 0,
+    "warden_spawn_tracker": {
+      "warning_level": 0,
+      "ticks_since_last_warning": 3000,
+      "cooldown_ticks": 0
+    },
+    "Score": 0,
+    "Pos": [
+      -19.59999999999995,
+      66.0,
+      0.5
+    ],
+    "Fire": -20,
+    "XpP": 0.0,
+    "EnderItems": [],
+    "DataVersion": 3465,
+    "foodLevel": 17,
+    "foodExhaustionLevel": 1.1999993324279785,
+    "HurtTime": 0,
+    "SelectedItemSlot": 0,
+    "Inventory": [
+      {
+        "Slot": 1,
+        "id": "minecraft:golden_apple",
+        "Count": 4
+      },
+      {
+        "Slot": 100,
+        "id": "minecraft:diamond_boots",
+        "Count": 1,
+        "tag": {
+          "Damage": 12,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 101,
+        "id": "minecraft:diamond_leggings",
+        "Count": 1,
+        "tag": {
+          "Damage": 12,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 102,
+        "id": "minecraft:diamond_chestplate",
+        "Count": 1,
+        "tag": {
+          "Damage": 12,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": 103,
+        "id": "minecraft:diamond_helmet",
+        "Count": 1,
+        "tag": {
+          "Damage": 12,
+          "Enchantments": [
+            {
+              "lvl": 4,
+              "id": "minecraft:protection"
+            }
+          ]
+        }
+      },
+      {
+        "Slot": -106,
+        "id": "minecraft:shield",
+        "Count": 1,
+        "tag": {
+          "Damage": 147
+        }
+      }
+    ],
+    "foodTickTimer": 0
+  },
+  "savedEventMobs": [
+    {
+      "uuid": "f36878af-079a-4e49-bf1f-d7108e39c082",
+      "id": "riftstrata:wendigo",
+      "pos": [
+        -33.787759365420484,
+        68.0,
+        -18.59000000357628
+      ],
+      "tag": {
+        "RiftstrataBloodNightSpawn": 1,
+        "RiftstrataBloodNightSpawnDay": 0,
+        "RiftstrataBloodNightOrigin": -5772436111293
+      }
+    },
+    {
+      "uuid": "ccfa38eb-0b2a-41be-aaf7-94057d68b3c2",
+      "id": "riftstrata:wendigo",
+      "pos": [
+        -25.25016752967316,
+        67.0,
+        -0.4099999964237213
+      ],
+      "tag": {
+        "RiftstrataBloodNightSpawn": 1,
+        "RiftstrataBloodNightSpawnDay": 0,
+        "RiftstrataBloodNightOrigin": -9070970879934
+      }
+    },
+    {
+      "uuid": "269bc6a3-5ad1-4886-bbd2-1432aca6bd5a",
+      "id": "riftstrata:wraith",
+      "pos": [
+        -19.498307121881485,
+        67.0,
+        4.128465222101006
+      ],
+      "tag": {
+        "RiftstrataBloodNightSpawn": 1,
+        "RiftstrataBloodNightSpawnDay": 0,
+        "RiftstrataBloodNightOrigin": -3023656902593
+      }
+    },
+    {
+      "uuid": "117aa556-e03d-491d-9324-5992fe7e5e86",
+      "id": "riftstrata:wendigo",
+      "pos": [
+        -20.62689524460019,
+        67.0,
+        0.46198723070864606
+      ],
+      "tag": {
+        "RiftstrataBloodNightSpawn": 1,
+        "RiftstrataBloodNightSpawnDay": 0,
+        "RiftstrataBloodNightOrigin": -4672924340161
+      }
+    }
+  ],
+  "physical": false,
+  "scope": "One fresh naturally selected deterministic seed, not random frequency or unassisted gameplay; real ordinary clock only, no forced event, no dawn claim"
+}

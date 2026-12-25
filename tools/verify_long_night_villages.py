@@ -58,6 +58,23 @@ def main():
         for key,p in CAPS.items():
             if key=="crypt": continue
             assert contents(b.blocks,p)=="barrel", (kind,key)
+        cages=[pos for pos,cell in b.blocks.items() if cell[0]=="spawner"]
+        if kind=="lost_village":
+            assert cages==[(13,6,15)], cages
+            cage=b.blocks[cages[0]][2]
+            assert cage["ForgeData"]==(10,{"RiftstrataLostForgeCage":(1,1)})
+            assert cage["SpawnData"]==(10,{"entity":(10,{"id":(8,"riftstrata:coffin_revenant")})})
+            for field,value in {"Delay":60,"MinSpawnDelay":100,"MaxSpawnDelay":160,"SpawnCount":1,
+                    "MaxNearbyEntities":1,"RequiredPlayerRange":4,"SpawnRange":2}.items():
+                assert cage[field]==(3,value),(field,cage[field])
+            for x in (12,15):
+                for z in (9,10,11):
+                    assert contents(b.blocks,(x,5,z))=="mossy_cobblestone"
+                    clear(b.blocks,x,5,z)
+            assert contents(b.blocks,(15,6,14))=="anvil"
+            assert contents(b.blocks,CAPS["blacksmith"])=="barrel"
+        else:
+            assert not cages, (kind,cages)
         assert [sum(item["nbt"][1]["id"][1]=="minecraft:villager" for item in e)]==[{"declining_village":2,"lost_village":0,"cursed_village":3}[kind]]
     for path,payload in products().items():
         old=(ROOT/path).read_bytes()

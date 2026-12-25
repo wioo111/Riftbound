@@ -27,9 +27,30 @@ final class AbyssSharkEcology {
         return BlockGetter.traverseBlocks(a,b,level,(world,at)->{
             if(!world.hasChunkAt(at))return Boolean.FALSE;
             var state=world.getBlockState(at);
-            if(!state.getFluidState().is(FluidTags.WATER)||state.is(Blocks.BUBBLE_COLUMN))return Boolean.FALSE;
-            return state.getCollisionShape(world,at,ctx).clip(a,b,at)!=null?Boolean.FALSE:null;
+            var fluid=state.getFluidState();
+            if(!fluid.is(FluidTags.WATER)||state.is(Blocks.BUBBLE_COLUMN))return Boolean.FALSE;
+            if(state.getCollisionShape(world,at,ctx).clip(a,b,at)!=null)return Boolean.FALSE;
+            double surface=(double)at.getY()+fluid.getHeight(world,at);
+            // Actual native liquid level, including the same-column water above it.
+            // DDA may visit a grazing cell; only a positive-length segment is new evidence.
+            return surface+1.0e-7<at.getY()+1.0 && crossesDry(a,b,at,surface)?Boolean.FALSE:null;
         },world->Boolean.TRUE);
+    }
+    private static boolean crossesDry(Vec3 a,Vec3 b,BlockPos cell,double surface){
+        double enter=0,exit=1;
+        for(int axis=0;axis<3;axis++){
+            double start=axis==0?a.x:axis==1?a.y:a.z;
+            double end=axis==0?b.x:axis==1?b.y:b.z;
+            double min=axis==0?cell.getX():axis==1?cell.getY():cell.getZ();
+            double delta=end-start;
+            if(delta==0){if(start<min||start>min+1)return false;continue;}
+            double lo=(min-start)/delta,hi=(min+1-start)/delta;
+            enter=Math.max(enter,Math.min(lo,hi));exit=Math.min(exit,Math.max(lo,hi));
+            if(exit-enter<=1.0e-9)return false;
+        }
+        // Maximum within the finite visited-cell interval, including descending rays.
+        double dy=b.y-a.y;
+        return exit-enter>1.0e-9 && Math.max(a.y+dy*enter,a.y+dy*exit)>surface+1.0e-7;
     }
     void clear(){
         for(Flee f:fled)stop(f);

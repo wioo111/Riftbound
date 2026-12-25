@@ -9,6 +9,30 @@
           "name": "minecraft:chests/village/village_butcher"
         }
       ]
+    },
+    {
+      "name": "riftstrata_exploration_long_night_henhouse_provisions",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "riftstrata:hunter_stew"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "riftstrata:smoked_rabbit",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

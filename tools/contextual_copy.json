@@ -624,8 +624,12 @@
     "The Blood Moon rises. Strange hunters roam; sleep to pass the night."
   ],
   "riftstrata.far_rift.repair": [
-    "在两块铜座顶上各放一块哭泣的黑曜石。",
-    "Put one crying obsidian on each copper bracket."
+    "两铜座上各放一块哭泣的黑曜石，再持紫水晶碎片点磁石。",
+    "Place crying obsidian on both copper brackets, then use an amethyst shard on the lodestone."
+  ],
+  "riftstrata.far_rift.ready": [
+    "门环已修复，持紫水晶碎片右键磁石。",
+    "Ring restored. Use an amethyst shard on the lodestone."
   ],
   "riftstrata.far_rift.waiting": [
     "两处落脚点都不安全，先留在原地。裂隙会再找安全的落点。",
@@ -1111,6 +1115,10 @@
     "原落脚处已变。持碎片潜行点地，可回安全出生点。",
     "Footing changed. Sneak-use shard on ground: spawn."
   ],
+  "riftstrata.far_rift_wayfinding.return_landmark": [
+    "紫色原落脚处 · 沿相连陆地行走，勿横跨虚空",
+    "Purple original footing · Follow connected land; do not cross the void"
+  ],
   "riftstrata.far_rift_wayfinding.border": [
     "旧落脚处已越界。持碎片潜行点地，可回安全出生点。",
     "Past the border. Crouch-use a shard on ground for spawn."
@@ -1366,5 +1374,9 @@
   "riftstrata.wayfinding.sign.mechanical_yard_outward": [
     "背井向野",
     "Face open land"
+  ],
+  "riftstrata.wayfinding.map.planned": [
+    "%s（勘探地点，入口待核验）",
+    "%s (survey site, entrance unverified)"
   ]
 }

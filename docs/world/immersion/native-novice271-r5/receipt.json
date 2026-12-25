@@ -1,0 +1,260 @@
+{
+  "arm": "B",
+  "production": "dfef112f701303e3df1d9d3606ffbae53aaf62ffbcf28007db7ff53ce707fc77",
+  "fixture": "e3bfae83337cca38945a5a454cd27a07787f77628e313b31540ffd4608afa2cc",
+  "raw": "9fc06491cfec305ae75a359bd751d7d81c367c583a232d2664f486cb07c7ed38",
+  "proof": [
+    "NOVICE271 CONTROLLED fixture time14000->6000, retained frozen daylight/no mobspawn rules; native villager wakes naturally, not a natural day progression",
+    "NOVICE271 CONTROLLED initial role location (1309.5, 68.0, -1830.5), no relocation after admission, no villager creation or profession/AI changes",
+    "NOVICE271 NATURAL_ORIGINAL_MERCHANT uuid=2516337d-3a79-4461-aece-be40dfcb5bd0 pos=(1310.5, 68.0, -1829.5) tier=1 distance=1.4142135 LOS=true proof=Result[status=ENTRANCE, dimension=ResourceKey[minecraft:dimension / minecraft:overworld], position=BlockPos{x=1321, y=64, z=-1878}, evidence=verified_corruption, surveyRoot=null] vanilla=[{buy:{Count:24b,id:\"minecraft:paper\"},buyB:{Count:0b,id:\"minecraft:air\"},demand:0,maxUses:16,priceMultiplier:0.05f,rewardExp:1b,sell:{Count:1b,id:\"minecraft:emerald\"},specialPrice:0,uses:0,xp:2}, {buy:{Count:7b,id:\"minecraft:emerald\"},buyB:{Count:0b,id:\"minecraft:air\"},demand:0,maxUses:12,priceMultiplier:0.05f,rewardExp:1b,sell:{Count:1b,id:\"minecraft:map\"},specialPrice:0,uses:0,xp:1}]",
+    "NOVICE271 NATIVE_OFFER arm=B actualTotal=3 purple=1 packets=[OPEN:1]",
+    "NOVICE271 NATIVE_PURCHASE actualMap={Count:1b,id:\"minecraft:filled_map\",tag:{Decorations:[{id:\"+\",rot:180.0d,type:4b,x:1321.0d,z:-1878.0d}],RiftstrataWayfinding:{anchor:363388585287744L,dimension:\"minecraft:overworld\",target:\"riftstrata:corruption_ravine\"},display:{Name:'{\"translate\":\"riftstrata.wayfinding.map.corruption_ravine\"}'},map:0}} actualUses=1 remainingPaid=0",
+    "NOVICE271 PASS arm=B original natural novice same UUID, controlled payment only, actual native checkout/negative, tier=1 HP=20.0",
+    "NOVICE271 COMPLETE_FOR_STOP"
+  ],
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "donor_unchanged": true,
+  "passed": true,
+  "coldPlayerPos": [
+    1309.5,
+    68.0,
+    -1830.5
+  ],
+  "coldHP": 20.0,
+  "coldInventory": [
+    {
+      "Slot": 8,
+      "id": "minecraft:filled_map",
+      "Count": 1,
+      "tag": {
+        "Decorations": [
+          {
+            "x": 1321.0,
+            "z": -1878.0,
+            "id": "+",
+            "type": 4,
+            "rot": 180.0
+          }
+        ],
+        "map": 0,
+        "display": {
+          "Name": "{\"translate\":\"riftstrata.wayfinding.map.corruption_ravine\"}"
+        },
+        "RiftstrataWayfinding": {
+          "dimension": "minecraft:overworld",
+          "anchor": 363388585287744,
+          "target": "riftstrata:corruption_ravine"
+        }
+      }
+    }
+  ],
+  "coldMerchant": [
+    {
+      "uuid": [
+        622211965,
+        981025889,
+        -1362182592,
+        -540320816
+      ],
+      "pos": [
+        1310.5,
+        68.0,
+        -1829.5
+      ],
+      "data": {
+        "profession": "minecraft:cartographer",
+        "level": 1,
+        "type": "minecraft:savanna"
+      },
+      "offers": {
+        "Recipes": [
+          {
+            "maxUses": 16,
+            "buyB": {
+              "id": "minecraft:air",
+              "Count": 0
+            },
+            "buy": {
+              "id": "minecraft:paper",
+              "Count": 24
+            },
+            "sell": {
+              "id": "minecraft:emerald",
+              "Count": 1
+            },
+            "xp": 2,
+            "uses": 0,
+            "priceMultiplier": 0.05000000074505806,
+            "specialPrice": 0,
+            "demand": 0,
+            "rewardExp": 1
+          },
+          {
+            "maxUses": 12,
+            "buyB": {
+              "id": "minecraft:air",
+              "Count": 0
+            },
+            "buy": {
+              "id": "minecraft:emerald",
+              "Count": 7
+            },
+            "sell": {
+              "id": "minecraft:map",
+              "Count": 1
+            },
+            "xp": 1,
+            "uses": 0,
+            "priceMultiplier": 0.05000000074505806,
+            "specialPrice": 0,
+            "demand": 0,
+            "rewardExp": 1
+          },
+          {
+            "maxUses": 4,
+            "buyB": {
+              "id": "minecraft:compass",
+              "Count": 1
+            },
+            "buy": {
+              "id": "minecraft:emerald",
+              "Count": 12
+            },
+            "sell": {
+              "id": "minecraft:filled_map",
+              "Count": 1,
+              "tag": {
+                "Decorations": [
+                  {
+                    "x": 1321.0,
+                    "z": -1878.0,
+                    "id": "+",
+                    "type": 4,
+                    "rot": 180.0
+                  }
+                ],
+                "map": 0,
+                "display": {
+                  "Name": "{\"translate\":\"riftstrata.wayfinding.map.corruption_ravine\"}"
+                },
+                "RiftstrataWayfinding": {
+                  "dimension": "minecraft:overworld",
+                  "anchor": 363388585287744,
+                  "target": "riftstrata:corruption_ravine"
+                }
+              }
+            },
+            "xp": 5,
+            "uses": 1,
+            "priceMultiplier": 0.05000000074505806,
+            "specialPrice": 0,
+            "demand": 0,
+            "rewardExp": 1
+          }
+        ]
+      }
+    }
+  ],
+  "world_after": {
+    "DIM-1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM-1/data/raids.dat": "f8ef1c293ac94aea63fbfa7cffaf8eb1dbb8c456fad659ce44cae7b4135c4194",
+    "DIM-1/entities/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DIM-1/entities/r.-1.0.mca": "d8cc062c0e3c3fdcc4c13044a1da912d1cebfc31f2c9025c8ef7b1359fce7284",
+    "DIM-1/entities/r.0.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DIM-1/region/r.-1.-1.mca": "13911bb0cc53cdf9c5e01d497854e251d63c954d5a433f57973db0566195f7b8",
+    "DIM-1/region/r.-1.0.mca": "ea0fd4a7ed6cc3deaba98d17f09102e8477712a38e8211b9c7ceebf7aa39c795",
+    "DIM-1/region/r.0.-1.mca": "5a95af3a4d0276c1fe5732028e59c8bf8ec47ea527adaa7e1bcbbc377b9cdabb",
+    "DIM-1/region/r.0.0.mca": "9b55aa000f049f0684d4a8d36cc5cacf14abaca622a85674f12cf871a58f7087",
+    "DIM1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM1/data/raids_end.dat": "f8ef1c293ac94aea63fbfa7cffaf8eb1dbb8c456fad659ce44cae7b4135c4194",
+    "advancements/64006400-0000-4000-8000-000000000099.json": "ceac3ab7b7b83a760b2465afca61bee9f388f2131d83e5ff8c165b596667b443",
+    "advancements/64646400-0000-4000-8000-000000000064.json": "c2985ca33e2c14ff44e292eb7c3d8ebc7b05644283ceaa9bc71e5ba22606d9f9",
+    "advancements/974e83a1-271c-4025-ad8c-caf5fb312399.json": "646a23bf45f3973dba5fd040f017ea87111505875b74f7a8a28f9fc4cb4093f7",
+    "data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "data/idcounts.dat": "747dc5ddc363937349acc34219f64d38f4f907f40377814bf769d72008f4e4d9",
+    "data/map_0.dat": "05f31be9ff9e987b1aaa8a500665e796110e70a283ab2eca6f10b5c82a14b2de",
+    "data/raids.dat": "f8ef1c293ac94aea63fbfa7cffaf8eb1dbb8c456fad659ce44cae7b4135c4194",
+    "data/random_sequences.dat": "c1913982fac39e0aaa627772cbb70c9ae05a2eb4916a3b9f9e71f7da6981499d",
+    "data/riftstrata_blood_night.dat": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+    "data/riftstrata_wayfinding_directory.dat": "fc3a04c0efa3d3e97c9268006a1f30d825cf2bd6adc5ad0f5809ec361e7233bb",
+    "dimensions/riftstrata/far_rift/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "dimensions/riftstrata/far_rift/data/court_lord.dat": "405842a3275d31c266ec6f8aae5123768c898dcde5b068477769d43c9cefa001",
+    "dimensions/riftstrata/far_rift/data/raids.dat": "f8ef1c293ac94aea63fbfa7cffaf8eb1dbb8c456fad659ce44cae7b4135c4194",
+    "dimensions/riftstrata/far_rift/entities/r.-1.-1.mca": "313d85b6aba255afe28905816aa4ac5840461081a0f1d7068890943f493320e2",
+    "dimensions/riftstrata/far_rift/entities/r.-1.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/entities/r.0.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/entities/r.0.0.mca": "c96cfb00b8b36671beabaf647353094f43b3a7e78feffe6f2e6117bcca8d80b2",
+    "dimensions/riftstrata/far_rift/entities/r.0.1.mca": "76891aa67d35082ddd40a3628563c36df4d35a73d482fffe460fd65d7945f0eb",
+    "dimensions/riftstrata/far_rift/poi/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/poi/r.-1.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/poi/r.0.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/poi/r.0.0.mca": "28fde2f67e835daa4552302efaa8d20e700370548557f0532e74a83476d985d3",
+    "dimensions/riftstrata/far_rift/poi/r.0.1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/poi/r.1.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/poi/r.1.1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/region/r.-1.-1.mca": "7d153a29376e4915b8a71368841327d035744b03237d493e323aeb44ce7ebe12",
+    "dimensions/riftstrata/far_rift/region/r.-1.0.mca": "4a0b5e7e6a377ba452de09b502468a2136bd05a01aa1f51d7595f6e4be5133e3",
+    "dimensions/riftstrata/far_rift/region/r.0.-1.mca": "5d0c58bfe3f3a9a53b0b397612894f8aa2574c5932cf23edd7d013945577cac8",
+    "dimensions/riftstrata/far_rift/region/r.0.0.mca": "b2a1391fcaf660dffaa6b843326097a4ddf0aa8128861e983398ffc432707beb",
+    "dimensions/riftstrata/far_rift/region/r.0.1.mca": "a9c9d214a89880d5ffe76ec7e02092d3ae1825566f2018823d8dda6312365cdf",
+    "dimensions/riftstrata/far_rift/region/r.1.0.mca": "c311075929f91d37c2251e446fa6b73a0861093a3471aba778511d2f0e974e56",
+    "dimensions/riftstrata/far_rift/region/r.1.1.mca": "7640f1087d73c1c21bbb3bc40bb4f44302c84280d583b406d3e313749041faab",
+    "entities/r.-1.-1.mca": "b75cfd77fe1c799000e2315e2ec9f9438bf7c82ae3257ec68cff0a3c59295ae4",
+    "entities/r.-1.0.mca": "6e91b545938dd75629fb7a13209cfe2efa11a4777d55d9655ef52b0030e3e0e9",
+    "entities/r.-3.1.mca": "63e9eb3adc46027c55264669075f93f962c5f726b89383363ff77c890174427e",
+    "entities/r.0.-1.mca": "bd32bc4fca0cd533ebcc27de839706a9d7fcbed1a755571d938a1ace0ab7557c",
+    "entities/r.0.-4.mca": "e4cdecce43a1d534beaffe0d7ec08d6cb0fca274e43904e030200bcc4a2eb903",
+    "entities/r.0.0.mca": "7b06b26214c0dfb5cf9a661a3fcf4d5f9383a6ad4c390fa0b0c47059f8451425",
+    "entities/r.1.-4.mca": "160bf5d0a17c1fabca53803da02e8bf87ac42ff10379ac0c9adbceacecb1e875",
+    "entities/r.2.-4.mca": "56bb7ce5f495f15b351a216cebce461c288bba08bde68721d27167be67fab5e3",
+    "level.dat": "0b940efbd979a81cf7b6bf8e4475960cb13dd68c970e5c224ba5834200ee308a",
+    "level.dat_old": "866cf3a0c91be55e1937559502ce685f78ba31481713cf94ee74cbba0a1e7a2b",
+    "playerdata/64006400-0000-4000-8000-000000000099.dat": "71479a6f4f7822b243dc6c2c4b7997e5409a80d0928dedf830a3a97d885ce505",
+    "playerdata/64006400-0000-4000-8000-000000000099.dat_old": "71479a6f4f7822b243dc6c2c4b7997e5409a80d0928dedf830a3a97d885ce505",
+    "playerdata/64646400-0000-4000-8000-000000000064.dat": "07972e1b25ac3b7ae8308824269789817a338106efd37716f1cfa542a83c1dec",
+    "playerdata/64646400-0000-4000-8000-000000000064.dat_old": "b15c9968db2c60da9095ca6bf91df56a94885213b1482f6abb275551fabcf585",
+    "playerdata/974e83a1-271c-4025-ad8c-caf5fb312399.dat": "972179731ad6b905e12dd7548e2138b66db1a0ae3ac31df2bf9c6aac686d92eb",
+    "poi/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-1.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-3.1.mca": "5eb50dc25daab2c5ad478834f01bd1702b9816072ddbc4a056c60c42d22c704a",
+    "poi/r.-3.2.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.0.-1.mca": "7899f019d82bc3d4bf051ec060e8ab654f9916bbec9e5257d3043f4ab9b6639c",
+    "poi/r.0.-4.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.0.0.mca": "352236f063eedd6382462ad7c051e2e4d704ab6fc6af09f91b52073ff5ae6914",
+    "poi/r.1.-3.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.1.-4.mca": "5daa5a52254fe87f5cc2b10bf18a4959ed3dbdd6745c7cb4ba43146aaa5dfe1a",
+    "poi/r.2.-4.mca": "bb63f7030fb69c27e8d06e8ea74542caaac65e2873b93adb72382801e0db19ab",
+    "poi/r.2.-5.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.3.-4.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.3.-5.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "region/r.-1.-1.mca": "614c867a2d8fed40373f7c459d12b8f1147e51221d7f7322edeb1c6a5fe0471b",
+    "region/r.-1.0.mca": "93f4215b18d5055ac4ffe7469761edd98531dd9023fb4cb319cd3fa0caabebc0",
+    "region/r.-3.1.mca": "e70795cb442e9891e4ecee1651b5ac07e799a47f33499344460175b24a960c66",
+    "region/r.-3.2.mca": "1019ce02daff7299a1e0c8d6fd08e2b28a3efb15dbfa80178fc5bafe64e68095",
+    "region/r.-4.1.mca": "b7e10a14624328c43ac350fbd0856a4711010311b5ab4012fc0557f8546be431",
+    "region/r.-4.2.mca": "767ccdadf5707c754ee1ae5cf32a811443fcca86e50eea794c8ab2f2284a3cba",
+    "region/r.0.-1.mca": "ce8e59e5fa16d260a81bf30a85161d1bfe0073e3857917ba7312eab5f1bfd2c5",
+    "region/r.0.-3.mca": "283883f4b2a02f89312991478354f56cfab054e8853abe3282591ca9837bb217",
+    "region/r.0.-4.mca": "72897124c89443411c616cb33e9e76841b590dcb82c8f85e0da1013cfb8afffb",
+    "region/r.0.0.mca": "1df71d8df89c33d21ef4a58e5de0ac480fa402aac6b7054f0e2e42f9daead325",
+    "region/r.1.-3.mca": "0bd743668e0918bdf4a4bd416ac599d182025c7378842519a1356cb93bcba981",
+    "region/r.1.-4.mca": "b2c1c9603463519173053fbf75a757f67e078d13bcc1866c02cd79a218258921",
+    "region/r.2.-3.mca": "125b721ade50bfb844e02c357e039ead61e7e283bb5fbca1d742189b62d7fa85",
+    "region/r.2.-4.mca": "2ae30b0e4323a329ff6954cda3699646ecf6dc16f8964378ecd22c94015ee5e2",
+    "region/r.2.-5.mca": "cbab277d0f336acfc9358cead8be2a757df5cfc9902dc9d1ef4dc02b983be3a4",
+    "region/r.3.-4.mca": "bfdf98df31c51720921975ab66195b463fdafcf346d302f887ff3448ef59ff84",
+    "region/r.3.-5.mca": "8453e836d28fa063c82a35d6fc3c6dc9785fe967b58c502e0e16aac993168418",
+    "serverconfig/forge-server.toml": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+    "stats/64006400-0000-4000-8000-000000000099.json": "0e498acbbc300f783d883be253068cec9f29f32b0ad852023b2a2c3815587da1",
+    "stats/64646400-0000-4000-8000-000000000064.json": "0e40aed59852ae84b977004af82c68916bc98a72111bc308fc3cbeedc383170c",
+    "stats/974e83a1-271c-4025-ad8c-caf5fb312399.json": "ebab556c1a8f2d7ad8840b92decfe2b35574296530f2c1030e21b5f271032dee"
+  }
+}

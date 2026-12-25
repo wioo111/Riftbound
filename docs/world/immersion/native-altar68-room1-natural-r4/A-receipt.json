@@ -1,0 +1,650 @@
+{
+  "arm": "A",
+  "production": "a5c9e3b8a9727c79c8a941aedfce0af65697944c2e1103d2cd6a52e5e8203da9",
+  "fixture": "fdfa385cd6be1ff02ffcf23f192ec136092e1ce4ff252b7696970509dc3dcf74",
+  "raw": "b66f42b877dc030bef39c371dee5c6d143b37fddfcf0f6304aa75654fc36a246",
+  "proof": [
+    "ALTARROOM68 CONTROL arm=A fixed historical site; A normal native tickets virgin81 preflight, B same actor original A cold, no force/place structure",
+    "ALTARROOM68 ACTUAL_ROOT root=[65, 609] pos=1035:56:9753 rot=NONE bb=[1035, 56, 9753, 1053, 72, 9775] asset=riftstrata:ancient/expansion_corrupt_altar_1 pieces=1",
+    "ALTARROOM68 DOOR actual=1039:57:9763 feet=Block{minecraft:air} head=Block{minecraft:air} support=Block{minecraft:deepslate_tiles}",
+    "ALTARROOM68 DOOR actual=1041:57:9765 feet=Block{minecraft:air} head=Block{minecraft:air} support=Block{minecraft:deepslate_tiles}",
+    "ALTARROOM68 A_NATIVE_PASS pos=1035:56:9753 rot=NONE room=69 ladders=12 doors=2 inner=9 barrel=1038:57:9771 lootSeed=2462893635593964996 noOpen=true",
+    "ALTARROOM68 COMPLETE_FOR_STOP"
+  ],
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "coldForce": {
+    "overworld": [],
+    "DIM-1": [],
+    "DIM1": [],
+    "dimensions/riftstrata/far_rift": []
+  },
+  "sourceUnchanged": true,
+  "originalUnchanged": true,
+  "passed": true,
+  "cold": {
+    "root": {
+      "references": 0,
+      "ChunkZ": 609,
+      "id": "riftstrata:expansion_corrupt_altar",
+      "Children": [
+        {
+          "BB": [
+            1035,
+            56,
+            9753,
+            1053,
+            72,
+            9775
+          ],
+          "PosZ": 9753,
+          "PosX": 1035,
+          "pool_element": {
+            "location": "riftstrata:ancient/expansion_corrupt_altar_1",
+            "processors": "minecraft:empty",
+            "projection": "rigid",
+            "element_type": "minecraft:single_pool_element"
+          },
+          "PosY": 56,
+          "rotation": "NONE",
+          "id": "minecraft:jigsaw",
+          "GD": 0,
+          "O": -1,
+          "ground_level_delta": 1,
+          "junctions": []
+        }
+      ],
+      "ChunkX": 65
+    },
+    "origin": [
+      1035,
+      56,
+      9753
+    ],
+    "rotation": "NONE",
+    "room69": 69,
+    "ladders12": 12,
+    "doorPositions": [
+      [
+        1039,
+        57,
+        9763
+      ],
+      [
+        1041,
+        57,
+        9765
+      ]
+    ],
+    "roomFloor": [
+      [
+        1038,
+        57,
+        9764
+      ],
+      [
+        1038,
+        57,
+        9765
+      ],
+      [
+        1038,
+        57,
+        9766
+      ],
+      [
+        1039,
+        57,
+        9764
+      ],
+      [
+        1039,
+        57,
+        9765
+      ],
+      [
+        1039,
+        57,
+        9766
+      ],
+      [
+        1040,
+        57,
+        9764
+      ],
+      [
+        1040,
+        57,
+        9765
+      ],
+      [
+        1040,
+        57,
+        9766
+      ]
+    ],
+    "barrel": {
+      "LootTable": "riftstrata:chests/wilderness/altar",
+      "keepPacked": 0,
+      "x": 1038,
+      "y": 57,
+      "z": 9771,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 2462893635593964996
+    },
+    "states": {
+      "(1037, 57, 9763)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1037, 57, 9764)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1037, 57, 9765)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1037, 57, 9766)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1037, 57, 9767)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1037, 58, 9763)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1037, 58, 9764)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1037, 58, 9765)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1037, 58, 9766)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1037, 58, 9767)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1037, 59, 9763)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1037, 59, 9764)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1037, 59, 9765)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1037, 59, 9766)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1037, 59, 9767)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1038, 57, 9763)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1038, 57, 9767)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1038, 58, 9763)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1038, 58, 9767)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1038, 59, 9763)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1038, 59, 9767)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1039, 57, 9767)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1039, 58, 9767)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1039, 59, 9763)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1039, 59, 9767)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1040, 57, 9763)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1040, 57, 9767)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1040, 58, 9763)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1040, 58, 9767)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1040, 59, 9763)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1040, 59, 9767)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1041, 57, 9763)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1041, 57, 9764)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1041, 57, 9766)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1041, 57, 9767)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1041, 58, 9763)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1041, 58, 9764)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1041, 58, 9766)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1041, 58, 9767)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1041, 59, 9763)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1041, 59, 9764)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1041, 59, 9765)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1041, 59, 9766)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1041, 59, 9767)": {
+        "Name": "minecraft:chiseled_deepslate"
+      },
+      "(1037, 60, 9763)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1037, 60, 9764)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1037, 60, 9765)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1037, 60, 9766)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1037, 60, 9767)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1038, 60, 9763)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1038, 60, 9764)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1038, 60, 9765)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1038, 60, 9766)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1038, 60, 9767)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1039, 60, 9763)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1039, 60, 9764)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1039, 60, 9765)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1039, 60, 9766)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1039, 60, 9767)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1040, 60, 9763)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1040, 60, 9764)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1040, 60, 9765)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1040, 60, 9766)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1040, 60, 9767)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1041, 60, 9763)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1041, 60, 9764)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1041, 60, 9765)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1041, 60, 9766)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1041, 60, 9767)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1040, 57, 9759)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(1040, 58, 9759)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(1040, 59, 9759)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(1040, 60, 9759)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(1040, 61, 9759)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(1040, 62, 9759)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(1048, 57, 9768)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(1048, 58, 9768)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(1048, 59, 9768)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(1048, 60, 9768)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(1048, 61, 9768)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(1048, 62, 9768)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(1039, 56, 9763)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1039, 57, 9763)": {
+        "Name": "minecraft:air"
+      },
+      "(1039, 58, 9763)": {
+        "Name": "minecraft:air"
+      },
+      "(1041, 56, 9765)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1041, 57, 9765)": {
+        "Name": "minecraft:air"
+      },
+      "(1041, 58, 9765)": {
+        "Name": "minecraft:air"
+      },
+      "(1038, 56, 9764)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1038, 57, 9764)": {
+        "Name": "minecraft:air"
+      },
+      "(1038, 58, 9764)": {
+        "Name": "minecraft:air"
+      },
+      "(1038, 56, 9765)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1038, 57, 9765)": {
+        "Name": "minecraft:air"
+      },
+      "(1038, 58, 9765)": {
+        "Name": "minecraft:air"
+      },
+      "(1038, 56, 9766)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1038, 57, 9766)": {
+        "Name": "minecraft:air"
+      },
+      "(1038, 58, 9766)": {
+        "Name": "minecraft:air"
+      },
+      "(1039, 56, 9764)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1039, 57, 9764)": {
+        "Name": "minecraft:air"
+      },
+      "(1039, 58, 9764)": {
+        "Name": "minecraft:air"
+      },
+      "(1039, 56, 9765)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1039, 57, 9765)": {
+        "Name": "minecraft:air"
+      },
+      "(1039, 58, 9765)": {
+        "Name": "minecraft:air"
+      },
+      "(1039, 56, 9766)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1039, 57, 9766)": {
+        "Name": "minecraft:air"
+      },
+      "(1039, 58, 9766)": {
+        "Name": "minecraft:air"
+      },
+      "(1040, 56, 9764)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1040, 57, 9764)": {
+        "Name": "minecraft:air"
+      },
+      "(1040, 58, 9764)": {
+        "Name": "minecraft:air"
+      },
+      "(1040, 56, 9765)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1040, 57, 9765)": {
+        "Name": "minecraft:air"
+      },
+      "(1040, 58, 9765)": {
+        "Name": "minecraft:air"
+      },
+      "(1040, 56, 9766)": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "(1040, 57, 9766)": {
+        "Name": "minecraft:air"
+      },
+      "(1040, 58, 9766)": {
+        "Name": "minecraft:air"
+      }
+    },
+    "spectator": [
+      1048.5,
+      180.0,
+      9752.5
+    ],
+    "forces": {
+      "overworld": [],
+      "DIM-1": [],
+      "DIM1": [],
+      "dimensions/riftstrata/far_rift": []
+    }
+  },
+  "coldError": null,
+  "samePhysical": true,
+  "world_after": {
+    "DIM-1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM-1/data/raids.dat": "ad318b9929a7697cc71760200adfb05e007eeebdfc06f9a92a37ebf684ef9c98",
+    "DIM-1/entities/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DIM-1/entities/r.-1.0.mca": "d8cc062c0e3c3fdcc4c13044a1da912d1cebfc31f2c9025c8ef7b1359fce7284",
+    "DIM-1/entities/r.0.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DIM-1/region/r.-1.-1.mca": "13911bb0cc53cdf9c5e01d497854e251d63c954d5a433f57973db0566195f7b8",
+    "DIM-1/region/r.-1.0.mca": "ea0fd4a7ed6cc3deaba98d17f09102e8477712a38e8211b9c7ceebf7aa39c795",
+    "DIM-1/region/r.0.-1.mca": "5a95af3a4d0276c1fe5732028e59c8bf8ec47ea527adaa7e1bcbbc377b9cdabb",
+    "DIM-1/region/r.0.0.mca": "9b55aa000f049f0684d4a8d36cc5cacf14abaca622a85674f12cf871a58f7087",
+    "DIM1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM1/data/raids_end.dat": "ad318b9929a7697cc71760200adfb05e007eeebdfc06f9a92a37ebf684ef9c98",
+    "advancements/271c3500-9d31-4f80-8811-113035271002.json": "3a73438e4960062531b509c9773f8e0e299bf1437b1a2e25fead17a8cc8d0a1a",
+    "advancements/64006400-0000-4000-8000-000000000099.json": "ceac3ab7b7b83a760b2465afca61bee9f388f2131d83e5ff8c165b596667b443",
+    "advancements/64646400-0000-4000-8000-000000000064.json": "c2985ca33e2c14ff44e292eb7c3d8ebc7b05644283ceaa9bc71e5ba22606d9f9",
+    "data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "data/raids.dat": "ad318b9929a7697cc71760200adfb05e007eeebdfc06f9a92a37ebf684ef9c98",
+    "data/random_sequences.dat": "c1913982fac39e0aaa627772cbb70c9ae05a2eb4916a3b9f9e71f7da6981499d",
+    "data/riftstrata_blood_night.dat": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+    "data/riftstrata_wayfinding_directory.dat": "fc3a04c0efa3d3e97c9268006a1f30d825cf2bd6adc5ad0f5809ec361e7233bb",
+    "dimensions/riftstrata/far_rift/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "dimensions/riftstrata/far_rift/data/court_lord.dat": "405842a3275d31c266ec6f8aae5123768c898dcde5b068477769d43c9cefa001",
+    "dimensions/riftstrata/far_rift/data/raids.dat": "ad318b9929a7697cc71760200adfb05e007eeebdfc06f9a92a37ebf684ef9c98",
+    "dimensions/riftstrata/far_rift/entities/r.-1.-1.mca": "313d85b6aba255afe28905816aa4ac5840461081a0f1d7068890943f493320e2",
+    "dimensions/riftstrata/far_rift/entities/r.-1.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/entities/r.0.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/entities/r.0.0.mca": "c96cfb00b8b36671beabaf647353094f43b3a7e78feffe6f2e6117bcca8d80b2",
+    "dimensions/riftstrata/far_rift/entities/r.0.1.mca": "76891aa67d35082ddd40a3628563c36df4d35a73d482fffe460fd65d7945f0eb",
+    "dimensions/riftstrata/far_rift/poi/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/poi/r.-1.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/poi/r.0.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/poi/r.0.0.mca": "28fde2f67e835daa4552302efaa8d20e700370548557f0532e74a83476d985d3",
+    "dimensions/riftstrata/far_rift/poi/r.0.1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/poi/r.1.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/poi/r.1.1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions/riftstrata/far_rift/region/r.-1.-1.mca": "7d153a29376e4915b8a71368841327d035744b03237d493e323aeb44ce7ebe12",
+    "dimensions/riftstrata/far_rift/region/r.-1.0.mca": "4a0b5e7e6a377ba452de09b502468a2136bd05a01aa1f51d7595f6e4be5133e3",
+    "dimensions/riftstrata/far_rift/region/r.0.-1.mca": "5d0c58bfe3f3a9a53b0b397612894f8aa2574c5932cf23edd7d013945577cac8",
+    "dimensions/riftstrata/far_rift/region/r.0.0.mca": "b2a1391fcaf660dffaa6b843326097a4ddf0aa8128861e983398ffc432707beb",
+    "dimensions/riftstrata/far_rift/region/r.0.1.mca": "a9c9d214a89880d5ffe76ec7e02092d3ae1825566f2018823d8dda6312365cdf",
+    "dimensions/riftstrata/far_rift/region/r.1.0.mca": "c311075929f91d37c2251e446fa6b73a0861093a3471aba778511d2f0e974e56",
+    "dimensions/riftstrata/far_rift/region/r.1.1.mca": "7640f1087d73c1c21bbb3bc40bb4f44302c84280d583b406d3e313749041faab",
+    "entities/r.-1.-1.mca": "0ceac2860239374b98585f2a30bcb2d3d75bb2499b4121ff88c7d7f7ec4a4e88",
+    "entities/r.-1.0.mca": "8da1563c63d13a2b0731d6f1a40a0b375bab0092a274b9090aef3724ab09dcd7",
+    "entities/r.-3.1.mca": "63e9eb3adc46027c55264669075f93f962c5f726b89383363ff77c890174427e",
+    "entities/r.0.-1.mca": "c90bc28a32faf8b2d34fa94b2286b946c1cf143ecaca7a9ac78f5c83065567bb",
+    "entities/r.0.-4.mca": "e4cdecce43a1d534beaffe0d7ec08d6cb0fca274e43904e030200bcc4a2eb903",
+    "entities/r.0.0.mca": "51fcab48a589f25725e3058e8cc29602fef3ce9a09cdaa424f7fd4550f652377",
+    "entities/r.1.-4.mca": "160bf5d0a17c1fabca53803da02e8bf87ac42ff10379ac0c9adbceacecb1e875",
+    "entities/r.1.18.mca": "fa375dda0cd50f314bce93681d1502fe5a6582d30e3283854fc70064164bce09",
+    "entities/r.1.19.mca": "d414f83c23eca8d58d0afe3fe9e0ce12302fd78ed0e0c9b9cb82ac826155ef8e",
+    "entities/r.2.-4.mca": "0fa8a12ac0ba7fb3dece47062b0f062e64421e0b21fe4aece52b6fabf8e02849",
+    "entities/r.2.18.mca": "e6ae61bfb0d4fb7f88b5aa33cd8b6b488bd4f7df8ea784f2156db13e380b3d45",
+    "entities/r.2.19.mca": "6f28b7a738b5e25b6fdd829979b19cb06bb96169c18b25deeb61a773971db075",
+    "level.dat": "e5fb465c9f8f8e3cfd0502b162d98becfdb43b17f5c4e3d2c683383b9164cd18",
+    "level.dat_old": "3687a6b0b1167e0d5f41bb5a5de3c2fea9e20c88a784d6c28aa399df3ee42dc4",
+    "playerdata/271c3500-9d31-4f80-8811-113035271002.dat": "13c3189eb850753050d9e6ff39dcf1285f1c7e66b26580bfd78c4a93d8a48034",
+    "playerdata/271c3500-9d31-4f80-8811-113035271002.dat_old": "13c3189eb850753050d9e6ff39dcf1285f1c7e66b26580bfd78c4a93d8a48034",
+    "playerdata/64006400-0000-4000-8000-000000000099.dat": "71479a6f4f7822b243dc6c2c4b7997e5409a80d0928dedf830a3a97d885ce505",
+    "playerdata/64006400-0000-4000-8000-000000000099.dat_old": "71479a6f4f7822b243dc6c2c4b7997e5409a80d0928dedf830a3a97d885ce505",
+    "playerdata/64646400-0000-4000-8000-000000000064.dat": "07972e1b25ac3b7ae8308824269789817a338106efd37716f1cfa542a83c1dec",
+    "playerdata/64646400-0000-4000-8000-000000000064.dat_old": "b15c9968db2c60da9095ca6bf91df56a94885213b1482f6abb275551fabcf585",
+    "poi/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-1.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-3.1.mca": "5eb50dc25daab2c5ad478834f01bd1702b9816072ddbc4a056c60c42d22c704a",
+    "poi/r.-3.2.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.0.-1.mca": "7899f019d82bc3d4bf051ec060e8ab654f9916bbec9e5257d3043f4ab9b6639c",
+    "poi/r.0.-4.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.0.0.mca": "352236f063eedd6382462ad7c051e2e4d704ab6fc6af09f91b52073ff5ae6914",
+    "poi/r.1.-3.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.1.-4.mca": "5daa5a52254fe87f5cc2b10bf18a4959ed3dbdd6745c7cb4ba43146aaa5dfe1a",
+    "poi/r.2.-4.mca": "bb63f7030fb69c27e8d06e8ea74542caaac65e2873b93adb72382801e0db19ab",
+    "poi/r.2.-5.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.2.19.mca": "ea80e524c0f78093647368c0d0f39fe4cb936cd2d7fc17bb66e468acb5c5624d",
+    "poi/r.3.-4.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.3.-5.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "region/r.-1.-1.mca": "4d1a82eff4fc9ab0df726243cb338c2d815606b6956f17fbffbaca21bb04373d",
+    "region/r.-1.0.mca": "1a64b0ad5d29ac12a0644337969f6a36a87061c33dfad04f8910c9ff2ee2733e",
+    "region/r.-3.1.mca": "e70795cb442e9891e4ecee1651b5ac07e799a47f33499344460175b24a960c66",
+    "region/r.-3.2.mca": "1019ce02daff7299a1e0c8d6fd08e2b28a3efb15dbfa80178fc5bafe64e68095",
+    "region/r.-4.1.mca": "b7e10a14624328c43ac350fbd0856a4711010311b5ab4012fc0557f8546be431",
+    "region/r.-4.2.mca": "767ccdadf5707c754ee1ae5cf32a811443fcca86e50eea794c8ab2f2284a3cba",
+    "region/r.0.-1.mca": "9f954b182433353ac100f9fe0ea5f0f66f8c4e85e952c1722f5d9002a66bcc45",
+    "region/r.0.-3.mca": "283883f4b2a02f89312991478354f56cfab054e8853abe3282591ca9837bb217",
+    "region/r.0.-4.mca": "72897124c89443411c616cb33e9e76841b590dcb82c8f85e0da1013cfb8afffb",
+    "region/r.0.0.mca": "8ab60c5484ec6233abf0e135eaa11cdb3403f7b05635a917ca32c71f3d74073d",
+    "region/r.1.-3.mca": "0bd743668e0918bdf4a4bd416ac599d182025c7378842519a1356cb93bcba981",
+    "region/r.1.-4.mca": "b2c1c9603463519173053fbf75a757f67e078d13bcc1866c02cd79a218258921",
+    "region/r.1.18.mca": "94d5a3ec19f2d1386c1f2592eaa917bff16d1bbc75a92dd760ff562e5638a1f7",
+    "region/r.1.19.mca": "4e649c4b54bf8f2cf54f41f587538fc978dff774a6f2390938cb61944bea522f",
+    "region/r.2.-3.mca": "125b721ade50bfb844e02c357e039ead61e7e283bb5fbca1d742189b62d7fa85",
+    "region/r.2.-4.mca": "a4ce7951d3e4525fe50423b2d139e4151023125c96f54a6e01f81b0774cd2e02",
+    "region/r.2.-5.mca": "cbab277d0f336acfc9358cead8be2a757df5cfc9902dc9d1ef4dc02b983be3a4",
+    "region/r.2.18.mca": "a2aba36d2ecd1cfc4ac35b2b38eb0b3c785923a8e9d8536222b55a5643777e84",
+    "region/r.2.19.mca": "d78b56fa863745a72a06ced3b962424915e75d6600fae7caf738d77a47c13034",
+    "region/r.3.-4.mca": "bfdf98df31c51720921975ab66195b463fdafcf346d302f887ff3448ef59ff84",
+    "region/r.3.-5.mca": "8453e836d28fa063c82a35d6fc3c6dc9785fe967b58c502e0e16aac993168418",
+    "serverconfig/forge-server.toml": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+    "stats/271c3500-9d31-4f80-8811-113035271002.json": "8b6555be6ffe219fd792cf17681bcbb2693b20b188cb24a3f75c7c4c7ce4713d",
+    "stats/64006400-0000-4000-8000-000000000099.json": "0e498acbbc300f783d883be253068cec9f29f32b0ad852023b2a2c3815587da1",
+    "stats/64646400-0000-4000-8000-000000000064.json": "0e40aed59852ae84b977004af82c68916bc98a72111bc308fc3cbeedc383170c"
+  }
+}

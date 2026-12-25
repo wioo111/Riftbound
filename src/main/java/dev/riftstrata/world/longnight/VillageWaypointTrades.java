@@ -11,6 +11,11 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.MerchantMenu;
+import net.minecraft.world.item.trading.MerchantOffers;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.util.Mth;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.npc.AbstractVillager;
@@ -32,12 +37,15 @@ import net.minecraftforge.fml.common.Mod;
 public final class VillageWaypointTrades {
     private static final String NEXT_FREE_LEAD = "riftstrata:wayfinding_next_area_lead";
     private static final ResourceLocation CRYSTAL = id("crystal_cavern");
+    private static final ResourceLocation RING = id("far_rift_ring");
     private static final String OFFER_FLAG = "riftstrata:wayfinding_offer_issued";
     private static final int MAX_QUEUED = 24, WARM_EVERY = 40, REFRESH_DELAY = 4800;
     // Six N1 jobs may each use 121 loaded checks plus 26 placement steps.
     // Retain a refused job long enough to outlast the real shared work budget.
     private static final int WARM_RETRY_WINDOW = 2400;
+    private static final int MAX_CLOSE_LEADS = 64, OPEN_WINDOW = 2, CLOSE_WINDOW = 12000;
     private static final int MAX_WATCHES = 12, WATCH_TICKS = 1200, RETRY_INTERVAL = 100;
+    private static final int MAX_OPEN_OFFERS = 12, OPEN_OFFER_TICKS = 2400, MAX_NATIVE_ROWS = 64;
     private static final Map<ServerLevel, WarmQueue> WARM = new WeakHashMap<>();
 
     private record Recent(int tier, long until) {}
@@ -61,10 +69,29 @@ public final class VillageWaypointTrades {
             this.next = now; this.delayedCheck = now + RETRY_INTERVAL; this.until = now + WATCH_TICKS;
         }
     }
+    // A container ID, not a Menu object: do not keep a player or level alive in WARM.
+    private record TradeLead(UUID merchant, BlockPos origin, long clicked, long expires, boolean area,
+                             boolean crystalQuestion, int menuId) {}
+    // No Menu, player, villager or level reference. Ordinary native rows contain
+    // only payment/result data; identity is retained to detect structural edits.
+    private static final class OpenOffers {
+        final UUID merchant;
+        final BlockPos origin;
+        final int tier;
+        final long clicked,expires;
+        int menuId=-1,reputation,hero=-1;
+        List<MerchantOffer> prefix=List.of();
+        OpenOffers(UUID merchant,BlockPos origin,int tier,long now){
+            this.merchant=merchant;this.origin=origin.immutable();this.tier=tier;
+            clicked=now;expires=now+OPEN_OFFER_TICKS;
+        }
+    }
     private static final class WarmQueue {
         final LinkedHashMap<Long, WarmJob> pending = new LinkedHashMap<>();
         final LinkedHashMap<Long, Recent> cooldown = new LinkedHashMap<>();
         final LinkedHashMap<Long, PurchaseWatch> visits = new LinkedHashMap<>();
+        final LinkedHashMap<UUID, TradeLead> closeLeads = new LinkedHashMap<>();
+        final LinkedHashMap<UUID, OpenOffers> openOffers = new LinkedHashMap<>();
     }
     private VillageWaypointTrades() {}
 
@@ -148,7 +175,15 @@ public final class VillageWaypointTrades {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)
             || Math.floorMod(level.getGameTime(), WARM_EVERY) != 0) return;
         WarmQueue queue = WARM.get(level);
-        if (queue == null || retryActiveVisit(level, queue) || queue.pending.isEmpty()) return;
+        if (queue == null) return;
+        long leadNow=level.getGameTime();
+        queue.closeLeads.entrySet().removeIf(e -> {
+            var player=level.getPlayerByUUID(e.getKey()); var lead=e.getValue();
+            return player==null || !player.isAlive() || leadNow>lead.expires()
+                    || lead.menuId()<0 && leadNow-lead.clicked()>OPEN_WINDOW;
+        });
+        refreshOpenOffers(level,queue); // one live session only; no new discovery request
+        if (retryActiveVisit(level, queue) || queue.pending.isEmpty()) return;
         var take = queue.pending.entrySet().iterator();
         var item = take.next();
         long region = item.getKey();
@@ -201,6 +236,7 @@ public final class VillageWaypointTrades {
                 && event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player
                 && !(player instanceof net.minecraftforge.common.util.FakePlayer)
                 && player.isShiftKeyDown() && player.getMainHandItem().isEmpty()) {
+            clearLead(level,player.getUUID());
             player.displayClientMessage(VillageWayfinding.areaLead(level,origin,CRYSTAL),true);
             Wayfinding.follow(player,CRYSTAL);
             event.setCanceled(true);
@@ -208,41 +244,186 @@ public final class VillageWaypointTrades {
             return;
         }
         schedule(level, origin, tier);
-        if (tier < 2) { showAreaLead(event,level,origin,false); return; }
+        // The first credible corruption chart is available to a novice; all other routes retain their level.
         boolean crystalCapable = tier >= 3 && merchant instanceof Villager;
         if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer customer)
             noteActiveVisit(level, origin, customer);
 
-        ResourceLocation preferred = contextual(level, origin);
-        var candidates = VillageWayfinding.routes().stream().filter(r -> r.level() <= tier)
-            .sorted(java.util.Comparator
-                .comparingInt((VillageWayfinding.Route route) -> priority(route.target(), preferred)))
-            .map(route -> VillageWayfinding.chart(level, origin, route.target()))
-            .flatMap(java.util.Optional::stream).toList();
+        if(event.getEntity() instanceof ServerPlayer visitor
+                && !(visitor instanceof net.minecraftforge.common.util.FakePlayer))
+            rememberOpenOffers(level,visitor,merchant,origin,tier);
+        var candidates=readyCharts(level,merchant,origin,tier);
         if (candidates.isEmpty() && !merchant.getPersistentData().getBoolean(OFFER_FLAG)) {
             showAreaLead(event,level,origin,crystalCapable); return;
         }
 
         var offers = merchant.getOffers();
         offers.removeIf(offer -> VillageWayfinding.isOfferInvalidated(level, offer.getResult()));
-        var offered = new java.util.HashSet<ResourceLocation>();
-        for (MerchantOffer offer : offers) {
-            var found = VillageWayfinding.mapTarget(offer.getResult());
-            if (found != null) offered.add(found);
-        }
-        int slots = tier >= 3 && merchant instanceof Villager ? 2 : 1;
-        for (var chart : candidates) {
-            if (offered.size() >= slots) break;
-            if (offered.contains(chart.route().target())) continue;
-            VillageWayfinding.newExplorationMap(level, origin, chart.route().target()).ifPresent(map -> {
-                offers.add(new MerchantOffer(new ItemStack(Items.EMERALD, chart.route().emeralds()),
-                    new ItemStack(Items.COMPASS), map, merchant instanceof WanderingTrader ? 1 : 4, 5, .05f));
-                offered.add(chart.route().target());
-                merchant.getPersistentData().putBoolean(OFFER_FLAG, true);
-            });
-        }
+        var offered=offeredTargets(offers);
+        appendReadyOffers(level,merchant,origin,tier,offers,offered,candidates,null);
         if (offered.isEmpty()) showAreaLead(event,level,origin,crystalCapable);
         else if (crystalCapable && !offered.contains(CRYSTAL)) showCrystalQuestion(event,level,origin);
+    }
+
+    private static List<VillageWayfinding.MerchantChart> readyCharts(ServerLevel level,AbstractVillager merchant,BlockPos origin,int tier){
+        ResourceLocation preferred = contextual(level, origin);
+        boolean ringTier=merchant instanceof Villager && tier>=4;
+        var charts = VillageWayfinding.routes().stream().filter(r -> r.level() <= tier)
+            .sorted(java.util.Comparator
+                .comparingInt((VillageWayfinding.Route route) ->
+                    ringTier && RING.equals(route.target()) ? -1 : priority(route.target(), preferred)))
+            .map(route -> VillageWayfinding.merchantChart(level, origin, route.target()))
+            .flatMap(java.util.Optional::stream).toList();
+        // Novices otherwise have only the purple route. The existing warm queue
+        // already surveys tier-two routes; let a genuine one serve as a starter
+        // if purple is not saleable yet, without inventing a target.
+        if (tier != 1 || !(merchant instanceof Villager) || !charts.isEmpty()) return charts;
+        return VillageWayfinding.routes().stream().filter(r -> r.level() == 2)
+            .map(route -> VillageWayfinding.merchantChart(level, origin, route.target()))
+            .flatMap(java.util.Optional::stream)
+            .sorted(java.util.Comparator
+                .comparingDouble((VillageWayfinding.MerchantChart c) -> horizontalDistance(origin,c.anchor()))
+                .thenComparing(c -> c.route().target().toString()))
+            .limit(1).toList();
+    }
+
+    private static java.util.Set<ResourceLocation> offeredTargets(MerchantOffers offers){
+        var offered=new java.util.HashSet<ResourceLocation>();
+        for(MerchantOffer offer:offers){
+            var found=VillageWayfinding.mapTarget(offer.getResult());
+            if(found!=null)offered.add(found);
+        }
+        return offered;
+    }
+
+    private static double horizontalDistance(BlockPos a, BlockPos b){
+        double dx=(double)a.getX()-b.getX(),dz=(double)a.getZ()-b.getZ();
+        return dx*dx+dz*dz;
+    }
+
+    private static boolean roomForLateMap(AbstractVillager merchant,int tier,java.util.Set<ResourceLocation> offered){
+        // A novice starter must not permanently displace the purple route.
+        if(merchant instanceof Villager && tier==1)
+            return offered.isEmpty() || offered.size()==1&&!offered.contains(VillageWayfinding.CORRUPTION);
+        return offered.size() < (merchant instanceof Villager ? Math.min(3,tier)+(tier>=4?1:0) : 1);
+    }
+
+    private static void appendReadyOffers(ServerLevel level,AbstractVillager merchant,BlockPos origin,int tier,MerchantOffers offers,
+            java.util.Set<ResourceLocation> offered,List<VillageWayfinding.MerchantChart> candidates,
+            @javax.annotation.Nullable OpenOffers session){
+        boolean ringTier=merchant instanceof Villager && tier>=4;
+        int baseSlots=merchant instanceof Villager ? Math.min(3,tier) : 1;
+        for(var chart:candidates){
+            if(session!=null&&offers.size()>=MAX_NATIVE_ROWS)break;
+            if(offered.contains(chart.route().target()))continue;
+            int slots=baseSlots+(ringTier&&(offered.contains(RING)||RING.equals(chart.route().target()))?1:0);
+            boolean latePurple = merchant instanceof Villager && tier==1 && offered.size()==1
+                && !offered.contains(VillageWayfinding.CORRUPTION)
+                && VillageWayfinding.CORRUPTION.equals(chart.route().target());
+            if(offered.size()>=slots&&!latePurple)continue;
+            VillageWayfinding.newMerchantExplorationMap(level,origin,chart.route().target()).ifPresent(map->{
+                var offer=new MerchantOffer(new ItemStack(Items.EMERALD,chart.route().emeralds()),
+                    new ItemStack(Items.COMPASS),map,merchant instanceof WanderingTrader?1:4,5,.05f);
+                // Native Villager.updateSpecialPrices runs before the screen opens.
+                // A late row receives exactly the original session's calculation;
+                // never rerun it over existing offers or reset a live discount.
+                if(session!=null && merchant instanceof Villager){
+                    if(session.reputation!=0)offer.addToSpecialPriceDiff(-Mth.floor(session.reputation*offer.getPriceMultiplier()));
+                    if(session.hero>=0){
+                        double fraction=.3D+.0625D*session.hero;
+                        int discount=(int)Math.floor(fraction*offer.getBaseCostA().getCount());
+                        offer.addToSpecialPriceDiff(-Math.max(discount,1));
+                    }
+                }
+                offers.add(offer);
+                offered.add(chart.route().target());
+                merchant.getPersistentData().putBoolean(OFFER_FLAG,true);
+            });
+        }
+    }
+
+    private static void rememberOpenOffers(ServerLevel level,ServerPlayer player,AbstractVillager merchant,BlockPos origin,int tier){
+        var queue=WARM.computeIfAbsent(level,ignored->new WarmQueue());
+        if(queue.openOffers.size()>=MAX_OPEN_OFFERS&&!queue.openOffers.containsKey(player.getUUID()))return;
+        queue.openOffers.put(player.getUUID(),new OpenOffers(merchant.getUUID(),origin,tier,level.getGameTime()));
+    }
+
+    private static void clearOpenOffers(ServerLevel level,UUID visitor){
+        var queue=WARM.get(level);if(queue!=null)queue.openOffers.remove(visitor);
+    }
+
+    private static boolean plainRows(MerchantOffers offers){
+        return !offers.isEmpty()&&offers.size()<MAX_NATIVE_ROWS&&offers.stream().allMatch(o->o.getClass()==MerchantOffer.class);
+    }
+
+    private static boolean unchangedPrefix(MerchantOffers offers,List<MerchantOffer> prefix){
+        if(offers.size()!=prefix.size())return false;
+        for(int i=0;i<prefix.size();i++)if(offers.get(i)!=prefix.get(i))return false;
+        return true;
+    }
+
+    private static void openOfferSession(ServerPlayer player,ServerLevel level,WarmQueue queue,
+            net.minecraft.world.inventory.AbstractContainerMenu container){
+        var watch=queue.openOffers.get(player.getUUID());
+        if(watch==null)return;
+        if(watch.menuId>=0||level.getGameTime()-watch.clicked>OPEN_WINDOW
+                ||!(container instanceof MerchantMenu menu)||player.containerMenu!=menu
+                ||!(level.getEntity(watch.merchant) instanceof AbstractVillager merchant)
+                ||!merchant.isAlive()||merchant.getTradingPlayer()!=player||!menu.stillValid(player)
+                ||merchantTier(merchant)!=watch.tier||!merchant.blockPosition().equals(watch.origin)
+                ||menu.getOffers()!=merchant.getOffers()||!plainRows(merchant.getOffers())
+                ||!roomForLateMap(merchant,watch.tier,offeredTargets(merchant.getOffers()))){
+            clearOpenOffers(level,player.getUUID());return;
+        }
+        watch.menuId=menu.containerId;
+        watch.prefix=List.copyOf(merchant.getOffers());
+        if(merchant instanceof Villager villager){
+            watch.reputation=villager.getPlayerReputation(player);
+            var hero=player.getEffect(MobEffects.HERO_OF_THE_VILLAGE);
+            if(hero!=null)watch.hero=hero.getAmplifier();
+        }
+    }
+
+    private static boolean idlePayments(MerchantMenu menu){
+        return menu.getCarried().isEmpty() && menu.getFutureTraderXp()==0
+            &&menu.getSlot(0).getItem().isEmpty()&&menu.getSlot(1).getItem().isEmpty()&&menu.getSlot(2).getItem().isEmpty();
+    }
+
+    private static void refreshOpenOffers(ServerLevel level,WarmQueue queue){
+        if(queue.openOffers.isEmpty())return;
+        var first=queue.openOffers.entrySet().iterator();
+        var row=first.next();UUID visitor=row.getKey();OpenOffers watch=row.getValue();first.remove();
+        long now=level.getGameTime();
+        if(now>=watch.expires||!(level.getPlayerByUUID(visitor) instanceof ServerPlayer player)
+                ||!player.isAlive()||player.isSpectator()
+                ||player instanceof net.minecraftforge.common.util.FakePlayer
+                ||player.connection==null||!player.connection.isAcceptingMessages())return;
+        if(watch.menuId<0){if(now-watch.clicked<=OPEN_WINDOW)queue.openOffers.put(visitor,watch);return;}
+        if(!(player.containerMenu instanceof MerchantMenu menu)||menu.containerId!=watch.menuId
+                ||!(level.getEntity(watch.merchant) instanceof AbstractVillager merchant)||!merchant.isAlive()||merchant.isBaby()
+                ||merchant.getTradingPlayer()!=player||!menu.stillValid(player)||merchantTier(merchant)!=watch.tier
+                ||!merchant.blockPosition().equals(watch.origin)||!level.hasChunkAt(watch.origin)
+                ||player.distanceToSqr(merchant)>64||menu.getOffers()!=merchant.getOffers())return;
+        var offers=merchant.getOffers();
+        // Structural changes by leveling or another mod require ordinary reopen.
+        // Same-object native uses/demand/price changes are left intact and sent.
+        if(!plainRows(offers)||!unchangedPrefix(offers,watch.prefix))return;
+        var offered=offeredTargets(offers);
+        if(!roomForLateMap(merchant,watch.tier,offered))return;
+        if(idlePayments(menu)){
+            int size=offers.size();
+            // No removal, replacement, selection hint, input movement or slot sync.
+            appendReadyOffers(level,merchant,watch.origin,watch.tier,offers,offered,
+                readyCharts(level,merchant,watch.origin,watch.tier),watch);
+            if(offers.size()>size){
+                watch.prefix=List.copyOf(offers);
+                // Snapshot the list (native packet holds its argument by reference).
+                player.sendMerchantOffers(menu.containerId,new MerchantOffers(offers.createTag()),
+                    merchant instanceof Villager?watch.tier:1,merchant.getVillagerXp(),
+                    merchant.showProgressBar(),merchant.canRestock());
+            }
+        }
+        if(offers.size()<MAX_NATIVE_ROWS&&roomForLateMap(merchant,watch.tier,offered))queue.openOffers.put(visitor,watch);
     }
 
     private static void showCrystalQuestion(PlayerInteractEvent.EntityInteract event, ServerLevel level, BlockPos origin) {
@@ -250,6 +431,7 @@ public final class VillageWaypointTrades {
         if (player == null || !needsCrystalQuestion(player,level,origin)) return;
         player.getPersistentData().putLong(NEXT_FREE_LEAD,level.getGameTime()+100);
         player.displayClientMessage(net.minecraft.network.chat.Component.translatable("riftstrata.wayfinding.ask_crystal"),true);
+        rememberLead(event,level,player,origin,false,true);
         // A hint only. No offer changes, no tracking, and the normal merchant interaction continues.
     }
 
@@ -284,7 +466,72 @@ public final class VillageWaypointTrades {
         if (crystalQuestion && needsCrystalQuestion(player,level,origin))
             notice.append(" · ").append(net.minecraft.network.chat.Component.translatable("riftstrata.wayfinding.ask_crystal"));
         player.displayClientMessage(notice,true);
+        rememberLead(event,level,player,origin,true,crystalQuestion);
         Wayfinding.follow(player, VillageWayfinding.CORRUPTION);
+    }
+
+    private static void rememberLead(PlayerInteractEvent.EntityInteract event, ServerLevel level,
+                                    net.minecraft.server.level.ServerPlayer player, BlockPos origin,
+                                    boolean area, boolean crystalQuestion) {
+        if (player instanceof net.minecraftforge.common.util.FakePlayer || !(event.getTarget() instanceof AbstractVillager merchant)) return;
+        var queue=WARM.computeIfAbsent(level,ignored->new WarmQueue());
+        if(queue.closeLeads.size()>=MAX_CLOSE_LEADS && !queue.closeLeads.containsKey(player.getUUID()))return;
+        long now=level.getGameTime();
+        queue.closeLeads.put(player.getUUID(),new TradeLead(merchant.getUUID(),origin.immutable(),now,now+CLOSE_WINDOW,area,crystalQuestion,-1));
+    }
+
+    private static void clearLead(ServerLevel level,UUID visitor){
+        var queue=WARM.get(level);if(queue!=null)queue.closeLeads.remove(visitor);
+    }
+
+    @SubscribeEvent public static void tradeOpened(net.minecraftforge.event.entity.player.PlayerContainerEvent.Open event){
+        if(!(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player))return;
+        var level=player.serverLevel();var queue=WARM.get(level);if(queue==null)return;
+        openOfferSession(player,level,queue,event.getContainer());
+        var lead=queue.closeLeads.get(player.getUUID());if(lead==null)return;
+        if(lead.menuId()>=0 || level.getGameTime()-lead.clicked()>OPEN_WINDOW
+                || !(event.getContainer() instanceof net.minecraft.world.inventory.MerchantMenu menu)
+                || !(level.getEntity(lead.merchant()) instanceof AbstractVillager merchant)
+                || !merchant.isAlive() || merchant.getTradingPlayer()!=player){clearLead(level,player.getUUID());return;}
+        queue.closeLeads.put(player.getUUID(),new TradeLead(lead.merchant(),lead.origin(),lead.clicked(),lead.expires(),lead.area(),lead.crystalQuestion(),menu.containerId));
+    }
+
+    @SubscribeEvent public static void tradeClosed(net.minecraftforge.event.entity.player.PlayerContainerEvent.Close event){
+        if(!(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player))return;
+        var level=player.serverLevel();var queue=WARM.get(level);if(queue==null)return;
+        var watch=queue.openOffers.get(player.getUUID());
+        if(watch!=null && watch.menuId==event.getContainer().containerId
+                && player.containerMenu==event.getContainer())clearOpenOffers(level,player.getUUID());
+        var lead=queue.closeLeads.get(player.getUUID());
+        if(lead==null || lead.menuId()<0 || !(event.getContainer() instanceof net.minecraft.world.inventory.MerchantMenu menu)
+                || lead.menuId()!=menu.containerId || player.containerMenu!=menu)return;
+        clearLead(level,player.getUUID()); // exactly once, even if following preconditions fail
+        if(!player.isAlive()||player.isSpectator()||player.connection==null||!player.connection.isAcceptingMessages()
+                ||level.getGameTime()>lead.expires()
+                || !level.hasChunkAt(lead.origin()) || player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(lead.origin()))>16*16
+                || !(level.getEntity(lead.merchant()) instanceof AbstractVillager merchant) || !merchant.isAlive())return;
+        net.minecraft.network.chat.MutableComponent notice=null;
+        if(lead.area())notice=VillageWayfinding.areaLead(level,lead.origin(),VillageWayfinding.CORRUPTION);
+        if(lead.crystalQuestion() && needsCrystalQuestion(player,level,lead.origin())){
+            var question=net.minecraft.network.chat.Component.translatable("riftstrata.wayfinding.ask_crystal");
+            if(notice==null)notice=question;else notice.append(" · ").append(question);
+        }
+        if(notice==null)return;
+        player.getPersistentData().putLong(NEXT_FREE_LEAD,Math.max(player.getPersistentData().getLong(NEXT_FREE_LEAD),level.getGameTime()+100));
+        player.displayClientMessage(notice,true); // native close packet already sent; do not replace navigation/follow
+    }
+
+    @SubscribeEvent public static void leadLogout(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e){
+        if(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p){clearLead(p.serverLevel(),p.getUUID());clearOpenOffers(p.serverLevel(),p.getUUID());}
+    }
+    @SubscribeEvent public static void leadDimension(net.minecraftforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent e){
+        if(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p){var old=p.getServer().getLevel(e.getFrom());if(old!=null){clearLead(old,p.getUUID());clearOpenOffers(old,p.getUUID());}}
+    }
+    @SubscribeEvent public static void leadDeath(net.minecraftforge.event.entity.living.LivingDeathEvent e){
+        if(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p){clearLead(p.serverLevel(),p.getUUID());clearOpenOffers(p.serverLevel(),p.getUUID());}
+    }
+    @SubscribeEvent public static void openOffersUnload(net.minecraftforge.event.level.LevelEvent.Unload e){
+        if(e.getLevel() instanceof ServerLevel level){var queue=WARM.get(level);if(queue!=null)queue.openOffers.clear();}
     }
 
     private static int priority(ResourceLocation target, ResourceLocation context) {

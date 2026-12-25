@@ -12,6 +12,7 @@ import tempfile
 import zlib
 
 import abyss
+from exploration_reward_loot import with_bonus, PREFIX
 
 SWIM = {"air","water","bubble_column","kelp","kelp_plant","spruce_sign"}
 DIR = [(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
@@ -142,13 +143,17 @@ def static():
     canonical=json.dumps(legacy_city,sort_keys=True,separators=(",",":")).encode("utf-8")
     assert hashlib.sha256(canonical).hexdigest()=="6be13a397ddfa063dbf629f3266b64d19a5cae60958eace32cdd564da5e0e121"
     city=data("loot_tables/chests/abyss/city_v013.json")
-    assert [city["pools"][0],*city["pools"][2:]]==legacy_city["pools"]
+    assert [city["pools"][0],city["pools"][2]]==legacy_city["pools"]
+    assert with_bonus("abyss/city_v013",city)==city
     assert city.get("type")==legacy_city.get("type")
     assert city["pools"][0]["entries"][0]["name"]=="minecraft:redstone"
-    assert all(name not in json.dumps(city) for name in ("heart_of_the_sea","riftstrata:","command_block"))
+    assert all(name not in json.dumps(city) for name in ("heart_of_the_sea","command_block"))
+    assert all(p["entries"][0]["name"].startswith("minecraft:") for p in city["pools"] if not p.get("name","").startswith(PREFIX))
     assert [p["entries"][0]["name"] for p in city["pools"][:2]]==["minecraft:redstone","minecraft:prismarine"]
     hot=data("loot_tables/chests/abyss/thermal.json")
-    assert all(n not in json.dumps(hot) for n in ("heart_of_the_sea","riftstrata:","command_block"))
+    assert all(n not in json.dumps(hot) for n in ("heart_of_the_sea","command_block"))
+    assert with_bonus("abyss/thermal",hot)==hot
+    assert all(p["entries"][0]["name"].startswith("minecraft:") for p in hot["pools"] if not p.get("name","").startswith(PREFIX))
     print("Abyss registration, NBT, dry ledges, routes, warm return/blue descent markers, conduit geometry and original vanilla reward constraints passed.")
     print("Constructed occupancy only; fluid ticks, breath timing, runtime generation and player experience are not claimed.")
 

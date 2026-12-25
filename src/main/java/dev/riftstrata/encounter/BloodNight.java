@@ -77,6 +77,10 @@ public final class BloodNight {
     }
 
     static boolean mayWarn(ServerLevel level) { return phase(level)==Phase.OMEN; }
+    /** Cheap marker read; only the established maintenance path owns event-state cleanup. */
+    public static boolean hasSpawnMarker(Mob mob) {
+        return mob.getPersistentData().getBoolean(SPAWN);
+    }
     public static boolean isEventSpawn(Mob mob) {
         if (!mob.getPersistentData().getBoolean(SPAWN) || !(mob.level() instanceof ServerLevel level)) return false;
         Phase phase=phase(level);
@@ -225,7 +229,8 @@ public final class BloodNight {
             mob.getPersistentData().putBoolean(SPAWN,true);
             mob.getPersistentData().putLong(SPAWN_DAY,day);
             mob.getPersistentData().putLong(SPAWN_ORIGIN,pos.asLong());
-            mob.finalizeSpawn(level,level.getCurrentDifficultyAt(pos),MobSpawnType.EVENT,null,null);
+            net.minecraftforge.event.ForgeEventFactory.onFinalizeSpawn(mob,level,level.getCurrentDifficultyAt(pos),MobSpawnType.EVENT,null,null);
+            if (mob.isSpawnCancelled()) continue;
             mob.restrictTo(pos,24);
             if (level.addFreshEntity(mob)) return;
         }

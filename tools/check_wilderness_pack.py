@@ -7,6 +7,7 @@ from zipfile import ZipFile
 import wild_dungeon_loot as loot
 import wild_dungeon_residents as residents
 import wild_hunter_props as hunter
+import generate_wild_badlands as authored
 
 def coords(values):
     return tuple(int.from_bytes(v,"big",signed=True) for v in values)
@@ -31,10 +32,27 @@ def check(jar):
         path=main+"worldgen/processor_list/"+hunter.PROC.split(":",1)[1]+".json"
         assert path in names
         assert json.loads(z.read(path))=={"processors":[{"processor_type":"riftstrata:long_night_frame_anchor"}]}
+        structure=json.loads(z.read(main+"worldgen/structure/wild_badlands_settlement.json"))
+        local=structure["spawn_overrides"]["monster"]
+        assert local["bounding_box"]=="piece"
+        assert local["spawns"]==[{"type":id,"weight":weight,"minCount":lo,"maxCount":hi}
+             for id,weight,lo,hi in authored.RESIDENT_SPAWNS]
+        assert sum(r["weight"] for r in local["spawns"] if r["type"].startswith("riftstrata:"))==74
+        for name in authored.TABLES:
+            table=json.loads(z.read(main+f"loot_tables/chests/wild_badlands/{name}.json"))
+            assert table["pools"][0]["rolls"]==1 and len(table["pools"][0]["entries"])==1
+            assert table["pools"][0]["entries"][0]["type"]=="minecraft:item"
         valid = []
         for suffix, wanted in zip(("_a","_b"), residents.VILLAGES):
             path = main+"structures/"+id+suffix+".nbt"
             root, layout = preview_layout(z.read(path))
+            assert coords(root["size"][1]) == authored.SIZE
+            assert len(layout)>10000 and len(wanted)==11
+            assert [layout[34,50-zz,zz][0] for zz in range(45,51)] == ["minecraft:red_sandstone_stairs"]*5+["minecraft:red_sandstone"]
+            assert all(layout[34,50-zz+dy,zz][0] in residents.AIR for zz in range(45,51) for dy in (1,2,3))
+            assert all(layout[55,yy,zz][0]=="minecraft:red_sandstone_stairs" and layout[55,yy,zz][1]["facing"][1]=="north" for zz,yy in ((15,7),(14,8),(13,9),(12,10)))
+            assert all(layout[9,yy,zz][0]=="minecraft:red_sandstone_stairs" and layout[9,yy,zz][1]["facing"][1]=="north" for zz,yy in ((42,6),(43,5),(44,4),(45,3),(46,2),(47,1)))
+            assert all(layout[xx,yy,45][0]=="minecraft:red_sandstone_stairs" for xx,yy in ((12,1),(13,2),(14,3),(15,4),(16,5),(17,6)))
             for x in (*range(0,6),*range(37,43)):
                 y = min(x,42-x)
                 for zz in range(17,20):
@@ -73,6 +91,14 @@ def check(jar):
                 assert layout[x,8,zpos][0] in residents.AIR
             hunter.split_actors(root,wanted,suffix=="_a")
             if suffix=="_a":hunter.geometry(root)
+            else:
+                # The new one-shot resident has a genuine 3x3 dry approach.
+                for x in range(13,16):
+                    for zz in range(21,24):
+                        floor = layout[x,6,zz][0]
+                        assert floor in {"minecraft:coarse_dirt","minecraft:red_sandstone"}, (path,x,zz,floor)
+                        for yy in (7,8,9):
+                            assert layout[x,yy,zz][0] in residents.AIR, (path,x,yy,zz)
             cache_tables = {b.get("LootTable",(0,""))[1] for b in loot.barrels(gzip.decompress(z.read(path)))}
             assert {f"riftstrata:chests/wilderness/{name}" for name in ("chapel","grave","hunter","tower")} <= cache_tables
             valid.append(path)
@@ -91,7 +117,7 @@ def check(jar):
                 assert "assets/riftstrata/sounds/"+name.split(":",1)[1]+".ogg" in names
             for lang in ("zh_cn","en_us"):
                 assert row["subtitle"] in json.loads(z.read(f"assets/riftstrata/lang/{lang}.json"))
-        print(f"PASS package: {len(valid)} active settlement variants with both ramps, exact original resident records, two ordinary hunter display remnants, 12 wilderness caches, bilingual sound assets")
+        print(f"PASS package: {len(valid)} active settlement variants with both ramps, exact twenty-two authored resident records and local native spawn overrides, two ordinary hunter display remnants, 12 wilderness caches, bilingual sound assets")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)

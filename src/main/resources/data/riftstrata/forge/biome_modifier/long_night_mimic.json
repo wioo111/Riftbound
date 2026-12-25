@@ -17,7 +17,7 @@
   ],
   "spawners": {
     "type": "riftstrata:mimic",
-    "weight": 4,
+    "weight": 56,
     "minCount": 1,
     "maxCount": 1
   }

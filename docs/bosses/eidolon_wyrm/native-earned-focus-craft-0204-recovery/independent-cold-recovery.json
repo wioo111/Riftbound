@@ -1,0 +1,40 @@
+{
+  "HP": 20.0,
+  "actorUUID": [
+    336860160,
+    16384,
+    -2147483648,
+    20
+  ],
+  "allFileBytesMatch": true,
+  "archiveMetadataMatch": true,
+  "archiveSHA256": "ddf71af480c0c572a4f5da63f0644a3063b5350b119605f54c5f8395ff9fa54e",
+  "conch": [
+    {
+      "Count": 1,
+      "Slot": 9,
+      "id": "riftstrata:abyssal_conch"
+    }
+  ],
+  "filesExcludingLock": 60,
+  "filesIncludingLock": 61,
+  "focus": [
+    {
+      "Count": 1,
+      "Slot": 0,
+      "id": "riftstrata:abyssal_focus",
+      "tag": {
+        "Damage": 1
+      }
+    }
+  ],
+  "mode": 0,
+  "position": [
+    -407.49430348706966,
+    62.350820449166825,
+    -415.4999999999509
+  ],
+  "receiptSHA256": "5e82a98ca8cc4569047187de7a196aa383afb2b13c5a23f0052b07a13bc07712",
+  "scaleCount": 0,
+  "treeSHA256": "e50d3df479e66ff1260deda78ede3842e258630800916267b93bcd0f1068bfed"
+}

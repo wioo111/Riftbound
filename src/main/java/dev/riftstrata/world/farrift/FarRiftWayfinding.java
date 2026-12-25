@@ -129,6 +129,28 @@ public final class FarRiftWayfinding {
         BlockPos bestPos = null;
         double bestAlignment = .82; // within roughly 35 degrees
         var origin = player.blockPosition();
+        // The fifth bearing is this player's actual paired arrival, not a structure
+        // prediction. Reading the saved coordinate never loads its remote chunk.
+        BlockPos returnAt = FarRiftPortal.savedDeparture(player).orElse(null);
+        if (returnAt != null && !level.isOutsideBuildHeight(returnAt)
+                && level.getWorldBorder().isWithinBounds(returnAt)) {
+            Vec3 delta = Vec3.atCenterOf(returnAt).subtract(player.position()).multiply(1, 0, 1);
+            boolean horizontallyHere = Math.abs(delta.x) < 2 && Math.abs(delta.z) < 2;
+            if (horizontallyHere && origin.distSqr(returnAt) <= 25) {
+                // A locally reachable arrival takes precedence over a horizontal bearing.
+                pointDeparture(player);
+                return;
+            }
+            // A vertically distant point directly above/below the lens has no useful
+            // horizontal bearing: do not normalize a near-zero vector into a false direction.
+            if (!horizontallyHere) {
+                double alignment = delta.normalize().dot(look);
+                if (alignment > bestAlignment) {
+                    bestAlignment = alignment;
+                    bestPos = returnAt;
+                }
+            }
+        }
         for (Landmark site : SITES) {
             var result = Wayfinding.requestLandmark(level, origin, new ResourceLocation(Riftstrata.ID, site.id()));
             BlockPos at = result.position();
@@ -143,11 +165,19 @@ public final class FarRiftWayfinding {
                 bestPos = at;
             }
         }
-        if (best == null) {
+        if (bestPos == null) {
             player.displayClientMessage(message("no_landmark"), true);
             return;
         }
-        DirectionCue.pointArea(player, bestPos, message(best.name()), new DustParticleOptions(best.color(), 1f));
+        if (best == null) {
+            // Reuse the existing local arrival check when close; a distant saved point
+            // is only a horizontal lead and never implies a traversable void crossing.
+            if (origin.distSqr(bestPos) <= 25) pointDeparture(player);
+            else DirectionCue.pointArea(player, bestPos, message("return_landmark"),
+                    new DustParticleOptions(new Vector3f(.8f, .3f, 1f), 1f));
+        } else {
+            DirectionCue.pointArea(player, bestPos, message(best.name()), new DustParticleOptions(best.color(), 1f));
+        }
         // Let vanilla actually raise and zoom the spyglass. The existing upward whale gesture is untouched.
     }
 

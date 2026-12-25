@@ -1,0 +1,824 @@
+{
+  "arm": "A",
+  "production": "a5c9e3b8a9727c79c8a941aedfce0af65697944c2e1103d2cd6a52e5e8203da9",
+  "fixture": "8d8159154a555132710c55f09e5850473a12281bd8989b28f742a4605869b212",
+  "raw": "1bbef5ef684bc7f0c07c56b73325f88c55187ae356dbeb16d19c46dbf9c240ee",
+  "proof": [
+    "MINEROOM68 CONTROL arm=A fixed historical site; A normal native tickets virgin81 preflight, B same actor original A cold, no force/place structure",
+    "MINEROOM68 ACTUAL_ROOT root=[-68, -251] pos=-1088:-13:-4016 rot=NONE bb=[-1088, -13, -4016, -1070, -2, -3994] asset=riftstrata:ancient/expansion_mine_1 pieces=2",
+    "MINEROOM68 DOOR actual=-1084:-12:-4010 feet=Block{minecraft:air} head=Block{minecraft:air} support=Block{minecraft:deepslate_bricks}",
+    "MINEROOM68 DOOR actual=-1082:-12:-4008 feet=Block{minecraft:air} head=Block{minecraft:air} support=Block{minecraft:polished_deepslate}",
+    "MINEROOM68 A_NATIVE_PASS pos=-1088:-13:-4016 rot=NONE room=69 rails=30 ladders=12 doors=2 inner=9 barrel=-1085:-12:-3999 lootSeed=1155313135473610121 noOpen=true",
+    "MINEROOM68 COMPLETE_FOR_STOP"
+  ],
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "coldForce": {
+    "overworld": [],
+    "DIM-1": [],
+    "DIM1": [],
+    "dimensions/riftstrata/far_rift": []
+  },
+  "sourceUnchanged": true,
+  "originalUnchanged": true,
+  "passed": true,
+  "cold": {
+    "root": {
+      "references": 0,
+      "ChunkZ": -251,
+      "id": "riftstrata:expansion_mine",
+      "Children": [
+        {
+          "BB": [
+            -1088,
+            -13,
+            -4016,
+            -1070,
+            -2,
+            -3994
+          ],
+          "PosZ": -4016,
+          "PosX": -1088,
+          "pool_element": {
+            "location": "riftstrata:ancient/expansion_mine_1",
+            "processors": "minecraft:empty",
+            "projection": "rigid",
+            "element_type": "minecraft:single_pool_element"
+          },
+          "PosY": -13,
+          "rotation": "NONE",
+          "id": "minecraft:jigsaw",
+          "GD": 0,
+          "O": -1,
+          "ground_level_delta": 1,
+          "junctions": []
+        },
+        {
+          "BB": [
+            -1081,
+            -13,
+            -3994,
+            -1080,
+            -11,
+            -3991
+          ],
+          "Format": 1,
+          "id": "riftstrata:mine_cave_apron",
+          "Across": "east",
+          "GD": 0,
+          "O": -1,
+          "Threshold": -296868155854860,
+          "Out": "south"
+        }
+      ],
+      "ChunkX": -68
+    },
+    "origin": [
+      -1088,
+      -13,
+      -4016
+    ],
+    "rotation": "NONE",
+    "room69": 69,
+    "rails30": 30,
+    "ladders12": 12,
+    "doorPositions": [
+      [
+        -1084,
+        -12,
+        -4010
+      ],
+      [
+        -1082,
+        -12,
+        -4008
+      ]
+    ],
+    "roomFloor": [
+      [
+        -1085,
+        -12,
+        -4009
+      ],
+      [
+        -1085,
+        -12,
+        -4008
+      ],
+      [
+        -1085,
+        -12,
+        -4007
+      ],
+      [
+        -1084,
+        -12,
+        -4009
+      ],
+      [
+        -1084,
+        -12,
+        -4008
+      ],
+      [
+        -1084,
+        -12,
+        -4007
+      ],
+      [
+        -1083,
+        -12,
+        -4009
+      ],
+      [
+        -1083,
+        -12,
+        -4008
+      ],
+      [
+        -1083,
+        -12,
+        -4007
+      ]
+    ],
+    "barrel": {
+      "LootTable": "riftstrata:chests/wilderness/mine",
+      "keepPacked": 0,
+      "x": -1085,
+      "y": -12,
+      "z": -3999,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1155313135473610121
+    },
+    "states": {
+      "(-1086, -12, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -12, -4009)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -12, -4008)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -12, -4007)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -12, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -11, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -11, -4009)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -11, -4008)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -11, -4007)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -11, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -10, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -10, -4009)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -10, -4008)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -10, -4007)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -10, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -9, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -9, -4009)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -9, -4008)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -9, -4007)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1086, -9, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1085, -12, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1085, -12, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1085, -11, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1085, -11, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1085, -10, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1085, -10, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1085, -9, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1085, -9, -4009)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1085, -9, -4008)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1085, -9, -4007)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1085, -9, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1084, -12, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1084, -11, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1084, -10, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1084, -10, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1084, -9, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1084, -9, -4009)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1084, -9, -4008)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1084, -9, -4007)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1084, -9, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1083, -12, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1083, -12, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1083, -11, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1083, -11, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1083, -10, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1083, -10, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1083, -9, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1083, -9, -4009)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1083, -9, -4008)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1083, -9, -4007)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1083, -9, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -12, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -12, -4009)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -12, -4007)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -12, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -11, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -11, -4009)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -11, -4007)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -11, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -10, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -10, -4009)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -10, -4008)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -10, -4007)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -10, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -9, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -9, -4009)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -9, -4008)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -9, -4007)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1082, -9, -4006)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1080, -12, -4013)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1080, -12, -4012)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1080, -12, -4011)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1080, -12, -4010)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1080, -12, -4009)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1080, -12, -4008)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1080, -12, -4007)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1080, -12, -4006)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1080, -12, -4005)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1080, -12, -4004)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1080, -12, -4003)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1080, -12, -4002)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1080, -12, -4001)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1080, -12, -4000)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1080, -12, -3999)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1080, -12, -3998)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1080, -12, -3997)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1077, -7, -4011)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1077, -7, -4010)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1077, -7, -4009)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1077, -7, -4008)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1077, -7, -4007)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1077, -7, -4006)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1077, -7, -4005)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1077, -7, -4004)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1077, -7, -4003)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1077, -7, -4002)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1077, -7, -4001)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1077, -7, -4000)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1077, -7, -3999)": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "north_south"
+        },
+        "Name": "minecraft:rail"
+      },
+      "(-1075, -12, -4011)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(-1075, -12, -3999)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(-1075, -11, -4011)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(-1075, -11, -3999)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(-1075, -10, -4011)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(-1075, -10, -3999)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(-1075, -9, -4011)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(-1075, -9, -3999)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(-1075, -8, -4011)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(-1075, -8, -3999)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(-1075, -7, -4011)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(-1075, -7, -3999)": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      "(-1084, -13, -4010)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1084, -12, -4010)": {
+        "Name": "minecraft:air"
+      },
+      "(-1084, -11, -4010)": {
+        "Name": "minecraft:air"
+      },
+      "(-1082, -13, -4008)": {
+        "Name": "minecraft:polished_deepslate"
+      },
+      "(-1082, -12, -4008)": {
+        "Name": "minecraft:air"
+      },
+      "(-1082, -11, -4008)": {
+        "Name": "minecraft:air"
+      },
+      "(-1085, -13, -4009)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1085, -12, -4009)": {
+        "Name": "minecraft:air"
+      },
+      "(-1085, -11, -4009)": {
+        "Name": "minecraft:air"
+      },
+      "(-1085, -13, -4008)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1085, -12, -4008)": {
+        "Name": "minecraft:air"
+      },
+      "(-1085, -11, -4008)": {
+        "Name": "minecraft:air"
+      },
+      "(-1085, -13, -4007)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1085, -12, -4007)": {
+        "Name": "minecraft:air"
+      },
+      "(-1085, -11, -4007)": {
+        "Name": "minecraft:air"
+      },
+      "(-1084, -13, -4009)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1084, -12, -4009)": {
+        "Name": "minecraft:air"
+      },
+      "(-1084, -11, -4009)": {
+        "Name": "minecraft:air"
+      },
+      "(-1084, -13, -4008)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1084, -12, -4008)": {
+        "Name": "minecraft:air"
+      },
+      "(-1084, -11, -4008)": {
+        "Name": "minecraft:air"
+      },
+      "(-1084, -13, -4007)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1084, -12, -4007)": {
+        "Name": "minecraft:air"
+      },
+      "(-1084, -11, -4007)": {
+        "Name": "minecraft:air"
+      },
+      "(-1083, -13, -4009)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1083, -12, -4009)": {
+        "Name": "minecraft:air"
+      },
+      "(-1083, -11, -4009)": {
+        "Name": "minecraft:air"
+      },
+      "(-1083, -13, -4008)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1083, -12, -4008)": {
+        "Name": "minecraft:air"
+      },
+      "(-1083, -11, -4008)": {
+        "Name": "minecraft:air"
+      },
+      "(-1083, -13, -4007)": {
+        "Name": "minecraft:deepslate_bricks"
+      },
+      "(-1083, -12, -4007)": {
+        "Name": "minecraft:air"
+      },
+      "(-1083, -11, -4007)": {
+        "Name": "minecraft:air"
+      }
+    },
+    "spectator": [
+      -1079.5,
+      180.0,
+      -4007.5
+    ],
+    "forces": {
+      "overworld": [],
+      "DIM-1": [],
+      "DIM1": [],
+      "dimensions/riftstrata/far_rift": []
+    }
+  },
+  "coldError": null,
+  "samePhysical": true,
+  "world_after": {
+    "DIM-1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM-1/data/raids.dat": "1f8e4de589e44436ef9e4f220ca45d4ec48dc8fb9c7df073b6b67605535243a2",
+    "DIM1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM1/data/raids_end.dat": "1f8e4de589e44436ef9e4f220ca45d4ec48dc8fb9c7df073b6b67605535243a2",
+    "advancements/271c3500-9d31-4f80-8811-113035271001.json": "30e34b692b132639ee3e9df57f4620615f82d23fb69d2399a703c6699ffed31d",
+    "advancements/61000000-0000-4000-8000-000000006199.json": "829f84e2fb1034ca717a1ef09aa3b8eec86a5b49fa55b1aa508645b050312142",
+    "data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "data/raids.dat": "1f8e4de589e44436ef9e4f220ca45d4ec48dc8fb9c7df073b6b67605535243a2",
+    "data/riftstrata_blood_night.dat": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+    "dimensions/riftstrata/far_rift/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "dimensions/riftstrata/far_rift/data/raids.dat": "1f8e4de589e44436ef9e4f220ca45d4ec48dc8fb9c7df073b6b67605535243a2",
+    "entities/r.-1.-1.mca": "f2fcf42d6be5fc60b2ea56e1f9ed4e20fabf4f5d2d674ac73f018a3c5c565533",
+    "entities/r.-1.0.mca": "6f5bbc3eb57b67858ca12ea6b63c4b8ffd10ab9c445d8a56ec96ab2ddf22fc65",
+    "entities/r.-2.-8.mca": "8d2db45971907912caea31d56f7b7194a0807a3f5f193e70ab13f7c2bdf25f85",
+    "entities/r.-2.-9.mca": "f5c23213fb819f5abbd9abecaa59e59eefb8e54b6f1d6a19956cd4237c7aac14",
+    "entities/r.-3.-8.mca": "e81c419816394ca1bda9aebb0e25d98d52984b1e68c1d98eb171f7fe4ababa0d",
+    "entities/r.-3.-9.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "entities/r.0.-1.mca": "56ea324f3e044baa19ea0e75f456cb56b88a0f69bbb7bdac9c71d0c81c75f909",
+    "entities/r.0.0.mca": "7cb387bd8344cba3e9591f1354f64f8c7c7ea199e7fd607e9cfb766f8c169b47",
+    "entities/r.3.-2.mca": "8b1282473363870a2a018ceac684dddb0a3c63633995de623c6840c4de73c826",
+    "level.dat": "f77d1691f4010739b794f6635b27d16f03573ff4468845fdd6977d0de8f64dd8",
+    "level.dat_old": "b20cefcac13efb80131663f3e515570f881210daceb2c98a0c0310987d43cef7",
+    "playerdata/271c3500-9d31-4f80-8811-113035271001.dat": "2744143ae96a4dd88de59ea3b2ddc4415827ace0be1ce86af4c340f41b0daa54",
+    "playerdata/271c3500-9d31-4f80-8811-113035271001.dat_old": "2744143ae96a4dd88de59ea3b2ddc4415827ace0be1ce86af4c340f41b0daa54",
+    "playerdata/61000000-0000-4000-8000-000000006199.dat": "aa6d19ca0260cc2eab63f2cc9a94de7fe5b92f27d34a2e52e53f0e65e4dc0d39",
+    "poi/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-1.0.mca": "25a0c4031325a007df0ef9f0517cfbcbee9af7e294b920559ec0ddc7a30f4adf",
+    "poi/r.-3.-8.mca": "0ac02295a02ad8c5e83d52fcf406f8f18017152b1b99be50b127a1290efd93aa",
+    "poi/r.-3.-9.mca": "2cd2105d5ea7be7df739b06f3ac19a05a6dae7a134b46ab5c224033403aeb5b5",
+    "poi/r.0.-1.mca": "1ca47d009034cd8f19f0e24fdb77364574070dcdc353c94e0c64c2c12fe08b8a",
+    "poi/r.0.0.mca": "42550d31723d9d2d2c190f12d049088df9208cf85401dc6802baf353247dcd29",
+    "region/r.-1.-1.mca": "c209e12c90da12bed69905d2239952dbdfe6181e803f416483954a2f5a695362",
+    "region/r.-1.0.mca": "214f8f30661f3dfa713d5fee5ac5c764819f55f44dd1b4b489c86507811d55fa",
+    "region/r.-2.-8.mca": "71c3008c4624f7748bb5dac734e3e783069f6227018e309e99303e6a8491d7b4",
+    "region/r.-2.-9.mca": "61331b8258141a9fb5d89da4928b06a055e83d8dfeb68054b7c9bd392e0cf0c7",
+    "region/r.-3.-8.mca": "442455636992d3f56d5bacfd776b93c01fbf23e9d41640aaf5b0a40ee9d642e8",
+    "region/r.-3.-9.mca": "21fa02926d02b4c9bf4a383bd5caf6b6a11a7a8cc3c75aaee97af8d6ad046d2d",
+    "region/r.0.-1.mca": "bc6fbb9a63e8c76cb5f26e2a43fc4f578745add55a3bc6d16b60ebbc5d4aad1a",
+    "region/r.0.0.mca": "31a2cb30f16066b680b5f2faabed15a396a7ee3e3da0db7f60a76fdf21f106e0",
+    "region/r.3.-1.mca": "1cfbbf5394b7b93fd8af932251d3f194dba8ac9af97067ebef25b9c749625f9a",
+    "region/r.3.-2.mca": "9dbe40751deb70cf1af8e4eecd0a6c48740b6ec5e35ef6c62aa66c54d737bd39",
+    "region/r.4.-1.mca": "a862386008d346da11db3434907b8bd25113986c885c76061900155cdc36f65c",
+    "region/r.4.-2.mca": "e36bacba997bef02b558e77407e52b8894917188fa37318d41788fef3ea689e6",
+    "serverconfig/forge-server.toml": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+    "stats/271c3500-9d31-4f80-8811-113035271001.json": "98febcca511685e0cb7486d63210c203333d4a7335f25ff77ff423187ebe304e",
+    "stats/61000000-0000-4000-8000-000000006199.json": "8904dd81387878b785453e6fa37c5744931c9a96282618c84b1bd139aa3a7402"
+  }
+}

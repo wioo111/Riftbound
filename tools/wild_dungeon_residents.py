@@ -12,14 +12,18 @@ import wild_hunter_props as hunter
 
 D = "wild_badlands/settlement"
 VILLAGES = (
-    (("bell_keeper",(7,7,9)),("ash_feather_hunter",(6,7,12)),("corpse_dog",(24,7,29)),("bone_stitcher",(24,7,25))),
-    (("bell_keeper",(7,7,9)),("bone_stitcher",(10,1,29)),("red_clad_ghost",(34,7,27))),
+    (("bell_keeper",(7,7,9)),("ash_feather_hunter",(6,7,12)),("corpse_dog",(24,7,29)),("bone_stitcher",(24,7,25)),
+     ("silent_miner",(11,1,47)),("acid_beetle",(7,1,44)),("lampless_watchman",(23,7,39)),
+     ("corpse_dog",(25,7,47)),("ash_feather_hunter",(55,11,9)),("bell_keeper",(50,7,17)),("bone_stitcher",(55,7,31))),
+    (("bell_keeper",(7,7,9)),("bone_stitcher",(10,1,29)),("red_clad_ghost",(34,7,27)),("stele_bearer",(14,7,22)),
+     ("silent_miner",(11,1,47)),("acid_beetle",(7,1,44)),("lampless_watchman",(23,7,39)),
+     ("corpse_dog",(25,7,47)),("ash_feather_hunter",(55,11,9)),("iron_mask_prisoner",(55,7,31)),("bone_stitcher",(50,7,19))),
 )
 DUNGEONS = {
     "ancient/expansion_mine_0": (("silent_miner",(7,1,9)),),
     "ancient/expansion_mine_1": (("acid_beetle",(13,1,10)),),
-    "ancient/expansion_prison_0": (("iron_mask_prisoner",(14,1,13)),),
-    "ancient/expansion_prison_1": (("iron_mask_prisoner",(14,1,13)),),
+    "ancient/expansion_prison_0": (("iron_mask_prisoner",(14,1,13)),("lampless_watchman",(6,1,8)),("iron_mask_prisoner",(9,1,18))),
+    "ancient/expansion_prison_1": (("iron_mask_prisoner",(14,1,13)),("lampless_watchman",(6,1,8)),("iron_mask_prisoner",(9,1,18))),
     "ancient/library_courtyard_0": (("lampless_watchman",(14,1,6)),),
     "ancient/library_courtyard_1": (("stele_bearer",(16,1,8)),),
 }
@@ -37,7 +41,7 @@ def insert(data, slots):
         if ids==wanted and [tuple(int.from_bytes(v,"big") for v in e["blockPos"][1]) for e in existing]==[p for _,p in slots]:
             return data
         raise ValueError(f"Refusing to overwrite existing structure entities: {ids}")
-    if t!=9 or not (1<=len(slots)<=4): raise ValueError("Invalid residents")
+    if t!=9 or not (1<=len(slots)<=12): raise ValueError("Invalid residents")
     size=tuple(int.from_bytes(v,"big") for v in root["size"][1])
     palette=[p["Name"][1] for p in root["palette"][1]]
     blocks={tuple(int.from_bytes(v,"big") for v in b["pos"][1]):palette[int.from_bytes(b["state"][1],"big")] for b in root["blocks"][1]}
@@ -50,6 +54,11 @@ def insert(data, slots):
             raise ValueError(f"{short_id} blocked: {p} -> {blocks.get(p)} / {blocks.get((x,y+1,z))}")
         if blocks.get((x,y-1,z),"minecraft:air") in UNSAFE_FLOOR:
             raise ValueError(f"{short_id} lacks a dry, solid floor: {p}")
+        # New outer-quarter residents need explicitly authored dry floor and
+        # three clear body cells; omitted natural terrain cannot count as air.
+        if len(slots)>4 and (x>=43 or z>=35):
+            if any(blocks.get((x,y+h,z)) not in AIR for h in (0,1,2)):
+                raise ValueError(f"{short_id} lacks authored three-block clearance: {p}")
         payload+=(b"\x09"+loot.btext("pos")+pack(">Biddd",6,3,x+.5,y,z+.5)
                  +b"\x09"+loot.btext("blockPos")+pack(">Biiii",3,3,x,y,z)
                  +b"\x0a"+loot.btext("nbt")+loot.string_tag("id",entity_id)
@@ -125,4 +134,4 @@ if __name__=="__main__":
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_bytes(data)
         print(loot.sha256(data).hexdigest(),path)
-    print(f"PASS static: 10 resident types, 2 exact settlement variants with 7 residents, bone markers and two hunter props; 6 old templates (1 each); emitted={a.apply}")
+    print(f"PASS static: 10 resident types, 2 exact settlement variants with 22 residents, bone markers and two hunter props; 6 old templates (1 each); emitted={a.apply}")

@@ -1,0 +1,368 @@
+{
+  "added": [
+    "dev/riftstrata/wall/WallOfFlesh$EphemeralAssist.class"
+  ],
+  "base": "a5c9e3b8a9727c79c8a941aedfce0af65697944c2e1103d2cd6a52e5e8203da9",
+  "candidate": "b31358e766adc1d33ad29b84da934d737f6118a283892f24e6497c572f521126",
+  "classes": 739,
+  "crc": true,
+  "members": 2563,
+  "new_overlay": {
+    "dev/riftstrata/wall/WallContent.class": "6ab1aa7d701926dc1d6f570fae2526f39c1dc1ff83e54e634cb0c139684f8b9b",
+    "dev/riftstrata/wall/WallOfFlesh$EphemeralAssist.class": "c0dd200020f060f23bf7eced6a89f496757b842da775c007d0479dc2ca601468",
+    "dev/riftstrata/wall/WallOfFlesh.class": "8930686d500033ad6b5e63aced5f4ce65670127152b6fdb0beeaee72c18a9bce"
+  },
+  "prior_r3": "dc02d06d78adb2a7a4be35b1ff5fd26db889402662160907773b51dfc7b3568e",
+  "retained_debug": {
+    "dev/riftstrata/wall/WallContent$Plan.class": {
+      "changes": [
+        {
+          "fresh": 161,
+          "method": "<init>(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)V",
+          "offset": 1228,
+          "old": 122,
+          "pc": 0
+        },
+        {
+          "fresh": 161,
+          "method": "toString()Ljava/lang/String;",
+          "offset": 1288,
+          "old": 122,
+          "pc": 0
+        },
+        {
+          "fresh": 161,
+          "method": "hashCode()I",
+          "offset": 1333,
+          "old": 122,
+          "pc": 0
+        },
+        {
+          "fresh": 161,
+          "method": "equals(Ljava/lang/Object;)Z",
+          "offset": 1379,
+          "old": 122,
+          "pc": 0
+        },
+        {
+          "fresh": 161,
+          "method": "spawn()Lnet/minecraft/core/BlockPos;",
+          "offset": 1422,
+          "old": 122,
+          "pc": 0
+        },
+        {
+          "fresh": 161,
+          "method": "heading()Lnet/minecraft/core/Direction;",
+          "offset": 1465,
+          "old": 122,
+          "pc": 0
+        }
+      ],
+      "fresh": "7c436b15adb1cd2f22e10ee1da6c67af14420f0105b94f1d9646be3b297bba07",
+      "normalized": "c6484913142b6772f753ceaad548971f670a8f73ec6ea0f8e320381604dfcc5f",
+      "old": "0d4e488f61bf7bd166afbe54f744ef717a4a104a18f3f04edc0c5e41769e3956"
+    },
+    "dev/riftstrata/wall/WallContent$Rules.class": {
+      "changes": [
+        {
+          "fresh": 177,
+          "method": "<init>()V",
+          "offset": 3511,
+          "old": 138,
+          "pc": 0
+        },
+        {
+          "fresh": 179,
+          "method": "canStart(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Z)Z",
+          "offset": 3621,
+          "old": 140,
+          "pc": 0
+        },
+        {
+          "fresh": 180,
+          "method": "canStart(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Z)Z",
+          "offset": 3625,
+          "old": 141,
+          "pc": 28
+        },
+        {
+          "fresh": 179,
+          "method": "canStart(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Z)Z",
+          "offset": 3629,
+          "old": 140,
+          "pc": 60
+        },
+        {
+          "fresh": 182,
+          "method": "findSite(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/core/BlockPos;",
+          "offset": 3669,
+          "old": 143,
+          "pc": 0
+        },
+        {
+          "fresh": 184,
+          "method": "warn(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)V",
+          "offset": 3740,
+          "old": 145,
+          "pc": 0
+        },
+        {
+          "fresh": 185,
+          "method": "warn(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)V",
+          "offset": 3744,
+          "old": 146,
+          "pc": 10
+        },
+        {
+          "fresh": 186,
+          "method": "warn(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)V",
+          "offset": 3748,
+          "old": 147,
+          "pc": 32
+        },
+        {
+          "fresh": 188,
+          "method": "spawn(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/entity/Mob;",
+          "offset": 3945,
+          "old": 149,
+          "pc": 0
+        },
+        {
+          "fresh": 189,
+          "method": "spawn(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/entity/Mob;",
+          "offset": 3949,
+          "old": 150,
+          "pc": 31
+        },
+        {
+          "fresh": 190,
+          "method": "spawn(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/entity/Mob;",
+          "offset": 3953,
+          "old": 151,
+          "pc": 38
+        },
+        {
+          "fresh": 191,
+          "method": "spawn(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/entity/Mob;",
+          "offset": 3957,
+          "old": 152,
+          "pc": 45
+        },
+        {
+          "fresh": 192,
+          "method": "spawn(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/entity/Mob;",
+          "offset": 3961,
+          "old": 153,
+          "pc": 52
+        },
+        {
+          "fresh": 193,
+          "method": "spawn(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/entity/Mob;",
+          "offset": 3965,
+          "old": 154,
+          "pc": 70
+        },
+        {
+          "fresh": 194,
+          "method": "spawn(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/entity/Mob;",
+          "offset": 3969,
+          "old": 155,
+          "pc": 77
+        },
+        {
+          "fresh": 195,
+          "method": "spawn(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/entity/Mob;",
+          "offset": 3973,
+          "old": 156,
+          "pc": 117
+        },
+        {
+          "fresh": 196,
+          "method": "spawn(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/entity/Mob;",
+          "offset": 3977,
+          "old": 157,
+          "pc": 131
+        },
+        {
+          "fresh": 199,
+          "method": "started(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)V",
+          "offset": 4047,
+          "old": 160,
+          "pc": 0
+        },
+        {
+          "fresh": 200,
+          "method": "started(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)V",
+          "offset": 4051,
+          "old": 161,
+          "pc": 7
+        },
+        {
+          "fresh": 201,
+          "method": "started(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)V",
+          "offset": 4055,
+          "old": 162,
+          "pc": 15
+        },
+        {
+          "fresh": 203,
+          "method": "started(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)V",
+          "offset": 4059,
+          "old": 164,
+          "pc": 22
+        },
+        {
+          "fresh": 205,
+          "method": "refund(Lnet/minecraft/world/entity/player/Player;)V",
+          "offset": 4108,
+          "old": 166,
+          "pc": 0
+        },
+        {
+          "fresh": 206,
+          "method": "refund(Lnet/minecraft/world/entity/player/Player;)V",
+          "offset": 4112,
+          "old": 167,
+          "pc": 10
+        },
+        {
+          "fresh": 207,
+          "method": "needsOfflineRefund()Z",
+          "offset": 4152,
+          "old": 168,
+          "pc": 0
+        }
+      ],
+      "fresh": "2b4d46885cebdc1f21f73b2afffb9de14afc1d4fbfe0655d95529f915f266a82",
+      "normalized": "7bd285a938d490dbb3f29d3017e0409f688b234a900876a95decaa522d6ae0bf",
+      "old": "0c09963c56c209fbe700dbce6b120c2a7a6946fe3f0a7cfcf070bfd6620f6b6a"
+    },
+    "dev/riftstrata/wall/WallOfFlesh$1.class": {
+      "changes": [
+        {
+          "fresh": 318,
+          "method": "<clinit>()V",
+          "offset": 861,
+          "old": 218,
+          "pc": 0
+        }
+      ],
+      "fresh": "49d7c240cd4046a28d14edb32899197b42de9a077acbdcbdd2bb266e84c637ea",
+      "normalized": "a842a2ee601bd7c66a0a046e3a46d5c926e89c3bd332ca7a61f83a91941553a1",
+      "old": "f9bc1e6ba922c6c5391d60f03b6d6bc67577d7beb4726746d8697ff5d05e164e"
+    }
+  },
+  "retained_r3_nested_debug": {
+    "changes": [
+      {
+        "fresh": 267,
+        "method": "<init>(Lnet/minecraft/server/level/ServerLevel;)V",
+        "offset": 1875,
+        "old": 265,
+        "pc": 0
+      },
+      {
+        "fresh": 269,
+        "method": "validParent()Ldev/riftstrata/wall/WallOfFlesh;",
+        "offset": 2028,
+        "old": 267,
+        "pc": 0
+      },
+      {
+        "fresh": 270,
+        "method": "validParent()Ldev/riftstrata/wall/WallOfFlesh;",
+        "offset": 2032,
+        "old": 268,
+        "pc": 36
+      },
+      {
+        "fresh": 271,
+        "method": "validParent()Ldev/riftstrata/wall/WallOfFlesh;",
+        "offset": 2036,
+        "old": 269,
+        "pc": 41
+      },
+      {
+        "fresh": 272,
+        "method": "validParent()Ldev/riftstrata/wall/WallOfFlesh;",
+        "offset": 2040,
+        "old": 270,
+        "pc": 52
+      },
+      {
+        "fresh": 275,
+        "method": "m_8119_()V",
+        "offset": 2104,
+        "old": 273,
+        "pc": 0
+      },
+      {
+        "fresh": 276,
+        "method": "m_8119_()V",
+        "offset": 2108,
+        "old": 274,
+        "pc": 12
+      },
+      {
+        "fresh": 277,
+        "method": "m_8119_()V",
+        "offset": 2112,
+        "old": 275,
+        "pc": 16
+      },
+      {
+        "fresh": 279,
+        "method": "mayContact(Lnet/minecraft/world/entity/LivingEntity;)Z",
+        "offset": 2200,
+        "old": 277,
+        "pc": 0
+      },
+      {
+        "fresh": 280,
+        "method": "mayContact(Lnet/minecraft/world/entity/LivingEntity;)Z",
+        "offset": 2204,
+        "old": 278,
+        "pc": 15
+      },
+      {
+        "fresh": 279,
+        "method": "mayContact(Lnet/minecraft/world/entity/LivingEntity;)Z",
+        "offset": 2208,
+        "old": 277,
+        "pc": 38
+      },
+      {
+        "fresh": 283,
+        "method": "m_6123_(Lnet/minecraft/world/entity/player/Player;)V",
+        "offset": 2269,
+        "old": 281,
+        "pc": 0
+      },
+      {
+        "fresh": 284,
+        "method": "m_6123_(Lnet/minecraft/world/entity/player/Player;)V",
+        "offset": 2273,
+        "old": 282,
+        "pc": 13
+      },
+      {
+        "fresh": 286,
+        "method": "m_33637_(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "offset": 2334,
+        "old": 284,
+        "pc": 0
+      },
+      {
+        "fresh": 287,
+        "method": "m_33637_(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "offset": 2338,
+        "old": 285,
+        "pc": 13
+      }
+    ],
+    "fresh": "694f6af04576568ecc8cf854ee7bd8633cf4904f5204cfbf5ffe960dbb2aa08b",
+    "normalized": "31cc5a2c387b935b2d286388c9989ec21de4a5d9bb6babeee621c89e1ccfa5ae",
+    "old": "c0dd200020f060f23bf7eced6a89f496757b842da775c007d0479dc2ca601468"
+  }
+}

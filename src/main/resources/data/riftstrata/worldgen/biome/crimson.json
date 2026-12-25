@@ -108,13 +108,13 @@
         "type": "minecraft:spider",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 60
       },
       {
         "type": "minecraft:zombie",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 95
+        "weight": 60
       },
       {
         "type": "minecraft:zombie_villager",
@@ -126,19 +126,19 @@
         "type": "minecraft:skeleton",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 65
       },
       {
         "type": "minecraft:creeper",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 65
       },
       {
         "type": "minecraft:slime",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 35
       },
       {
         "type": "minecraft:enderman",
@@ -156,7 +156,7 @@
         "type": "minecraft:drowned",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 95
+        "weight": 35
       }
     ],
     "underground_water_creature": [

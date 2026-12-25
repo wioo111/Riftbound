@@ -84,8 +84,8 @@ public final class LostSentinel extends Monster implements GeoEntity, CourtBellR
     public LostSentinel(EntityType<? extends LostSentinel> type, Level level) { super(type,level); }
 
     static AttributeSupplier.Builder attributes() {
-        return createMonsterAttributes().add(Attributes.MAX_HEALTH, 20).add(Attributes.MOVEMENT_SPEED, .20)
-                .add(Attributes.ARMOR, 3).add(Attributes.ATTACK_DAMAGE, 4).add(Attributes.FOLLOW_RANGE, 11);
+        return createMonsterAttributes().add(Attributes.MAX_HEALTH, 27).add(Attributes.MOVEMENT_SPEED, .20)
+                .add(Attributes.ARMOR, 3).add(Attributes.ATTACK_DAMAGE, 7).add(Attributes.FOLLOW_RANGE, 11);
     }
 
     static boolean canSpawn(EntityType<LostSentinel> type, ServerLevelAccessor level,
@@ -146,7 +146,7 @@ public final class LostSentinel extends Monster implements GeoEntity, CourtBellR
             else if (getNavigation().isDone() || now>=patrolDeadline) {
                 boolean reached=destination.closerToCenterThan(position(),1.15);
                 getNavigation().stop(); destination=null;
-                returning=!reached || (returning && post.distSqr(blockPosition())>1);
+                returning=returning ? !atSafePost() : !reached;
                 pause(now);
             } else {
                 if (now>=nextYield && tickCount%12==0) tryYield(server,now);
@@ -156,8 +156,26 @@ public final class LostSentinel extends Monster implements GeoEntity, CourtBellR
         if (now<pauseUntil || now<nextPlan || !getNavigation().isDone()) return;
         nextPlan=now+28;
         if (returning || blockPosition().distSqr(post)>64) {
-            if (post.distSqr(blockPosition())<=1) { returning=false; pause(now); }
-            else if (!follow(post,.8,now)) pause(now);
+            returning=true;
+            if (atSafePost()) { returning=false; pause(now); }
+            else {
+                int attempts=0;
+                if (returnCandidate(post)) {
+                    attempts++;
+                    if (follow(post,.8,now)) return;
+                }
+                // A broken post does not permanently relocate its identity. Reuse the
+                // existing one-block arrival tolerance and the existing 28-tick cadence.
+                Direction[] sides={Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST};
+                int first=(int)Math.floorMod(now/28L,4L);
+                for(int i=0;i<4 && attempts<4;i++) {
+                    var adjacent=post.relative(sides[(first+i)&3]);
+                    if(!returnCandidate(adjacent)) continue;
+                    attempts++;
+                    if(follow(adjacent,.8,now)) return;
+                }
+                pause(now);
+            }
             return;
         }
         Direction course=Direction.from2DDataValue(patrolPhase++ & 3);
@@ -260,6 +278,14 @@ public final class LostSentinel extends Monster implements GeoEntity, CourtBellR
             if(!alarmActive(level().getGameTime()))entityData.set(STATE,NORMAL);}
     }
 
+    private boolean returnCandidate(BlockPos feet) {
+        return level().getWorldBorder().isWithinBounds(feet) && safePatrolStop(feet);
+    }
+    private boolean atSafePost() {
+        var feet=blockPosition();
+        return post!=null && feet.getY()==post.getY() && post.distSqr(feet)<=1
+                && onGround() && returnCandidate(feet);
+    }
     private boolean safePatrolStop(BlockPos feet) {
         if (!(level() instanceof ServerLevel server) || server.isOutsideBuildHeight(feet.below())
                 || server.isOutsideBuildHeight(feet.above(2))) return false;

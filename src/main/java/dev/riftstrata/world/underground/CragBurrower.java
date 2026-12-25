@@ -110,7 +110,7 @@ public final class CragBurrower extends Monster implements GeoEntity {
     @Override public boolean isInWall(){
         // Only suppress suffocation inside the exact verified soft layer; dynamic
         // hard placement, lava or unloaded space keeps ordinary vanilla behavior.
-        if(burrowActive&&level() instanceof ServerLevel world&&allowedSweep(world,getBoundingBox(),softY,false))return false;
+        if(burrowActive&&level() instanceof ServerLevel world&&allowedSweep(world,getBoundingBox(),softY,false,retreating))return false;
         return super.isInWall();
     }
     @Override public boolean isPushable(){return !burrowActive&&super.isPushable();}
@@ -138,8 +138,8 @@ public final class CragBurrower extends Monster implements GeoEntity {
     }
 
     public static AttributeSupplier.Builder attributes() {
-        return createMonsterAttributes().add(Attributes.MAX_HEALTH, 14)
-            .add(Attributes.MOVEMENT_SPEED, .23).add(Attributes.ATTACK_DAMAGE, 3)
+        return createMonsterAttributes().add(Attributes.MAX_HEALTH, 20)
+            .add(Attributes.MOVEMENT_SPEED, .23).add(Attributes.ATTACK_DAMAGE, 6)
             .add(Attributes.FOLLOW_RANGE, 14);
     }
 
@@ -213,15 +213,21 @@ public final class CragBurrower extends Monster implements GeoEntity {
                         BlockPos.containing(box.maxX,box.maxY,box.maxZ));
     }
     private boolean allowedSweep(ServerLevel world,AABB box,int layer,boolean entities){
+        return allowedSweep(world,box,layer,entities,false);
+    }
+    private boolean allowedSweep(ServerLevel world,AABB box,int layer,boolean entities,boolean recoverAir){
         if(!loaded(world,box))return false;
         int minX=Mth.floor(box.minX),maxX=floorMax(box.maxX),minZ=Mth.floor(box.minZ),maxZ=floorMax(box.maxZ);
         int minY=Mth.floor(box.minY),maxY=floorMax(box.maxY);
         if(minY<layer||maxY>layer+2||maxX-minX>3||maxZ-minZ>3)return false;
-        // All intersected columns of the one underlying stratum must remain soft.
-        // Any hard block above it rejects the entire sweep, even if a corner is soft.
+        // Normal travel requires continuous soft terrain. Only a local vertical
+        // retreat or a reverse step on the actual historical trail may cross mined air.
+        // Any hard block, fluid or block entity still rejects the entire sweep.
         for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++){
             BlockPos floor=new BlockPos(x,layer,z);
-            if(!world.hasChunkAt(floor)||!diggable(world.getBlockState(floor)))return false;
+            if(!world.hasChunkAt(floor))return false;
+            var floorState=world.getBlockState(floor);
+            if(!diggable(floorState)&&!(recoverAir&&floorState.isAir()&&floorState.getFluidState().isEmpty()&&!floorState.hasBlockEntity()))return false;
             for(int y=minY;y<=maxY;y++){
                 BlockPos cell=new BlockPos(x,y,z);
                 var state=world.getBlockState(cell);
@@ -279,10 +285,13 @@ public final class CragBurrower extends Monster implements GeoEntity {
                 ClipContext.Fluid.NONE,this)).getType()==HitResult.Type.MISS;
     }
     private boolean advance(ServerLevel world,Vec3 next){
+        return advance(world,next,false);
+    }
+    private boolean advance(ServerLevel world,Vec3 next,boolean recoverAir){
         Vec3 from=position(),delta=next.subtract(from);
         if(world.getGameTime()==lastBurrowMoveTick||delta.lengthSqr()>.27*.27||!sameChunk(entry,next))return false;
         AABB swept=getBoundingBox().minmax(bodyAt(next));
-        if(!allowedSweep(world,swept,softY,true))return false;
+        if(!allowedSweep(world,swept,softY,true,recoverAir))return false;
         // Only this bounded, fully swept move bypasses vanilla soft-floor collision.
         // Position/real AABB are server-authoritative; normal travel is paused,
         // noPhysics is never set. Every hard cell or intervening player rejects.
@@ -293,8 +302,11 @@ public final class CragBurrower extends Monster implements GeoEntity {
         return arrived;
     }
     private boolean safeExit(ServerLevel world,Vec3 at){
+        return safeExit(world,at,false);
+    }
+    private boolean safeExit(ServerLevel world,Vec3 at,boolean recoverAir){
         return sameChunk(entry,at)&&safeSurface(world,at)
-                &&allowedSweep(world,getBoundingBox().minmax(bodyAt(at)),softY,true);
+                &&allowedSweep(world,getBoundingBox().minmax(bodyAt(at)),softY,true,recoverAir);
     }
     private void finishBurrow(){
         burrowActive=false;burrowGoalRunning=false;retreating=false;
@@ -309,11 +321,11 @@ public final class CragBurrower extends Monster implements GeoEntity {
         long now=world.getGameTime();
         if(now<nextRetreatProbe)return;
         Vec3 vertical=new Vec3(getX(),entry.y,getZ());
-        if(visited.size()<24 && safeExit(world,vertical)){
+        if(visited.size()<24 && safeExit(world,vertical,true)){
             Vec3 delta=vertical.subtract(position());
             if(delta.lengthSqr()<1e-7){finishBurrow();return;}
             Vec3 next=position().add(delta.scale(Math.min(1,.20/delta.length())));
-            if(advance(world,next)){
+            if(advance(world,next,true)){
                 visited.add(next);
                 if(position().distanceToSqr(vertical)<1e-7)finishBurrow();
                 return;
@@ -323,7 +335,7 @@ public final class CragBurrower extends Monster implements GeoEntity {
         // vertical escape, one still-valid swept step at a time.
         if(visited.size()>1 && position().distanceToSqr(visited.get(visited.size()-1))<1e-7){
             Vec3 previous=visited.get(visited.size()-2);
-            if(advance(world,previous)){visited.remove(visited.size()-1);return;}
+            if(advance(world,previous,true)){visited.remove(visited.size()-1);return;}
         }else if(visited.size()<=1 && safeExit(world,entry)){
             Vec3 delta=entry.subtract(position());
             if(delta.lengthSqr()<1e-7){finishBurrow();return;}

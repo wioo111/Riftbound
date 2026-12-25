@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#riftstrata:corpse_dog_dry_surface",
+  "spawners": {
+    "type": "riftstrata:corpse_dog",
+    "weight": 90,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}
