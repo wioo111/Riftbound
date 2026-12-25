@@ -24,9 +24,15 @@ public final class WayfindingMerchantCheckout {
                 var target=VillageWayfinding.mapTarget(out);
                 var route=VillageWayfinding.routeFor(target);
                 if(route!=null){
-                    Wayfinding.requestMerchant(level,buyer.blockPosition(),target);
-                    buyer.displayClientMessage(net.minecraft.network.chat.Component.translatable("riftstrata.wayfinding.missing")
-                            .append(" ").append(net.minecraft.network.chat.Component.translatable("riftstrata.wayfinding.sign."+route.clue())),true);
+                    var origin=buyer.blockPosition();
+                    var search=Wayfinding.requestMerchant(level,origin,target);
+                    // Shared rows are only repaired with empty payment slots. Explain that concrete next action
+                    // only when the same service genuinely has a current destination; otherwise offer the local trail.
+                    var available=VillageWayfinding.merchantChart(level,origin,target);
+                    var message=available.isPresent()?net.minecraft.network.chat.Component.translatable("riftstrata.wayfinding.field.trade_refresh"):
+                            net.minecraft.network.chat.Component.translatable("riftstrata.wayfinding.field.no_charge",
+                                VillageWayfinding.fieldStatus(route,search,net.minecraft.network.chat.Component.translatable("riftstrata.wayfinding.sign."+route.clue())));
+                    buyer.displayClientMessage(message,true);
                 }
             }
         }

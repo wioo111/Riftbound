@@ -30,7 +30,7 @@ import net.minecraftforge.fml.common.Mod;
 @Mod("privateqa_recoverynative")
 public final class NativeRecovery {
     private ServerLevel w;private ServerPlayer p;private Villager v;private EmbeddedChannel wire;
-    private MerchantMenu m;private MerchantOffer o;private int cues;
+    private MerchantMenu m;private MerchantOffer o;private int cues;private Component lastCue;
     private final ChunkPos far=new ChunkPos(320514,-321733);
     private CompletableFuture<Void> io;private Path regionFile;private WayfindingRegionRead.Absence absence;
     private final ChunkPos adjacent=new ChunkPos(far.x+1,far.z);
@@ -54,7 +54,7 @@ public final class NativeRecovery {
         orphanProbe=new WayfindingRegionRead.Absence(adjacent,regionFile);ioOrphan=w.getChunkSource().chunkScanner().scanChunk(adjacent,orphanProbe);
         absence=new WayfindingRegionRead.Absence(far,regionFile);io=w.getChunkSource().chunkScanner().scanChunk(far,absence);
         p=new ServerPlayer(e.getServer(),w,new GameProfile(UUID.fromString("510a0000-0000-4000-8000-000000002330"),"CheckoutProbe")){
-            @Override public void displayClientMessage(Component msg,boolean overlay){if(overlay)cues++;}
+            @Override public void displayClientMessage(Component msg,boolean overlay){if(overlay){cues++;lastCue=msg;}}
         };
         var net=new Connection(PacketFlow.SERVERBOUND){
             @Override public void send(Packet<?> pkt){} @Override public void send(Packet<?> pkt,PacketSendListener cb){}
@@ -75,7 +75,8 @@ public final class NativeRecovery {
             check(o.createTag().equals(row)&&m.getSlot(0).getItem().save(new CompoundTag()).equals(price0)&&m.getSlot(1).getItem().save(new CompoundTag()).equals(price1)
               &&m.getSlot(2).getItem().save(new CompoundTag()).equals(expected)&&m.getCarried().isEmpty()&&p.getInventory().countItem(Items.FILLED_MAP)==maps,"stale transaction mutated "+click);
         }
-        check(cues==1&&p.getInventory().getItem(5).save(new CompoundTag()).equals(before),"held map or cooldown");log("PASS stale pickup/double quick no movement/charge oldMapPreserved true");
+        check(cues==1&&lastCue.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents words
+                &&words.getKey().equals("riftstrata.wayfinding.field.no_charge")&&p.getInventory().getItem(5).save(new CompoundTag()).equals(before),"unverified chart fee/holding/status feedback");log("PASS stale pickup/double quick no movement/charge oldMapPreserved true");
         // Depleted merchant and full pockets are distinct vanilla cases; do not reject a normal cursor pickup merely because pockets are full.
         setup(new ItemStack(Items.PAPER),true);check(m.getSlot(2).getItem().isEmpty(),"sold-out result");m.clicked(2,0,ClickType.PICKUP,p);
         check(m.getCarried().isEmpty()&&o.getUses()==o.getMaxUses()&&m.getSlot(0).getItem().getCount()==2&&m.getSlot(1).getItem().getCount()==1,"sold-out spent");
