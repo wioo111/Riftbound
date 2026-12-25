@@ -37,15 +37,27 @@ crimson_hunter;underground/UndergroundEcology;underground/CrimsonHunter;hostile;
 lantern_jelly;abyss/AbyssEcology;abyss/LanternJelly;passive;actual dark water, flee if threat;no direct ordinary attack;rest/avoid;N/A;water
 abyss_stalker;abyss/AbyssEcology;abyss/AbyssStalker;hostile;normal fully wet player and open source 27 samples;Hunt circling, warning, rush and doHurtTarget;phase WARNING + RUMBLE pitch.92;7;water
 wreck_hermit;abyss/AbyssEcology;abyss/WreckHermit;conditional;actual submerged player within2.8 horizontally with valid floor/LOS;withdraw-shell windup-claw once doHurtTarget;CLAW cue pitch1.32 and PHASE4→5;3 base;water'''
+DROP_EVENT={"star_deer":"raw_venison 1..2 player-credit; delayed player fire cooks","abyss_stalker":"raw_shark 1..3 player-credit; delayed player fire cooks","void_eel":"raw_eel 1..2 player-credit; delayed player fire cooks","wreck_hermit":"raw_crab 1..2 player-credit; delayed player fire cooks","rock_shell":"rock_shell_fragment 1..3 direct player-credit","ruin_scavenger":"rusted_iron_parts 1..2 direct player-credit","copper_sentinel":"rusted_iron_parts 1..2 OR scrap_copper_parts 1..3 direct player-credit"}
+def drops(loot,i,root):
+    tables=[]
+    if loot.exists():
+        pools=json.loads(loot.read_text()).get("pools",[])
+        for pool in pools:
+            tables.append(dict(rolls=pool.get("rolls"),entries=[e.get("name")for e in pool.get("entries",[])],conditions=pool.get("conditions",[])))
+    event=DROP_EVENT.get(i)
+    if event:
+        source=root/'src/main/java/dev/riftstrata/world/crafts/CraftsMaterials.java';assert 'void drops(LivingDropsEvent e)'in source.read_text();event='CraftsMaterials.drops: '+event+'; doMobLoot and duplicate suppression; bounded Looting 0..3'
+    return json.dumps(dict(nativePools=tables,customDrop=event,emptyDirect=not tables),ensure_ascii=False,sort_keys=True,separators=(',',':'))
+
 def main(root,out):
     src=root/'src/main/java/dev/riftstrata/world';hist=root/'docs/world/immersion/35-native-client-71f81f79/results-observed.json';h=json.loads(hist.read_text())
     actual={r['id']for r in h['species']};rows=[]
     for text in DATA.splitlines():
         i,reg,cls,kind,trigger,attack,warning,number,habitat=text.strip().split(';');regp=src/(reg+'.java');clsp=src/(cls+'.java');assert '"'+i+'"'in regp.read_text() and clsp.is_file(),(i,regp,clsp)
         loot=root/'src/main/resources/data/riftstrata/loot_tables/entities'/(i+'.json')
-        rows.append([i,reg+'.java',cls+'.java',kind,trigger,attack,warning,number,habitat,'present:'+str(loot.relative_to(root)) if loot.exists() else 'no direct entity table; inspect actual native custom drops','UNMEASURED','UNMEASURED','UNMEASURED','UNMEASURED','UNMEASURED','UNMEASURED','UNMEASURED','UNMEASURED','UNMEASURED'])
+        rows.append([i,reg+'.java',cls+'.java',kind,trigger,attack,warning,number,habitat,'present:'+str(loot.relative_to(root)) if loot.exists() else 'no direct entity table; inspect actual native custom drops',drops(loot,i,root),'UNMEASURED','UNMEASURED','UNMEASURED','UNMEASURED','UNMEASURED','UNMEASURED','UNMEASURED','UNMEASURED','UNMEASURED'])
     assert len(rows)==35 and {r[0]for r in rows}==actual
-    with out.open('x',newline='')as f:w=csv.writer(f,lineterminator='\n');w.writerow(['id','registration_source','behavior_source','disposition','actual_trigger','native_damage_path','authored_warning','source_attack_values','test_habitat','direct_loot_source','acquisition','windup','intersection','attack_attempt','pre_armor','actual_hp','shield','invulnerability_rejection','credited_loot_pickup']);w.writerows(rows)
+    with out.open('x',newline='')as f:w=csv.writer(f,lineterminator='\n');w.writerow(['id','registration_source','behavior_source','disposition','actual_trigger','native_damage_path','authored_warning','source_attack_values','test_habitat','direct_loot_source','actual_drop_contract','acquisition','windup','intersection','attack_attempt','pre_armor','actual_hp','shield','invulnerability_rejection','credited_loot_pickup']);w.writerows(rows)
     counts={k:sum(r[3]==k for r in rows)for k in ('hostile','conditional','passive')};probe={'sourceCommit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),'historicalIdentitySHA':hashlib.sha256(hist.read_bytes()).hexdigest(),'rows':len(rows),'classes':counts,'catalogSHA':hashlib.sha256(out.read_bytes()).hexdigest(),'scope':'source identity and authored behavior only; historical graphical visibility not reused as present combat evidence; actual runtime type and all measurements pending'}
     with out.with_suffix('.origin.json').open('x')as f:json.dump(probe,f,indent=2);print(json.dumps(probe))
 if __name__=='__main__':
