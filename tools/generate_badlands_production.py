@@ -33,6 +33,13 @@ out['parts.tsv']=('\n'.join(rows)+'\n').encode(); out['palette.txt']=(A/'palette
 # The first exposed side/cavity, all non-geology and four original top courses remain.
 grid=array.array('H'); grid.frombytes(raw)
 if sys.byteorder!='little':grid.byteswap()
+# Native 1.20.1 DeadBushBlock checks DEAD_BUSH_MAY_PLACE_ON. The
+# authored settlement uses exactly red sand for all 678 plants after the
+# two real first-load failures were corrected; block count is unchanged.
+brush=palette.index('dead_bush');sand=palette.index('red_sand')
+assert grid.count(brush)==678
+for i,v in enumerate(grid):
+ if v==brush:assert i%112>0 and grid[i-1]==sand,('unsupported authored dead bush',i)
 natural_names={'stone','deepslate','andesite','diorite','granite','tuff','calcite','red_sandstone','smooth_red_sandstone','sandstone','smooth_sandstone','dirt','coarse_dirt','rooted_dirt','grass_block','clay','mud','packed_mud','sand','red_sand','gravel'}
 geology={i for i,p in enumerate(palette) if p.split(':',1)[0] in natural_names or p.split(':',1)[0].endswith('terracotta') or p.split(':',1)[0].endswith('_ore')}
 def at(x,z):return (x*224+z)*112
