@@ -61,20 +61,47 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         this.manager=manager;this.root=root;this.family=family;this.routes=List.copyOf(routes);this.authored=source.getBoundingBox();
         valid=identity()&&geometry().isPresent();if(!valid)throw new IllegalArgumentException("surface source contract");
     }
-    private AdaptiveSurfacePiece(StructurePieceSerializationContext ctx,CompoundTag tag){
-        super(ctx,tag);manager=ctx.structureTemplateManager();ChunkPos r=new ChunkPos(0,0);Family f=null;List<SurfaceRoute> rs=List.of();boolean decoded=false;
+    public record StoredIdentity(ChunkPos root,Family family,BlockPos origin,Rotation rotation,List<SurfaceRoute> approaches,BoundingBox authoredBox,BoundingBox bounds){
+        public StoredIdentity{origin=origin.immutable();approaches=List.copyOf(approaches);}
+        public String nativeFamily(){return family.name;}public String templateId(){return family.templateId();}
+        public BlockPos world(BlockPos local){return origin.offset(StructureTemplate.transform(local,Mirror.NONE,rotation,BlockPos.ZERO));}
+    }
+    /** Same exact persisted identity consumed by live writer and map reader.
+     * The authored source box is distinct from the full route envelope. */
+    public static Optional<StoredIdentity> storedIdentity(CompoundTag tag){
         try{
-            if(tag.contains("SurfaceFormat",Tag.TAG_INT)&&tag.getInt("SurfaceFormat")==FORMAT&&tag.contains("SurfaceRoot",Tag.TAG_LONG)
-                    &&tag.contains("SurfaceFamily",Tag.TAG_STRING)&&tag.contains("SurfaceRoutes",Tag.TAG_LIST)){
-                r=new ChunkPos(tag.getLong("SurfaceRoot"));f=Family.parse(tag.getString("SurfaceFamily"));
-                var list=tag.getList("SurfaceRoutes",Tag.TAG_COMPOUND);if(list.size()<=2){var a=new ArrayList<SurfaceRoute>();for(var row:list)a.add(SurfaceRoute.load((CompoundTag)row));rs=List.copyOf(a);
-                    var e=tag.getCompound("pool_element");decoded=e.getString("element_type").equals("minecraft:single_pool_element")&&e.getString("location").equals(f.templateId())&&e.getString("processors").equals(f.processor())&&e.getString("projection").equals("rigid");}
-            }
-        }catch(RuntimeException ignored){}
-        root=r;family=f;routes=rs;authored=getElement().getBoundingBox(manager,getPosition(),getRotation());
-        boolean good=false;
-        if(decoded)try{var box=whole(authored,routes);good=Arrays.equals(tag.getIntArray("BB"),array(box))&&identity()&&geometry().isPresent();if(good)this.boundingBox=box;}catch(RuntimeException ignored){}
-        valid=good;
+            if(!tag.getString("id").equals("riftstrata:adaptive_surface_piece")||!tag.contains("SurfaceFormat",Tag.TAG_INT)||tag.getInt("SurfaceFormat")!=FORMAT
+                    ||!tag.contains("SurfaceRoot",Tag.TAG_LONG)||!tag.contains("SurfaceFamily",Tag.TAG_STRING)||!tag.contains("SurfaceRoutes",Tag.TAG_LIST)
+                    ||!tag.contains("PosX",Tag.TAG_INT)||!tag.contains("PosY",Tag.TAG_INT)||!tag.contains("PosZ",Tag.TAG_INT)||!tag.contains("rotation",Tag.TAG_STRING)
+                    ||!tag.contains("BB",Tag.TAG_INT_ARRAY)||!tag.contains("pool_element",Tag.TAG_COMPOUND))return Optional.empty();
+            var r=new ChunkPos(tag.getLong("SurfaceRoot"));var f=Family.parse(tag.getString("SurfaceFamily"));var origin=new BlockPos(tag.getInt("PosX"),tag.getInt("PosY"),tag.getInt("PosZ"));
+            var turn=Rotation.valueOf(tag.getString("rotation"));var list=tag.getList("SurfaceRoutes",Tag.TAG_COMPOUND);
+            if(list.size()!=f.ports().size()||origin.getY()<-63||origin.getY()+f.size.getY()>319)return Optional.empty();
+            if(origin.getX()!=(f.village||f==Family.GATE?r.getMinBlockX():r.getMiddleBlockX())||origin.getZ()!=(f.village||f==Family.GATE?r.getMinBlockZ():r.getMiddleBlockZ()))return Optional.empty();
+            var e=tag.getCompound("pool_element");if(!e.getString("element_type").equals("minecraft:single_pool_element")||!e.getString("location").equals(f.templateId())||!e.getString("processors").equals(f.processor())||!e.getString("projection").equals("rigid"))return Optional.empty();
+            var routes=new ArrayList<SurfaceRoute>();
+            for(int i=0;i<list.size();i++){var route=SurfaceRoute.load(list.getCompound(i));var port=f.ports().get(i);
+                var p=origin.offset(StructureTemplate.transform(port.local(),Mirror.NONE,turn,BlockPos.ZERO));
+                if(!route.start().equals(p)||route.forward()!=turn.rotate(port.direction()))return Optional.empty();routes.add(route);}
+            var far=origin.offset(StructureTemplate.transform(new BlockPos(f.size.getX()-1,f.size.getY()-1,f.size.getZ()-1),Mirror.NONE,turn,BlockPos.ZERO));
+            var authored=BoundingBox.fromCorners(origin,far);var box=whole(authored,routes);
+            if(!Arrays.equals(tag.getIntArray("BB"),array(box))||Math.max(Math.max(Math.abs((box.minX()>>4)-r.x),Math.abs((box.maxX()>>4)-r.x)),
+                Math.max(Math.abs((box.minZ()>>4)-r.z),Math.abs((box.maxZ()>>4)-r.z)))>8)return Optional.empty();
+            return Optional.of(new StoredIdentity(r,f,origin,turn,routes,authored,box));
+        }catch(RuntimeException invalid){return Optional.empty();}
+    }
+    private AdaptiveSurfacePiece(StructurePieceSerializationContext ctx,CompoundTag tag){
+        super(ctx,tag);manager=ctx.structureTemplateManager();var decoded=storedIdentity(tag).orElse(null);
+        root=decoded==null?new ChunkPos(0,0):decoded.root();family=decoded==null?null:decoded.family();routes=decoded==null?List.of():decoded.approaches();
+        authored=getElement().getBoundingBox(manager,getPosition(),getRotation());
+        boolean good=decoded!=null&&Arrays.equals(array(authored),array(decoded.authoredBox()))&&identity()&&geometry().isPresent();
+        if(good)this.boundingBox=decoded.bounds();valid=good;
+    }
+    public static Optional<AdaptiveSurfacePiece> readStored(StructurePieceSerializationContext context,ChunkPos expectedRoot,String expectedFamily,CompoundTag body){
+        var id=storedIdentity(body).orElse(null);
+        if(id==null||!id.root().equals(expectedRoot)||!id.nativeFamily().equals(expectedFamily))return Optional.empty();
+        try{var piece=new AdaptiveSurfacePiece(context,body);return piece.validSurface()?Optional.of(piece):Optional.empty();}
+        catch(RuntimeException malformed){return Optional.empty();}
     }
     @Override public StructurePieceType getType(){return TYPE.get();}
     @Override protected void addAdditionalSaveData(StructurePieceSerializationContext c,CompoundTag tag){
@@ -103,7 +130,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
     }
     private boolean identity(){
         if(family==null||routes.size()!=family.ports().size()||!getJunctions().isEmpty())return false;
-        if((family.village||family==Family.GATE)&&(getPosition().getX()!=root.getMinBlockX()||getPosition().getZ()!=root.getMinBlockZ()))return false;
+        if(getPosition().getX()!=(family.village||family==Family.GATE?root.getMinBlockX():root.getMiddleBlockX())||getPosition().getZ()!=(family.village||family==Family.GATE?root.getMinBlockZ():root.getMiddleBlockZ()))return false;
         var a=world(BlockPos.ZERO);var b=world(new BlockPos(family.size.getX()-1,family.size.getY()-1,family.size.getZ()-1));
         var expected=BoundingBox.fromCorners(a,b);if(!Arrays.equals(array(expected),array(authored)))return false;
         for(int i=0;i<routes.size();i++){var p=family.ports().get(i);var route=routes.get(i);
