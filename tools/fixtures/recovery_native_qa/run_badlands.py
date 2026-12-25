@@ -4,7 +4,7 @@ from pathlib import Path
 from restore_toolchain import WORK,digest
 D=Path(__file__).resolve().parent
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--sole-java-slot',required=True);p.add_argument('--index',type=int,default=0,choices=range(6));p.add_argument('--profile-native',action='store_true');p.add_argument('--port',type=int,default=32252);p.add_argument('--through',choices=['detached','physical','cold'],default='cold');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--sole-java-slot',required=True);p.add_argument('--index',type=int,default=0,choices=range(6));p.add_argument('--profile-native',action='store_true');p.add_argument('--port',type=int,default=32252);p.add_argument('--through',choices=['detached','physical','cold'],default='cold');p.add_argument('--detached-spawn',type=Path);p.add_argument('--detached-spawn-sha');a=p.parse_args()
     assert re.fullmatch('[a-f0-9]{40}|[a-f0-9]{64}',a.sole_java_slot)and 1024<=a.port<=65533
     rev=a.sole_java_slot;O=WORK/('actual-'+rev[:12]);F=O/'official-receipt.json';r=json.loads(F.read_bytes());assert r['sourceCommit']==rev and not r['ship']
     D0=O/'observer-built';M=D0/'observer-manifest.json';m=json.loads(M.read_bytes());J=Path(json.loads((WORK/'jdk-receipt.json').read_bytes())['java_home'])/'bin/java'
@@ -21,6 +21,8 @@ def main():
             # Keep the selected lineage, but profile only detached Structure.generate itself.
             # Physical and cold preserve the original unprofiled workload for matched comparisons.
             if a.profile_native and mode=='detached':cmd+=['--profile-native']
+            if mode=='detached' and (a.detached_spawn is not None or a.detached_spawn_sha is not None):
+                assert a.detached_spawn and a.detached_spawn_sha;cmd+=['--detached-spawn',a.detached_spawn,'--detached-spawn-sha',a.detached_spawn_sha]
             for name,(path,h)in pins.items():cmd+=['--'+name,path,'--'+name+'-sha',h]
             if prior:cmd+=['--prior',prior,'--prior-sha',digest(prior),'--witnesses',W,'--witnesses-sha',digest(W)]
             try:call(cmd)

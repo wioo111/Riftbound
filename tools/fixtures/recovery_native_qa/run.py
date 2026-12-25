@@ -34,7 +34,7 @@ def main():
     for name in ('java','production','mapped','observer','observer-manifest','official-receipt','source'):p.add_argument('--'+name+'-sha',required=True)
     p.add_argument('--mode',choices=('detached','physical','cold'),required=True);p.add_argument('--index',type=int,choices=range(6),required=True)
     p.add_argument('--profile-native',action='store_true');p.add_argument('--port',type=int,required=True);p.add_argument('--heap-mib',type=int,choices=(1024,1280,1536),default=1280)
-    for n in ('prior','witnesses'):p.add_argument('--'+n,type=Path);p.add_argument('--'+n+'-sha')
+    for n in ('prior','witnesses','detached-spawn'):p.add_argument('--'+n,type=Path);p.add_argument('--'+n+'-sha')
     p.add_argument('--confirmed-sole-java-slot',action='store_true',required=True);a=p.parse_args()
     assert sys.platform.startswith('linux') and subprocess.run(['pgrep','-x','java'],stdout=subprocess.DEVNULL).returncode==1
     W=a.workspace.resolve(strict=True);run=a.runtime.resolve();assert run.is_relative_to(W)and not run.exists()and run!=W
@@ -60,15 +60,27 @@ def main():
         wcount=expected_count(a.witnesses)
         if a.mode=='physical':assert absent(donor,prior['footprint'])['allAbsent']
         else:assert prior['witnessSHA']==a.witnesses_sha and wcount>0
+    oldRoot=None;oldFoot=None;oldSeedSpawn=None
+    if a.detached_spawn is not None or a.detached_spawn_sha is not None:
+        assert a.mode=='detached' and a.detached_spawn and a.detached_spawn_sha
+        base=a.detached_spawn.resolve(strict=True)
+        assert base.is_relative_to(W)and sha(base)==a.detached_spawn_sha
+        oldSeedSpawn=json.loads(base.read_bytes())
+        assert oldSeedSpawn['clean']and oldSeedSpawn['passed']and oldSeedSpawn['mode']=='detached'and oldSeedSpawn['javaExit']==0 and oldSeedSpawn['bind']['seed']==seed and oldSeedSpawn['bind']['index']==a.index
+        assert oldSeedSpawn['dimensions']==sorted(DIMS)and oldSeedSpawn['dimensionQueries']==sorted(DIMS)and sha(base.parent/'native.log')==oldSeedSpawn['rawSHA']
+        donor=(base.parent/'RecoveryBadlandsSynthetic').resolve(strict=True);assert donor.is_relative_to(W)and not run.is_relative_to(donor)
+        donorBefore=tree(donor);oldRoot=oldSeedSpawn['root'];oldFoot=oldSeedSpawn['footprint'];assert donorBefore==oldSeedSpawn['worldFiles']and len(oldFoot)>0
+        assert absent(donor,oldFoot)==oldSeedSpawn['virgin'] and oldSeedSpawn['virgin']['allAbsent']
     with socket.socket()as s:s.bind(('127.0.0.1',a.port))
     run.mkdir();world=run/'RecoveryBadlandsSynthetic'
-    if a.mode in ('physical','cold'):
+    if donor is not None:
         # Reuse only the closed predecessor's spawn preparation. The actual
         # footprint/POI/entity slots must still be entirely virgin for physical.
         # Never copy or force a prebuilt target, and never open the donor itself.
         shutil.copytree(donor,world,ignore=shutil.ignore_patterns('session.lock'))
         assert tree(world)==donorBefore
         if a.mode=='physical':assert absent(world,prior['footprint'])['allAbsent']
+        if oldFoot:assert absent(world,oldFoot)['allAbsent']
 
     (run/'mods').mkdir();(run/'mods/Production.jar').symlink_to(a.production);(run/'mods/Observer.jar').symlink_to(a.observer);(run/'libraries').symlink_to(forge/'libraries')
     (run/'config').mkdir();(run/'config/fml.toml').write_text('versionCheck=false\n')
@@ -80,7 +92,7 @@ def main():
     if a.profile_native:cmd[1:1]=['-XX:FlightRecorderOptions=stackdepth=192','-XX:StartFlightRecording=name=RiftstrataPrivateQA,settings=profile,disk=true,maxsize=48m,dumponexit=true,filename=native-qa.jfr']
     if a.mode=='cold':cmd += [f'-Drecovery.cx={prior["root"][0]}',f'-Drecovery.cz={prior["root"][1]}']
     cmd+=['@libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt','nogui']
-    (run/'input.json').write_text(json.dumps(dict(bind=bind,mode=a.mode,profiledSeparately=a.profile_native,closedSpawnPreparationReused=a.mode!='detached',freshTargetSlotCount=prior['virginSlots']['checked'] if a.mode=='physical' and 'virginSlots' in prior else (len(prior['footprint'])*3 if a.mode=='physical' else None),prior=a.prior_sha,witnessSHA=a.witnesses_sha,heap=a.heap_mib,forgeArgsSHA=sha(args),javaSHA=a.java_sha),indent=2)+'\n')
+    (run/'input.json').write_text(json.dumps(dict(bind=bind,mode=a.mode,profiledSeparately=a.profile_native,closedSpawnPreparationReused=donor is not None,crossVersionSpawnOnlyDonor=a.detached_spawn_sha,freshTargetSlotCount=prior['virginSlots']['checked'] if a.mode=='physical' and 'virginSlots' in prior else (len(prior['footprint'])*3 if a.mode=='physical' else None),prior=a.prior_sha,witnessSHA=a.witnesses_sha,heap=a.heap_mib,forgeArgsSHA=sha(args),javaSHA=a.java_sha),indent=2)+'\n')
     started=time.monotonic();proc=subprocess.Popen(cmd,cwd=run,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,start_new_session=True)
     (run/'owned-java-child.json').write_text(json.dumps(dict(pid=proc.pid,bind=bind)))
     q=queue.Queue(maxsize=4096)
@@ -163,13 +175,13 @@ def main():
     virgin=absent(world,foot)if a.mode=='detached'and foot else None
     hold=any('RECOVERY_QA HOLD 'in l or 'RECOVERY_QA SELECTED_HOLD 'in l for l in lines)
     if a.mode=='detached':
-        passed=clean and not hold and len(det)==1 and bool(prefix and prefix['exact']and prefix['selected']==root)and bool(virgin and virgin['allAbsent'])
+        passed=(oldRoot is None or (oldRoot==root and sorted(map(tuple,oldFoot))==foot and absent(donor,foot)['allAbsent']))and clean and not hold and len(det)==1 and bool(prefix and prefix['exact']and prefix['selected']==root)and bool(virgin and virgin['allAbsent'])
     else:
         actual=[m for l in lines if(m:=re.search(r'ACTUAL_ROOT root=(-?\d+),(-?\d+) digest=([a-f0-9]{64}) pieces=(\d+)$',l))]
         full=[tuple(map(int,m.groups()))for l in lines if(m:=re.search(r'RECOVERY_QA FULL chunk=(-?\d+),(-?\d+)$',l))]
         watched=compare(run/'witnesses.tsv',raw,wcount)
         passed=clean and not hold and len(actual)==1 and list(map(int,actual[0].groups()[:2]))==prior['root'] and actual[0][3]==prior['digest'] and str(actual[0][4])==str(prior['pieceCount']) and foot==sorted(map(tuple,prior['footprint'])) and sorted(full)==foot and watched['passed'] and wcount>0 and any('NATIVE_FOOTPRINT_COMPLETE' in l for l in lines)
         if a.mode=='physical':passed=passed and bool(prefix and prefix['exact'] and prefix['selected']==root)
-    receipt=dict(bind=bind,mode=a.mode,clean=clean,passed=bool(passed),root=root,digest=digest,pieceCount=int(det[0][3])if len(det)==1 else prior.get('pieceCount')if prior else None,footprint=foot,selection=prefix,virgin=virgin,witnessSHA=a.witnesses_sha,witnessAudit=watched,priorSHA=a.prior_sha,worldFiles=tree(world),donorUnchanged=unchanged,javaExit=rc,eof=eof,forces=forces,dimensionQueries=sorted(force),dimensions=sorted(dims),rawSHA=sha(raw),stalledProcessThreadDumps=dumpCount,wallTimeSeconds=wall,memory=dict(scope='Owned headless physical diagnostic; no client or matched performance claim',samples=samples,observedPeakHWMKiB=max((r['VmHWMKiB']for r in samples if 'VmHWMKiB'in r),default=None)),scope='Native detached or controlled spectator footprint and explicit reviewed witnesses only; no survival or full source coverage claim.')
+    receipt=dict(bind=bind,closedSpawnOnlyDonorSHA=a.detached_spawn_sha,mode=a.mode,clean=clean,passed=bool(passed),root=root,digest=digest,pieceCount=int(det[0][3])if len(det)==1 else prior.get('pieceCount')if prior else None,footprint=foot,selection=prefix,virgin=virgin,witnessSHA=a.witnesses_sha,witnessAudit=watched,priorSHA=a.prior_sha,worldFiles=tree(world),donorUnchanged=unchanged,javaExit=rc,eof=eof,forces=forces,dimensionQueries=sorted(force),dimensions=sorted(dims),rawSHA=sha(raw),stalledProcessThreadDumps=dumpCount,wallTimeSeconds=wall,memory=dict(scope='Owned headless physical diagnostic; no client or matched performance claim',samples=samples,observedPeakHWMKiB=max((r['VmHWMKiB']for r in samples if 'VmHWMKiB'in r),default=None)),scope='Native detached or controlled spectator footprint and explicit reviewed witnesses only; no survival or full source coverage claim.')
     (run/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print('RECOVERY_RECEIPT',receipt['passed'],receipt['clean'],receipt['root'],sha(run/'receipt.json'));return 0 if passed else 2
 if __name__=='__main__':raise SystemExit(main())
