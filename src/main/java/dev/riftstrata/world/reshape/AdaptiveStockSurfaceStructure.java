@@ -25,7 +25,7 @@ public final class AdaptiveStockSurfaceStructure extends Structure {
     private static final RegistryObject<StructureType<AdaptiveStockSurfaceStructure>> TYPE=TYPES.register("adaptive_stock_surface",()->()->CODEC);
     private final Holder<StructureTemplatePool> startPool;private final AdaptiveSurfacePiece.Family family;
     private AdaptiveStockSurfaceStructure(StructureSettings s,Holder<StructureTemplatePool> p,String name){super(s);startPool=p;family=AdaptiveSurfacePiece.Family.parse(name);
-        if(family==AdaptiveSurfacePiece.Family.FARM||family==AdaptiveSurfacePiece.Family.WATCHTOWER)throw new IllegalArgumentException("use original dedicated surface kind");}
+        if(!Set.of(AdaptiveSurfacePiece.Family.GATE,AdaptiveSurfacePiece.Family.DECLINING,AdaptiveSurfacePiece.Family.CURSED,AdaptiveSurfacePiece.Family.LOST).contains(family))throw new IllegalArgumentException("use original dedicated surface kind");}
     public static void register(IEventBus bus){TYPES.register(bus);}
     @Override public StructureType<?> type(){return TYPE.get();}
     public String nativeFamily(){return family.name;}
@@ -84,6 +84,18 @@ public final class AdaptiveStockSurfaceStructure extends Structure {
         for(var e:new TreeMap<>(Map.of("minecraft:villages",9,"minecraft:ruined_portals",5,"minecraft:pillager_outposts",8)).entrySet()){
             var verdict=survey.checkStock(e.getKey(),protection.searchBounds(),e.getValue(),protection::relation);
             if(verdict!=NativeStructureProtection.Verdict.CLEAR)return verdict==NativeStructureProtection.Verdict.CONFLICT?Plan.absent():Plan.unknown();
+        }
+        String family=plan.piece().nativeFamily();
+        String own=switch(family){case "far_rift_gate"->"riftstrata:far_rift_gate";case "watchtower"->"riftstrata:ancient_watchtowers";case "abandoned_farm"->"riftstrata:abandoned_farm";default->"riftstrata:long_night_villages";};
+        var higher=new TreeMap<String,Integer>();
+        if(!family.equals("far_rift_gate"))higher.putAll(Map.of("riftstrata:wild_badlands_settlement",15,"riftstrata:ancient_waystations",8,"riftstrata:far_rift_gate",6));
+        if(own.equals("riftstrata:long_night_villages"))higher.putAll(Map.of("riftstrata:corruption_rift",8,"riftstrata:crimson_nest",8));
+        if(family.equals("watchtower")||family.equals("abandoned_farm"))higher.put("riftstrata:long_night_villages",8);
+        if(family.equals("abandoned_farm"))higher.putAll(Map.of("riftstrata:ancient_watchtowers",3,"riftstrata:shallow_library",8,"riftstrata:expansion_prison",8,
+                "riftstrata:full_ice_temple",8,"riftstrata:shallow_ice_temple",8,"riftstrata:expansion_corrupt_altar",8));
+        for(var e:higher.entrySet()){
+            var result=survey.checkDirected(own,e.getKey(),protection.searchBounds(),e.getValue(),plan.logicalBoxes(),protection::relation,NativeStructureProtection::knownDirected);
+            if(result!=NativeStructureProtection.Verdict.CLEAR)return result==NativeStructureProtection.Verdict.CONFLICT?Plan.absent():Plan.unknown();
         }
         return plan;
     }

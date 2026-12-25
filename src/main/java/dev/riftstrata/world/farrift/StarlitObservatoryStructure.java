@@ -78,34 +78,15 @@ public final class StarlitObservatoryStructure extends Structure {
     public static void register(IEventBus bus){TYPES.register(bus);}
     @Override public StructureType<?> type(){return TYPE.get();}
 
-    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
+    public dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan nativePlan(GenerationContext c,net.minecraft.world.level.chunk.ChunkGeneratorStructureState confined){
         if(!(c.chunkGenerator() instanceof NoiseBasedChunkGenerator generator)||!generator.stable(FAR_RIFT)||!pool.is(POOL))
-            return Optional.empty();
-        // Project the compact deck to the surface block, without a terrain adapter.
+            return new dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan(dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Status.UNKNOWN,null,null,null);
         var anchor=new BlockPos(c.chunkPos().getMiddleBlockX(),0,c.chunkPos().getMiddleBlockZ());
-        var layout=JigsawPlacement.addPieces(c,pool,Optional.empty(),1,anchor,false,
-            Optional.of(Heightmap.Types.WORLD_SURFACE_WG),32);
-        if(layout.isEmpty())return Optional.empty();
-        var stub=layout.get();
-        var biome=c.chunkGenerator().getBiomeSource().getNoiseBiome(QuartPos.fromBlock(stub.position().getX()),
-            QuartPos.fromBlock(stub.position().getY()),QuartPos.fromBlock(stub.position().getZ()),c.randomState().sampler());
-        if(biome.unwrapKey().filter(k->BIOMES.contains(k.location().toString())).isEmpty()||!c.validBiome().test(biome))return Optional.empty();
-        var builder=stub.getPiecesBuilder();
-        var pieces=builder.build().pieces();
-        if(pieces.size()!=1||!(pieces.get(0) instanceof PoolElementStructurePiece root)
-            ||root.getElement().getClass()!=SinglePoolElement.class
-            ||!CollapsedPalaceStructure.matches(root.getBoundingBox(),root.getPosition(),root.getRotation()))return Optional.empty();
-        var p=root.getPosition();
-        if(p.getY()<c.heightAccessor().getMinBuildHeight()+8 || p.getY()+15>=c.heightAccessor().getMaxBuildHeight())
-            return Optional.empty();
-        if(!stockNeighbors(c)||reserved(c.seed(),c.chunkPos(),COURT)||reserved(c.seed(),c.chunkPos(),GATE)
-            ||terrain(p,root.getRotation(),(x,z)->generator.getBaseColumn(x,z,c.heightAccessor(),c.randomState()))!=Terrain.CLEAR)
-            return Optional.empty();
-        var templateId=canonicalTemplate(root,c.registryAccess());
-        if(templateId.isEmpty())return Optional.empty();
-        var template=c.structureTemplateManager().get(templateId.get());
-        if(template.isEmpty()||!authoredFootprint(template.get().save(new CompoundTag()),templateId.get().equals(SCREENED)))return Optional.empty();
-        return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
+        var selected=JigsawPlacement.addPieces(c,pool,Optional.empty(),1,anchor,false,Optional.of(Heightmap.Types.WORLD_SURFACE_WG),32);
+        return dev.riftstrata.world.reshape.AdaptiveFloatingSites.plan(c,selected,"riftstrata:far_rift/sites/starlit_observatory",confined);
+    }
+    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
+        return dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.stub(nativePlan(c,null));
     }
 
 
