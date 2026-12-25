@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Read the official Forge 47.3.0 mapped classfiles. Does not load Java or bootstrap Forge."""
+import argparse, struct, zipfile
+from pathlib import Path
+class Reader:
+    def __init__(self,data): self.b=memoryview(data);self.i=0
+    def take(self,n):
+        out=self.b[self.i:self.i+n];self.i+=n
+        if len(out)!=n:raise ValueError("short classfile")
+        return bytes(out)
+    def u(self,n):return int.from_bytes(self.take(n),'big')
+class Klass:
+    def __init__(self,data):
+        r=Reader(data)
+        assert r.u(4)==0xcafebabe
+        r.take(4);n=r.u(2);cp=[None]*n;i=1
+        while i<n:
+            t=r.u(1)
+            if t==1:cp[i]=r.take(r.u(2)).decode('utf-8','replace')
+            elif t in (3,4):r.take(4)
+            elif t in (5,6):r.take(8);i+=1
+            elif t in (7,8,16,19,20):cp[i]=(t,r.u(2))
+            elif t in (9,10,11,12,17,18):cp[i]=(t,r.u(2),r.u(2))
+            elif t==15:r.take(3)
+            else:raise ValueError(t)
+            i+=1
+        self.cp=cp;r.take(4);self.parent=cp[cp[r.u(2)][1]]
+        r.take(2*r.u(2));self.methods={}
+        for group in (0,1):
+            for _ in range(r.u(2)):
+                flags=r.u(2);name=cp[r.u(2)];desc=cp[r.u(2)];code=b''
+                for _ in range(r.u(2)):
+                    attr=cp[r.u(2)];raw=r.take(r.u(4))
+                    if attr=='Code':
+                        x=Reader(raw);x.take(4);code=x.take(x.u(4))
+                if group:self.methods[name,desc]=(flags,code)
+    def calls(self,name,desc):
+        code=self.methods[name,desc][1];p=0;out=[]
+        while p<len(code):
+            op=code[p];anchor=p;p+=1
+            if op in (0xb6,0xb7,0xb8,0xb9):
+                idx=int.from_bytes(code[p:p+2],'big');_,cl,nt=self.cp[idx]
+                _,n,d=self.cp[nt];out.append((self.cp[self.cp[cl][1]],self.cp[n],self.cp[d]))
+            if op==0xaa or op==0xab:
+                p+=(4-p%4)%4;p+=4
+                if op==0xaa:
+                    a,b=struct.unpack_from('>ii',code,p);p+=8+4*(b-a+1)
+                else:
+                    n=struct.unpack_from('>i',code,p)[0];p+=4+8*n
+            elif op==0xc4:p+=5 if code[p]==0x84 else 3
+            elif op in (0x10,0x12,0xa9,0xbc) or 0x15<=op<=0x19 or 0x36<=op<=0x3a:p+=1
+            elif op in (0x11,0x13,0x14,0x84,0xbb,0xbd,0xc0,0xc1,0xc6,0xc7) or 0x99<=op<=0xa8 or 0xb2<=op<=0xb8:p+=2
+            elif op==0xc5:p+=3
+            elif op in (0xb9,0xba,0xc8,0xc9):p+=4
+            if p<=anchor or p>len(code):raise ValueError("invalid bytecode offset")
+        return out
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('mapped_jar',type=Path);args=ap.parse_args()
+    with zipfile.ZipFile(args.mapped_jar) as z:
+        inv='net/minecraft/world/inventory/';item='net/minecraft/world/item/';P='Lnet/minecraft/world/entity/player/Player;';I='L'+item+'ItemStack;';T='Lnet/minecraft/nbt/CompoundTag;'
+        def cls(p):return Klass(z.read(p+'.class'))
+        slot=cls(inv+'Slot');result=cls(inv+'MerchantResultSlot');menu=cls(inv+'MerchantMenu')
+        offer=cls(item+'trading/MerchantOffer');stack=cls(item+'ItemStack')
+        assert result.parent==inv+'Slot'
+        pick=('mayPickup','('+P+')Z');quick=('quickMoveStack','('+P+'I)'+I)
+        assert pick in slot.methods and pick not in result.methods and ('getItem','()'+I) in slot.methods
+        assert ('<init>','('+T+')V') in offer.methods and ('createTag','()'+T) in offer.methods
+        assert ('save','('+T+')'+T) in stack.methods
+        calls=menu.calls(*quick)
+        move=[i for i,(_,n,_) in enumerate(calls) if n=='moveItemStackTo']
+        take=[i for i,(_,n,_) in enumerate(calls) if n=='onTake']
+        assert move and take and min(move)<max(take)
+        tcalls=result.calls('onTake','('+P+I+')V')
+        assert any(cl==item+'trading/MerchantOffer' and n=='take' for cl,n,_ in tcalls)
+        normal=cls(inv+'AbstractContainerMenu')
+        assert any(any(n=='mayPickup' for _,n,_ in normal.calls(*m)) for m in normal.methods if m[0]=='doClick')
+    print('PASS actual mapped Forge bytecode: inherited mayPickup and vanilla doClick; quickMoveStack moves before onTake; MerchantOffer.take consumes; native price/stock copy ABI. Static binary evidence only.')
+if __name__=='__main__':main()
