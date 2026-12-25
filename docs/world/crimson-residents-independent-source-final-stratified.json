@@ -1,0 +1,143 @@
+{
+  "scope": "Independent source-only finite native roster and conservative same-level bypass recheck after final stratified art; no native spawn/combat/survival claimed.",
+  "variants": [
+    {
+      "sourceSHA": "e43bc3699eeade5d513a835f2ea3b45e05177fa668bb166547172249d9f3f1b3",
+      "typedRows": 77388,
+      "nativeSourceResidents": 10,
+      "actualBodyDimensions": {
+        "riftstrata:crimson_hunter": [
+          0.9,
+          0.91
+        ],
+        "riftstrata:corpse_dog": [
+          0.91,
+          0.76
+        ]
+      },
+      "phaseCount": 10240,
+      "layers": [
+        {
+          "y": 85,
+          "realSupportedCells": 1682,
+          "afterBlocking": 1535,
+          "bypassLadderToLadderAndEachToRewardMoves": [
+            208,
+            65,
+            145
+          ]
+        },
+        {
+          "y": 69,
+          "realSupportedCells": 2246,
+          "afterBlocking": 2084,
+          "bypassLadderToLadderAndEachToRewardMoves": [
+            162,
+            55,
+            117
+          ]
+        },
+        {
+          "y": 53,
+          "realSupportedCells": 1622,
+          "afterBlocking": 1472,
+          "bypassLadderToLadderAndEachToRewardMoves": [
+            148,
+            102,
+            48
+          ]
+        },
+        {
+          "y": 37,
+          "realSupportedCells": 1560,
+          "afterBlocking": 1412,
+          "bypassLadderToLadderAndEachToRewardMoves": [
+            122,
+            83,
+            41
+          ]
+        },
+        {
+          "y": 21,
+          "realSupportedCells": 2325,
+          "afterBlocking": 2163,
+          "bypassLadderToLadderAndEachToRewardMoves": [
+            94,
+            83,
+            27
+          ]
+        }
+      ],
+      "scope": "Source-only actual NBT and discrete supported bypass geometry; no runtime spawn or trace/survival claim"
+    },
+    {
+      "sourceSHA": "002c1012dfd3bb7e02c5be0b5d0887692946091e067a79e5dcf2932d3b9444fe",
+      "typedRows": 77184,
+      "nativeSourceResidents": 10,
+      "actualBodyDimensions": {
+        "riftstrata:crimson_hunter": [
+          0.9,
+          0.91
+        ],
+        "riftstrata:corpse_dog": [
+          0.91,
+          0.76
+        ]
+      },
+      "phaseCount": 10240,
+      "layers": [
+        {
+          "y": 85,
+          "realSupportedCells": 1666,
+          "afterBlocking": 1513,
+          "bypassLadderToLadderAndEachToRewardMoves": [
+            210,
+            65,
+            147
+          ]
+        },
+        {
+          "y": 69,
+          "realSupportedCells": 2203,
+          "afterBlocking": 2041,
+          "bypassLadderToLadderAndEachToRewardMoves": [
+            156,
+            53,
+            117
+          ]
+        },
+        {
+          "y": 53,
+          "realSupportedCells": 1628,
+          "afterBlocking": 1474,
+          "bypassLadderToLadderAndEachToRewardMoves": [
+            130,
+            102,
+            48
+          ]
+        },
+        {
+          "y": 37,
+          "realSupportedCells": 1559,
+          "afterBlocking": 1412,
+          "bypassLadderToLadderAndEachToRewardMoves": [
+            122,
+            83,
+            41
+          ]
+        },
+        {
+          "y": 21,
+          "realSupportedCells": 2309,
+          "afterBlocking": 2147,
+          "bypassLadderToLadderAndEachToRewardMoves": [
+            96,
+            83,
+            27
+          ]
+        }
+      ],
+      "scope": "Source-only actual NBT and discrete supported bypass geometry; no runtime spawn or trace/survival claim"
+    }
+  ]
+}
