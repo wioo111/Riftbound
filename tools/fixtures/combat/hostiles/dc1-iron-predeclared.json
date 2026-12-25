@@ -1,0 +1,63 @@
+{
+  "scope": "Predeclared controlled native combat suite; this is an input plan, no run/results/coverage claim.",
+  "productionSource": "dc1fc78d32bba87d36fcfaa9d1c6895abc05c5ebb7a9a32fe60aef92c9ae16eb",
+  "productionSHA": "cac704f0c2c01b0beb47a12b38c0152a7eda99888ec416469c8e17cc29f14a86",
+  "officialReceiptSHA": "220dfb565390e8ceaee706a5abd11148024c064af7d2f3a7c837c81744af4442",
+  "observerSourceCommit": "990bd7278e8b65b7aa6eca02502da8de632eb4b5d464d29d0527355b99c3c9e7",
+  "seed": 3332026,
+  "difficulty": "normal",
+  "armor": "unenchant iron",
+  "dayTime": 18000,
+  "mode": "iron",
+  "windows": {
+    "dry_age_max": 300,
+    "wet_age_max": 245,
+    "case_prepare_ticks": 35,
+    "stop_health_HP": 5,
+    "initial_prepare_ticks": 80
+  },
+  "cohorts": {
+    "dry_active": [
+      "wendigo",
+      "wraith",
+      "coffin_revenant",
+      "werewolf",
+      "mimic",
+      "night_hag",
+      "shriek_wraith",
+      "rift_hound",
+      "void_eel",
+      "lost_sentinel",
+      "court_guard",
+      "copper_sentinel",
+      "silent_miner",
+      "bell_keeper",
+      "iron_mask_prisoner",
+      "ash_feather_hunter",
+      "acid_beetle",
+      "stele_bearer",
+      "lampless_watchman",
+      "bone_stitcher",
+      "red_clad_ghost",
+      "corpse_dog",
+      "crag_burrower",
+      "corrosion_wing",
+      "crimson_hunter"
+    ],
+    "dry_passive": [
+      "star_deer",
+      "crystal_butterfly",
+      "floating_whale",
+      "rock_shell",
+      "ruin_scavenger",
+      "blood_sac_crawler"
+    ],
+    "wet_all": [
+      "drowner",
+      "lantern_jelly",
+      "abyss_stalker",
+      "wreck_hermit"
+    ]
+  },
+  "scopeDetail": "Dry uses private native flat no-structures and actual enabled AI, wet uses original normal native seed and private filled tank; neither is a naturally discovered creature. Passive entries 7 receive ordinary non-hostility observation; conditional entries 8 require source-triggered follow-up if no hit; all-case false completeness prohibited. Native genuine shield, kill/drop/pickup and empowered weapon separate later. Any HOLD retains raw and append-only completed rows; exact unexecuted continuation may not remove the failed row."
+}
