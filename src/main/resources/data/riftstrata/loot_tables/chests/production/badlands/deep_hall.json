@@ -63,6 +63,15 @@
           "name": "riftstrata:ash_oath_sword"
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "riftstrata:old_king_seal"
+        }
+      ]
     }
   ]
 }

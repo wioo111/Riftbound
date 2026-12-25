@@ -1741,5 +1741,45 @@
         "attenuation_distance": 12
       }
     ]
+  },
+  "badlands.wind": {
+    "sounds": [
+      "riftstrata:badlands/wind"
+    ]
+  },
+  "badlands.bell": {
+    "sounds": [
+      "riftstrata:badlands/bell"
+    ]
+  },
+  "badlands.chain": {
+    "sounds": [
+      "riftstrata:badlands/chain"
+    ]
+  },
+  "badlands.creak": {
+    "sounds": [
+      "riftstrata:badlands/creak"
+    ]
+  },
+  "badlands.drip": {
+    "sounds": [
+      "riftstrata:badlands/drip"
+    ]
+  },
+  "badlands.step": {
+    "sounds": [
+      "riftstrata:badlands/step"
+    ]
+  },
+  "badlands.latch": {
+    "sounds": [
+      "riftstrata:badlands/latch"
+    ]
+  },
+  "badlands.stone": {
+    "sounds": [
+      "riftstrata:badlands/stone"
+    ]
   }
 }

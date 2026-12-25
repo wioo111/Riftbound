@@ -31,6 +31,7 @@ for i,c in enumerate(index['containers']):
     name='deep_hall' if c['block']==[110,10,8] else f'cache_{i}'
     pools=[pool('minecraft:'+item,count) for item,count in c['sample_items']]
     pools.append(pool('riftstrata:'+reward,n))
+    if name=='deep_hall':pools.append(pool('riftstrata:old_king_seal',1))
     files[name+'.json']=json.dumps({'type':'minecraft:chest','pools':pools},indent=2)+'\n'
 assert len(files)==17 and len(index['containers'])==26
 if '--check' in sys.argv:
@@ -39,4 +40,5 @@ else:
     out.mkdir(parents=True,exist_ok=True)
     for name,val in files.items():(out/name).write_text(val)
 assert {p.name for p in out.glob('*.json')}==set(files)
+assert (R/'src/main/resources/assets/riftstrata/models/item/old_king_seal.json').is_file()
 print(f'BADLANDS_LOOT {len(files)} source-linked tables, 9 original references, 26 unique containers')

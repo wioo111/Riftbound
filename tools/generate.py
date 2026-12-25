@@ -32,3 +32,6 @@ subprocess.run([sys.executable,str(tools/'generate_dungeon_room_variants.py'),'-
 
 # Player-tested route reward layer; never edits vanilla tables or world state.
 subprocess.run([sys.executable,str(tools/"exploration_reward_loot.py"),"--apply"],env=env,check=True)
+
+# Exact published Badlands production reward overlay.
+subprocess.run([sys.executable,str(tools/"generate_badlands_rewards.py")],env=env,check=True)

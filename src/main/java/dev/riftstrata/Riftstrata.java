@@ -68,6 +68,7 @@ public final class Riftstrata {
     private static RegistryObject<SoundEvent> tone(String id) {
         return SOUNDS.register(id,()->SoundEvent.createVariableRangeEvent(new ResourceLocation(ID,id)));
     }
+    static { for(String cue : java.util.List.of("wind","bell","chain","creak","drip","step","latch","stone"))tone("badlands."+cue); }
     public static final Arrival ENTER_FROST = new Arrival("frost",tone("arrival_frost"),
         net.minecraft.core.particles.ParticleTypes.SNOWFLAKE,36,
         Arrival.Shape.ICE, Arrival.Response.BRACE, () -> net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 5);
@@ -185,7 +186,8 @@ public final class Riftstrata {
         dev.riftstrata.moon.MoonContent.register(bus);
         dev.riftstrata.world.badlands.BadlandsProductionTown.register(bus);
         dev.riftstrata.world.badlands.BadlandsProductionPiece.register(bus);
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(dev.riftstrata.world.badlands.BadlandsProductionWitness.class);
+        dev.riftstrata.world.abyss.MarineAdaptivePiece.register(bus);
+        dev.riftstrata.world.abyss.MarineFreshSettlement.register(bus);
         dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.register(bus);
         dev.riftstrata.world.reshape.AdaptiveSurfacePiece.register(bus);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(dev.riftstrata.world.reshape.AdaptiveSurfaceWitness.class);
