@@ -1,0 +1,954 @@
+{
+  "scope": "source-only court precinct; native integration and survival pending",
+  "stats": {
+    "typedRows": 328244,
+    "occupiedBounds": [
+      [
+        -72,
+        92
+      ],
+      [
+        -8,
+        44
+      ],
+      [
+        -58,
+        91
+      ]
+    ],
+    "standing": 15505,
+    "newCaches": 16,
+    "newNativeResidents": 16,
+    "oldWeightedCombinations": 16
+  },
+  "modules": [
+    {
+      "asset": "riftstrata:reshape/royal_court/processional_rotunda",
+      "offset": [
+        -18,
+        29,
+        -52
+      ],
+      "size": [
+        61,
+        16,
+        34
+      ],
+      "rows": 31076,
+      "actors": [
+        {
+          "id": "riftstrata:court_guard",
+          "feet": [
+            12,
+            32,
+            -35
+          ]
+        },
+        {
+          "id": "riftstrata:lost_sentinel",
+          "feet": [
+            3,
+            32,
+            -29
+          ]
+        }
+      ],
+      "caches": {
+        "processional offering reserve": [
+          -9,
+          32,
+          -37
+        ],
+        "ritual archive chest": [
+          33,
+          32,
+          -37
+        ]
+      },
+      "nodes": {
+        "resident_court_guard(12, -35)": [
+          12,
+          32,
+          -35
+        ],
+        "resident_lost_sentinel(3, -29)": [
+          3,
+          32,
+          -29
+        ],
+        "north stair mouth": [
+          12,
+          32,
+          -52
+        ],
+        "south old tower": [
+          12,
+          32,
+          -19
+        ],
+        "west barracks": [
+          -18,
+          32,
+          -35
+        ],
+        "east archivum": [
+          42,
+          32,
+          -35
+        ]
+      },
+      "sha256": "72b26ed8b7e651642935b42b6ad2c6d77f27c3888f000b4b9bf7a3dfe2854c5a"
+    },
+    {
+      "asset": "riftstrata:reshape/royal_court/western_guard_quarters",
+      "offset": [
+        -72,
+        29,
+        -57
+      ],
+      "size": [
+        44,
+        11,
+        51
+      ],
+      "rows": 23760,
+      "actors": [
+        {
+          "id": "riftstrata:court_guard",
+          "feet": [
+            -50,
+            32,
+            -31
+          ]
+        },
+        {
+          "id": "riftstrata:iron_mask_prisoner",
+          "feet": [
+            -61,
+            32,
+            -24
+          ]
+        }
+      ],
+      "caches": {
+        "barrack stores": [
+          -63,
+          32,
+          -31
+        ],
+        "weapon repair stores": [
+          -37,
+          32,
+          -21
+        ]
+      },
+      "nodes": {
+        "resident_court_guard(-50, -31)": [
+          -50,
+          32,
+          -31
+        ],
+        "resident_iron_mask_prisoner(-61, -24)": [
+          -61,
+          32,
+          -24
+        ],
+        "outer watch road": [
+          -50,
+          32,
+          -57
+        ],
+        "drill lane": [
+          -50,
+          32,
+          -7
+        ],
+        "central court": [
+          -29,
+          32,
+          -35
+        ]
+      },
+      "sha256": "d1e9f29eec2f40ab6705542f4abe01d0c3e71544c14de61f9c71f5c0c11f2821"
+    },
+    {
+      "asset": "riftstrata:reshape/royal_court/eastern_archivum",
+      "offset": [
+        53,
+        28,
+        -58
+      ],
+      "size": [
+        40,
+        16,
+        54
+      ],
+      "rows": 32456,
+      "actors": [
+        {
+          "id": "riftstrata:lost_sentinel",
+          "feet": [
+            72,
+            32,
+            -30
+          ]
+        },
+        {
+          "id": "riftstrata:lampless_watchman",
+          "feet": [
+            76,
+            32,
+            -13
+          ]
+        }
+      ],
+      "caches": {
+        "chart store": [
+          60,
+          32,
+          -35
+        ],
+        "upper royal records": [
+          72,
+          37,
+          -46
+        ]
+      },
+      "nodes": {
+        "resident_lost_sentinel(72, -30)": [
+          72,
+          32,
+          -30
+        ],
+        "resident_lampless_watchman(76, -13)": [
+          76,
+          32,
+          -13
+        ],
+        "outer library landing": [
+          72,
+          32,
+          -58
+        ],
+        "archive balcony": [
+          72,
+          37,
+          -42
+        ],
+        "west procession": [
+          53,
+          32,
+          -35
+        ],
+        "tribunal route": [
+          72,
+          32,
+          -5
+        ]
+      },
+      "sha256": "ba4f5a39c06fd6c4ae510b3105fd897a3e004ef9ba63703c227611d5295238c8"
+    },
+    {
+      "asset": "riftstrata:reshape/royal_court/western_foundry_aqueduct",
+      "offset": [
+        -72,
+        14,
+        5
+      ],
+      "size": [
+        43,
+        18,
+        38
+      ],
+      "rows": 28332,
+      "actors": [
+        {
+          "id": "riftstrata:iron_mask_prisoner",
+          "feet": [
+            -57,
+            17,
+            35
+          ]
+        },
+        {
+          "id": "riftstrata:court_guard",
+          "feet": [
+            -46,
+            17,
+            32
+          ]
+        }
+      ],
+      "caches": {
+        "foundry alloys": [
+          -61,
+          17,
+          20
+        ],
+        "aqueduct service cache": [
+          -38,
+          17,
+          35
+        ]
+      },
+      "nodes": {
+        "resident_iron_mask_prisoner(-57, 35)": [
+          -57,
+          17,
+          35
+        ],
+        "resident_court_guard(-46, 32)": [
+          -46,
+          17,
+          32
+        ],
+        "upper barracks landing": [
+          -50,
+          25,
+          5
+        ],
+        "bridge one": [
+          -52,
+          17,
+          25
+        ],
+        "bridge two": [
+          -43,
+          17,
+          25
+        ],
+        "lower necropolis": [
+          -50,
+          17,
+          42
+        ]
+      },
+      "sha256": "1ca4254fc0ed5c253e62e7a3507fc461496a26da34d314a5863363070dc2366d"
+    },
+    {
+      "asset": "riftstrata:reshape/royal_court/eastern_tribunal",
+      "offset": [
+        53,
+        14,
+        4
+      ],
+      "size": [
+        40,
+        19,
+        43
+      ],
+      "rows": 30284,
+      "actors": [
+        {
+          "id": "riftstrata:court_guard",
+          "feet": [
+            72,
+            17,
+            28
+          ]
+        },
+        {
+          "id": "riftstrata:lost_sentinel",
+          "feet": [
+            67,
+            17,
+            34
+          ]
+        }
+      ],
+      "caches": {
+        "tribunal treasury": [
+          77,
+          17,
+          43
+        ],
+        "tribunal vigil": [
+          62,
+          17,
+          17
+        ]
+      },
+      "nodes": {
+        "resident_court_guard(72, 28)": [
+          72,
+          17,
+          28
+        ],
+        "resident_lost_sentinel(67, 34)": [
+          67,
+          17,
+          34
+        ],
+        "archive upper": [
+          72,
+          25,
+          4
+        ],
+        "tribunal floor": [
+          72,
+          17,
+          29
+        ],
+        "raised bench left": [
+          61,
+          20,
+          24
+        ],
+        "southern crypt": [
+          72,
+          17,
+          46
+        ]
+      },
+      "sha256": "4f13024e74d9c5a46748fcb21c34454671679f98be986476181de18a2a8f79e0"
+    },
+    {
+      "asset": "riftstrata:reshape/royal_court/southern_crowned_sanctum",
+      "offset": [
+        -18,
+        14,
+        45
+      ],
+      "size": [
+        54,
+        25,
+        47
+      ],
+      "rows": 60310,
+      "actors": [
+        {
+          "id": "riftstrata:court_guard",
+          "feet": [
+            12,
+            17,
+            75
+          ]
+        },
+        {
+          "id": "riftstrata:court_guard",
+          "feet": [
+            1,
+            17,
+            81
+          ]
+        }
+      ],
+      "caches": {
+        "crown sanctuary reserve": [
+          16,
+          20,
+          86
+        ],
+        "sanctum side offering": [
+          25,
+          17,
+          80
+        ]
+      },
+      "nodes": {
+        "resident_court_guard(12, 75)": [
+          12,
+          17,
+          75
+        ],
+        "resident_court_guard(1, 81)": [
+          1,
+          17,
+          81
+        ],
+        "old courtyard stair": [
+          12,
+          27,
+          45
+        ],
+        "west catacomb": [
+          -18,
+          17,
+          70
+        ],
+        "east crypt": [
+          35,
+          17,
+          70
+        ],
+        "southern exit": [
+          12,
+          17,
+          91
+        ],
+        "throne approach": [
+          12,
+          20,
+          84
+        ]
+      },
+      "sha256": "f1fce1b166e93aed1c9e79699e6fd17104470a78896070259a71000d95b465a0"
+    },
+    {
+      "asset": "riftstrata:reshape/royal_court/western_memorial_catacombs",
+      "offset": [
+        -72,
+        -8,
+        52
+      ],
+      "size": [
+        43,
+        35,
+        40
+      ],
+      "rows": 57266,
+      "actors": [
+        {
+          "id": "riftstrata:court_guard",
+          "feet": [
+            -43,
+            1,
+            79
+          ]
+        },
+        {
+          "id": "riftstrata:lost_sentinel",
+          "feet": [
+            -51,
+            1,
+            72
+          ]
+        }
+      ],
+      "caches": {
+        "upper burial offerings": [
+          -55,
+          17,
+          55
+        ],
+        "lower royal burial": [
+          -51,
+          -5,
+          84
+        ]
+      },
+      "nodes": {
+        "resident_court_guard(-43, 79)": [
+          -43,
+          1,
+          79
+        ],
+        "resident_lost_sentinel(-51, 72)": [
+          -51,
+          1,
+          72
+        ],
+        "upper hall": [
+          -51,
+          17,
+          52
+        ],
+        "side royal sanctum": [
+          -30,
+          17,
+          70
+        ],
+        "lower memorial floor": [
+          -49,
+          1,
+          66
+        ],
+        "lower hidden pocket": [
+          -51,
+          -5,
+          81
+        ]
+      },
+      "sha256": "320d427a02b6dacd1161d783103228a285cc38258f06725d1b33210e181de31b"
+    },
+    {
+      "asset": "riftstrata:reshape/royal_court/eastern_royal_crypt",
+      "offset": [
+        44,
+        -8,
+        55
+      ],
+      "size": [
+        49,
+        35,
+        37
+      ],
+      "rows": 60521,
+      "actors": [
+        {
+          "id": "riftstrata:court_guard",
+          "feet": [
+            76,
+            1,
+            79
+          ]
+        },
+        {
+          "id": "riftstrata:lost_sentinel",
+          "feet": [
+            68,
+            1,
+            75
+          ]
+        }
+      ],
+      "caches": {
+        "upper burial offerings": [
+          64,
+          17,
+          58
+        ],
+        "lower royal burial": [
+          68,
+          -5,
+          84
+        ]
+      },
+      "nodes": {
+        "resident_court_guard(76, 79)": [
+          76,
+          1,
+          79
+        ],
+        "resident_lost_sentinel(68, 75)": [
+          68,
+          1,
+          75
+        ],
+        "upper hall": [
+          68,
+          17,
+          55
+        ],
+        "side royal sanctum": [
+          44,
+          17,
+          70
+        ],
+        "lower memorial floor": [
+          70,
+          1,
+          69
+        ],
+        "lower hidden pocket": [
+          68,
+          -5,
+          81
+        ]
+      },
+      "sha256": "7c8154429b8640aa7ec97702d19238f399d82c389502d142f596f2061e8852ff"
+    },
+    {
+      "asset": "riftstrata:reshape/royal_court/old_north_procession",
+      "offset": [
+        11,
+        30,
+        -18
+      ],
+      "size": [
+        3,
+        6,
+        18
+      ],
+      "rows": 324,
+      "actors": [],
+      "caches": {},
+      "nodes": {
+        "entry": [
+          12,
+          32,
+          -1
+        ],
+        "exit": [
+          12,
+          32,
+          -18
+        ]
+      },
+      "sha256": "20bc870420bc3e262defaf25ed013dcc90b78c1bc241112aa3e6454fbc9c232d"
+    },
+    {
+      "asset": "riftstrata:reshape/royal_court/old_south_court",
+      "offset": [
+        11,
+        25,
+        15
+      ],
+      "size": [
+        3,
+        6,
+        30
+      ],
+      "rows": 540,
+      "actors": [],
+      "caches": {},
+      "nodes": {
+        "entry": [
+          12,
+          27,
+          15
+        ],
+        "exit": [
+          12,
+          27,
+          44
+        ]
+      },
+      "sha256": "b512bd7a08f02657b250e19037ccbe245d900a98e84f288505a9d2cf6cdd9629"
+    },
+    {
+      "asset": "riftstrata:reshape/royal_court/rotunda_barracks",
+      "offset": [
+        -28,
+        30,
+        -38
+      ],
+      "size": [
+        10,
+        7,
+        7
+      ],
+      "rows": 450,
+      "actors": [],
+      "caches": {},
+      "nodes": {
+        "entry": [
+          -19,
+          32,
+          -35
+        ],
+        "exit": [
+          -28,
+          32,
+          -35
+        ]
+      },
+      "sha256": "2552b259927973af3d19708c616dc94247f8e8846df4a0d3f18be7862c2b81bf"
+    },
+    {
+      "asset": "riftstrata:reshape/royal_court/rotunda_archive",
+      "offset": [
+        43,
+        30,
+        -38
+      ],
+      "size": [
+        10,
+        7,
+        7
+      ],
+      "rows": 450,
+      "actors": [],
+      "caches": {},
+      "nodes": {
+        "entry": [
+          43,
+          32,
+          -35
+        ],
+        "exit": [
+          52,
+          32,
+          -35
+        ]
+      },
+      "sha256": "f6f3f65f79fa737786a08de2982e8eb31ed248f8f1ca3b866fd47c56755b8680"
+    },
+    {
+      "asset": "riftstrata:reshape/royal_court/barracks_foundry",
+      "offset": [
+        -53,
+        23,
+        -6
+      ],
+      "size": [
+        7,
+        14,
+        11
+      ],
+      "rows": 495,
+      "actors": [],
+      "caches": {},
+      "nodes": {
+        "entry": [
+          -50,
+          32,
+          -6
+        ],
+        "exit": [
+          -50,
+          25,
+          4
+        ]
+      },
+      "sha256": "6c2c93269b27d783c0de7133be21d2efb2898f818e72bc30728308bf8dcf30a4"
+    },
+    {
+      "asset": "riftstrata:reshape/royal_court/archive_tribunal",
+      "offset": [
+        69,
+        23,
+        -4
+      ],
+      "size": [
+        7,
+        14,
+        8
+      ],
+      "rows": 360,
+      "actors": [],
+      "caches": {},
+      "nodes": {
+        "entry": [
+          72,
+          32,
+          -4
+        ],
+        "exit": [
+          72,
+          25,
+          3
+        ]
+      },
+      "sha256": "1bceb4bf150a48a2234cf3e226340b3390901e322d0e6b53e4a5ce7a84b180d6"
+    },
+    {
+      "asset": "riftstrata:reshape/royal_court/foundry_memorial",
+      "offset": [
+        -53,
+        15,
+        43
+      ],
+      "size": [
+        7,
+        7,
+        9
+      ],
+      "rows": 405,
+      "actors": [],
+      "caches": {},
+      "nodes": {
+        "entry": [
+          -50,
+          17,
+          43
+        ],
+        "exit": [
+          -50,
+          17,
+          51
+        ]
+      },
+      "sha256": "a239506505e9145b9e1a499669bcd4df59c6eb2297bede7e921a769321c05dfe"
+    },
+    {
+      "asset": "riftstrata:reshape/royal_court/tribunal_royal_crypt",
+      "offset": [
+        69,
+        15,
+        47
+      ],
+      "size": [
+        7,
+        7,
+        8
+      ],
+      "rows": 360,
+      "actors": [],
+      "caches": {},
+      "nodes": {
+        "entry": [
+          72,
+          17,
+          47
+        ],
+        "exit": [
+          72,
+          17,
+          54
+        ]
+      },
+      "sha256": "6db2ec75801b094fc2f6644514f22f6f00bd5f235fc8757e045e2994e83d6849"
+    },
+    {
+      "asset": "riftstrata:reshape/royal_court/memorial_sanctum",
+      "offset": [
+        -29,
+        15,
+        67
+      ],
+      "size": [
+        11,
+        7,
+        7
+      ],
+      "rows": 495,
+      "actors": [],
+      "caches": {},
+      "nodes": {
+        "entry": [
+          -29,
+          17,
+          70
+        ],
+        "exit": [
+          -19,
+          17,
+          70
+        ]
+      },
+      "sha256": "d6827e0bf99a0402e45a43a89fca16997b2cfc1afede9d45c033398f21bf26ae"
+    },
+    {
+      "asset": "riftstrata:reshape/royal_court/sanctum_royal_crypt",
+      "offset": [
+        36,
+        15,
+        67
+      ],
+      "size": [
+        8,
+        7,
+        7
+      ],
+      "rows": 360,
+      "actors": [],
+      "caches": {},
+      "nodes": {
+        "entry": [
+          36,
+          17,
+          70
+        ],
+        "exit": [
+          43,
+          17,
+          70
+        ]
+      },
+      "sha256": "323705186f7032c69ec85b19c3153713954204c8dcf1667942117ec7300edd04"
+    }
+  ],
+  "outerPorts": [
+    [
+      12,
+      31,
+      -53
+    ],
+    [
+      -50,
+      31,
+      -58
+    ],
+    [
+      72,
+      31,
+      -59
+    ],
+    [
+      12,
+      16,
+      92
+    ]
+  ]
+}
