@@ -7,7 +7,7 @@ from check_abyss import nbt_lite
 surface=(J/'reshape/AdaptiveSurfacePiece.java').read_text();floating=(J/'reshape/AdaptiveFloatingSites.java').read_text()
 assert 'family.floating()'in surface and 'keel(row.pos(),2' in surface and 'keel(p,3' in surface
 assert 'floorless()' in surface and 'family.floating()?Math.min(max,hi+2)' in surface
-assert 'SurfaceRoute.adaptFloating' in floating and 'checkDirected' in floating and 'NativeStructureProtection::knownDirected' in floating
+assert 'SurfaceRoute.adaptFloating' in floating and 'survey.checkHigher' in floating and 'plan.logicalBoxes(),protection::relation' in floating
 assert 'b.maxX()>=-24' in floating and 'original<low?Math.max(low,64):original' in floating
 names={'CollapsedPalaceStructure':'collapsed_palace','LostShipyardStructure':'lost_shipyard','StarlitObservatoryStructure':'starlit_observatory','WhaleSkeletonStructure':'whale_skeleton','SuspendedVillageStructure':'suspended_village','FarRiftRelay':'relay'}
 cfgs={'collapsed_palace':'far_rift/sites/collapsed_palace','lost_shipyard':'far_rift/sites/lost_shipyard','starlit_observatory':'far_rift/sites/starlit_observatory','whale_skeleton':'far_rift/sites/whale_skeleton','suspended_village':'far_rift/sites/suspended_village','relay':'far_rift_relay'}
@@ -57,5 +57,4 @@ for n,source in [('deck_district','deck'),('deck_courtyard_district','deck_court
  expanded[asset]={'rows':len(cells),'sourceRowsPreserved':len(old['blocks']),'residents':4}
 village=(J/'farrift/SuspendedVillageStructure.java').read_text()
 assert 'asset+"_district"' in village and 'new BlockPos(23,12,23)' in village and 'new GenerationStub(stub.position()' in village
-assert 'order.get(i).equals("riftstrata:far_rift_suspended_village")?8:4' in floating
 print(json.dumps({'scope':'actual original weighted source plus two district outputs; static finite owned route only','families':len(names),'originalVariants':len(rows),'expandedVariants':len(expanded),'cases':cases,'assets':rows,'expanded':expanded},indent=2))

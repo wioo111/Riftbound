@@ -87,16 +87,8 @@ public final class AdaptiveStockSurfaceStructure extends Structure {
         }
         String family=plan.piece().nativeFamily();
         String own=switch(family){case "far_rift_gate"->"riftstrata:far_rift_gate";case "watchtower"->"riftstrata:ancient_watchtowers";case "abandoned_farm"->"riftstrata:abandoned_farm";default->"riftstrata:long_night_villages";};
-        var higher=new TreeMap<String,Integer>();
-        if(!family.equals("far_rift_gate"))higher.putAll(Map.of("riftstrata:wild_badlands_settlement",15,"riftstrata:ancient_waystations",8,"riftstrata:far_rift_gate",6));
-        if(own.equals("riftstrata:long_night_villages"))higher.putAll(Map.of("riftstrata:corruption_rift",8,"riftstrata:crimson_nest",8));
-        if(family.equals("watchtower")||family.equals("abandoned_farm"))higher.put("riftstrata:long_night_villages",8);
-        if(family.equals("abandoned_farm"))higher.putAll(Map.of("riftstrata:ancient_watchtowers",3,"riftstrata:shallow_library",8,"riftstrata:expansion_prison",8,
-                "riftstrata:full_ice_temple",8,"riftstrata:shallow_ice_temple",8,"riftstrata:expansion_corrupt_altar",8));
-        for(var e:higher.entrySet()){
-            var result=survey.checkDirected(own,e.getKey(),protection.searchBounds(),e.getValue(),plan.logicalBoxes(),protection::relation,NativeStructureProtection::knownDirected);
-            if(result!=NativeStructureProtection.Verdict.CLEAR)return result==NativeStructureProtection.Verdict.CONFLICT?Plan.absent():Plan.unknown();
-        }
+        var result=survey.checkHigher(own,protection.searchBounds(),plan.logicalBoxes(),protection::relation);
+        if(result!=NativeStructureProtection.Verdict.CLEAR)return result==NativeStructureProtection.Verdict.CONFLICT?Plan.absent():Plan.unknown();
         return plan;
     }
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){return stub(nativePlan(c));}

@@ -34,12 +34,12 @@ final class MarineEntranceRoute {
         }
         if(!entry||!r.is(4,36,8,Blocks.SOUL_SAND))return null;
         for(int y=37;y<=47;y++){var bubble=r.get(4,y,8);
-            if(bubble==null||!bubble.is(Blocks.BUBBLE_COLUMN)||bubble.getValue(BubbleColumnBlock.DRAG_DOWN)||!r.swim(4,y,9))return null;
+            if(bubble==null||!bubble.is(Blocks.BUBBLE_COLUMN)||bubble.getValue(BubbleColumnBlock.DRAG_DOWN)||!r.down(4,y,9))return null;
         }
         // At the normal sea level y48, a swimmer crosses diagonally through signed open headroom into the adjacent down lane.
         // For extended shafts validate both lanes all the way from their new actual sea-surface mouth.
         for(int y=48;y<=top;y++){if(!r.swim(4,y,8))return null;
-            if(!r.swim(4,y,9)&&!(y==top&&r.air(4,y,9)))return null;}
+            if(!r.down(4,y,9)&&!(y==top&&r.air(4,y,9)))return null;}
         for(int z=9;z<=13;z++)if(!r.swim(4,37,z))return null;
         if(!r.swim(4,38,13)||!r.swim(4,39,13)||!r.air(4,40,13)||!r.air(4,41,13))return null;
         return mark; // same tested route reverses through the neighboring upward current
@@ -55,6 +55,8 @@ final class MarineEntranceRoute {
     }
     private boolean air(int x,int y,int z){var s=get(x,y,z);return s!=null&&s.isAir();}
     private boolean is(int x,int y,int z,Block b){var s=get(x,y,z);return s!=null&&s.is(b);}
+    private boolean down(int x,int y,int z){var s=get(x,y,z);return s!=null&&swim(x,y,z)
+        &&(!s.is(Blocks.BUBBLE_COLUMN)||s.getValue(BubbleColumnBlock.DRAG_DOWN));}
     private boolean swim(int x,int y,int z){var s=get(x,y,z);return s!=null&&s.getFluidState().is(FluidTags.WATER)&&s.getFluidState().isSource()
         &&(s.is(Blocks.WATER)||s.is(Blocks.BUBBLE_COLUMN)||s.is(Blocks.SEAGRASS)||s.is(Blocks.TALL_SEAGRASS)||s.is(Blocks.KELP)||s.is(Blocks.KELP_PLANT));}
 }

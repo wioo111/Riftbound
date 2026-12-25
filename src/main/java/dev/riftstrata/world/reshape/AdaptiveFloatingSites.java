@@ -39,16 +39,11 @@ public final class AdaptiveFloatingSites {
             // native safety corridor, including our new exterior footprint.
             if(b.maxX()>=-24&&b.minX()<=24&&b.maxZ()>=-24&&b.minZ()<=24)return AdaptiveStockSurfaceStructure.Plan.absent();
             var plan=AdaptiveStockSurfaceStructure.Plan.complete(c,anchor,body);
-            var order=List.of("riftstrata:far_rift_relay","riftstrata:far_rift_suspended_village","riftstrata:far_rift_collapsed_palace","riftstrata:far_rift_starlit_observatory","riftstrata:far_rift_whale_skeleton","riftstrata:far_rift_lost_shipyard");
             String own=structureId.equals("riftstrata:far_rift_relay")?structureId:"riftstrata:far_rift_"+structureId.substring(structureId.lastIndexOf('/')+1);
-            int rank=order.indexOf(own);if(rank<0)return AdaptiveStockSurfaceStructure.Plan.unknown();
-            if(rank==0)return plan;
             var survey=confined==null?NativeStructureProtection.begin(c):NativeStructureProtection.begin(c,confined);
             var protection=plan.protection();
-            for(int i=0;i<rank;i++){
-                var verdict=survey.checkDirected(own,order.get(i),protection.searchBounds(),order.get(i).equals("riftstrata:far_rift_suspended_village")?8:4,plan.logicalBoxes(),protection::relation,NativeStructureProtection::knownDirected);
-                if(verdict!=NativeStructureProtection.Verdict.CLEAR)return verdict==NativeStructureProtection.Verdict.CONFLICT?AdaptiveStockSurfaceStructure.Plan.absent():AdaptiveStockSurfaceStructure.Plan.unknown();
-            }
+            var verdict=survey.checkHigher(own,protection.searchBounds(),plan.logicalBoxes(),protection::relation);
+            if(verdict!=NativeStructureProtection.Verdict.CLEAR)return verdict==NativeStructureProtection.Verdict.CONFLICT?AdaptiveStockSurfaceStructure.Plan.absent():AdaptiveStockSurfaceStructure.Plan.unknown();
             return plan;
         }catch(RuntimeException unresolved){return AdaptiveStockSurfaceStructure.Plan.unknown();}
     }
