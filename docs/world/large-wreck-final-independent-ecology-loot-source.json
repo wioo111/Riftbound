@@ -1,0 +1,128 @@
+{
+  "scope": "Independent final raw source body/loot audit. No native loot-roll, FULL, combat or survival claim.",
+  "oldSourceSHA": "9a0444c5e380ac45e4663800426fb35d38af559eab719c30d224ad127e87d8e4",
+  "newSourceSHA": "a7ea3f364d28553cc235832bfd295436cafb6c07449a26df5dbc8564788d8f58",
+  "oldBeExact": 23,
+  "oldEntityExact": 6,
+  "oldSourceRows": 39586,
+  "newSourceRows": 39659,
+  "mastPairsExact": 3,
+  "actualDropPools": {
+    "large_wreck_cargo": {
+      "oldPools": 3,
+      "currentPools": 5,
+      "nativeAddedPools": [
+        {
+          "rolls": 1,
+          "entries": [
+            {
+              "type": "minecraft:item",
+              "name": "riftstrata:rusted_iron_parts",
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": {
+                    "type": "minecraft:uniform",
+                    "min": 2,
+                    "max": 4
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rolls": 1,
+          "entries": [
+            {
+              "type": "minecraft:item",
+              "name": "riftstrata:scrap_copper_parts",
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": {
+                    "type": "minecraft:uniform",
+                    "min": 3,
+                    "max": 5
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "actualRawSHA": "53b9f26bbf5b45671c6444d5188a3d7ab5a4189a8f2026223bc1bedc5553042c"
+    },
+    "large_wreck_hidden": {
+      "oldPools": 3,
+      "currentPools": 5,
+      "nativeAddedPools": [
+        {
+          "rolls": 1,
+          "entries": [
+            {
+              "type": "minecraft:item",
+              "name": "riftstrata:glowberry_jam",
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": {
+                    "type": "minecraft:uniform",
+                    "min": 1,
+                    "max": 2
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rolls": 1,
+          "entries": [
+            {
+              "type": "minecraft:item",
+              "name": "riftstrata:crab_chowder"
+            }
+          ]
+        }
+      ],
+      "actualRawSHA": "4e81ee34f61f9310fdf9e89a79635dbf390a58bacb36c7b1a80b895b359b51df"
+    }
+  },
+  "habitat": {
+    "sourceSHA": "a7ea3f364d28553cc235832bfd295436cafb6c07449a26df5dbc8564788d8f58",
+    "rows": 39659,
+    "directNativeHermitTemplates": 6,
+    "finiteShark": 1,
+    "candidates": [
+      [
+        59,
+        9,
+        16
+      ],
+      [
+        61,
+        9,
+        13
+      ],
+      [
+        56,
+        9,
+        15
+      ],
+      [
+        59,
+        9,
+        14
+      ]
+    ],
+    "phases": 1024,
+    "selectionCounts": [
+      784,
+      208,
+      24,
+      8
+    ],
+    "scope": "authored geometry and deterministic native candidate arithmetic only; no Forge or gameplay claim"
+  }
+}
