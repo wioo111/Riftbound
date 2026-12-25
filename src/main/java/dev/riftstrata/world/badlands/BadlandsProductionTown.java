@@ -186,12 +186,14 @@ public final class BadlandsProductionTown extends Structure {
                 result=survey.checkStock("minecraft:"+family,search,8,relation::apply);
                 if(result!=Verdict.CLEAR)break;
             }
+            var boxes=new ArrayList<BoundingBox>(129);
+            for(int n=0;n<(i.adaptiveApproachMode()==3?129:128);n++)boxes.add(BadlandsProductionPiece.bounds(i,n));
+            if(result==Verdict.CLEAR)result=survey.checkDirected("riftstrata:wild_badlands_settlement","riftstrata:far_rift_gate",
+                search,2,boxes,relation::apply,NativeStructureProtection::knownDirected);
             // Only a definite actual overlap permits a different geometry at this SAME native root.
             // Uncertain source/stock metadata never manufactures a successful alternate.
             if(result==Verdict.UNKNOWN)return new NativePlan(result,Optional.empty(),List.of(),q->Verdict.UNKNOWN);
             if(result==Verdict.CONFLICT){if(relation.coreConflict)excludedRotations.add(i.rotation());continue;}
-            var boxes=new ArrayList<BoundingBox>(129);
-            for(int n=0;n<(i.adaptiveApproachMode()==3?129:128);n++)boxes.add(BadlandsProductionPiece.bounds(i,n));
             return new NativePlan(Verdict.CLEAR,Optional.of(i),List.copyOf(boxes),relation::apply);
         }
         return new NativePlan(Verdict.CONFLICT,Optional.empty(),List.of(),q->Verdict.CLEAR);
