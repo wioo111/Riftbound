@@ -25,7 +25,7 @@ public final class AdaptiveStockSurfaceStructure extends Structure {
     private static final RegistryObject<StructureType<AdaptiveStockSurfaceStructure>> TYPE=TYPES.register("adaptive_stock_surface",()->()->CODEC);
     private final Holder<StructureTemplatePool> startPool;private final AdaptiveSurfacePiece.Family family;
     private AdaptiveStockSurfaceStructure(StructureSettings s,Holder<StructureTemplatePool> p,String name){super(s);startPool=p;family=AdaptiveSurfacePiece.Family.parse(name);
-        if(!Set.of(AdaptiveSurfacePiece.Family.GATE,AdaptiveSurfacePiece.Family.DECLINING,AdaptiveSurfacePiece.Family.CURSED,AdaptiveSurfacePiece.Family.LOST).contains(family))throw new IllegalArgumentException("use original dedicated surface kind");}
+        if(!Set.of(AdaptiveSurfacePiece.Family.GATE,AdaptiveSurfacePiece.Family.DECLINING,AdaptiveSurfacePiece.Family.CURSED,AdaptiveSurfacePiece.Family.LOST,AdaptiveSurfacePiece.Family.FOREST_HUNTING_CAMP).contains(family))throw new IllegalArgumentException("use original dedicated surface kind");}
     public static void register(IEventBus bus){TYPES.register(bus);}
     @Override public StructureType<?> type(){return TYPE.get();}
     public String nativeFamily(){return family.name;}
@@ -48,8 +48,11 @@ public final class AdaptiveStockSurfaceStructure extends Structure {
     }
     public Plan nativePreview(GenerationContext c){
         if(!(c.chunkGenerator() instanceof NoiseBasedChunkGenerator n)||!n.stable(NoiseGeneratorSettings.OVERWORLD)||!canonicalPool())return Plan.unknown();
-        var raw=JigsawPlacement.addPieces(c,startPool,Optional.empty(),1,new BlockPos(c.chunkPos().getMinBlockX(),gate()?0:-5,c.chunkPos().getMinBlockZ()),false,
-                Optional.of(Heightmap.Types.WORLD_SURFACE_WG),gate()?16:48);
+        boolean camp=family==AdaptiveSurfacePiece.Family.FOREST_HUNTING_CAMP;
+        var root=camp?new BlockPos(c.chunkPos().getMiddleBlockX(),-1,c.chunkPos().getMiddleBlockZ()):
+            new BlockPos(c.chunkPos().getMinBlockX(),gate()?0:-5,c.chunkPos().getMinBlockZ());
+        var raw=JigsawPlacement.addPieces(c,startPool,Optional.empty(),1,root,false,
+                Optional.of(Heightmap.Types.WORLD_SURFACE_WG),gate()?16:camp?32:48);
         return adapt(c,raw,family);
     }
     /** Exactly the same original stock native source selection may be reused
@@ -86,7 +89,7 @@ public final class AdaptiveStockSurfaceStructure extends Structure {
             if(verdict!=NativeStructureProtection.Verdict.CLEAR)return verdict==NativeStructureProtection.Verdict.CONFLICT?Plan.absent():Plan.unknown();
         }
         String family=plan.piece().nativeFamily();
-        String own=switch(family){case "far_rift_gate"->"riftstrata:far_rift_gate";case "watchtower"->"riftstrata:ancient_watchtowers";case "abandoned_farm"->"riftstrata:abandoned_farm";default->"riftstrata:long_night_villages";};
+        String own=switch(family){case "far_rift_gate"->"riftstrata:far_rift_gate";case "watchtower"->"riftstrata:ancient_watchtowers";case "abandoned_farm"->"riftstrata:abandoned_farm";case "forest_hunting_camp"->"riftstrata:forest_hunting_camps";default->"riftstrata:long_night_villages";};
         var result=survey.checkHigher(own,protection.searchBounds(),plan.logicalBoxes(),protection::relation);
         if(result!=NativeStructureProtection.Verdict.CLEAR)return result==NativeStructureProtection.Verdict.CONFLICT?Plan.absent():Plan.unknown();
         return plan;

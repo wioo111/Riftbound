@@ -35,6 +35,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         DECLINING("declining_village","long_night/declining_village","long_night/declining_village",34,18,24,6,true),
         CURSED("cursed_village","long_night/cursed_village","long_night/cursed_village",34,18,24,6,true),
         LOST("lost_village","long_night/lost_village","long_night/lost_village",34,18,24,6,true),
+        FOREST_HUNTING_CAMP("forest_hunting_camp","long_night/forest_hunting_camp","long_night/forest_hunting_camp",21,10,23,1,false),
         FARM("abandoned_farm","facility/abandoned_farm","facility/abandoned_farm",17,8,19,1,false),
         WATCHTOWER("watchtower","ancient_watchtower","ancient/watchtower",7,13,7,1,false),
         PALACE("far_rift_palace","far_rift/sites/collapsed_palace","far_rift/sites/collapsed_palace",17,14,19,0,false),
@@ -116,6 +117,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         List<Port> ports(){return switch(this){
             case GATE->List.of(new Port(new BlockPos(4,0,0),Direction.NORTH));
             case DECLINING,CURSED,LOST->List.of(new Port(new BlockPos(-1,0,1),Direction.WEST),new Port(new BlockPos(34,0,1),Direction.EAST));
+            case FOREST_HUNTING_CAMP->List.of(new Port(new BlockPos(10,1,-1),Direction.NORTH),new Port(new BlockPos(10,1,23),Direction.SOUTH));
             case FARM->List.of(new Port(new BlockPos(8,1,-1),Direction.NORTH),new Port(new BlockPos(8,1,19),Direction.SOUTH));
             case WATCHTOWER->List.of(new Port(new BlockPos(3,1,-1),Direction.NORTH),new Port(new BlockPos(3,1,7),Direction.SOUTH));
             case PALACE,PALACE_GALLERY,OBS,OBS_SCREENED->List.of(new Port(new BlockPos(8,0,13),Direction.SOUTH));

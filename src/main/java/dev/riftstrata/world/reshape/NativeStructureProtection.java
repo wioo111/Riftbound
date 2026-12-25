@@ -64,7 +64,7 @@ public final class NativeStructureProtection {
         "riftstrata:long_night_villages","riftstrata:ancient_watchtowers","riftstrata:expansion_dungeons_ocean",
         "riftstrata:shallow_library","riftstrata:expansion_prison","riftstrata:full_ice_temple","riftstrata:shallow_ice_temple",
         "riftstrata:expansion_corrupt_altar","riftstrata:abandoned_farm","riftstrata:shallow_supply",
-        "riftstrata:coastal_lighthouse","riftstrata:water_lift_station","riftstrata:abyss_large_wrecks");
+        "riftstrata:coastal_lighthouse","riftstrata:water_lift_station","riftstrata:abyss_large_wrecks","riftstrata:forest_hunting_camps");
     private static final List<String> FAR_RIFT_PRIORITY=List.of(
         "riftstrata:far_rift_relay","riftstrata:far_rift_suspended_village","riftstrata:far_rift_collapsed_palace",
         "riftstrata:far_rift_starlit_observatory","riftstrata:far_rift_whale_skeleton","riftstrata:far_rift_lost_shipyard");
@@ -108,7 +108,7 @@ public final class NativeStructureProtection {
         if(member.getClass()==AdaptiveStockSurfaceStructure.class){
             var surface=(AdaptiveStockSurfaceStructure)member;String family=surface.nativeFamily();
             String expected=family.equals("far_rift_gate")?"riftstrata:far_rift_gate":"riftstrata:long_night/"+family;
-            if(!Set.of("far_rift_gate","declining_village","cursed_village","lost_village").contains(family)
+            if(!Set.of("far_rift_gate","declining_village","cursed_village","lost_village","forest_hunting_camp").contains(family)
                     ||!expected.equals(id)||!surface.matchesFamily(family))return DirectedStart.unknown();
             plan=surface.nativePlan(context,state);
         }else if(id.equals("riftstrata:ancient_watchtower")&&member.getClass()==dev.riftstrata.world.ancient.AncientWatchtowerStructure.class){

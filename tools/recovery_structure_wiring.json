@@ -701,6 +701,21 @@
       ],
       "fallback": "minecraft:empty",
       "name": "riftstrata:world/corruption/rift"
+    },
+    "long_night/forest_hunting_camp": {
+      "name": "riftstrata:long_night/forest_hunting_camp",
+      "fallback": "minecraft:empty",
+      "elements": [
+        {
+          "weight": 1,
+          "element": {
+            "element_type": "minecraft:single_pool_element",
+            "location": "riftstrata:long_night/forest_hunting_camp",
+            "processors": "minecraft:empty",
+            "projection": "rigid"
+          }
+        }
+      ]
     }
   },
   "scope": "exact reviewed adaptive structure dispatch and native source rosters; legacy rows are the only allowed generated rewiring",
@@ -978,6 +993,20 @@
           "weight": 1
         }
       ]
+    },
+    "forest_hunting_camps": {
+      "structures": [
+        {
+          "structure": "riftstrata:long_night/forest_hunting_camp",
+          "weight": 1
+        }
+      ],
+      "placement": {
+        "type": "minecraft:random_spread",
+        "salt": 137571963,
+        "spacing": 34,
+        "separation": 14
+      }
     }
   },
   "sourceRawSHA256": {
@@ -1090,7 +1119,8 @@
     "reshape/royal_court/tribunal_royal_crypt": "9513eb37ea4a8941586a78d8ad48535c852e46c3224b3e3102e8c9a23eac75ff",
     "reshape/royal_court/western_foundry_aqueduct": "6e5fd81d8b909ca419fad0612f5e56e07860c4a66ceb37aa574360886a43aa14",
     "reshape/royal_court/western_guard_quarters": "af4045864f3c34c237d797b6f0afe242350895826b74070d121693cca7a54a87",
-    "reshape/royal_court/western_memorial_catacombs": "d9eedb4bb9acefcd909c29310b7e00a9ad76f7aaee6f14b41af80bc5d0eae62c"
+    "reshape/royal_court/western_memorial_catacombs": "d9eedb4bb9acefcd909c29310b7e00a9ad76f7aaee6f14b41af80bc5d0eae62c",
+    "long_night/forest_hunting_camp": "f39dcb786b9ea945b7a44e9863ee0ec05a0d6423ffed85573ddb622de86e7a65"
   },
   "structures": {
     "ancient_watchtower": {
@@ -1275,6 +1305,15 @@
       "step": "surface_structures",
       "terrain_adaptation": "none",
       "type": "riftstrata:shallow_library"
+    },
+    "long_night/forest_hunting_camp": {
+      "type": "riftstrata:adaptive_stock_surface",
+      "biomes": "#riftstrata:has_structure/long_night/forest_hunting_camp",
+      "step": "surface_structures",
+      "spawn_overrides": {},
+      "terrain_adaptation": "none",
+      "start_pool": "riftstrata:long_night/forest_hunting_camp",
+      "family": "forest_hunting_camp"
     }
   }
 }
