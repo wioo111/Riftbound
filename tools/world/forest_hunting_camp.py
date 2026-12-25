@@ -104,6 +104,10 @@ class Camp:
         # outer porch beam and two posts, none in the walking opening.
         for z in range(10,19):
             self.put(5,8,z,'spruce_log',axis='z');self.put(6,8,z,'spruce_planks')
+        # Retain the actual projecting southern eave; the two adjacent
+        # broken courses behind it no longer bear it. Extend its old beam.
+        self.put(9,5,19,'spruce_log',axis='z')
+        self.put(8,6,19,'spruce_planks')
         for z in (11,16):self.box(11,2,z,11,4,z,'stripped_spruce_log',axis='y')
         for z in range(11,17):self.put(11,4,z,'spruce_log',axis='z')
         for z in range(10,18):
@@ -131,6 +135,7 @@ class Camp:
             self.put(x,1,z,'cobblestone' if (x+z)%2 else 'gravel')
         for z in (5,6):self.put(18,2,z,'spruce_log',axis='z')
         self.put(18,2,9,'spruce_stairs',facing='west',half='bottom',shape='straight',waterlogged='false')
+        for x in (17,18):self.deck(x,10,'coarse_dirt',5)
         self.put(17,2,10,'bone_block',axis='x')
         self.put(18,2,10,'bone_block',axis='z')
         # Pale debris lies between the cooking area and the abandoned wood
