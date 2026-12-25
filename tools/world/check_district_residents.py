@@ -22,9 +22,9 @@ def need(value, message):
     if not value: raise ValueError(str(message))
 def rotate(x,z,rot):
     return ((x,z),(-z,x),(-x,-z),(z,-x))[rot]
-def cells(path):
+def cells(path,full=False):
     data = nbt_lite(gzip.decompress(path.read_bytes()))
-    need(data["size"] == [25,27,25] and data["entities"] == [], (path,"size/entities"))
+    need(data["size"] == ([31,27,31] if full else [25,27,25]) and data["entities"] == [], (path,"size/entities"))
     palette = data["palette"]
     result = {}
     for row in data["blocks"]:
@@ -65,7 +65,7 @@ def check_site(grid,name,k,x,y,z):
             if viable:directions.append((dx,dz,viable))
     need(directions,(name,k,"no eligible prey and orbit in source",x,y,z))
     return directions
-def verify(root, src):
+def verify(root, src,full=False):
     java=(src/"src/main/java/dev/riftstrata/world/abyss/AbyssDistrictResidents.java").read_text()
     ecology=(src/"src/main/java/dev/riftstrata/world/abyss/AbyssEcology.java").read_text()
     for name,id in {"STALKER":"abyss_stalker","HERMIT":"wreck_hermit","JELLY":"lantern_jelly"}.items():
@@ -80,7 +80,11 @@ def verify(root, src):
         line=re.search(r'List<Site> '+name.upper()+r'=List.of\((.+?)\);',java).group(1)
         parsed=[(int(i),k,int(x),int(y),int(z)) for i,k,x,y,z in re.findall(r'site\((\d+),Kind\.(\w+),(\d+),(\d+),(\d+)\)',line)]
         need(parsed==[(i,*a) for i,a in enumerate(sites)],(name,"source site mismatch",parsed))
-        path=root/f"body_{name}.nbt"; grid=cells(path); centers={}
+        path=root/f"body_{name}{'_full' if full else ''}.nbt"; grid=cells(path,full); centers={}
+        if full:
+            original=cells(root/f"body_{name}.nbt")
+            need(all(grid.get(q)==v for q,v in original.items()),(name,"full city overwrote any original cell"))
+            need(len(grid)>len(original),(name,"full body copied without new wing"))
         for k,x,y,z in sites:
             total[k]+=1
             if k!="STALKER":check_site(grid,name,k,x,y,z);continue
@@ -107,5 +111,6 @@ def verify(root, src):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--assets",type=Path,default=ROOT/"src/main/resources/data/riftstrata/structures/abyss/district")
+    p.add_argument("--full",action="store_true")
     args=p.parse_args()
-    print(json.dumps(verify(args.assets,ROOT),sort_keys=True,indent=2))
+    print(json.dumps(verify(args.assets,ROOT,args.full),sort_keys=True,indent=2))

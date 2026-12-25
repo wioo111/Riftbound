@@ -64,11 +64,11 @@ final class AbyssDistrictResidents {
     private static List<Site> sites(ResourceLocation name){
         if(!name.getNamespace().equals("riftstrata"))return List.of();
         return switch(name.getPath()){
-            case "abyss/district/body_archive" -> ARCHIVE;
-            case "abyss/district/body_relay" -> RELAY;
-            case "abyss/district/body_market" -> MARKET;
-            case "abyss/district/body_foundry" -> FOUNDRY;
-            case "abyss/district/body_ossuary" -> OSSUARY;
+            case "abyss/district/body_archive", "abyss/district/body_archive_full" -> ARCHIVE;
+            case "abyss/district/body_relay", "abyss/district/body_relay_full" -> RELAY;
+            case "abyss/district/body_market", "abyss/district/body_market_full" -> MARKET;
+            case "abyss/district/body_foundry", "abyss/district/body_foundry_full" -> FOUNDRY;
+            case "abyss/district/body_ossuary", "abyss/district/body_ossuary_full" -> OSSUARY;
             default -> List.of();
         };
     }
