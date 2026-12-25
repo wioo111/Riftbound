@@ -192,6 +192,10 @@ def template(raw,variant):
     tube((84,42,33),(84,22,25));tube((84,22,25),(101,22,25));tube((101,22,25),(101,55,25))
     tube((18,83,17),(34,83,17));tube((34,83,17),(34,90,17));tube((34,90,17),(60,90,17))
     tube((101,83,17),(86,83,17));tube((86,83,17),(86,90,17));tube((86,90,17),(60,90,17));tube((60,90,17),(60,102,17))
+    # Explicitly clear the previously omitted ladder-head air so native terrain
+    # cannot seal either preserved shaft. Do not replace archived source solids.
+    for hx,hz in ((55,55),(65,64)):
+        for y in (34,35):put((hx,y,hz),'air',pad=True)
     # Preserve functional loot and rewards, off the main route where the
     # player can stand and open. Native vanilla barrel NBT with real table.
     for name,p in LOOT.items():
