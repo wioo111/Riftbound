@@ -77,7 +77,7 @@ def main():
     else:(run/'witnesses.tsv').write_bytes(b'')
     (run/'server.properties').write_text(f'level-name={world.name}\nlevel-seed={seed}\nserver-ip=127.0.0.1\nserver-port={a.port}\nonline-mode=false\nview-distance=6\nsimulation-distance=4\ndifficulty=normal\nspawn-protection=0\nmax-tick-time=300000\n')
     cmd=[str(a.java),'-Xms256m',f'-Xmx{a.heap_mib}m','-XX:ActiveProcessorCount=2',f'-Drecovery.index={a.index}',f'-Drecovery.mode={a.mode}',f'-Drecovery.digest={digest}']
-    if a.profile_native:cmd.insert(1,'-XX:StartFlightRecording=name=RiftstrataPrivateQA,settings=profile,disk=true,maxsize=48m,dumponexit=true,filename=native-qa.jfr')
+    if a.profile_native:cmd[1:1]=['-XX:FlightRecorderOptions=stackdepth=192','-XX:StartFlightRecording=name=RiftstrataPrivateQA,settings=profile,disk=true,maxsize=48m,dumponexit=true,filename=native-qa.jfr']
     if a.mode=='cold':cmd += [f'-Drecovery.cx={prior["root"][0]}',f'-Drecovery.cz={prior["root"][1]}']
     cmd+=['@libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt','nogui']
     (run/'input.json').write_text(json.dumps(dict(bind=bind,mode=a.mode,profiledSeparately=a.profile_native,closedSpawnPreparationReused=a.mode!='detached',freshTargetSlotCount=prior['virginSlots']['checked'] if a.mode=='physical' and 'virginSlots' in prior else (len(prior['footprint'])*3 if a.mode=='physical' else None),prior=a.prior_sha,witnessSHA=a.witnesses_sha,heap=a.heap_mib,forgeArgsSHA=sha(args),javaSHA=a.java_sha),indent=2)+'\n')
