@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "riftstrata:long_night/forest_hunting_camp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 137571963,
+    "spacing": 34,
+    "separation": 14
+  }
+}
