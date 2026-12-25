@@ -58,7 +58,7 @@ final class WayfindingTargets {
 
     private static ResourceLocation id(String s) { return new ResourceLocation("riftstrata", s); }
     static Target get(ResourceLocation id) { return TARGETS.get(id); }
-    static final List<ResourceLocation> SURVEY_TARGETS=List.of(id("corruption_ravine"),id("wild_badlands_settlement"),id("far_rift_ring"),id("deep_sea_trench"),id("lost_village"));
+    static final List<ResourceLocation> SURVEY_TARGETS=List.of(id("corruption_ravine"),id("wild_badlands_settlement"),id("far_rift_ring"),id("deep_sea_trench"),id("lost_village"),id("ancient_waystation"));
     @Nullable static ResourceLocation surveyId(@Nullable Target t){
         if(t==null || !Level.OVERWORLD.equals(t.dimension()))return null;
         for(var key:SURVEY_TARGETS)if(t.equals(get(key)))return key;
@@ -771,7 +771,8 @@ final class WayfindingTargets {
         if(s.getStructure()!=actual)return false;
         boolean ok=abyssSurvey(t)?actual instanceof AbyssTrench&&MarineAdaptivePiece.completeAbyss(s)
                 :id("expansion_sunken_palace").equals(t.structure())
-                    &&actual instanceof SunkenPalaceStructure&&MarineAdaptivePiece.completePalace(s);
+                    &&actual instanceof SunkenPalaceStructure&&MarineAdaptivePiece.completePalace(s)
+                    ||MarineAdaptivePiece.completeFacility(s)&&t.structure().toString().equals(MarineAdaptivePiece.facilityId(((MarineAdaptivePiece)s.getPieces().get(0)).role()));
         if(!ok)return false;
         var src=(MarineAdaptivePiece)s.getPieces().get(0);
         var box=src.authoredBox();
@@ -803,12 +804,13 @@ final class WayfindingTargets {
         return switch(target.recipe()){case "ring"->"far_rift_gate";case "lost_village"->"lost_village";default->null;};
     }
     private static boolean currentSurfaceType(ServerLevel level,Target target){
+        if(target==null||target.structure()==null)return false;
         var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(target.structure());
         var family=modernFamily(target);
         if(family!=null&&type instanceof AdaptiveStockSurfaceStructure stock)return stock.matchesFamily(family);
         if(type==null||target.structure()==null)return false;
         String expected=switch(target.structure().getPath()){
-            case "corruption_rift"->"adaptive_corruption_rift";case "expansion_mine"->"cave_mine";case "shallow_ice_temple"->"micro_ice_temple";
+            case "ancient_waystation"->"ancient_waystation";case "corruption_rift"->"adaptive_corruption_rift";case "expansion_mine"->"cave_mine";case "shallow_ice_temple"->"micro_ice_temple";
             case "shallow_library"->"shallow_library";case "expansion_prison"->"shallow_prison";
             case "expansion_corrupt_altar"->"surface_corrupt_altar";case "crimson_nest"->"crimson_nest";
             case "facility/abandoned_farm"->"abandoned_farm";case "far_rift_relay"->"far_rift_relay";
@@ -949,6 +951,30 @@ final class WayfindingTargets {
         return null;
     }
 
+    private static @Nullable BlockPos waystationEntrance(ServerLevel l,AdaptiveSurfacePiece p,SurfaceRoute route){
+        if(!"waystation".equals(p.nativeFamily())||!dev.riftstrata.world.reshape.WaystationChild.exact(p.waystationChildren()))return null;
+        var path=new ArrayList<BlockPos>();
+        if(route.start().equals(p.world(new BlockPos(12,31,-1)))){
+            for(int z=0;z<=6;z++)path.add(new BlockPos(12,z<=3?32:31,z));
+        }else if(route.start().equals(p.world(new BlockPos(12,26,15)))){
+            int[] grades={26,26,27,28,29,29};
+            for(int i=0;i<grades.length;i++)path.add(new BlockPos(12,grades[i]+1,14-i));
+            path.add(new BlockPos(13,30,9));path.add(new BlockPos(14,30,9));
+            for(int z=8;z>=6;z--)path.add(new BlockPos(14,30,z));
+            path.add(new BlockPos(13,31,6));path.add(new BlockPos(12,31,6));
+        }else return null;
+        var seen=new HashSet<ChunkPos>();
+        java.util.function.Predicate<BlockPos> proof=q->{var c=new ChunkPos(q);if(seen.contains(c))return true;
+            if(!surfaceWitness(l,p,q))return false;seen.add(c);return true;};
+        for(var floor:path){var at=p.world(floor);if(!proof.test(at)||!walkable(l,at))return null;}
+        var face=p.getRotation().rotate(net.minecraft.core.Direction.SOUTH);
+        for(int y=11;y<=30;y++){var at=p.world(new BlockPos(11,y,6));var s=existing(l,at);var back=at.relative(face.getOpposite());
+            if(!proof.test(at)||!proof.test(back)||s==null||!s.is(Blocks.LADDER)
+                ||s.getValue(net.minecraft.world.level.block.LadderBlock.FACING)!=face||!footing(l,back))return null;}
+        var head=p.world(new BlockPos(11,30,6));var hall=p.world(new BlockPos(11,11,7));
+        return air(l,head.above())&&air(l,head.above(2))&&proof.test(hall)&&walkable(l,hall)?p.world(path.get(0)):null;
+    }
+
     private static @Nullable BlockPos adaptiveSurfaceEntrance(ServerLevel level,Target target,AdaptiveSurfacePiece piece,BlockPos origin){
         BlockPos best=null;
         for(var route:piece.approaches()){
@@ -976,7 +1002,7 @@ final class WayfindingTargets {
             if(entry!=null&&inner!=null&&surfaceWitness(level,piece,entry)&&surfaceWitness(level,piece,inner)
                     &&adaptiveRouteOpen(level,piece,route))best=nearest(origin,best,entry);
             if(entry==null&&route.external()){
-                var buried=buriedMouth(level,piece,route);
+                var buried="ancient".equals(target.recipe())?waystationEntrance(level,piece,route):buriedMouth(level,piece,route);
                 if(buried!=null&&adaptiveRouteOpen(level,piece,route))best=nearest(origin,best,buried);
             }
         }
@@ -1159,6 +1185,7 @@ final class WayfindingTargets {
         @Nullable WayfindingRegionRead.Absence presence;
         @Nullable DetachedSurveyInputs inputs;
         @Nullable DetachedPlan proposed;
+        boolean canPlanVirgin;
         boolean nativeStarted, planningStarted, postPlanPreflight, postPlanNative, detached, unresolved=true;
         AbyssScan(ChunkPos candidate,long startedTick,java.nio.file.Path file,java.util.concurrent.CompletableFuture<RegionSlot> preflight){
             this.candidate=candidate;this.startedTick=startedTick;this.file=file;this.future=preflight;
@@ -1276,7 +1303,7 @@ final class WayfindingTargets {
                 // Only the exact existing-file empty slot plus native pending-write
                 // absence can authorize a detached preview. Never create a missing file.
                 if(request.presence==null||!request.presence.provenAbsent())return false;
-                if(storedOnlySurvey(t)){request.unresolved=false;return false;}
+                if(!request.canPlanVirgin){request.unresolved=false;return false;}
                 var inputs=DetachedSurveyInputs.capture(level,t,candidate);
                 if(inputs==null)return false;
                 request.future=java.util.concurrent.CompletableFuture.supplyAsync(inputs::plan,NATIVE_PLAN_WORKER);
@@ -1325,7 +1352,8 @@ final class WayfindingTargets {
             // A rejected modern structure may represent unresolved native protection;
             // preserve UNKNOWN rather than extrapolating from an ungenerated root.
             if(start==null||!start.isValid()||!start.getChunkPos().equals(candidate)||!exactSurveyStart(level,t,start))return null;
-            var site=new BlockPos(candidate.getMiddleBlockX(),64,candidate.getMiddleBlockZ());
+            var surf=modernSurface(level,t,start);
+            var site=surf!=null?surf.authoredBox().getCenter():marinePieces(start)?((MarineAdaptivePiece)start.getPieces().get(0)).authoredBox().getCenter():start.getBoundingBox().getCenter();
             var center=start.getBoundingBox().getCenter();
             if(level.isOutsideBuildHeight(site)||level.isOutsideBuildHeight(center)
                     ||!level.getWorldBorder().isWithinBounds(site)||!level.getWorldBorder().isWithinBounds(center))return null;
@@ -1494,7 +1522,11 @@ final class WayfindingTargets {
                         ||!surveyType(level,t)||!Wayfinding.surveyUsable(level,survey,candidate.toLong()))return null;
                 if(genericSurvey(t)&&Wayfinding.skipGenericSurveyMetadata(best,origin,site))return null;
                 var scan=beginAbyssScan(level,t,candidate);
-                if(scan!=null)defer.accept(scan);
+                if(scan!=null){
+                    // The outer 24 Abyss slots remain read-only. Weighted villages cannot prospect a single member.
+                    scan.canPlanVirgin=!lostSurvey(t)&&(!abyssSurvey(t)||Math.max(Math.abs(dx),Math.abs(dz))<=2);
+                    defer.accept(scan);
+                }
                 return null;
             }
             if(!placement.isStructureChunk(chunks.getGeneratorState(),candidate.x,candidate.z))return null;

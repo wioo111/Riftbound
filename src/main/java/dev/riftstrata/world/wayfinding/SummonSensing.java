@@ -53,6 +53,9 @@ public final class SummonSensing {
         var level = player.serverLevel();
         var item = ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem());
         String target = key(item);
+        // The seal remains a normal offhand relic. Only an explicit main-hand, sneak-in-air gesture asks for the old rail line.
+        boolean seal=item!=null&&item.equals(id("old_king_seal"));
+        if(seal&&event.getHand()!=net.minecraft.world.InteractionHand.MAIN_HAND)return;
         boolean shard = event.getItemStack().is(Items.AMETHYST_SHARD);
         boolean tear = event.getItemStack().is(Items.GHAST_TEAR) && level.dimension().equals(Level.NETHER);
         if ((target == null && !shard && !tear) || !aimsAtAir(player, level)) return;
@@ -101,6 +104,11 @@ public final class SummonSensing {
             || result.status() == Wayfinding.Status.UNAVAILABLE) {
             tell(player, result.evidence().equals("pending") ? "pending" : "fallback." + target);
             return;
+        }
+        if(seal&&(result.status()==Wayfinding.Status.AREA
+                &&(result.surveyRoot()==null||!Wayfinding.saleAnchor(level,route,result.surveyRoot(),result.position()))
+                ||result.status()==Wayfinding.Status.ENTRANCE&&!Wayfinding.saleEntrance(level,route,result.position()))){
+            Wayfinding.requestMerchant(level,origin,route);tell(player,"fallback."+target);return;
         }
         if (result.status() == Wayfinding.Status.ENTRANCE
                 && player.blockPosition().distSqr(result.position()) <= 72 * 72
@@ -169,7 +177,8 @@ public final class SummonSensing {
     }
 
     private static String key(ResourceLocation item) {
-        return item != null && Riftstrata.ID.equals(item.getNamespace()) ? TARGETS.get(item.getPath()) : null;
+        if(item==null||!Riftstrata.ID.equals(item.getNamespace()))return null;
+        return item.getPath().equals("old_king_seal")?"ancient_waystation":TARGETS.get(item.getPath());
     }
 
     private static ResourceLocation id(String path) { return new ResourceLocation(Riftstrata.ID, path); }
