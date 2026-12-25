@@ -5,6 +5,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.*;
+import dev.riftstrata.world.reshape.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -38,56 +39,19 @@ public final class FullIceTempleStructure extends Structure {
     public static void register(IEventBus bus){TYPES.register(bus);FullIceHallPiece.register(bus);FullIceSeamGuard.register(bus);}
     @Override public StructureType<?> type(){return TYPE.get();}
 
-    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
-        if(c.chunkGenerator().getClass()!=NoiseBasedChunkGenerator.class||
-           !((NoiseBasedChunkGenerator)c.chunkGenerator()).stable(NoiseGeneratorSettings.OVERWORLD)||
-           c.biomeSource().getClass()!=MultiNoiseBiomeSource.class||
-           !((MultiNoiseBiomeSource)c.biomeSource()).stable(MultiNoiseBiomeSourceParameterLists.OVERWORLD))return Optional.empty();
-        var gen=(NoiseBasedChunkGenerator)c.chunkGenerator();
-        // Both 19x23 rotations plus each 4-cell exterior fit exactly the 2x2 supplied footprint.
+    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){return AdaptiveStockSurfaceStructure.stub(nativePlan(c,null));}
+    public AdaptiveStockSurfaceStructure.Plan nativePlan(GenerationContext c,ChunkGeneratorStructureState confined){
+        if(!(c.chunkGenerator() instanceof NoiseBasedChunkGenerator gen)||!gen.stable(NoiseGeneratorSettings.OVERWORLD)
+                ||!(c.biomeSource() instanceof MultiNoiseBiomeSource source)||!source.stable(MultiNoiseBiomeSourceParameterLists.OVERWORLD))return AdaptiveStockSurfaceStructure.Plan.unknown();
         int x=c.chunkPos().getMinBlockX()+16,z=c.chunkPos().getMinBlockZ()+16;
-        int baseline=gen.getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState())-1;
-        if(baseline<64||baseline+11>=c.heightAccessor().getMaxBuildHeight()||!cold(c,new BlockPos(x,baseline+1,z)))return Optional.empty();
-        // Exactly one deterministic arm. Native preferred rotation first, then at most three alternatives.
+        int grade=gen.getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState())-1;
         var r=new WorldgenRandom(new LegacyRandomSource(0));r.setLargeFeatureWithSalt(c.seed(),c.chunkPos().x,c.chunkPos().z,SALT);
-        int arm=r.nextInt(2),front=arm==0?5:13;Rotation preferred=Rotation.getRandom(r);
-        var holder=arm==0?west:east;
-        String name="ancient/"+NAME+"_"+arm;
-        if(holder.unwrapKey().filter(k->k.location().equals(new ResourceLocation(MOD,name))).isEmpty()||holder.value().size()!=1)return Optional.empty();
-        var element=holder.value().getRandomTemplate(r);
-        if(!(element instanceof SinglePoolElement single)||single.getProjection()!=StructureTemplatePool.Projection.RIGID)return Optional.empty();
-        var encoded=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(JsonOps.INSTANCE,c.registryAccess()),single).result();
-        if(encoded.isEmpty()||!encoded.get().isJsonObject())return Optional.empty();
-        var obj=encoded.get().getAsJsonObject();
-        if(!str(obj.get("location")).equals(MOD+":"+name)||!str(obj.get("processors")).equals(MOD+":full_ice_seam_guard")||!str(obj.get("projection")).equals("rigid"))return Optional.empty();
-        try{if(!separate(c))return Optional.empty();}catch(RuntimeException unknownPlacement){return Optional.empty();}
-        // Actual R6 terrain: both entrances can differ by one native step from a common
-        // authored floor, while the old fixed central surface prevented nearly all halls.
-        // Consider 4 turns, at most 3 candidate floor levels/turn, never outside ±4 of
-        // the native central grade. Cache one real NoiseColumn per horizontal cell.
-        for(var offset:Rotation.values()){
-            Rotation rot=preferred.getRotated(offset);
-            BlockPos zero=new BlockPos(x,0,z).subtract(StructureTemplate.transform(new BlockPos(9,0,11),Mirror.NONE,rot,BlockPos.ZERO));
-            var columns=new HashMap<BlockPos,NoiseColumn>();
-            int[][][] grades=approachGrades(c,gen,columns,zero,rot,front);
-            if(grades==null)continue;
-            var candidates=floorCandidates(grades,baseline);
-            for(int floor:candidates){
-                if(floor<64||floor+11>=c.heightAccessor().getMaxBuildHeight()||!cold(c,new BlockPos(x,floor+1,z)))continue;
-                BlockPos origin=zero.atY(floor);
-                var bounds=element.getBoundingBox(c.structureTemplateManager(),origin,rot);
-                if(bounds.getYSpan()!=12||!(bounds.getXSpan()==19&&bounds.getZSpan()==23||bounds.getXSpan()==23&&bounds.getZSpan()==19)
-                        ||(bounds.minX()>>4)!=c.chunkPos().x||(bounds.maxX()>>4)!=c.chunkPos().x+1
-                        ||(bounds.minZ()>>4)!=c.chunkPos().z||(bounds.maxZ()>>4)!=c.chunkPos().z+1)return Optional.empty();
-                if(!foundation(c,gen,columns,origin,rot))continue;
-                if(iceSpikesNear(c,bounds))continue;
-                var template=c.structureTemplateManager().get(new ResourceLocation(MOD,name));
-                if(template.isEmpty()||!exactMask(template.get(),arm))return Optional.empty();
-                return Optional.of(new GenerationStub(new BlockPos(x,floor+1,z),builder->builder.addPiece(
-                    new FullIceHallPiece(c.structureTemplateManager(),element,origin,element.getGroundLevelDelta(),rot,bounds))));
-            }
-        }
-        return Optional.empty();
+        int arm=r.nextInt(2);var turn=Rotation.getRandom(r);var holder=arm==0?west:east;
+        if(holder.unwrapKey().filter(k->k.location().equals(new ResourceLocation(MOD,"ancient/"+NAME+"_"+arm))).isEmpty()||holder.value().size()!=1)return AdaptiveStockSurfaceStructure.Plan.unknown();
+        // The old seam processor remains encoded and registered for historical FullIceHallPiece saves.
+        // The adaptive writer performs the same fresh exact native ownership checks per real clip,
+        // and can now adapt a legitimate snowy host rather than require matching relief.
+        return AdaptiveBuriedSites.plan(c,arm==0?AdaptiveSurfacePiece.Family.ICE_W:AdaptiveSurfacePiece.Family.ICE_E,holder.value().getRandomTemplate(r),turn,grade,confined);
     }
     // Natural ICE_SPIKES features can extend PACKED_ICE into authored air after
     // surface structures. Exclude that source biome from the bounded hall vicinity.

@@ -50,6 +50,8 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         DECK("far_rift_village","far_rift/sites/suspended_village","far_rift/sites/village_split/deck",17,14,19,0,false),
         DECK_COURTYARD("far_rift_village_courtyard","far_rift/sites/suspended_village","far_rift/sites/village_split/deck_courtyard",17,14,19,0,false),
         DECK_FULL("far_rift_village_full","far_rift/sites/suspended_village","far_rift/sites/suspended_village",17,14,19,0,false),
+        ICE_W("ice_w","expansion_ice_temple","ancient/expansion_ice_temple_0",19,12,23,0,false),
+        ICE_E("ice_e","expansion_ice_temple","ancient/expansion_ice_temple_1",19,12,23,0,false),
         MINE_W("mine_w","expansion_mine","ancient/expansion_mine_0",19,12,23,0,false),
         MINE_E("mine_e","expansion_mine","ancient/expansion_mine_1",19,12,23,0,false),
         LIBRARY_W("library_w","shallow_library","ancient/library_courtyard_0",19,8,23,7,false),
@@ -62,17 +64,18 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         public final String name,id,asset;final Vec3i size;final int deck;final boolean village;
         Family(String n,String id,String asset,int w,int h,int d,int deck,boolean village){this.name=n;this.id=id;this.asset=asset;this.size=new Vec3i(w,h,d);this.deck=deck;this.village=village;}
         static Family parse(String name){for(var f:values())if(f.name.equals(name))return f;throw new IllegalArgumentException("surface family");}
-        public String processor(){return village?"riftstrata:long_night/frame_anchor":"minecraft:empty";}
+        public String processor(){return village?"riftstrata:long_night/frame_anchor":ice()?"riftstrata:full_ice_seam_guard":"minecraft:empty";}
         public String templateId(){return "riftstrata:"+asset;}
         public boolean floating(){return id.startsWith("far_rift/")||id.equals("far_rift_relay");}
         public static Optional<Family> floatingAsset(String structure,String asset){return Arrays.stream(values()).filter(f->f.floating()&&("riftstrata:"+f.id).equals(structure)&&f.templateId().equals(asset)).findFirst();}
         /** Only the originally certified natural-floor apron of floorless
          * shipyard/fossil needs newly supplied walking deck. */
         boolean buried(){return mine()||library()||this==PRISON_W||this==PRISON_E||this==ALTAR_W||this==ALTAR_E;}
+        boolean ice(){return this==ICE_W||this==ICE_E;}
         boolean mine(){return this==MINE_W||this==MINE_E;}
         boolean library(){return this==LIBRARY_W||this==LIBRARY_E;}
         int front(){return switch(this){case LIBRARY_W,PRISON_W->9;case LIBRARY_E,PRISON_E->14;case ALTAR_W->5;case ALTAR_E->13;default->throw new IllegalStateException();};}
-        BlockPos rootOrigin(ChunkPos r,Rotation turn){if(mine())return new BlockPos(r.getMinBlockX(),0,r.getMinBlockZ());if(library())return new BlockPos(r.getMinBlockX()-1,0,r.getMinBlockZ()+2);if(buried())return new BlockPos(r.getMiddleBlockX(),0,r.getMiddleBlockZ()).subtract(StructureTemplate.transform(new BlockPos(front(),0,-1),Mirror.NONE,turn,BlockPos.ZERO));return new BlockPos(village||this==GATE?r.getMinBlockX():r.getMiddleBlockX(),0,village||this==GATE?r.getMinBlockZ():r.getMiddleBlockZ());}
+        BlockPos rootOrigin(ChunkPos r,Rotation turn){if(ice())return new BlockPos(r.getMinBlockX()+16,0,r.getMinBlockZ()+16).subtract(StructureTemplate.transform(new BlockPos(9,0,11),Mirror.NONE,turn,BlockPos.ZERO));if(mine())return new BlockPos(r.getMinBlockX(),0,r.getMinBlockZ());if(library())return new BlockPos(r.getMinBlockX()-1,0,r.getMinBlockZ()+2);if(buried())return new BlockPos(r.getMiddleBlockX(),0,r.getMiddleBlockZ()).subtract(StructureTemplate.transform(new BlockPos(front(),0,-1),Mirror.NONE,turn,BlockPos.ZERO));return new BlockPos(village||this==GATE?r.getMinBlockX():r.getMiddleBlockX(),0,village||this==GATE?r.getMinBlockZ():r.getMiddleBlockZ());}
         boolean floorless(){return this==YARD||this==YARD_RUPTURED||this==WHALE||this==WHALE_FRACTURED;}
         boolean wideDeck(){return this==DECK||this==DECK_COURTYARD||this==DECK_FULL||this==YARD_FULL||this==WHALE_FULL||this==OBS_FULL;}
 
@@ -84,6 +87,8 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
             case PALACE,PALACE_GALLERY,OBS,OBS_SCREENED->List.of(new Port(new BlockPos(8,0,13),Direction.SOUTH));
             case YARD,YARD_RUPTURED,WHALE,WHALE_FRACTURED->List.of(new Port(new BlockPos(8,0,5),Direction.NORTH),new Port(new BlockPos(8,0,13),Direction.SOUTH));
             case YARD_FULL,OBS_FULL,WHALE_FULL,DECK,DECK_COURTYARD,DECK_FULL->List.of(new Port(new BlockPos(8,0,-1),Direction.NORTH),new Port(new BlockPos(8,0,19),Direction.SOUTH));
+            case ICE_W->List.of(new Port(new BlockPos(5,0,-1),Direction.NORTH),new Port(new BlockPos(9,0,23),Direction.SOUTH));
+            case ICE_E->List.of(new Port(new BlockPos(13,0,-1),Direction.NORTH),new Port(new BlockPos(9,0,23),Direction.SOUTH));
             case MINE_W->List.of(new Port(new BlockPos(8,0,-1),Direction.NORTH),new Port(new BlockPos(8,0,23),Direction.SOUTH),new Port(new BlockPos(19,0,15),Direction.EAST));
             case MINE_E->List.of(new Port(new BlockPos(12,0,-1),Direction.NORTH),new Port(new BlockPos(8,0,23),Direction.SOUTH));
             case LIBRARY_W,LIBRARY_E,PRISON_W,PRISON_E,ALTAR_W,ALTAR_E->List.of(new Port(new BlockPos(front(),deck,-1),Direction.NORTH));

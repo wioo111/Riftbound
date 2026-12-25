@@ -85,6 +85,7 @@ public final class SunkenPalaceStructure extends Structure {
             var id=new net.minecraft.resources.ResourceLocation("riftstrata",front==PalaceOceanReservations.FRONT_A?"ancient/expansion_sunken_palace_0":"ancient/expansion_sunken_palace_1");
             int floor=Math.max(lo,Math.min(Math.min(hi-12,sea-16),root.getPosition().getY()));
             var original=new BlockPos(root.getPosition().getX(),floor,root.getPosition().getZ());var rotation=root.getRotation();
+            if(original.getX()!=c.chunkPos().getMiddleBlockX()||original.getZ()!=c.chunkPos().getMiddleBlockZ())return dev.riftstrata.world.abyss.MarineAdaptivePiece.Plan.failure(unknown);
             var survey=confined==null?dev.riftstrata.world.reshape.NativeStructureProtection.begin(c):dev.riftstrata.world.reshape.NativeStructureProtection.begin(c,confined);
             var offsets=new java.util.ArrayList<BlockPos>();offsets.add(BlockPos.ZERO);
             // Nearest bounded deterministic local translation, never a different native root or weighted asset.

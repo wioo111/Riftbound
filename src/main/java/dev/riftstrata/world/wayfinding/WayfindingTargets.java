@@ -1265,6 +1265,17 @@ final class WayfindingTargets {
                 || !start.contains("ChunkX",Tag.TAG_INT) || !start.contains("ChunkZ",Tag.TAG_INT)
                 || start.getInt("ChunkX")!=candidate.x || start.getInt("ChunkZ")!=candidate.z)return null;
         var children=start.getList("Children",Tag.TAG_COMPOUND);
+        if(!children.isEmpty()&&"riftstrata:marine_adaptive".equals(children.getCompound(0).getString("id"))){
+            if(!abyssSurvey(t)||!abyssType(level)||!MarineAdaptivePiece.completeStoredAbyss(candidate,start))return null;
+            var root=MarineAdaptivePiece.decodeStored(candidate,children.getCompound(0)).orElse(null);
+            if(root==null)return null;
+            var box=root.authored();
+            var at=box.getCenter();
+            if(level.isOutsideBuildHeight(box.minY())||level.isOutsideBuildHeight(box.maxY())
+                    ||level.isOutsideBuildHeight(root.upper())||!level.getWorldBorder().isWithinBounds(at))return null;
+            scan.unresolved=false;
+            return new Wayfinding.Result(AREA,level.dimension(),at,"stored_verified_site",candidate.toLong());
+        }
         if(!children.isEmpty()&&"riftstrata:badlands_production_piece".equals(children.getCompound(0).getString("id"))){
             if(!currentTownType(level,t))return null;
             var town=BadlandsProductionTown.fromStored(candidate,start).filter(i->townInBounds(level,i)).orElse(null);

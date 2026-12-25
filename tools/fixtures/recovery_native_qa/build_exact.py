@@ -1,0 +1,34 @@
+"""Build one clean committed revision with the official wrapper; never publish or launch it."""
+from pathlib import Path
+import hashlib, json, os, re, shutil, subprocess, sys, zipfile
+from restore_toolchain import ROOT,WORK,GECKO,digest
+
+if len(sys.argv)!=3 or sys.argv[1]!='--sole-build-slot' or not re.fullmatch('[a-f0-9]{64}|[a-f0-9]{40}',sys.argv[2]):sys.exit('usage: build_exact.py --sole-build-slot FULL_GIT_SHA')
+sha=sys.argv[2];spec=Path(__file__).resolve().parent
+src=WORK/('source-'+sha[:12]);out=WORK/('actual-'+sha[:12]);out.mkdir(exist_ok=False)
+if src.exists():raise ValueError('want new detached checkout')
+subprocess.run(['git','worktree','add','--detach',str(src),sha],check=True,cwd=ROOT,stdout=subprocess.DEVNULL)
+if subprocess.check_output(['git','rev-parse','HEAD'],cwd=src,text=True).strip()!=sha:raise ValueError('wrong revision')
+java=Path(json.loads((WORK/'jdk-receipt.json').read_text())['java_home'])
+gecko=ROOT/'libs'/GECKO
+expected=json.loads((WORK/'gecko-receipt.json').read_text())['sha256']
+if digest(gecko)!=expected:raise ValueError('geckolib SHA mismatch')
+(src/'libs').mkdir(exist_ok=True);shutil.copyfile(gecko,src/'libs'/GECKO)
+if subprocess.check_output(['git','status','--short'],cwd=src).strip():raise ValueError('dirty build')
+env={**os.environ,'JAVA_HOME':str(java),'PATH':str(java/'bin')+os.pathsep+os.environ['PATH'],'GRADLE_USER_HOME':str(WORK/'gradle-home'),'RIFT_QA_MAVEN':str(WORK/'maven'),'RIFT_QA_RECEIPTS':str(out)}
+args=['bash','gradlew','--no-daemon','--offline','--max-workers=1','-Dorg.gradle.jvmargs=-Xmx1700m -Dfile.encoding=UTF-8 -XX:ActiveProcessorCount=2','--init-script',str(spec/'verified-cache.init.gradle'),'build','--console=plain']
+log=out/'official-build.log'
+with log.open('xb') as f:proc=subprocess.run(args,cwd=src,env=env,stdout=f,stderr=subprocess.STDOUT)
+if proc.returncode:raise SystemExit(f'Gradle failed rc={proc.returncode} log={log}')
+v=next(l.split('=',1)[1] for l in (src/'gradle.properties').read_text().splitlines() if l.startswith('mod_version='))
+raw=src/'build/libs'/f'riftstrata-{v}.jar';outjar=out/'private-complete.jar'; pre=out/'mapped.jar';post=src/'build/reobfJar/output.jar'
+if not pre.is_file() or digest(raw)!=digest(post) or digest(raw)==digest(pre) or 'BUILD SUCCESSFUL' not in log.read_text():raise ValueError('missing or mismatched outputs')
+subprocess.run([sys.executable,'-B',str(src/'tools/package_riftstrata_single.py'),str(raw),str(gecko),str(src/'licenses/McLib-MIT.txt'),str(outjar),'--version',v,'--input-sha256',digest(raw)],cwd=src,check=True)
+cp=(out/'compile-classpath.txt').read_text().strip().split(os.pathsep)
+if not cp or not all(Path(f).is_file() for f in cp):raise ValueError('incorrect exported compile classpath')
+with zipfile.ZipFile(outjar) as z:
+    if z.testzip() is not None or len(z.namelist())!=len(set(z.namelist())):raise ValueError('bad single JAR')
+    ns=z.namelist();classes=sum(n.endswith('.class') for n in ns)
+if subprocess.check_output(['git','status','--short'],cwd=src).strip():raise ValueError('source changed during build')
+receipt={'ship':False,'sourceCommit':sha,'version':v,'production':digest(outjar),'mapped':digest(pre),'rawReobf':digest(raw),'entries':len(ns),'classes':classes,'size':outjar.stat().st_size,'buildLog':digest(log),'gradleWrapper':digest(src/'gradle/wrapper/gradle-wrapper.jar'),'args':args,'java':digest(java/'bin/java'),'actualCompileClasspath':[{'name':Path(f).name,'sha256':digest(Path(f))} for f in cp],'scope':'official compile, reobf and single package only; no game tests and no release'}
+(out/'official-receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n');print('OFFICIAL_PRIVATE',sha,outjar,digest(outjar),'mapped',digest(pre),'receipt',digest(out/'official-receipt.json'))

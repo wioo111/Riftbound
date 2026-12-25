@@ -22,23 +22,25 @@ import net.minecraftforge.fml.common.Mod;
 public final class BadlandsProductionWitness {
     private static final String KEY="RiftstrataBadlandsProduction";
     private static final ResourceLocation STRUCTURE=new ResourceLocation("riftstrata","wild_badlands_settlement");
-    private record Witness(BadlandsProductionTown.Instance instance,ChunkPos chunk,String dimension){}
+    record Witness(BadlandsProductionTown.Instance instance,ChunkPos chunk,String dimension,Map<BlockPos,Integer> footings,boolean fresh,boolean lateVerified){
+        Witness {footings=Map.copyOf(footings);}
+    }
     private static final Map<LevelChunkSection,Witness> local=Collections.synchronizedMap(new WeakHashMap<>());
-    private static LevelChunkSection key(ChunkAccess c){var s=c.getSections();return s.length==0?null:s[0];}
+    static LevelChunkSection key(ChunkAccess c){var s=c.getSections();return s.length==0?null:s[0];}
     private static boolean inFootprint(BadlandsProductionTown.Instance i,ChunkPos q){
         var p=i.local(new BlockPos(q.getMiddleBlockX(),i.origin().getY(),q.getMiddleBlockZ()));
         if(p.getX()>=0&&p.getX()<224&&p.getZ()>=0&&p.getZ()<224)return true;
         return p.getX()>=64&&p.getX()<80&&p.getZ()>=224&&p.getZ()<(i.adaptiveApproachMode()==3?256:240);
     }
-    static void note(ServerLevel level,ChunkAccess supplied,BadlandsProductionTown.Instance i){
+    static void note(ServerLevel level,ChunkAccess supplied,BadlandsProductionTown.Instance i,Map<BlockPos,Integer> footings){
         var key=key(supplied);if(key!=null&&inFootprint(i,supplied.getPos()))
-            local.put(key,new Witness(i,supplied.getPos(),level.dimension().location().toString()));
+            local.put(key,new Witness(i,supplied.getPos(),level.dimension().location().toString(),footings,true,false));
     }
     @SubscribeEvent public static void save(ChunkDataEvent.Save e){
         var c=e.getChunk();var k=key(c);var row=k==null?null:local.get(k);
         if(row==null||!row.chunk().equals(c.getPos())||!inFootprint(row.instance(),row.chunk()))return;
         var tag=row.instance().save();tag.putInt("LocalChunkX",row.chunk().x);tag.putInt("LocalChunkZ",row.chunk().z);
-        tag.putString("Dimension",row.dimension());e.getData().put(KEY,tag);
+        tag.putString("Dimension",row.dimension());tag.putBoolean("LateVerified",row.lateVerified());e.getData().put(KEY,tag);
     }
     @SubscribeEvent public static void load(ChunkDataEvent.Load e){
         var c=e.getChunk();var k=key(c);if(k==null)return;
@@ -48,15 +50,23 @@ public final class BadlandsProductionWitness {
             ||!tag.contains("Dimension",Tag.TAG_STRING))return;
         ChunkPos q=new ChunkPos(tag.getInt("LocalChunkX"),tag.getInt("LocalChunkZ"));
         if(!q.equals(c.getPos())||!inFootprint(i.get(),q))return;
-        local.put(k,new Witness(i.get(),q,tag.getString("Dimension")));
+        local.put(k,new Witness(i.get(),q,tag.getString("Dimension"),Map.of(),false,tag.getBoolean("LateVerified")));
     }
-    public static Optional<BadlandsProductionTown.Instance> loadedInstance(ServerLevel level,LevelChunk chunk){
+    static Optional<Witness> localWitness(ServerLevel level,ChunkAccess chunk){
         var k=key(chunk);var row=k==null?null:local.get(k);
         if(row==null||!row.chunk().equals(chunk.getPos())||!row.dimension().equals(level.dimension().location().toString())
             ||!inFootprint(row.instance(),row.chunk()))return Optional.empty();
         var key=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(STRUCTURE);
         if(key==null)return Optional.empty();
-        var refs=chunk.getAllReferences().get(key);if(refs==null||!refs.contains(row.instance().root().toLong()))return Optional.empty();
+        var refs=chunk.getAllReferences().get(key);return refs!=null&&refs.contains(row.instance().root().toLong())?Optional.of(row):Optional.empty();
+    }
+    static void noteLate(ChunkAccess chunk,Witness before){
+        var k=key(chunk);if(k!=null)local.computeIfPresent(k,(ignored,current)->current.equals(before)?
+            new Witness(current.instance(),current.chunk(),current.dimension(),current.footings(),current.fresh(),true):current);
+    }
+    public static Optional<BadlandsProductionTown.Instance> loadedInstance(ServerLevel level,LevelChunk chunk){
+        var w=localWitness(level,chunk);if(w.isEmpty())return Optional.empty();var row=w.get();
+        var key=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(STRUCTURE);
         var root=row.instance().root();var resident=level.getChunkSource().getChunkNow(root.x,root.z);
         if(resident!=null&&!BadlandsProductionTown.fromStart(resident.getStartForStructure(key)).filter(row.instance()::equals).isPresent())return Optional.empty();
         return Optional.of(row.instance());
