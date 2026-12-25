@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="Private QA only"
+[[mods]]
+modId="equipmentauditqa"
+version="1"
+displayName="Private equipment audit observer"
