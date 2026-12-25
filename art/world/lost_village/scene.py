@@ -201,6 +201,15 @@ for x in (78,83):post(x,130,26,28);post(x,134,26,27)
 beam_x(78,83,28,130);beam_x(78,81,27,134)
 for x,z in [(83,135),(84,135),(86,134)]:crate(x,25,z)
 stash('road_supply',82,26,132)
+# The fallen tree originally pressed two full logs directly over this chest,
+# preventing the native chest lid from moving. Retain the same chest/table and
+# lean the old trunk onto the adjacent wagon side; the shifted load bridges the
+# two-clear-block lid gap, with both old branch ends still attached.
+for q,old,new in [((82,27,132),'dark_oak_log','air'),((82,28,132),'dark_oak_log','air'),
+                  ((83,26,132),'air','dark_oak_log'),((83,28,132),'air','dark_oak_log'),
+                  ((81,29,132),'air','dark_oak_log')]:
+    assert g(*q)==old
+    cell(*q,new)
 role('arrival',[44,24,124,90,34,143],'荒道、旧车与返程方向','瓦解的车轮与未装完货，撤队沿北路离开',[72,25,143],[72,25,136])
 
 # HOME: family farmhouse, real two-wing plan, sleeping loft, pantry escape.

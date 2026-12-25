@@ -73,6 +73,11 @@ def check():
                 assert s.g(x,y,z)==('spawner'if (x,y,z)==tuple(s.markers['forge_cage'])else'air')
     for c in s.caches:
         assert near(c['block'],opened if c['key']=='crypt_relic' else seen),c
+        x,y,z=c['block']
+        assert s.g(x,y,z).startswith('chest:') and s.g(x,y+1,z)=='air',('native lid blocked',c,s.g(x,y+1,z))
+        if c['key']=='road_supply':
+            assert (81,26,132) in seen and s.g(x,y+2,z)=='air'
+            assert all(full(s.g(83,h,132)) for h in range(25,30))
         if c['key']=='crypt_relic':assert not near(c['block'],seen),'key bypass'
     for a in s.encounters:
         assert tuple(a['block'])in seen,a
