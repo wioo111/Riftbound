@@ -50,44 +50,13 @@ public final class CoastalLighthouseStructure extends Structure {
     public static void register(IEventBus bus){TYPES.register(bus);}
     @Override public StructureType<?> type(){return TYPE.get();}
 
-    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
-        if(!(c.chunkGenerator() instanceof NoiseBasedChunkGenerator noise)||!noise.stable(NoiseGeneratorSettings.OVERWORLD)
-            ||startPool.value().size()!=1)return Optional.empty();
-        // Replay only Jigsaw's first draw. Translate its start by the inner 7×7 offset:
-        // both the former 11×15 envelope and this compact root retain the same native projection center.
-        var preview=new WorldgenRandom(new LegacyRandomSource(0));
-        preview.setLargeFeatureSeed(c.seed(),c.chunkPos().x,c.chunkPos().z);
-        Rotation intended=Rotation.getRandom(preview);
-        var inset=StructureTemplate.transform(new BlockPos(2,0,4),Mirror.NONE,intended,BlockPos.ZERO);
-        var start=new BlockPos(c.chunkPos().getMiddleBlockX(),-1,c.chunkPos().getMiddleBlockZ()).offset(inset);
-        var result=JigsawPlacement.addPieces(c,startPool,Optional.empty(),1,start,false,
-            Optional.of(Heightmap.Types.WORLD_SURFACE_WG),32);
-        if(result.isEmpty())return Optional.empty();
-        var stub=result.get();var builder=stub.getPiecesBuilder();var pieces=builder.build().pieces();
-        if(pieces.size()!=1||!(pieces.get(0) instanceof PoolElementStructurePiece root)||root.getRotation()!=intended
-                ||!root.getJunctions().isEmpty())return Optional.empty();
-        var box=root.getBoundingBox();
-        if(box.getXSpan()!=SIDE||box.getZSpan()!=SIDE||box.getYSpan()!=TOWER_HEIGHT)return Optional.empty();
-        var origin=root.getPosition();
-        int sea=c.chunkGenerator().getSeaLevel();
-        if(origin.getY()<sea-3||origin.getY()>sea+5)return Optional.empty();
-        var cache=new HashMap<Long,NoiseColumn>();
-        var biomeManager=new BiomeManager((x,y,z)->c.biomeSource().getNoiseBiome(x,y,z,c.randomState().sampler()),
-            BiomeManager.obfuscateSeed(c.seed()));
-        for(int lift=0;lift<=1;lift++){
-            int y=origin.getY()+lift;
-            var anchor=stub.position().above(lift);
-            if(y<sea-3||y>sea+6||y+TOWER_HEIGHT>=c.heightAccessor().getMaxBuildHeight())continue;
-            if(!c.validBiome().test(c.biomeSource().getNoiseBiome(QuartPos.fromBlock(anchor.getX()),QuartPos.fromBlock(anchor.getY()),
-                     QuartPos.fromBlock(anchor.getZ()),c.randomState().sampler())))continue;
-            if(!dryPlatform(c,root,y,cache))continue;
-            for(Direction towardSea:Direction.Plane.HORIZONTAL){
-                if(!landApproach(c,root,y,towardSea.getOpposite(),cache)||!connectedOcean(c,root,y,sea,towardSea,cache,biomeManager))continue;
-                if(lift!=0)root.move(0,lift,0);
-                return Optional.of(new GenerationStub(anchor,Either.right(builder)));
-            }
-        }
-        return Optional.empty();
+    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
+        var plan=nativePlan(c,null);
+        if(plan.verdict()!=dev.riftstrata.world.reshape.NativeStructureProtection.Verdict.CLEAR||plan.pieces().isEmpty())return Optional.empty();
+        return Optional.of(new GenerationStub(plan.point(),builder->plan.pieces().forEach(builder::addPiece)));
+    }
+    public dev.riftstrata.world.abyss.MarineAdaptivePiece.Plan nativePlan(GenerationContext c,net.minecraft.world.level.chunk.ChunkGeneratorStructureState confined){
+        return FacilityAdaptiveAdmission.plan(c,startPool,dev.riftstrata.world.abyss.MarineAdaptivePiece.Role.LIGHTHOUSE,confined);
     }
 
     private static boolean dryPlatform(GenerationContext c,PoolElementStructurePiece root,int y,Map<Long,NoiseColumn> cache){

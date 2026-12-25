@@ -50,37 +50,12 @@ public final class WaterLiftStationStructure extends Structure {
     }
 
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
-        // Origin is the center-chunk project seed, not the corner of the region grid.
-        var start = new BlockPos(c.chunkPos().getMiddleBlockX(), -9, c.chunkPos().getMiddleBlockZ());
-        // Forge 1.20.1 only inserts the root into the output builder for positive depth.
-        // These authored roots contain no jigsaw connector blocks, so depth one still places one piece.
-        var result = JigsawPlacement.addPieces(c, startPool, Optional.empty(), 1, start, false,
-            Optional.of(Heightmap.Types.WORLD_SURFACE_WG), 32);
-        if (result.isEmpty()) return Optional.empty();
-
-        var stub = result.get();
-        var builder = stub.getPiecesBuilder();
-        var pieces = builder.build().pieces();
-        if (pieces.size() != 1 || !(pieces.get(0) instanceof PoolElementStructurePiece root)) return Optional.empty();
-        int y = root.getPosition().getY();
-        if (y < c.heightAccessor().getMinBuildHeight() + 8 || y + 13 >= c.heightAccessor().getMaxBuildHeight())
-            return Optional.empty();
-
-        // Cover both attached vestibules and the module. Only nine bounded columns are considered.
-        for(int[] p:new int[][]{{7,3},{8,7},{9,10},{4,13},{7,15},{11,16},{12,13},{15,13},{18,13}}) {
-            var col=column(c,world(root,p[0],0,p[1]));
-            if(!stableFloor(col.getBlock(y-1)) || !dryFit(y-1,y+11,h->col.getBlock(h).getFluidState().isEmpty()))
-                return Optional.empty();
-        }
-        // Every column under the intact 9×9 lift module needs a non-falling full support
-        // face. A few dry sample columns alone still admit gaps under the shaft.
-        for (int x = 4; x <= 12; x++) for (int z = 11; z <= 19; z++) {
-            if (!stableFloor(column(c, world(root, x, 0, z)).getBlock(y - 1))) return Optional.empty();
-        }
-        // Lower module route rises to grade toward north. Its upper balcony exits east.
-        // Both are mandatory; a one-sided candidate may not create a sealed underground trap.
-        if (!approachable(c,root,false,y+8) || !approachable(c,root,true,y+8)) return Optional.empty();
-        return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
+        var plan=nativePlan(c,null);
+        if(plan.verdict()!=dev.riftstrata.world.reshape.NativeStructureProtection.Verdict.CLEAR||plan.pieces().isEmpty())return Optional.empty();
+        return Optional.of(new GenerationStub(plan.point(),builder->plan.pieces().forEach(builder::addPiece)));
+    }
+    public dev.riftstrata.world.abyss.MarineAdaptivePiece.Plan nativePlan(GenerationContext c,net.minecraft.world.level.chunk.ChunkGeneratorStructureState confined){
+        return FacilityAdaptiveAdmission.plan(c,startPool,dev.riftstrata.world.abyss.MarineAdaptivePiece.Role.LIFT,confined);
     }
 
     private static boolean approachable(GenerationContext c,PoolElementStructurePiece root,boolean east,int floorY) {
