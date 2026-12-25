@@ -44,12 +44,13 @@ def main():
         if (d/'boot-receipt.json').is_file():
             i=json.loads((d/'boot-receipt.json').read_bytes());assert i['exitCode']==0 and i['cleanSave']
         else:
-            i=json.loads((d/'receipt.json').read_bytes());assert i['javaExit']==0 and i['clean'] is True
+            i=json.loads((d/'receipt.json').read_bytes());assert i.get('javaExit',i.get('exit'))==0 and i['clean'] is True
+            if (d/'native-pairs.tsv').exists():assert i['input']['source']==a.build and i['input']['package']==r['production'] and i['rawSHA']==digest(d/'native.log')
         world=d/'OneJarSynthetic' if (d/'OneJarSynthetic').is_dir()else d/'World'
         if not world.is_dir():
             options=[q for q in d.iterdir() if q.is_dir() and (q/'level.dat').is_file()];assert len(options)==1;world=options[0]
         files={str(f.relative_to(d)):f for folder in (world,d/'config',d/'logs') for f in folder.rglob('*') if f.is_file()}
-        for k in ('server.properties','boot-receipt.json','native.log','receipt.json','input.json','witnesses.tsv','owned-java-child.json','samples.json','steps.tsv','native-qa.jfr','native-profile-window.json','native-server-window-stacks.tsv','native-before-first-eligible-allthreads.tsv','startup-stacks.json','native-profile-summary.json','failed-independent-cold-anvil.json','closed-anvil-readback.json'):
+        for k in ('server.properties','boot-receipt.json','native.log','receipt.json','input.json','witnesses.tsv','owned-java-child.json','samples.json','steps.tsv','native-qa.jfr','native-profile-window.json','native-server-window-stacks.tsv','native-before-first-eligible-allthreads.tsv','startup-stacks.json','native-profile-summary.json','native-pairs.tsv','native-bench.tsv','failed-independent-cold-anvil.json','closed-anvil-readback.json'):
             if (d/k).is_file():files[k]=d/k
     else:
         files={k:out/k for k in ('class-payload.json','whole-package-palette-format.json','archival-media-checkout-manifest.json','compile-classpath.txt','mapped.jar','official-receipt.json','private-complete.jar','official-build.log','observer-compile.log','observer-built/observer-manifest.json','observer-built/observer-srg.jar')if(out/k).is_file()}
@@ -58,8 +59,8 @@ def main():
         if abi.is_dir():
             for f in sorted(abi.rglob('*')):
                 if f.is_file():files[str(f.relative_to(out))]=f
-        for d in sorted(out.glob('density-*')):
-            for k in ('SpawnDensity.java','javac.log','fart.log','observer-manifest.json','observer-srg.jar','classes/META-INF/mods.toml'):
+        for d in sorted([*out.glob('density-*'),*out.glob('footing-*')]):
+            for k in ('SpawnDensity.java','FootingParity.java','javac.log','fart.log','observer-manifest.json','observer-srg.jar','classes/META-INF/mods.toml'):
                 if (d/k).is_file():files[d.name+'/'+k]=d/k
         if a.failed_build:
             assert re.fullmatch('[a-f0-9]{12}',a.failed_build)
