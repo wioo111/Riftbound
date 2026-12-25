@@ -20,8 +20,8 @@ def main():
  for l in maps.read_text().splitlines()[1:]:
   if not l.startswith('\t'):cls=l.split()[0].replace('/','.');continue
   if l.startswith('\t\t'):continue
-  a=l.strip().split()
-  if len(a)==3 and a[1].startswith('('):mapped[cls+'#'+a[2]]=a[0];glob.setdefault(a[2],set()).add(a[0])
+  cols=l.strip().split()
+  if len(cols)==3 and cols[1].startswith('('):mapped[cls+'#'+cols[2]]=cols[0];glob.setdefault(cols[2],set()).add(cols[0])
  costs=Counter();inclusive=Counter();owners=Counter();leaves=Counter();visible=0;stacks=[]
  for l in lines[1:]:
   n,typ,s=l.split('\t',2);n=int(n);frames=[]
