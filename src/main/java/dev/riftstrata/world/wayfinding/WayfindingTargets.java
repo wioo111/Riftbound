@@ -1268,7 +1268,7 @@ final class WayfindingTargets {
             if(request.nativeStarted){
                 // Only the exact existing-file empty slot plus native pending-write
                 // absence can authorize a detached preview. Never create a missing file.
-                if(request.presence==null||request.presence.seen||!request.presence.absent)return false;
+                if(request.presence==null||!request.presence.provenAbsent())return false;
                 if(storedOnlySurvey(t)){request.unresolved=false;return false;}
                 var inputs=DetachedSurveyInputs.capture(level,t,candidate);
                 if(inputs==null)return false;
