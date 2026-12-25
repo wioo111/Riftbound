@@ -56,6 +56,8 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         DECK_COURTYARD("far_rift_village_courtyard","far_rift/sites/suspended_village","far_rift/sites/village_split/deck_courtyard",17,14,19,0,false),
         DECK_FULL("far_rift_village_full","far_rift/sites/suspended_village","far_rift/sites/suspended_village",17,14,19,0,false),
         WAYSTATION("waystation","ancient_waystation","ancient/waystation_living_railway",25,35,15,31,false),
+        PURPLE_COMPLEX_W("purple_complex_w","corruption_rift","world/corruption/rift_complex_0",121,45,121,33,false),
+        PURPLE_COMPLEX_E("purple_complex_e","corruption_rift","world/corruption/rift_complex_1",121,45,121,33,false),
         PURPLE_W("purple_w","corruption_rift","world/corruption/rift_0",31,28,25,25,false),
         PURPLE_E("purple_e","corruption_rift","world/corruption/rift_1",31,28,25,25,false),
         CRIMSON_W("crimson_w","crimson_nest","world/corruption/nest_deep_0",31,113,31,110,false),
@@ -88,7 +90,8 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         Family realmVariant(){return this==DECK_DISTRICT?DECK_REALM:this==DECK_DISTRICT_COURTYARD?DECK_REALM_COURTYARD:this;}
         boolean composite(){return waystation()||realm();}
         boolean waystation(){return this==WAYSTATION;}
-        boolean purple(){return this==PURPLE_W||this==PURPLE_E;}
+        boolean complexPurple(){return this==PURPLE_COMPLEX_W||this==PURPLE_COMPLEX_E;}
+        boolean purple(){return this==PURPLE_W||this==PURPLE_E||complexPurple();}
         boolean corruption(){return purple()||this==CRIMSON_W||this==CRIMSON_E;}
         boolean micro(){return this==MICRO_W||this==MICRO_E;}
         int shaft(){return this==MICRO_W?2:9;}
@@ -96,7 +99,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         boolean mine(){return this==MINE_W||this==MINE_E;}
         boolean library(){return this==LIBRARY_W||this==LIBRARY_E;}
         int front(){return switch(this){case LIBRARY_W,PRISON_W->9;case LIBRARY_E,PRISON_E->14;case ALTAR_W->5;case ALTAR_E->13;default->throw new IllegalStateException();};}
-        BlockPos rootOrigin(ChunkPos r,Rotation turn){if(district()||realm())return new BlockPos(r.getMiddleBlockX(),0,r.getMiddleBlockZ()).subtract(StructureTemplate.transform(new BlockPos(23,0,23),Mirror.NONE,turn,BlockPos.ZERO));if(micro())return new BlockPos(r.getMinBlockX()-1,0,r.getMinBlockZ()+2).offset(StructureTemplate.transform(new BlockPos(6,0,0),Mirror.NONE,turn,BlockPos.ZERO));if(ice())return new BlockPos(r.getMinBlockX()+16,0,r.getMinBlockZ()+16).subtract(StructureTemplate.transform(new BlockPos(9,0,11),Mirror.NONE,turn,BlockPos.ZERO));if(mine()||corruption()||waystation())return new BlockPos(r.getMinBlockX(),0,r.getMinBlockZ());if(library())return new BlockPos(r.getMinBlockX()-1,0,r.getMinBlockZ()+2);if(buried())return new BlockPos(r.getMiddleBlockX(),0,r.getMiddleBlockZ()).subtract(StructureTemplate.transform(new BlockPos(front(),0,-1),Mirror.NONE,turn,BlockPos.ZERO));return new BlockPos(village||this==GATE?r.getMinBlockX():r.getMiddleBlockX(),0,village||this==GATE?r.getMinBlockZ():r.getMiddleBlockZ());}
+        BlockPos rootOrigin(ChunkPos r,Rotation turn){if(district()||realm())return new BlockPos(r.getMiddleBlockX(),0,r.getMiddleBlockZ()).subtract(StructureTemplate.transform(new BlockPos(23,0,23),Mirror.NONE,turn,BlockPos.ZERO));if(micro())return new BlockPos(r.getMinBlockX()-1,0,r.getMinBlockZ()+2).offset(StructureTemplate.transform(new BlockPos(6,0,0),Mirror.NONE,turn,BlockPos.ZERO));if(ice())return new BlockPos(r.getMinBlockX()+16,0,r.getMinBlockZ()+16).subtract(StructureTemplate.transform(new BlockPos(9,0,11),Mirror.NONE,turn,BlockPos.ZERO));if(complexPurple())return new BlockPos(r.getMinBlockX(),0,r.getMinBlockZ()).subtract(StructureTemplate.transform(new BlockPos(45,0,48),Mirror.NONE,turn,BlockPos.ZERO));if(mine()||corruption()||waystation())return new BlockPos(r.getMinBlockX(),0,r.getMinBlockZ());if(library())return new BlockPos(r.getMinBlockX()-1,0,r.getMinBlockZ()+2);if(buried())return new BlockPos(r.getMiddleBlockX(),0,r.getMiddleBlockZ()).subtract(StructureTemplate.transform(new BlockPos(front(),0,-1),Mirror.NONE,turn,BlockPos.ZERO));return new BlockPos(village||this==GATE?r.getMinBlockX():r.getMiddleBlockX(),0,village||this==GATE?r.getMinBlockZ():r.getMiddleBlockZ());}
         boolean floorless(){return this==YARD||this==YARD_RUPTURED||this==WHALE||this==WHALE_FRACTURED;}
         boolean wideDeck(){return this==DECK||this==DECK_COURTYARD||this==DECK_FULL||this==YARD_FULL||this==WHALE_FULL||this==OBS_FULL;}
 
@@ -111,6 +114,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
             case DECK_REALM,DECK_REALM_COURTYARD->List.of(new Port(new BlockPos(31,12,-61),Direction.NORTH),new Port(new BlockPos(31,12,125),Direction.SOUTH));
             case DECK_DISTRICT,DECK_DISTRICT_COURTYARD->List.of(new Port(new BlockPos(31,12,-1),Direction.NORTH),new Port(new BlockPos(31,12,65),Direction.SOUTH));
             case WAYSTATION->List.of(new Port(new BlockPos(12,31,-1),Direction.NORTH),new Port(new BlockPos(12,26,15),Direction.SOUTH));
+            case PURPLE_COMPLEX_W,PURPLE_COMPLEX_E->List.of(new Port(new BlockPos(60,33,-1),Direction.NORTH),new Port(new BlockPos(-1,33,42),Direction.WEST),new Port(new BlockPos(121,33,42),Direction.EAST));
             case PURPLE_W,PURPLE_E->List.of(new Port(new BlockPos(31,25,7),Direction.EAST),new Port(new BlockPos(-1,25,16),Direction.WEST));
             case CRIMSON_W,CRIMSON_E->List.of(new Port(new BlockPos(14,110,31),Direction.SOUTH),new Port(new BlockPos(20,110,-1),Direction.NORTH));
             case MICRO_W,MICRO_E->List.of(new Port(new BlockPos(shaft(),5,-1),Direction.NORTH));
@@ -254,7 +258,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         return List.copyOf(result.values());
     }
     private Map<BlockPos,BlockState> corruptionPad(){
-        if(!family.corruption())return Map.of();var out=new LinkedHashMap<BlockPos,BlockState>();
+        if(!family.corruption()||family.complexPurple())return Map.of();var out=new LinkedHashMap<BlockPos,BlockState>();
         int[][] heads=family.purple()?new int[][]{{10,7,1,0},{20,16,-1,0}}:new int[][]{{14,4,0,1},{20,25,0,-1}};
         var floor=(family.purple()?Blocks.COBBLED_DEEPSLATE:Blocks.MUD_BRICKS).defaultBlockState();
         for(var h:heads)for(int n=1;n<=31;n++){
