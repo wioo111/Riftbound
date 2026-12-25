@@ -193,17 +193,17 @@ public final class LostVillageProductionPiece extends StructurePiece {
         var m=LostVillageProductionSource.metadata();
         BlockPos sign=instance.world(m.markers.get("sign"));
         if(new ChunkPos(sign).equals(supplied.getPos())){
-            if(!(region.getBlockEntity(sign) instanceof SignBlockEntity be))return false;
+            if(!(region.getBlockEntity(sign) instanceof SignBlockEntity be))throw new IllegalStateException("authored sign missing "+sign);
             var text=be.getFrontText().setMessage(0,Component.translatable("riftstrata.lost_village.board.retreat"))
                 .setMessage(1,Component.translatable("riftstrata.lost_village.board.cellar"))
                 .setMessage(2,Component.translatable("riftstrata.lost_village.board.bell_tower"))
                 .setMessage(3,Component.translatable("riftstrata.lost_village.board.old_well"));
             be.setText(text,true);be.setChanged();
-            if(!validBoardTag(be.saveWithFullMetadata()))return false;
+            if(!validBoardTag(be.saveWithFullMetadata()))throw new IllegalStateException("authored sign payload "+sign);
         }
         BlockPos cage=instance.world(m.markers.get("forge_cage"));
         if(new ChunkPos(cage).equals(supplied.getPos())){
-            if(!(region.getBlockEntity(cage) instanceof SpawnerBlockEntity be))return false;
+            if(!(region.getBlockEntity(cage) instanceof SpawnerBlockEntity be))throw new IllegalStateException("authored cage missing "+cage);
             var tag=new CompoundTag();tag.putShort("Delay",(short)60);tag.putShort("MinSpawnDelay",(short)100);
             tag.putShort("MaxSpawnDelay",(short)160);tag.putShort("SpawnCount",(short)1);tag.putShort("MaxNearbyEntities",(short)1);
             tag.putShort("RequiredPlayerRange",(short)4);tag.putShort("SpawnRange",(short)2);
@@ -211,22 +211,22 @@ public final class LostVillageProductionPiece extends StructurePiece {
             data.put("entity",entity);tag.put("SpawnData",data);
             be.getSpawner().load(region.getLevel(),cage,tag);
             be.getPersistentData().putByte("RiftstrataLostForgeCage",(byte)1);be.setChanged();
-            if(!validForgeTag(be.saveWithFullMetadata()))return false;
+            if(!validForgeTag(be.saveWithFullMetadata()))throw new IllegalStateException("authored cage payload "+cage);
         }
         BlockPos frame=instance.world(m.markers.get("frame"));
         if(new ChunkPos(frame).equals(supplied.getPos())){
             var actor=new ItemFrame(region.getLevel(),frame,instance.world(Direction.SOUTH));
             actor.setUUID(java.util.UUID.nameUUIDFromBytes(("riftstrata:lost_village:"+region.getSeed()+":"+instance.root()+":frame").getBytes(java.nio.charset.StandardCharsets.UTF_8)));
-            if(!region.addFreshEntity(actor)||!storedEntity(supplied,actor.getUUID(),"minecraft:item_frame",frame,instance.world(Direction.SOUTH)))return false;
+            if(!region.addFreshEntity(actor)||!storedEntity(supplied,actor.getUUID(),"minecraft:item_frame",frame,instance.world(Direction.SOUTH)))throw new IllegalStateException("authored neutral frame native UUID "+frame);
         }
         for(var row:m.residents){
             var q=instance.world(row.local());if(!new ChunkPos(q).equals(supplied.getPos()))continue;
             var type=BuiltInRegistries.ENTITY_TYPE.getOptional(row.type()).orElse(null);
-            if(type==null||!(type.create(region.getLevel()) instanceof Mob mob))return false;
+            if(type==null||!(type.create(region.getLevel()) instanceof Mob mob))throw new IllegalStateException("authored entity type "+row.type());
             mob.setUUID(java.util.UUID.nameUUIDFromBytes(("riftstrata:lost_village:"+region.getSeed()+":"+instance.root()+":"+row.key()).getBytes(java.nio.charset.StandardCharsets.UTF_8)));
             mob.moveTo(q.getX()+.5,q.getY(),q.getZ()+.5,instance.rotation().rotate(Direction.NORTH).toYRot(),0);
             mob.setPersistenceRequired();
-            if(!region.addFreshEntity(mob)||!storedEntity(supplied,mob.getUUID(),row.type().toString(),q,null))return false;
+            if(!region.addFreshEntity(mob)||!storedEntity(supplied,mob.getUUID(),row.type().toString(),q,null))throw new IllegalStateException("authored native resident UUID "+row.key()+" "+q);
             com.mojang.logging.LogUtils.getLogger().info("RIFTSTRATA_LOST_VILLAGE_RESIDENT root={} key={} type={} uuid={} pos={}",instance.root(),row.key(),row.type(),mob.getUUID(),q);
         }
         return true;
@@ -244,7 +244,7 @@ public final class LostVillageProductionPiece extends StructurePiece {
         try{
             for(String face:List.of("front_text","back_text")){
                 var text=tag.getCompound(face);
-                if(!text.getString("color").equals("black")||text.getBoolean("has_glowing_text"))return false;
+                if(text.contains("color")&&(!text.contains("color",Tag.TAG_STRING)||!text.getString("color").equals("black"))||text.getBoolean("has_glowing_text"))return false;
                 if(!text.contains("messages",Tag.TAG_LIST))return false;
                 for(String list:List.of("messages","filtered_messages")){
                     if(!text.contains(list,Tag.TAG_LIST)){if(list.equals("filtered_messages"))continue;return false;}
