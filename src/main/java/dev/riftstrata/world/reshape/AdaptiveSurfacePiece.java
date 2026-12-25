@@ -48,6 +48,8 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         WHALE("far_rift_whale","far_rift/sites/whale_skeleton","far_rift/sites/whale_skeleton_compact",17,14,19,0,false),
         WHALE_FRACTURED("far_rift_whale_fractured","far_rift/sites/whale_skeleton","far_rift/sites/whale_skeleton_fractured",17,14,19,0,false),
         WHALE_FULL("far_rift_whale_full","far_rift/sites/whale_skeleton","far_rift/sites/whale_skeleton",17,14,19,0,false),
+        DECK_DISTRICT("far_rift_village_district","far_rift/sites/suspended_village","far_rift/sites/village_split/deck_district",65,27,65,12,false),
+        DECK_DISTRICT_COURTYARD("far_rift_village_district_courtyard","far_rift/sites/suspended_village","far_rift/sites/village_split/deck_courtyard_district",65,27,65,12,false),
         DECK("far_rift_village","far_rift/sites/suspended_village","far_rift/sites/village_split/deck",17,14,19,0,false),
         DECK_COURTYARD("far_rift_village_courtyard","far_rift/sites/suspended_village","far_rift/sites/village_split/deck_courtyard",17,14,19,0,false),
         DECK_FULL("far_rift_village_full","far_rift/sites/suspended_village","far_rift/sites/suspended_village",17,14,19,0,false),
@@ -79,6 +81,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         /** Only the originally certified natural-floor apron of floorless
          * shipyard/fossil needs newly supplied walking deck. */
         boolean buried(){return waystation()||corruption()||micro()||mine()||library()||this==PRISON_W||this==PRISON_E||this==ALTAR_W||this==ALTAR_E;}
+        public boolean district(){return this==DECK_DISTRICT||this==DECK_DISTRICT_COURTYARD;}
         boolean waystation(){return this==WAYSTATION;}
         boolean purple(){return this==PURPLE_W||this==PURPLE_E;}
         boolean corruption(){return purple()||this==CRIMSON_W||this==CRIMSON_E;}
@@ -88,7 +91,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         boolean mine(){return this==MINE_W||this==MINE_E;}
         boolean library(){return this==LIBRARY_W||this==LIBRARY_E;}
         int front(){return switch(this){case LIBRARY_W,PRISON_W->9;case LIBRARY_E,PRISON_E->14;case ALTAR_W->5;case ALTAR_E->13;default->throw new IllegalStateException();};}
-        BlockPos rootOrigin(ChunkPos r,Rotation turn){if(micro())return new BlockPos(r.getMinBlockX()-1,0,r.getMinBlockZ()+2).offset(StructureTemplate.transform(new BlockPos(6,0,0),Mirror.NONE,turn,BlockPos.ZERO));if(ice())return new BlockPos(r.getMinBlockX()+16,0,r.getMinBlockZ()+16).subtract(StructureTemplate.transform(new BlockPos(9,0,11),Mirror.NONE,turn,BlockPos.ZERO));if(mine()||corruption()||waystation())return new BlockPos(r.getMinBlockX(),0,r.getMinBlockZ());if(library())return new BlockPos(r.getMinBlockX()-1,0,r.getMinBlockZ()+2);if(buried())return new BlockPos(r.getMiddleBlockX(),0,r.getMiddleBlockZ()).subtract(StructureTemplate.transform(new BlockPos(front(),0,-1),Mirror.NONE,turn,BlockPos.ZERO));return new BlockPos(village||this==GATE?r.getMinBlockX():r.getMiddleBlockX(),0,village||this==GATE?r.getMinBlockZ():r.getMiddleBlockZ());}
+        BlockPos rootOrigin(ChunkPos r,Rotation turn){if(district())return new BlockPos(r.getMiddleBlockX(),0,r.getMiddleBlockZ()).subtract(StructureTemplate.transform(new BlockPos(23,0,23),Mirror.NONE,turn,BlockPos.ZERO));if(micro())return new BlockPos(r.getMinBlockX()-1,0,r.getMinBlockZ()+2).offset(StructureTemplate.transform(new BlockPos(6,0,0),Mirror.NONE,turn,BlockPos.ZERO));if(ice())return new BlockPos(r.getMinBlockX()+16,0,r.getMinBlockZ()+16).subtract(StructureTemplate.transform(new BlockPos(9,0,11),Mirror.NONE,turn,BlockPos.ZERO));if(mine()||corruption()||waystation())return new BlockPos(r.getMinBlockX(),0,r.getMinBlockZ());if(library())return new BlockPos(r.getMinBlockX()-1,0,r.getMinBlockZ()+2);if(buried())return new BlockPos(r.getMiddleBlockX(),0,r.getMiddleBlockZ()).subtract(StructureTemplate.transform(new BlockPos(front(),0,-1),Mirror.NONE,turn,BlockPos.ZERO));return new BlockPos(village||this==GATE?r.getMinBlockX():r.getMiddleBlockX(),0,village||this==GATE?r.getMinBlockZ():r.getMiddleBlockZ());}
         boolean floorless(){return this==YARD||this==YARD_RUPTURED||this==WHALE||this==WHALE_FRACTURED;}
         boolean wideDeck(){return this==DECK||this==DECK_COURTYARD||this==DECK_FULL||this==YARD_FULL||this==WHALE_FULL||this==OBS_FULL;}
 
@@ -100,6 +103,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
             case PALACE,PALACE_GALLERY,OBS,OBS_SCREENED->List.of(new Port(new BlockPos(8,0,13),Direction.SOUTH));
             case YARD,YARD_RUPTURED,WHALE,WHALE_FRACTURED->List.of(new Port(new BlockPos(8,0,5),Direction.NORTH),new Port(new BlockPos(8,0,13),Direction.SOUTH));
             case YARD_FULL,OBS_FULL,WHALE_FULL,DECK,DECK_COURTYARD,DECK_FULL->List.of(new Port(new BlockPos(8,0,-1),Direction.NORTH),new Port(new BlockPos(8,0,19),Direction.SOUTH));
+            case DECK_DISTRICT,DECK_DISTRICT_COURTYARD->List.of(new Port(new BlockPos(31,12,-1),Direction.NORTH),new Port(new BlockPos(31,12,65),Direction.SOUTH));
             case WAYSTATION->List.of(new Port(new BlockPos(12,31,-1),Direction.NORTH),new Port(new BlockPos(12,26,15),Direction.SOUTH));
             case PURPLE_W,PURPLE_E->List.of(new Port(new BlockPos(31,25,7),Direction.EAST),new Port(new BlockPos(-1,25,16),Direction.WEST));
             case CRIMSON_W,CRIMSON_E->List.of(new Port(new BlockPos(14,110,31),Direction.SOUTH),new Port(new BlockPos(20,110,-1),Direction.NORTH));
@@ -373,7 +377,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         for(int i=0;i<canonical.size();i++){var child=canonical.get(i);
             if(!appendGeometry(templates.get(i),child.size(),child.offset(),cols,seen,voids,residents,anchors))return Optional.empty();}
         cols.replaceAll((k,v)->{v.sort(Comparator.comparingInt(q->q.local().getY()));return List.copyOf(v);});
-        if(family.floating()&&!residents.isEmpty()||family==Family.DECLINING&&residents.size()!=3||family==Family.CURSED&&residents.size()!=4||family==Family.LOST&&residents.size()!=1||family==Family.GATE&&!residents.isEmpty()||family.waystation()&&residents.size()!=2)return Optional.empty();
+        if(family.floating()&&!family.district()&&!residents.isEmpty()||family.district()&&residents.size()!=4||family==Family.DECLINING&&residents.size()!=3||family==Family.CURSED&&residents.size()!=4||family==Family.LOST&&residents.size()!=1||family==Family.GATE&&!residents.isEmpty()||family.waystation()&&residents.size()!=2)return Optional.empty();
         var g=new Geometry(Map.copyOf(cols),List.copyOf(residents),Set.copyOf(voids));if(family.waystation()){composite=compositeShare(source.get(),canonical,templates,g);return Optional.of(composite);}CACHE.put(source.get(),g);return Optional.of(g);
     }
     private boolean appendGeometry(StructureTemplate template,Vec3i size,BlockPos offset,Map<Long,List<Source>> cols,Set<BlockPos> seen,Set<BlockPos> voids,List<Resident> residents,Set<BlockPos> anchors){
@@ -406,6 +410,11 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
     }
     private static boolean residentSource(Family f,BlockPos p,Vec3 pos,CompoundTag data){
         String id=data.getString("id");
+        if(f.district()){
+            String expected=p.equals(new BlockPos(25,13,20))||p.equals(new BlockPos(57,17,39))?"riftstrata:lost_sentinel":
+                p.equals(new BlockPos(8,9,39))||p.equals(new BlockPos(56,17,36))?"riftstrata:rift_hound":null;
+            return expected!=null&&expected.equals(id)&&data.getBoolean("PersistenceRequired")&&pos.equals(Vec3.atBottomCenterOf(p));
+        }
         if(f.village&&id.equals("minecraft:item_frame"))return p.equals(new BlockPos(18,7,15))&&pos.equals(new Vec3(18.02,7.5,15.5))&&data.getInt("TileX")==18&&data.getInt("TileY")==7&&data.getInt("TileZ")==15&&data.contains("Facing",Tag.TAG_BYTE)&&data.getByte("Facing")==5&&neutralFrame(data);
         if(f.village&&id.equals("minecraft:villager")){
             String role=p.equals(new BlockPos(20,6,14))?"cartographer":p.equals(new BlockPos(14,6,14))?"toolsmith":f==Family.CURSED&&p.equals(new BlockPos(23,6,8))?"none":null;

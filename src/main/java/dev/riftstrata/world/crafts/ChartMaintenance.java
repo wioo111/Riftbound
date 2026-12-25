@@ -42,7 +42,7 @@ public final class ChartMaintenance {
                     var pending=output.getOrCreateTagElement(PENDING);
                     pending.putLong("new",replacement.asLong());
                     pending.putLong("origin",origin.asLong());
-                } else if (settled.isEmpty()) Wayfinding.request(server,origin,target);
+                } else if (settled.isEmpty()) Wayfinding.requestMerchant(server,origin,target);
             }
         }
         if (!ItemStack.matches(menu.getSlot(2).getItem(),output)) {
@@ -58,7 +58,7 @@ public final class ChartMaintenance {
                 || !level.dimension().location().toString().equals(proof.getString("dimension"))
                 || !proof.contains("anchor",Tag.TAG_LONG)) return null;
         var position=BlockPos.of(proof.getLong("anchor"));
-        return !position.equals(old) && !VillageWayfinding.isOfferInvalidated(level,map) ? position : null;
+        return !position.equals(old) && Wayfinding.saleEntrance(level,target,position) ? position : null;
     }
 
     private static boolean demolished(ServerLevel level,ItemStack old,ResourceLocation target) {

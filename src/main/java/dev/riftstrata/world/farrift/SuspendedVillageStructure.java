@@ -27,6 +27,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
@@ -87,7 +89,31 @@ public final class SuspendedVillageStructure extends Structure {
             return new dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan(dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Status.UNKNOWN,null,null,null);
         var anchor=new BlockPos(c.chunkPos().getMiddleBlockX(),SOURCE_OFFSET_Y,c.chunkPos().getMiddleBlockZ());
         var selected=JigsawPlacement.addPieces(c,pool,Optional.empty(),1,anchor,false,Optional.of(Heightmap.Types.WORLD_SURFACE_WG),32);
-        return dev.riftstrata.world.reshape.AdaptiveFloatingSites.plan(c,selected,"riftstrata:far_rift/sites/suspended_village",confined);
+        // Keep the exact original native weighted selection and host. The
+        // selected original deck is the preserved central source of its
+        // corresponding larger district; no additional random draw/root.
+        try{
+            if(selected.isEmpty())return dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan.unknown();
+            var stub=selected.get();var pieces=stub.getPiecesBuilder().build().pieces();
+            if(pieces.size()!=1||!(pieces.get(0) instanceof PoolElementStructurePiece original)
+                    ||!(original.getElement() instanceof SinglePoolElement single)||!original.getJunctions().isEmpty())
+                return dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan.unknown();
+            var ops=RegistryOps.create(NbtOps.INSTANCE,c.registryAccess());var encoded=SinglePoolElement.CODEC.encodeStart(ops,single).result();
+            if(encoded.isEmpty()||!(encoded.get() instanceof CompoundTag value)||!value.getString("processors").equals("minecraft:empty")||!value.getString("projection").equals("rigid"))
+                return dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan.unknown();
+            String asset=value.getString("location");
+            if(!asset.equals(DECK.toString())&&!asset.equals(COURTYARD.toString()))return dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan.unknown();
+            var originalBox=original.getBoundingBox();if(originalBox.getYSpan()!=14||!(originalBox.getXSpan()==17&&originalBox.getZSpan()==19||originalBox.getXSpan()==19&&originalBox.getZSpan()==17))
+                return dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan.unknown();
+            String expanded=asset+"_district";var template=c.structureTemplateManager().get(new ResourceLocation(expanded));
+            if(template.isEmpty()||!template.get().getSize().equals(new net.minecraft.core.Vec3i(65,27,65)))return dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan.unknown();
+            var tag=new CompoundTag();tag.putString("location",expanded);tag.putString("processors","minecraft:empty");tag.putString("projection","rigid");
+            var element=SinglePoolElement.CODEC.parse(ops,tag).result();if(element.isEmpty())return dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan.unknown();
+            var turn=original.getRotation();var origin=original.getPosition().subtract(StructureTemplate.transform(new BlockPos(23,12,23),Mirror.NONE,turn,BlockPos.ZERO));
+            var root=new PoolElementStructurePiece(c.structureTemplateManager(),element.get(),origin,element.get().getGroundLevelDelta(),turn,element.get().getBoundingBox(c.structureTemplateManager(),origin,turn));
+            var district=new GenerationStub(stub.position(),builder->builder.addPiece(root));
+            return dev.riftstrata.world.reshape.AdaptiveFloatingSites.plan(c,Optional.of(district),"riftstrata:far_rift/sites/suspended_village",confined);
+        }catch(RuntimeException invalid){return dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan.unknown();}
     }
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
         return dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.stub(nativePlan(c,null));
