@@ -104,15 +104,35 @@ public final class SummonSensing {
         if(surveyed)result=Wayfinding.currentLead(level,origin,route,result);
         if (result.position() == null || !level.dimension().equals(result.dimension())
             || result.status() == Wayfinding.Status.UNAVAILABLE) {
-            tell(player, result.evidence().equals("pending") ? "pending" : "fallback." + target);
+            if("pending".equals(result.evidence())){
+                boolean listening=surveyed&&Wayfinding.awaitSense(player,origin,route,item);
+                tell(player,listening?"listening":"pending");
+            }else fallback(player,target,seal);
             return;
         }
+        point(player,target,result,seal);
+    }
+
+    static void deliver(ServerPlayer p,ResourceLocation route,ResourceLocation item,Wayfinding.Result result){
+        var main=ForgeRegistries.ITEMS.getKey(p.getMainHandItem().getItem());
+        boolean seal=item.equals(id("old_king_seal"));
+        if(!item.equals(main)&&(seal||!item.equals(ForgeRegistries.ITEMS.getKey(p.getOffhandItem().getItem()))))return;
+        if(result.status()==Wayfinding.Status.UNAVAILABLE){fallback(p,route.getPath(),seal);return;}
+        point(p,route.getPath(),result,seal);
+    }
+
+    private static void fallback(ServerPlayer p,String target,boolean seal){
+        if(seal)p.displayClientMessage(Component.translatable("riftstrata.wayfinding.clue.copper_rails"),true);
+        else tell(p,"fallback."+target);
+    }
+
+    private static void point(ServerPlayer player,String target,Wayfinding.Result result,boolean seal){
         if (result.status() == Wayfinding.Status.ENTRANCE
                 && player.blockPosition().distSqr(result.position()) <= 72 * 72
                 && traceApproach(player, target, result.position())) return;
         var format = result.status() == Wayfinding.Status.ENTRANCE ? "entrance" : "area";
         var cue = Component.translatable(TEXT + format, Component.translatable(TEXT + "target." + target));
-        if (target.equals("ancient_waystation"))
+        if (!seal&&target.equals("ancient_waystation"))
             cue = Component.translatable(TEXT + "optional", cue);
         if (result.status() == Wayfinding.Status.AREA) {
             DirectionCue.pointArea(player, result.position(), cue, ParticleTypes.END_ROD);
