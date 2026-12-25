@@ -2,7 +2,7 @@
 
 Reads bound closed receipts, never edits worlds. Fails closed on oracle/coverage drift.
 """
-import argparse,csv,json
+import argparse,csv,json,re
 from collections import Counter
 from pathlib import Path
 from restore_toolchain import WORK,digest
@@ -34,5 +34,18 @@ def main():
             k2='repaired'if k not in bw else 'new-regression'if k not in aw else 'same-mismatch'if aw[k]==bw[k]else 'changed-mismatch'
             tot[k2]+=1;w.writerow((k2,*k,aw.get(k,'(witness satisfied)'),bw.get(k,'(witness satisfied)')))
     data=dict(oldSource=a['bind']['source'],newSource=b['bind']['source'],oldReceipt=x.old_sha,newReceipt=x.new_sha,oldIndependentColdSHA=ah,newIndependentColdSHA=bh,root=a['root'],seed=a['bind']['seed'],exactUnchangedWitnessSHA=a['witnessSHA'],exactNativeRootDigest=a['digest'],fullChunks=bc['exactFull'],comparedRows=bc['checked'],olderErrors=len(aw),newerErrors=len(bw),counts=tot,changeTSVSHA=digest(tab),scope='Exact same pre-registered seed/target, complete closed native reads. A repaired row does not certify other seeds, gameplay, or the whole milestone.')
+    def timing(receipt,r):
+        v=json.loads((receipt.parent/'input.json').read_bytes())
+        assert not v.get('profiledSeparately',False) and v['closedSpawnPreparationReused'] and digest(receipt.parent/'native.log')==r['rawSHA']
+        nanos=[];ready=[];spawn=[]
+        with (receipt.parent/'native.log').open()as raw:
+            for row in raw:
+                if 'RECOVERY_QA WITNESS 'in row:continue
+                if m:=re.search(r'RECOVERY_QA NATIVE_GENERATE_NS root=-?\d+,-?\d+ nanos=(\d+)',row):nanos.append(int(m[1]))
+                if m:=re.search(r'Done \(([.0-9]+)s\)! For help',row):ready.append(float(m[1]))
+                if m:=re.search(r'Time elapsed: (\d+) ms',row):spawn.append(int(m[1]))
+        assert len(nanos)==1 and len(ready)==1 and len(spawn)==1
+        return dict(nativeRootGenerationSeconds=nanos[0]/1e9,serverReadySeconds=ready[0],spawnPreparationSeconds=spawn[0]/1e3,completeObservationWallSeconds=r['wallTimeSeconds'],observedPeakHWMKiB=r['memory']['observedPeakHWMKiB'],actualHeapMiB=v['heap'],closedPreparationReused=v['closedSpawnPreparationReused'])
+    data['unprofiledSingleProcessComparison']={'old':timing(x.old,a),'new':timing(x.new,b),'limits':'One independent execution per build, identical seed/footprint/witness work. Both packages also include other changes; not a repeated or isolated optimization proof.'}
     (o/'comparison.json').write_text(json.dumps(data,indent=2)+'\n');print('REAL_FIXED_ROOT_DIFFERENCE',len(aw),len(bw),dict(tot))
 if __name__=='__main__':main()
