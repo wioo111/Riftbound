@@ -60,7 +60,8 @@ public final class NativeRecovery {
             var c=l.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);
             if(c==null||!(c.getBlockEntity(at) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity b)
                 ||p.getEyePosition().distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(at))>36)return;
-            var t=b.getLootTable();if(t==null||!t.getNamespace().equals("riftstrata"))return;
+            var sealed=b.saveWithoutMetadata();if(!sealed.contains("LootTable",net.minecraft.nbt.Tag.TAG_STRING))return;
+            var t=net.minecraft.resources.ResourceLocation.tryParse(sealed.getString("LootTable"));if(t==null||!t.getNamespace().equals("riftstrata"))return;
             String target=switch(t.getPath()){case "chests/wilderness/reshape_mine_deep"->"ancient_waystation";case "chests/wilderness/reshape_court_relic"->"far_rift_ring";default->null;};if(target==null)return;
             if(!dev.riftstrata.world.wayfinding.Wayfinding.nativeDeepRecordSource(l,at,t)){log("HOLD_DEEP_RECORD noNativeRootOrClip "+at+" "+t);return;}
             var dest=new net.minecraft.resources.ResourceLocation("riftstrata",target);boolean owned=false;
@@ -73,7 +74,7 @@ public final class NativeRecovery {
             var l=p.serverLevel();var at=plan.at();var c=l.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);
             if(l.getGameTime()<plan.tick()||l.getGameTime()-plan.tick()>2||c==null||!(e.getContainer() instanceof ChestMenu menu)
                 ||!(c.getBlockEntity(at) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity b)||menu.getContainer()!=b
-                ||b.getLootTable()!=null){log("HOLD_DEEP_RECORD menuOrUnpackMismatch "+at);return;}
+                ||b.saveWithoutMetadata().contains("LootTable")){log("HOLD_DEEP_RECORD menuOrUnpackMismatch "+at);return;}
             int ordinary=0,notes=0;String item="none";
             for(int i=0;i<b.getContainerSize();i++){var stack=b.getItem(i);if(stack.isEmpty())continue;
                 if(plan.dest().equals(VillageWayfinding.fieldTarget(stack))){notes+=stack.getCount();item=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();}
