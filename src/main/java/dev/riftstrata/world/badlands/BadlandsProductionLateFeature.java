@@ -39,7 +39,8 @@ public final class BadlandsProductionLateFeature extends Feature<NoneFeatureConf
     private static final Map<ServerLevel,ArrayDeque<Ready>> pending=Collections.synchronizedMap(new WeakHashMap<>());
     private record Change(BlockPos pos,BlockState before,BlockState target){}
     private record Plan(List<Change> edits,Map<BlockPos,BlockState> snapshot,int checked){}
-    private record Receipt(BadlandsProductionWitness.Witness initial,List<BoundingBox> foreign,Map<Structure,Set<Long>> references){}
+    private record Receipt(BadlandsProductionWitness.Witness initial,List<BoundingBox> foreign,Map<Structure,Set<Long>> references,
+                           Set<BlockPos> approachCells,java.util.concurrent.atomic.AtomicInteger externalBlocked){}
     private record Ready(WeakReference<LevelChunk> chunk,Receipt receipt,Plan plan,long tick){}
     public BadlandsProductionLateFeature(){super(NoneFeatureConfiguration.CODEC);}
     public BadlandsProductionLateFeature(Codec<NoneFeatureConfiguration> codec){super(codec);}
@@ -170,7 +171,16 @@ public final class BadlandsProductionLateFeature extends Feature<NoneFeatureConf
         if(found.isEmpty()||!found.get().fresh())return false;
         var w=found.get();var foreign=new ArrayList<BoundingBox>();
         if(!BadlandsProductionPiece.clearForeign(region,chunk,w.instance(),foreign))return false;
-        var r=new Receipt(w,copy(foreign),refs(chunk));var applied=new ArrayList<Change>();
+        var local=w.instance().local(new BlockPos(center.getMiddleBlockX(),w.instance().origin().getY(),center.getMiddleBlockZ()));
+        Set<BlockPos> approachCells=Set.of();
+        if(local.getX()<0||local.getX()>=224||local.getZ()<0||local.getZ()>=224){
+            var route=new HashSet<BlockPos>();
+            for(var cell:BadlandsAdaptiveApproach.plan(w.instance()).cells()){
+                var p=w.instance().world(cell.local());if(new ChunkPos(p).equals(center))route.add(p);
+            }
+            approachCells=Set.copyOf(route);
+        }
+        var r=new Receipt(w,copy(foreign),refs(chunk),approachCells,new java.util.concurrent.atomic.AtomicInteger());var applied=new ArrayList<Change>();
         try{
             var p=plan(chunk,r,false,TOP_CAP);
             need(unchanged(chunk,p,r),"initial late snapshot changed");
@@ -193,6 +203,42 @@ public final class BadlandsProductionLateFeature extends Feature<NoneFeatureConf
             LOG.warn("RIFTSTRATA_BADLANDS_LATE_HOLD root={} chunk={} reason={}",w.instance().root(),center,invalid.toString());return false;
         }
     }
+    /** For the existing WorldGenRegion only: another chunk's late native
+     * decorator must not overwrite this fresh, exact already-verified writer.
+     * No live LevelChunk or old saved chunk, no acquiring another chunk. */
+    public static boolean protectsExternalWrite(ServerLevel level,ChunkAccess target,BlockPos pos,BlockState proposed){
+        if(target==null||target.getClass()!=ProtoChunk.class||target.isUpgrading()||target.isOldNoiseGeneration()
+                ||!target.getStatus().isOrAfter(ChunkStatus.FEATURES)||!target.getPos().equals(new ChunkPos(pos)))return false;
+        var k=BadlandsProductionWitness.key(target);var r=k==null?null:completed.get(k);if(r==null)return false;
+        var i=r.initial().instance();var local=i.local(pos);boolean owned=false;
+        if(local.getX()>=0&&local.getX()<224&&local.getZ()>=0&&local.getZ()<224){
+            int low=BadlandsProductionSource.metadata().lower(local.getX(),local.getZ());
+            int high=BadlandsProductionSource.metadata().upper(local.getX(),local.getZ());
+            if(high!=255){
+                owned=local.getY()>=low&&local.getY()<=high+3;
+                if(!owned&&local.getY()<low){
+                    var bottom=i.world(new BlockPos(local.getX(),low,local.getZ()));
+                    var bearing=r.initial().footings().get(bottom);
+                    owned=bearing!=null&&pos.getY()>bearing&&pos.getY()<bottom.getY();
+                }
+            }
+        }else{
+            owned=r.approachCells().contains(pos);
+            if(!owned)for(var e:r.initial().footings().entrySet()){
+                var bottom=e.getKey();if(bottom.getX()==pos.getX()&&bottom.getZ()==pos.getZ()&&pos.getY()>e.getValue()&&pos.getY()<bottom.getY()){owned=true;break;}
+            }
+        }
+        if(!owned)return false;
+        // Same ordinary state is harmless; never allow a repeated block-entity
+        // placement to reset an existing source container's NBT.
+        var now=target.getBlockState(pos);
+        if(!now.hasBlockEntity()&&now.equals(proposed))return false;
+        if(r.foreign().stream().anyMatch(box->box.isInside(pos)))return false;
+        if(!refs(target).equals(r.references())||BadlandsProductionWitness.localWitness(level,target)
+                .filter(w->w.fresh()&&w.lateVerified()&&w.instance().equals(i)).isEmpty())return false;
+        if(r.externalBlocked().incrementAndGet()==1)LOG.info("RIFTSTRATA_BADLANDS_EXTERNAL_GUARD root={} chunk={} first={}",i.root(),target.getPos(),pos);
+        return true;
+    }
     private static boolean playersNear(ServerLevel level,ChunkPos chunk){
         int x=chunk.getMinBlockX(),z=chunk.getMinBlockZ();
         for(var p:level.players())if(p.getX()>=x-16&&p.getX()<=x+32&&p.getZ()>=z-16&&p.getZ()<=z+32)return true;
@@ -201,6 +247,7 @@ public final class BadlandsProductionLateFeature extends Feature<NoneFeatureConf
     @SubscribeEvent public static void freshLoad(ChunkEvent.Load e){
         if(!e.isNewChunk()||!(e.getLevel() instanceof ServerLevel level)||!(e.getChunk() instanceof LevelChunk chunk))return;
         var k=BadlandsProductionWitness.key(chunk);if(k==null)return;var r=completed.remove(k);if(r==null)return;
+        if(r.externalBlocked().get()>0)LOG.info("RIFTSTRATA_BADLANDS_EXTERNAL_GUARD_TOTAL chunk={} blocked={}",chunk.getPos(),r.externalBlocked().get());
         boolean near=playersNear(level,chunk.getPos()),sameRefs=refs(chunk).equals(r.references());
         boolean sameWitness=BadlandsProductionWitness.localWitness(level,chunk).filter(w->w.instance().equals(r.initial().instance())&&w.lateVerified()).isPresent();
         if(near||!sameRefs||!sameWitness){
