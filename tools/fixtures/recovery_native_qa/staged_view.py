@@ -1,0 +1,55 @@
+"""Prepare an exact closed private synthetic world copy at the authored road for art inspection.
+
+Only the copy's spawn XYZ/angle and spawnRadius change. Blocks, structures,
+inventories, game mode and original world files are untouched. Not natural travel.
+"""
+from pathlib import Path
+import gzip,io,json,math,shutil,struct,sys
+from restore_toolchain import WORK,digest
+from saved_upgrade import read_chunk
+from run import tree
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'world'))
+from check_abyss import nbt_lite
+from collect_saved_population import palette
+def edits(blob,patch):
+    stream=io.BytesIO(blob);out=bytearray();touched=set()
+    def take(n):
+        assert 0<=n<=len(blob);v=stream.read(n);assert len(v)==n;return v
+    def cp(n):v=take(n);out.extend(v);return v
+    def u8():return cp(1)[0]
+    def name():return cp(struct.unpack('>H',cp(2))[0]).decode()
+    def val(t,path):
+        if path in patch:
+            want,v=patch[path];assert t==want and path not in touched;touched.add(path)
+            if t in (3,5):take(4);out.extend(struct.pack('>i'if t==3 else'>f',v))
+            elif t==8:take(struct.unpack('>H',take(2))[0]);s=v.encode();out.extend(struct.pack('>H',len(s))+s)
+            else:raise ValueError(t)
+        elif t in (1,2,3,4,5,6):cp((0,1,2,4,8,4,8)[t])
+        elif t in(7,11,12):n=struct.unpack('>i',cp(4))[0];cp(n*{7:1,11:4,12:8}[t])
+        elif t==8:cp(struct.unpack('>H',cp(2))[0])
+        elif t==9:
+            tt=u8();n=struct.unpack('>i',cp(4))[0];assert 0<=n<=len(blob)
+            for i in range(n):val(tt,path+(i,))
+        elif t==10:
+            while (tt:=u8()):k=name();val(tt,path+(k,))
+        else:raise ValueError(t)
+    t=u8();assert t==10;name();val(t,());assert stream.read()==b''and touched==set(patch);return bytes(out)
+def prepare(world,receipt,receipt_sha,rev):
+    receipt=receipt.resolve(strict=True);assert digest(receipt)==receipt_sha and receipt.is_relative_to(WORK.resolve())and not world.exists()
+    r=json.loads(receipt.read_bytes());assert r['bind']['source']==rev and r['mode']in('physical','cold')and r['passed'] and r['clean']
+    orig=receipt.parent/'RecoveryBadlandsSynthetic';before=tree(orig);assert before==r['worldFiles']
+    ar=receipt.parents[1]/'first-fixed-seed-authored-world.json';art=json.loads(ar.read_bytes());desc=art['descriptor'];assert r['witnessSHA']==art['tsvSHA'] and r['digest']==desc['digest']
+    ox,oy,oz=desc['origin'];rot=desc['rotation']
+    src=WORK/('source-'+rev[:12])/'src/main/resources/data/riftstrata/badlands_production/integration.json';spec=json.loads(src.read_bytes());assert art['integrationSHA']==digest(src)and art['descriptor']['sourceCommit']==rev
+    a,b,c=map(math.floor,spec['approach_feet']);nx,nz,yaw={'NONE':(a,c,180.),'CLOCKWISE_90':(223-c,a,-90.),'CLOCKWISE_180':(223-a,223-c,0.),'COUNTERCLOCKWISE_90':(c,223-a,90.)}[rot]
+    x,y,z=nx+ox,b+oy,nz+oz;ch=read_chunk(orig/'region',x//16,z//16);assert ch['Status']=='minecraft:full'
+    sections={s['Y']:s.get('block_states')for s in ch['sections']}
+    def state(h):
+        v=sections.get(h//16);return palette(v,(h%16)*256+(z%16)*16+x%16,4)['Name']if v else'minecraft:air'
+    airs={'minecraft:air','minecraft:void_air','minecraft:cave_air'};assert state(y-1)not in airs|{'minecraft:water','minecraft:lava'} and all(state(h)in airs for h in range(y,320)),('no clear actual player sky/feet/head',x,y,z)
+    shutil.copytree(orig,world,ignore=shutil.ignore_patterns('session.lock'));assert tree(world)==before
+    p=world/'level.dat';raw=gzip.decompress(p.read_bytes());old=nbt_lite(raw)['Data'];assert 'Player'not in old and not (world/'playerdata/29553319-af1c-3b7e-bdd8-36de7bfa00a1.dat').exists()
+    patch={('Data','SpawnX'):(3,x),('Data','SpawnY'):(3,y),('Data','SpawnZ'):(3,z),('Data','SpawnAngle'):(5,yaw),('Data','GameRules','spawnRadius'):(8,'0')}
+    new=edits(raw,patch);after=nbt_lite(new)['Data'];expect=dict(old,SpawnX=x,SpawnY=y,SpawnZ=z,SpawnAngle=yaw,GameRules={**old['GameRules'],'spawnRadius':'0'})
+    assert after==expect;p.write_bytes(gzip.compress(new,mtime=0));snap=tree(world);assert {k for k in snap if snap[k]!=before[k]}=={'level.dat'}and tree(orig)==before
+    return dict(source=rev,coldNativeReceipt=receipt_sha,nativeRoot=r['root'],expectedFeet=[x,y,z],yaw=yaw,actualSupport=state(y-1),clearSkyThroughY=319,changedCopyFiles=['level.dat'],unchangedOriginal=tree(orig)==before,scope='staged road spawn for visual inspection only; no general arrival or physical walking claim')
