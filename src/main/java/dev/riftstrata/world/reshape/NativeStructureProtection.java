@@ -192,8 +192,12 @@ public final class NativeStructureProtection {
         private static final class Memo {
             final Structure.GenerationContext context;
             final ChunkGeneratorStructureState state;
-            final Map<Key,Start> starts=new HashMap<>();
-            final Map<Key,DirectedStart> directedStarts=new HashMap<>();
+            final Map<Key,Start> starts=new LinkedHashMap<>(64,.75f,true){
+                @Override protected boolean removeEldestEntry(Map.Entry<Key,Start> e){return size()>256;}
+            };
+            final Map<Key,DirectedStart> directedStarts=new LinkedHashMap<>(16,.75f,true){
+                @Override protected boolean removeEldestEntry(Map.Entry<Key,DirectedStart> e){return size()>16;}
+            };
             Memo(Structure.GenerationContext c,ChunkGeneratorStructureState s){context=c;state=s;}
             boolean same(Structure.GenerationContext c,ChunkGeneratorStructureState s){
                 return state==s&&context.seed()==c.seed()&&context.registryAccess()==c.registryAccess()
@@ -263,7 +267,7 @@ public final class NativeStructureProtection {
                 var roots=roots(set,search,reach);if(roots==null)return Verdict.UNKNOWN;
                 for(var root:roots){
                     var k=new Key(key,root.toLong());var start=memo.starts.get(k);
-                    if(start==null){start=stock(set,root);memo.starts.put(k,start);}
+                    if(start==null){start=stock(set,root);if(start.verdict()!=Verdict.UNKNOWN)memo.starts.put(k,start);}
                     if(start.verdict()!=Verdict.CLEAR)return start.verdict();
                     for(var box:start.boxes()){
                         var result=Objects.requireNonNull(relation.apply(box));
@@ -314,7 +318,7 @@ public final class NativeStructureProtection {
                         try{
                             // Do not computeIfAbsent: lower-ranked providers
                             // may insert other exact keys into the same memo.
-                            plan=directed(set,root,provider);memo.directedStarts.put(key,plan);
+                            plan=directed(set,root,provider);if(plan.verdict()!=Verdict.UNKNOWN)memo.directedStarts.put(key,plan);
                         }finally{
                             if(previous==null)ACTIVE.remove();else ACTIVE.set(previous);
                         }
