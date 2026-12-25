@@ -100,9 +100,7 @@ public final class SunkenPalaceStructure extends Structure {
                 var b=dev.riftstrata.world.abyss.MarineAdaptivePiece.create(c,dev.riftstrata.world.abyss.MarineAdaptivePiece.Role.RETURN,new net.minecraft.resources.ResourceLocation("riftstrata","abyss/district/palace_return"),returns,rotation,upper);
                 if(a.isEmpty()||b.isEmpty()){unresolved=true;continue;}
                 var plan=java.util.List.of(a.get(),b.get());var v=dev.riftstrata.world.abyss.MarineAdaptivePiece.stock(c,survey,plan);
-                if(v==clear)v=dev.riftstrata.world.abyss.MarineAdaptivePiece.higher(c,survey,plan,"riftstrata:expansion_dungeons_ocean","riftstrata:wild_badlands_settlement",8);
-                if(v==clear)v=dev.riftstrata.world.abyss.MarineAdaptivePiece.higher(c,survey,plan,"riftstrata:expansion_dungeons_ocean","riftstrata:abyss_trench",8);
-                if(v==clear)v=dev.riftstrata.world.abyss.MarineAdaptivePiece.higher(c,survey,plan,"riftstrata:expansion_dungeons_ocean","riftstrata:ancient_waystations",8);
+                if(v==clear)v=dev.riftstrata.world.abyss.MarineAdaptivePiece.higher(c,survey,plan,"riftstrata:expansion_dungeons_ocean");
                 if(v==clear)return new dev.riftstrata.world.abyss.MarineAdaptivePiece.Plan(clear,plan,point);
                 if(v==unknown)unresolved=true;
             }

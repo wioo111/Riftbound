@@ -3,6 +3,7 @@ package dev.riftstrata.world.abyss;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.WorldGenRegion;
@@ -108,6 +109,26 @@ final class AbyssDistrictResidents {
             if(new ChunkPos(p).equals(supplied.getPos())&&!birth(region,supplied,root,template,site,p))return false;
         }
         return true;
+    }
+
+    /** One finite large-wreck shark; this table is independently checked against the actual hull NBT.
+     * The first source-backed center owning a full 1.52-wide AABB is fixed by rotation/chunk phase.
+     * Never search terrain, add a natural spawn loop, or affect compact/old wrecks. */
+    private static final int[][] WRECK_CENTERS={{59,9,16},{61,9,13},{56,9,15},{59,9,14}};
+    private static final ResourceLocation WRECK_ASSET=new ResourceLocation("riftstrata","abyss/large_wreck_hull"),WRECK_STRUCTURE=new ResourceLocation("riftstrata","abyss/large_wreck");
+    static boolean populateWreck(WorldGenRegion region,ProtoChunk supplied,ChunkPos root,ResourceLocation asset,BlockPos origin,Rotation rotation){
+        if(!WRECK_ASSET.equals(asset))return hold(root,asset,0,"wrong exact wreck asset");
+        BlockPos p=null;
+        for(int[] q:WRECK_CENTERS){var w=origin.offset(StructureTemplate.transform(new BlockPos(q[0],q[1],q[2]),Mirror.NONE,rotation,BlockPos.ZERO));int x=w.getX()&15,z=w.getZ()&15;if(x>=1&&x<=14&&z>=1&&z<=14){p=w;break;}}
+        if(p==null)return hold(root,asset,0,"no supplied full-body phase");
+        if(!new ChunkPos(p).equals(supplied.getPos()))return true;
+        if(!region.getLevel().dimension().equals(Level.OVERWORLD)||supplied.getClass()!=ProtoChunk.class||supplied.isUpgrading()||supplied.isOldNoiseGeneration()||supplied.getStatus()!=ChunkStatus.CARVERS||!region.getCenter().equals(supplied.getPos())||!region.hasChunk(root.x,root.z))return hold(root,asset,0,"fresh exact wreck tile");
+        var registry=region.registryAccess().registryOrThrow(Registries.STRUCTURE);var structure=registry.get(WRECK_STRUCTURE);if(structure==null)return hold(root,asset,0,"actual wreck registry missing");
+        var refs=supplied.getReferencesForStructure(structure);if(!refs.contains(root.toLong())&&!supplied.getPos().equals(root))return hold(root,asset,0,"no owned wreck native reference");
+        var rootChunk=region.getChunk(root.x,root.z,ChunkStatus.STRUCTURE_STARTS,false);if(rootChunk==null)return hold(root,asset,0,"actual wreck root unavailable");
+        var start=rootChunk.getStartForStructure(structure);if(start==null||!start.isValid()||!start.getChunkPos().equals(root)||start.getPieces().size()!=1||!(start.getPieces().get(0) instanceof MarineAdaptivePiece piece)||!piece.validMarine()||!piece.role().name().equals("WRECK")||!piece.asset().equals(asset)||!piece.getPosition().equals(origin)||piece.getRotation()!=rotation)return hold(root,asset,0,"wrong native wreck source piece");
+        if(region.getLevel().getDifficulty()==Difficulty.PEACEFUL||!region.getLevel().getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING))return true;
+        return birth(region,supplied,root,asset,site(0,Kind.STALKER,59,9,16),p);
     }
 
     private static UUID uuid(WorldGenRegion region,ChunkPos root,ResourceLocation template,int index){

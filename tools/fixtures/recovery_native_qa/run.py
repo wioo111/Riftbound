@@ -75,7 +75,7 @@ def main():
     (run/'input.json').write_text(json.dumps(dict(bind=bind,mode=a.mode,prior=a.prior_sha,witnessSHA=a.witnesses_sha,heap=a.heap_mib,forgeArgsSHA=sha(args),javaSHA=a.java_sha),indent=2)+'\n')
     started=time.monotonic();proc=subprocess.Popen(cmd,cwd=run,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,start_new_session=True)
     (run/'owned-java-child.json').write_text(json.dumps(dict(pid=proc.pid,bind=bind)))
-    q=queue.Queue()
+    q=queue.Queue(maxsize=4096)
     def pump():
         for line in proc.stdout:q.put(line)
         q.put(None)

@@ -88,9 +88,12 @@ public final class NativeRecovery {
     }
     void setup(ItemStack result,boolean exhausted){
         o=new MerchantOffer(new ItemStack(Items.EMERALD,2),new ItemStack(Items.COMPASS),result.copy(),4,1,0F);
-        if(exhausted)o.setToOutOfStock();var rows=new MerchantOffers();rows.add(o);v.setOffers(rows);
-        m=new MerchantMenu(5,p.getInventory(),v);p.containerMenu=m;m.setSelectionHint(0);m.getSlot(0).set(new ItemStack(Items.EMERALD,2));m.getSlot(1).set(new ItemStack(Items.COMPASS));
-        check(exhausted||!m.getSlot(2).getItem().isEmpty(),"no actual output");
+        if(exhausted)o.setToOutOfStock();bindNativeOffer(o);
+    }
+    void bindNativeOffer(MerchantOffer offered){
+        o=offered;var rows=new MerchantOffers();rows.add(o);v.setOffers(rows);
+        m=new MerchantMenu(5,p.getInventory(),v);p.containerMenu=m;m.setSelectionHint(0);m.getSlot(0).set(o.getCostA().copy());m.getSlot(1).set(o.getCostB().copy());
+        check(o.isOutOfStock()||!m.getSlot(2).getItem().isEmpty(),"no actual output");
     }
     /** Additional opt-in: real production survey and genuine map, never uses a preinserted directory row. */
     boolean realChart()throws Exception{
@@ -113,20 +116,23 @@ public final class NativeRecovery {
             return false;
         }
         var offer=ready.get();check(offer.surveyRoot()!=null&&offer.surveyRoot()==expected.toLong(),"different unselected root");
-        var result=VillageWayfinding.newMerchantExplorationMap(w,origin,TOWN).orElseThrow();var tag=result.getTagElement(VillageWayfinding.MAP_TAG);
+        var nativeRow=VillageWayfinding.newMerchantRow(w,origin,TOWN,false).orElseThrow();
+        check(nativeRow.getBaseCostA().is(Items.EMERALD)&&nativeRow.getBaseCostA().getCount()==8&&nativeRow.getCostB().is(Items.COMPASS)
+            &&nativeRow.getCostB().getCount()==1&&nativeRow.getMaxUses()==4&&nativeRow.getXp()==5,"production cartographer row changed");
+        var result=nativeRow.getResult();var tag=result.getTagElement(VillageWayfinding.MAP_TAG);
         check(result.is(Items.FILLED_MAP)&&VillageWayfinding.isSurvey(result)&&TOWN.equals(VillageWayfinding.mapTarget(result))&&MapItem.getSavedData(result,w)!=null
             &&tag!=null&&tag.getBoolean("sourceAnchor")&&tag.getLong("root")==expected.toLong()&&tag.getLong("anchor")==offer.anchor().asLong()
             &&!offer.anchor().equals(origin),"result not exact current source chart");
         var decor=result.getOrCreateTag().getList("Decorations",net.minecraft.nbt.Tag.TAG_COMPOUND);
         check(decor.size()==1&&decor.getCompound(0).getDouble("x")==offer.anchor().getX()&&decor.getCompound(0).getDouble("z")==offer.anchor().getZ(),"wrong vanilla marker");
         for(var click:List.of(ClickType.PICKUP,ClickType.QUICK_MOVE)){
-            p.getInventory().clearContent();setup(result,false);m.clicked(2,0,click,p);
-            check(o.getUses()==1&&m.getSlot(0).getItem().isEmpty()&&m.getSlot(1).getItem().isEmpty(),"actual map charge not once");
+            p.getInventory().clearContent();int uses=nativeRow.getUses();bindNativeOffer(nativeRow);m.clicked(2,0,click,p);
+            check(o.getUses()==uses+1&&m.getSlot(0).getItem().isEmpty()&&m.getSlot(1).getItem().isEmpty(),"actual map charge not once");
             ItemStack delivered=click==ClickType.PICKUP?m.getCarried():p.getInventory().items.stream().filter(i->i.is(Items.FILLED_MAP)).findFirst().orElseThrow();
             check(delivered.getCount()==1&&Objects.equals(MapItem.getMapId(delivered),MapItem.getMapId(result))&&ItemStack.isSameItemSameTags(result,delivered),"map contents altered in delivery");
         }
         check(w.getChunkSource().getChunkNow(expected.x,expected.z)==null&&Files.notExists(targetRegion)&&w.getForcedChunks().isEmpty(),"checkout generated target");
-        log("PASS_REGISTERED_CHART exactRoot="+expected.x+","+expected.z+" actualMarker="+offer.anchor().toShortString()+" independentSourceSelection=true actualVanillaClicks=2 naturalMerchant=false generatedTarget=false");
+        log("PASS_REGISTERED_CHART exactRoot="+expected.x+","+expected.z+" actualMarker="+offer.anchor().toShortString()+" independentSourceSelection=true actualVanillaClicks=2 emeralds=8 compass=1 uses=2/4 naturalMerchant=false generatedTarget=false");
         return true;
     }
     void tick(TickEvent.ServerTickEvent e){

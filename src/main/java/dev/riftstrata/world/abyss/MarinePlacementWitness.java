@@ -33,11 +33,11 @@ public final class MarinePlacementWitness {
     private static final Map<StructureStart,Layout> layouts=new WeakHashMap<>();
     private static final Map<LevelChunkSection,Map<Id,Progress>> rows=new WeakHashMap<>();
     private static LevelChunkSection key(ChunkAccess c){var s=c.getSections();return s.length==0?null:s[0];}
-    private static String type(MarineAdaptivePiece p){return switch(p.role()){case SUPPLY,LIGHTHOUSE,LIFT->MarineAdaptivePiece.facilityId(p.role());case PALACE,RETURN->"riftstrata:expansion_sunken_palace";default->"riftstrata:abyss_trench";};}
+    private static String type(MarineAdaptivePiece p){return switch(p.role()){case WRECK->"riftstrata:abyss/large_wreck";case SUPPLY,LIGHTHOUSE,LIFT->MarineAdaptivePiece.facilityId(p.role());case PALACE,RETURN->"riftstrata:expansion_sunken_palace";default->"riftstrata:abyss_trench";};}
     private static synchronized Layout exact(StructureStart st,String type){
         if(st==null||!st.isValid())return null;var cached=layouts.get(st);if(cached!=null)return cached.structure().equals(type)?cached:null;
         if(st.getPieces().isEmpty()||st.getPieces().size()>63)return null;
-        boolean valid=switch(type){case "riftstrata:abyss_trench"->MarineAdaptivePiece.completeAbyss(st);case "riftstrata:expansion_sunken_palace"->MarineAdaptivePiece.completePalace(st);default->MarineAdaptivePiece.completeFacility(st);};if(!valid)return null;
+        boolean valid=switch(type){case "riftstrata:abyss/large_wreck"->MarineAdaptivePiece.completeWreck(st);case "riftstrata:abyss_trench"->MarineAdaptivePiece.completeAbyss(st);case "riftstrata:expansion_sunken_palace"->MarineAdaptivePiece.completePalace(st);default->MarineAdaptivePiece.completeFacility(st);};if(!valid)return null;
         var ps=new ArrayList<Piece>();var distinct=new HashSet<Piece>();
         try {var md=MessageDigest.getInstance("SHA-256");for(var any:st.getPieces()){
             if(!(any instanceof MarineAdaptivePiece p)||!p.validMarine()||!type(p).equals(type)||p.rootKey()!=st.getChunkPos().toLong())return null;

@@ -67,8 +67,7 @@ public final class FacilityAdaptiveAdmission {
                     verdict=survey.checkStock(pair[0],box,Integer.parseInt(pair[1]),foreign->MarineAdaptivePiece.relation(c,pieces,foreign));if(verdict!=CLEAR)return MarineAdaptivePiece.Plan.failure(verdict);
                 }
             }
-            String caller=setId(role);String[][] higher=role==SUPPLY?new String[][]{{"riftstrata:wild_badlands_settlement","8"},{"riftstrata:abyss_trench","8"},{"riftstrata:ancient_waystations","8"},{"riftstrata:ancient_watchtowers","4"},{"riftstrata:expansion_dungeons_ocean","8"},{"riftstrata:shallow_library","6"},{"riftstrata:expansion_prison","6"},{"riftstrata:shallow_ice_temple","6"},{"riftstrata:expansion_corrupt_altar","6"}}:role==LIGHTHOUSE?new String[][]{{"riftstrata:shallow_supply","4"}}:new String[][]{{"riftstrata:shallow_library","6"},{"riftstrata:shallow_ice_temple","6"},{"riftstrata:shallow_supply","4"},{"riftstrata:coastal_lighthouse","4"}};
-            for(var e:higher){verdict=MarineAdaptivePiece.higher(c,survey,pieces,caller,e[0],Integer.parseInt(e[1]));if(verdict!=CLEAR)return MarineAdaptivePiece.Plan.failure(verdict);}
+            verdict=MarineAdaptivePiece.higher(c,survey,pieces,setId(role));if(verdict!=CLEAR)return MarineAdaptivePiece.Plan.failure(verdict);
             return new MarineAdaptivePiece.Plan(CLEAR,pieces,point);
         }catch(RuntimeException unavailable){return MarineAdaptivePiece.Plan.failure(UNKNOWN);}
     }

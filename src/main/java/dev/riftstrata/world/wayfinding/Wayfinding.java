@@ -400,9 +400,11 @@ public final class Wayfinding {
         // Only genuine server-side FULL root arrivals, bounded to the four registered Far Rift landmarks.
         if (level.dimension().location().equals(new ResourceLocation(Riftstrata.ID,"far_rift"))) {
             state = LEVELS.computeIfAbsent(level,State::new);
-            for (var target : WayfindingTargets.TELESCOPE_LANDMARKS)
-                state.directory.observeLandmarkRoot(target,pos.toLong(),
-                        WayfindingTargets.witnessedLandmarkCenter(level,target,chunk));
+            for(var target:WayfindingTargets.TELESCOPE_LANDMARKS){
+                var seen=WayfindingTargets.observeLandmark(level,target,chunk);
+                if(seen!=null)state.directory.observeLandmarkRoot(target,pos.toLong(),seen.at());
+            }
+            WayfindingTargets.loadedDistrictMarker(level,chunk,state.directory);
         }
         if(state!=null && Level.OVERWORLD.equals(level.dimension()))
             for(var target:WayfindingTargets.SURVEY_TARGETS) if(state.directory.hasSurvey(target,pos.toLong()))

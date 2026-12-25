@@ -90,7 +90,7 @@ public final class AbyssTrench extends Structure {
             for(int sign:new int[]{first,-first}){
                 var p=OceanDistrictLayout.build(c,center,root,sign,upper);if(p.isEmpty()){unresolved=true;continue;}
                 var v=MarineAdaptivePiece.stock(c,survey,p.get());
-                if(v==clear)v=MarineAdaptivePiece.higher(c,survey,p.get(),"riftstrata:abyss_trench","riftstrata:wild_badlands_settlement",8);
+                if(v==clear)v=MarineAdaptivePiece.higher(c,survey,p.get(),"riftstrata:abyss_trench");
                 if(v==clear)return new MarineAdaptivePiece.Plan(clear,p.get(),point);
                 if(v==unknown)unresolved=true;
             }

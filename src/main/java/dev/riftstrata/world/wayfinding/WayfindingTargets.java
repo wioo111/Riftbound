@@ -116,19 +116,55 @@ final class WayfindingTargets {
 
     static boolean telescopeLandmark(ResourceLocation key) { return TELESCOPE_LANDMARKS.contains(key); }
 
-    @Nullable static BlockPos witnessedLandmarkCenter(ServerLevel level, ResourceLocation target, LevelChunk chunk) {
-        var spec = get(target);
-        if (!telescopeLandmark(target) || spec == null || !spec.dimension().equals(level.dimension())) return null;
-        var type = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(spec.structure());
-        if (type == null) return null;
-        var start = chunk.getStartForStructure(type);
-        // This is a LevelChunk Load's actual stored root, never a reference or a candidate.
-        if (start == null || !start.isValid() || !start.getChunkPos().equals(chunk.getPos())
-                || start.getPieces().size() > 8) return null;
+    record LandmarkObservation(@Nullable BlockPos at) {}
+    private static final LandmarkObservation NO_LANDMARK=new LandmarkObservation(null);
+    /** Null observation = temporarily unknown. A loaded wrong/removed root is a distinct negative observation. */
+    @Nullable static LandmarkObservation observeLandmark(ServerLevel level,ResourceLocation target,LevelChunk chunk){
+        var spec=get(target);
+        if(!telescopeLandmark(target)||spec==null||!spec.dimension().equals(level.dimension()))return NO_LANDMARK;
+        var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(spec.structure());
+        if(type==null)return NO_LANDMARK;
+        var start=chunk.getStartForStructure(type);
+        if(start==null||!start.isValid()||!start.getChunkPos().equals(chunk.getPos())||start.getPieces().size()>8)return NO_LANDMARK;
         var authored=modernSurface(level,spec,start);
-        if(authored!=null)return authored.authoredBox().getCenter();
-        if(start.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance))return null;
-        return start.getBoundingBox().getCenter();
+        if(authored!=null)return surfaceLandmark(level,authored);
+        if(start.getPieces().stream().anyMatch(AdaptiveSurfacePiece.class::isInstance))return NO_LANDMARK;
+        return new LandmarkObservation(start.getBoundingBox().getCenter());
+    }
+    private static @Nullable BlockPos districtDeck(AdaptiveSurfacePiece source){
+        if(!source.structureId().equals("riftstrata:far_rift/sites/suspended_village"))return null;
+        String asset=switch(source.nativeFamily()){
+            case "far_rift_village_district","far_rift_village_realm"->"riftstrata:far_rift/sites/village_split/deck_district";
+            case "far_rift_village_district_courtyard","far_rift_village_realm_courtyard"->"riftstrata:far_rift/sites/village_split/deck_courtyard_district";
+            default->null;
+        };
+        return asset!=null&&asset.equals(source.templateId())?source.world(new BlockPos(31,12,32)):null;
+    }
+    private static @Nullable LandmarkObservation surfaceLandmark(ServerLevel level,AdaptiveSurfacePiece source){
+        var floor=districtDeck(source);
+        if(floor==null)return new LandmarkObservation(source.authoredBox().getCenter());
+        var chunk=level.getChunkSource().getChunkNow(floor.getX()>>4,floor.getZ()>>4);
+        if(chunk==null||!source.loadedWitness(level,chunk))return null;
+        return chunk.getBlockState(floor).is(Blocks.SPRUCE_PLANKS)&&villageWalkable(level,floor.above())?
+                new LandmarkObservation(floor):NO_LANDMARK;
+    }
+    @Nullable static BlockPos witnessedLandmarkCenter(ServerLevel level,ResourceLocation target,LevelChunk chunk){
+        var seen=observeLandmark(level,target,chunk);return seen==null?null:seen.at();
+    }
+    /** The original central deck may be in a different chunk from the structure root. Observe either load order.
+     * Never walk the outer islands, request missing chunks, or turn an AREA bearing into an entrance. */
+    static void loadedDistrictMarker(ServerLevel level,LevelChunk chunk,WayfindingDirectory directory){
+        var target=id("far_rift_village");var spec=get(target);
+        var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(spec.structure());if(type==null)return;
+        var refs=chunk.getReferencesForStructure(type);if(refs.size()>MAX_REFERENCES)return;
+        for(var it=refs.iterator();it.hasNext();){
+            long root=it.nextLong();if(root==chunk.getPos().toLong())continue;
+            var c=level.getChunkSource().getChunkNow(ChunkPos.getX(root),ChunkPos.getZ(root));if(c==null)continue;
+            var st=c.getStartForStructure(type);if(st==null||!st.isValid()||st.getChunkPos().toLong()!=root)continue;
+            var p=modernSurface(level,spec,st);if(p==null)continue;var at=districtDeck(p);
+            if(at==null||!new ChunkPos(at).equals(chunk.getPos()))continue;
+            var seen=surfaceLandmark(level,p);if(seen!=null)directory.observeLandmarkRoot(target,root,seen.at());
+        }
     }
 
     // Explicit telescope query only. A previously cached AREA may have been witnessed before
@@ -224,7 +260,9 @@ final class WayfindingTargets {
         if(start.getPieces().size()>8)return null;
         var modern=modernSurface(level,t,start);
         if(modern!=null){
-            var center=modern.authoredBox().getCenter();
+            var landmark=surfaceLandmark(level,modern);
+            if(landmark==null||landmark.at()==null)return null;
+            var center=landmark.at();
             if(!level.getWorldBorder().isWithinBounds(center))return null;
             var entry=adaptiveSurfaceEntrance(level,t,modern,origin);
             return entry!=null?new Wayfinding.Result(ENTRANCE,level.dimension(),entry,"verified_"+t.recipe())
@@ -1232,6 +1270,21 @@ final class WayfindingTargets {
     private record DetachedHeight(int getMinBuildHeight,int getHeight)
             implements net.minecraft.world.level.LevelHeightAccessor {}
     private record DetachedPlan(boolean placementEligible,@Nullable StructureStart start){}
+    // The only consumer is the detached executor's single worker. A warm ring shares one
+    // registry-derived placement state, not one registry rebuild per candidate. A GC or
+    // the worker's 30s idle expiry releases it; never retain a ServerLevel or ChunkAccess.
+    private record PlacementContext(net.minecraft.core.RegistryAccess registry,
+            net.minecraft.world.level.chunk.ChunkGenerator generator,net.minecraft.world.level.levelgen.RandomState random,
+            long seed,net.minecraft.world.level.chunk.ChunkGeneratorStructureState state){}
+    private static final ThreadLocal<java.lang.ref.WeakReference<PlacementContext>> PLAN_CONTEXT=new ThreadLocal<>();
+    private static net.minecraft.world.level.chunk.ChunkGeneratorStructureState placementState(DetachedSurveyInputs input){
+        var ref=PLAN_CONTEXT.get();var old=ref==null?null:ref.get();
+        if(old!=null&&old.registry()==input.registry()&&old.generator()==input.generator()&&old.random()==input.random()&&old.seed()==input.seed())return old.state();
+        var state=net.minecraft.world.level.chunk.ChunkGeneratorStructureState.createForNormal(input.random(),input.seed(),
+                input.generator().getBiomeSource(),input.registry().registryOrThrow(Registries.STRUCTURE_SET).asLookup());
+        PLAN_CONTEXT.set(new java.lang.ref.WeakReference<>(new PlacementContext(input.registry(),input.generator(),input.random(),input.seed(),state)));
+        return state;
+    }
     private record DetachedSurveyInputs(net.minecraft.core.RegistryAccess registry,
             net.minecraft.world.level.chunk.ChunkGenerator generator,
             net.minecraft.world.level.levelgen.RandomState random,
@@ -1259,8 +1312,7 @@ final class WayfindingTargets {
                     &&level.getServer().getWorldData().worldGenOptions().generateStructures();
         }
         DetachedPlan plan(){
-            var state=net.minecraft.world.level.chunk.ChunkGeneratorStructureState.createForNormal(random,seed,
-                    generator.getBiomeSource(),registry.registryOrThrow(Registries.STRUCTURE_SET).asLookup());
+            var state=placementState(this);
             if(state.possibleStructureSets().stream().noneMatch(h->h.value()==set)
                     ||!set.placement().isStructureChunk(state,root.x,root.z))return new DetachedPlan(false,null);
             if(set.structures().size()==1)return new DetachedPlan(true,generate(structure));

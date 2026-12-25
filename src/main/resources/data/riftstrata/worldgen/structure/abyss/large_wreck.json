@@ -1,0 +1,7 @@
+{
+  "type": "riftstrata:large_wreck",
+  "biomes": "#riftstrata:has_structure/large_wreck",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

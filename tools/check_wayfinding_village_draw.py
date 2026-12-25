@@ -34,6 +34,8 @@ def main():
     src=(Path(__file__).resolve().parents[1]/'src/main/java/dev/riftstrata/world/wayfinding/WayfindingTargets.java').read_text()
     assert 'set.structures().size()!=3' in src and 'draw.setLargeFeatureSeed(seed,root.x,root.z)' in src
     assert 'if(start.isValid())return member==structure?' in src and 'height,selected.biomes()::contains' in src
+    assert 'ThreadLocal<java.lang.ref.WeakReference<PlacementContext>> PLAN_CONTEXT' in src
+    assert 'old.registry()==input.registry()&&old.generator()==input.generator()&&old.random()==input.random()&&old.seed()==input.seed()' in src
     assert 'scan.canPlanVirgin=!storedOnlySurvey(t)||Math.max(Math.abs(dx),Math.abs(dz))<=2' in src
     print(f'PASS pinned Forge vanilla weighted first-success bytecode order and {count} order/eligibility/draw combinations; no native map sale or natural generation claimed.')
 if __name__=='__main__':main()

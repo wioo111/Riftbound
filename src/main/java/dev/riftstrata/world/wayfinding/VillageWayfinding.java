@@ -90,6 +90,14 @@ public final class VillageWayfinding {
         });
     }
 
+    /** This is the actual native row used by the merchant's trade list. The vanilla merchant
+     * subsequently applies reputation, hero, demand and stock; never create a map for an unverified route. */
+    public static Optional<net.minecraft.world.item.trading.MerchantOffer> newMerchantRow(ServerLevel level,BlockPos origin,ResourceLocation target,boolean wandering){
+        var route=ROUTES.get(target);if(route==null)return Optional.empty();
+        return newMerchantExplorationMap(level,origin,target).map(map->new net.minecraft.world.item.trading.MerchantOffer(
+            new ItemStack(Items.EMERALD,route.emeralds()),new ItemStack(Items.COMPASS),map,wandering?1:4,5,.05f));
+    }
+
     public static boolean isSurvey(ItemStack map) {
         var proof=map.getTagElement(MAP_TAG);
         return proof!=null && "planned_structure".equals(proof.getString("kind"));

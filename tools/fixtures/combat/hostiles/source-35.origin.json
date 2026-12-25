@@ -1,0 +1,12 @@
+{
+  "sourceCommit": "3c97778af3b1094afd1203780961c5c7a2cd8e06054dd9cb8aa3f8934133e72f",
+  "historicalIdentitySHA": "9c1f8392a4882bfa8366ccfc99060ae7d096a89a0726574bed9fc2cf175e3efa",
+  "rows": 35,
+  "classes": {
+    "hostile": 20,
+    "conditional": 8,
+    "passive": 7
+  },
+  "catalogSHA": "595c59bee283e34e895913eb90a5e61bed6a842800eb27b8b7173222c1796e89",
+  "scope": "source identity and authored behavior only; historical graphical visibility not reused as present combat evidence; actual runtime type and all measurements pending"
+}
