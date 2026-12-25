@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent serialized source audit; never loads Minecraft, synthesizes a world or claims runtime pass."""
 import argparse, gzip, hashlib, json, re, struct
-from collections import Counter
+from collections import Counter,deque
 from pathlib import Path
 
 def check(src, repo, blocked_baseline=False):
@@ -72,8 +72,42 @@ def check(src, repo, blocked_baseline=False):
         x,y,z=rec['block'];typ=state(x,y,z);assert typ.startswith(('barrel:','chest:')),rec
         if not (blocked_baseline and rec['key']=='road_supply'):
             assert usable_box(typ,state(x,y+1,z)),('blocked original cache',rec['key'],typ,state(x,y+1,z))
+    # Independent actual player-width ground graph: two-air standing cells only, full solid
+    # dry support, at most one-block rise with old/new overhead clearance. No stairs, ladders,
+    # jump across a gap, climb atop the suspicious block, fly, dig or pass a closed door.
+    deposits={(70,32,17),(98,32,11)}
+    records={(tuple(row['block']),row['table']) for row in data.get('archaeology',[])}
+    if blocked_baseline and not records:deposits=set()
+    assert records=={(p,'riftstrata:archaeology/village') for p in deposits}
+    for x,y,z in deposits:
+        assert state(x,y,z)=='suspicious_gravel' and state(x,y-1,z)=='mossy_cobblestone' and state(x+1,y,z)=='gravel'
+    solid={'stone','andesite','dirt','coarse_dirt','grass_block','packed_mud','cobblestone','mossy_cobblestone','spruce_planks',
+           'dark_oak_planks','stone_bricks','mossy_stone_bricks','chiseled_stone_bricks','white_terracotta','light_gray_terracotta'}
+    def dry(q):
+        x,y,z=q
+        return 0<=x<144 and 0<=z<144 and 1<=y<62 and state(x,y,z)=='air' and state(x,y+1,z)=='air' and state(x,y-1,z) in solid
+    start=(72,25,142);assert dry(start);work=deque([start]);walk={start:None}
+    targets={(69,32,17),(70,32,18),(97,32,11),(98,32,12)} if deposits else set()
+    while work:
+        q=work.popleft();x,y,z=q
+        for dx,dz in ((0,1),(1,0),(0,-1),(-1,0)):
+            for dy in (0,1,-1):
+                n=(x+dx,y+dy,z+dz)
+                if n in walk or not dry(n) or dy and (state(x,y+2,z)!='air' or state(n[0],n[1]+2,n[2])!='air'):continue
+                walk[n]=q;work.append(n)
+    assert targets<=walk.keys(),('cannot physically walk to an excavation face',targets-walk.keys())
+    deposits_walk={}
+    for t in sorted(targets):
+        hit=next(q for q in deposits if abs(q[0]-t[0])+abs(q[2]-t[2])==1 and q[1]==t[1])
+        path=[];q=t
+        while q:path.append(q);q=walk[q]
+        # Resident graph route must be physically reversible and not rely on standing on the grave spoil.
+        for a,b in zip(path,path[1:]):
+            assert dry(a) and dry(b) and abs(a[0]-b[0])+abs(a[2]-b[2])==1 and abs(a[1]-b[1])<=1
+        assert path[-1]==start and dry(t)
+        deposits_walk[str(t)]={'steps':len(path)-1,'deposit':hit,'path':list(reversed(path))}
     rot=lambda x,z:(143-z,x)
-    cells=set(fixed)|{(x,25,z)for x,z in route}
+    cells=set(fixed)|{(x,25,z)for x,z in route}|deposits|targets
     for x,y,z in cells:
         a,b=x,z
         for _ in range(4):a,b=rot(a,b);assert 0<=a<144 and 0<=b<144
@@ -83,7 +117,7 @@ def check(src, repo, blocked_baseline=False):
     return dict(scope='independent serialized production source; no native, client, or unassisted survival claim',
                 tiles=81,originalMarkerKeys=15,physicalAnchorsWithBacking=16,entranceFloor=dict(floor),
                 entranceSteps=30,blockedOrMissingStepNegatives=90,forgeRoomClearColumns=36,wagonWalk=22,wagonObstructionCases=66,wagonSourceContainer=state(82,26,132),wagonSourceAbove=state(82,27,132),wagonCanOpen=usable,
-                forgeNativeCage=state(108,30,66),naturalResidents=len(data['encounters']),sourceGridSHA=manifest['gridSHA'])
+                archaeologySourceSpots=len(deposits),archaeologyBrushFaces=len(targets),strictDryReachable=len(walk),archaeologyPaths=deposits_walk,forgeNativeCage=state(108,30,66),naturalResidents=len(data['encounters']),sourceGridSHA=manifest['gridSHA'])
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('source',nargs='?',type=Path,default=Path('.'));p.add_argument('--inspect-blocked-baseline',action='store_true');args=p.parse_args()
     print(json.dumps(check(args.source,Path(__file__).resolve().parents[1],args.inspect_blocked_baseline),indent=2))
