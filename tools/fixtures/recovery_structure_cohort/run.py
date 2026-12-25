@@ -7,7 +7,12 @@ sys.path.insert(0,str(D.parents[1]/'world'))
 from check_abyss import nbt_lite
 DIMS={'minecraft:overworld':'','minecraft:the_nether':'DIM-1','minecraft:the_end':'DIM1','riftstrata:far_rift':'dimensions/riftstrata/far_rift'}
 def mem():return int(re.search(r'^MemAvailable:\s+(\d+)',Path('/proc/meminfo').read_text(),re.M)[1])*1024
-def tree(root):return {p.relative_to(root).as_posix():sha(p) for p in sorted(root.rglob('*')) if p.is_file() and p.name!='session.lock'}
+def tree(root):
+    out={}
+    for p in sorted(root.rglob('*')):
+        assert not p.is_symlink(),p
+        if p.is_file() and p.name!='session.lock':out[p.relative_to(root).as_posix()]=sha(p)
+    return out
 def absent(world,dimension,foot):
     hits=[];headers={};dr=world/DIMS[dimension]
     for x,z in foot:
@@ -144,5 +149,7 @@ def main():
         javaExit=rc,eof=eof,forces=forces,dimensionQueries=sorted(force),dimensions=sorted(dims),wallTimeSeconds=time.monotonic()-started,
         scope='Fixed first host, actual native weighted start, controlled spectator root/footprint and cold identity only. Invalid roots retained; no survival/full source readback claim.')
     (run/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print('STRUCTURE_COHORT_RECEIPT',evidence,targetPassed,selection and selection['outcome'],sha(run/'receipt.json'))
-    return 0 if evidence else 2
+    # Complete negative evidence is deliberately nonzero: it can hand off
+    # to the same fixed-root physical/cold run, but never look like acceptance.
+    return 2 if not evidence else 0 if selection['outcome']=='DETACHED_TARGET' else 3
 if __name__=='__main__':raise SystemExit(main())
