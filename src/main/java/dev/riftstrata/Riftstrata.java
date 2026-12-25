@@ -183,6 +183,12 @@ public final class Riftstrata {
         DestroyerContent.register(bus);
         dev.riftstrata.wyrm.WyrmContent.register(bus);
         dev.riftstrata.moon.MoonContent.register(bus);
+        dev.riftstrata.world.badlands.BadlandsProductionTown.register(bus);
+        dev.riftstrata.world.badlands.BadlandsProductionPiece.register(bus);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(dev.riftstrata.world.badlands.BadlandsProductionWitness.class);
+        dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.register(bus);
+        dev.riftstrata.world.reshape.AdaptiveSurfacePiece.register(bus);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(dev.riftstrata.world.reshape.AdaptiveSurfaceWitness.class);
         dev.riftstrata.world.ancient.AncientWaystationStructure.register(bus);
         dev.riftstrata.world.ancient.AncientWatchtowerStructure.register(bus);
         dev.riftstrata.world.ancient.AncientMobContent.register(bus);
