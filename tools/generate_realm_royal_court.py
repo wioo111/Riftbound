@@ -363,7 +363,7 @@ def modules():
   passage('sanctum_royal_crypt',(36,70),(43,70),16,16)]
 TABLES={'supplies':reward([('minecraft:bread',3,5),('minecraft:torch',5,8),('minecraft:iron_ingot',2,3)]),
  'archive':reward([('minecraft:book',2,4),('minecraft:lapis_lazuli',4,7),('minecraft:paper',4,6),('minecraft:redstone',2,4)]),
- 'armory':reward([('minecraft:iron_ingot',4,6),('minecraft:arrow',8,12),('minecraft:copper_ingot',3,5),('minecraft:shield',1,1)]),
+ 'armory':reward([('minecraft:iron_ingot',4,6),('minecraft:arrow',8,12),('minecraft:copper_ingot',3,5),('minecraft:shield',1,1),('riftstrata:armor_piercing_arrow',2,2)]),
  'relic':reward([('minecraft:diamond',1,1),('riftstrata:fallen_star',2,3),('minecraft:gold_ingot',2,4)])}
 def validate(mods):
  # Old source intact in memory and original file; exact original Jigsaw

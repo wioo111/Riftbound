@@ -498,7 +498,7 @@ TABLES={
  'return':reward([('minecraft:amethyst_shard',2,4),('minecraft:bread',2,4),('minecraft:torch',4,6)]),
  'waypoint':reward([('minecraft:bread',3,5),('minecraft:torch',4,6),('minecraft:ender_pearl',1,1)]),
  'refuge':reward([('minecraft:baked_potato',4,6),('minecraft:amethyst_shard',1,2)]),
- 'garden':reward([('minecraft:amethyst_shard',3,5),('riftstrata:fallen_star',1,1)]),
+ 'garden':reward([('minecraft:amethyst_shard',3,5),('riftstrata:fallen_star',1,1),('riftstrata:star_apple',1,1)]),
  'watch':reward([('minecraft:arrow',8,12),('minecraft:iron_ingot',3,4),('minecraft:ender_pearl',1,2)])}
 
 def validate(modules,central_name):

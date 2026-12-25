@@ -28,6 +28,15 @@
           "name": "riftstrata:fallen_star"
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "riftstrata:star_apple"
+        }
+      ]
     }
   ]
 }

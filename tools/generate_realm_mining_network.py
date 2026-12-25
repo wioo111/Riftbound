@@ -315,7 +315,7 @@ def crosscut():
 TABLES={'tools':reward([('minecraft:iron_ingot',2,4),('minecraft:torch',6,10),('minecraft:coal',2,4)]),
  'ore':reward([('minecraft:raw_iron',4,7),('minecraft:raw_copper',3,5),('minecraft:redstone',2,4)]),
  'rail':reward([('minecraft:rail',8,12),('minecraft:powered_rail',2,4),('minecraft:iron_ingot',2,4)]),
- 'deep':reward([('minecraft:diamond',1,1),('riftstrata:fallen_star',1,2),('minecraft:amethyst_shard',2,3)])}
+ 'deep':reward([('minecraft:diamond',1,1),('riftstrata:fallen_star',3,3),('minecraft:amethyst_shard',2,3),('minecraft:lapis_lazuli',1,1)])}
 def finish_architecture(m):
  # Only already-authored solid geology is refinished; never turn a route,
  # resident anchor, container, stair, ladder or rail into a wall.
