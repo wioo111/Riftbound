@@ -204,3 +204,4 @@ red_nether_bricks
 skeleton_skull:rotation=4
 candle:candles=2,lit=true
 lever:face=floor,facing=east
+light_weighted_pressure_plate

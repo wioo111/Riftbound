@@ -27,7 +27,7 @@ for i,row in enumerate(rows):
             a=((xx*224+zz)*112+y)*2;b=a+dy*2
             assert not any(coverage[a:b]);coverage[a:b]=b'\1'*(dy*2)
             restored[a:b]=data[k:k+dy*2];k+=dy*2
-assert restored==source and exact_solids==2361472
+assert restored==source and exact_solids==2361489
 v=array.array('H');v.frombytes(source)
 if sys.byteorder!='little':v.byteswap()
 mask=gzip.decompress((O/'column-mask.bin.gz').read_bytes());assert len(mask)==224*224*2 and sha(mask)==manifest['columnMaskSHA']
@@ -78,6 +78,6 @@ for k in range(4):
                 a,b=rot(x,z,k); assert -8<=(a-112)//16<=8 and -8<=(b-112)//16<=8
 forbidden=[(k,rot(70,255,k)) for k in (1,2)]
 assert all(any((q-112)//16==-9 for q in p)for _,p in forbidden)
-print('SOURCE_STATIC exact 127 parts; 2361472 raw solids; visible/typed',exact_solids-trimmed,'hidden geology',trimmed,
+print('SOURCE_STATIC exact 127 parts; 2361489 raw solids; visible/typed',exact_solids-trimmed,'hidden geology',trimmed,
       '; 24 groups/102 route segments, 26 caches, 21 encounter feet, 14 edits; 4 rotations/native +/-8 bounds')
 print('Native behavior, original authored routes, actual local support, protected old/stock interaction and cold survival remain to be tested.')
