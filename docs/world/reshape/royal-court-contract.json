@@ -1,7 +1,7 @@
 {
   "scope": "source-only court precinct; native integration and survival pending",
   "stats": {
-    "typedRows": 302576,
+    "typedRows": 302592,
     "occupiedBounds": [
       [
         -72,
@@ -16,7 +16,7 @@
         91
       ]
     ],
-    "standing": 14869,
+    "standing": 14658,
     "newCaches": 16,
     "newNativeResidents": 16,
     "oldWeightedCombinations": 16
@@ -97,8 +97,8 @@
           -35
         ]
       },
-      "sha256": "c4f7802cb16958fa91661978048cab21e0543ae0ba37c33c23c4d43a18971fdc",
-      "rawSha256": "760adf514ec00f6e3cd953542bff720e2806ac2d9b35a263013a607547aae75c"
+      "sha256": "4049fcfe9f66f681c5957e7b099dad156f7090708ed6f5f44311a528cf902576",
+      "rawSha256": "346f11402882d3fb901908fdf71505277a1d8481ce7c0b6eeaf78a044450060f"
     },
     {
       "asset": "riftstrata:reshape/royal_court/western_guard_quarters",
@@ -112,7 +112,7 @@
         11,
         51
       ],
-      "rows": 22779,
+      "rows": 22795,
       "actors": [
         {
           "id": "riftstrata:court_guard",
@@ -170,8 +170,8 @@
           -35
         ]
       },
-      "sha256": "6f3f14407cce4bddb4086d672ef3041566b0476680f7cab4ed82b5ec4d3d1d1d",
-      "rawSha256": "1f6d1b9c7a1913d1f3574a3b9013d9107ebed387f1745cea49c27fc9931af48b"
+      "sha256": "5cea2d36eb077fedc8473a76d1decb1d770b71f5ddedc4263184d17549d516b6",
+      "rawSha256": "af4045864f3c34c237d797b6f0afe242350895826b74070d121693cca7a54a87"
     },
     {
       "asset": "riftstrata:reshape/royal_court/eastern_archivum",
@@ -612,6 +612,11 @@
         ]
       },
       "nodes": {
+        "east royal side chapel": [
+          75,
+          -5,
+          82
+        ],
         "resident_court_guard(76, 79)": [
           76,
           1,
@@ -643,8 +648,8 @@
           81
         ]
       },
-      "sha256": "e591d3c044bf1543a105f1a7ddc23cb1ffabfe8c3d3ff6612127241eb9148ddc",
-      "rawSha256": "22d81e150c2f80f3a60eba4b97f58a8fddbd4b1a60854883ea5b2b5e2de14c35"
+      "sha256": "9ef7ed3ddafa28cfe52e74b9f06afdf489f7d654819b63edf346b1112234fcf7",
+      "rawSha256": "567023debb2214f749546cf283bb78b8bbdebd9b5b9ca826eadd11693e45dd93"
     },
     {
       "asset": "riftstrata:reshape/royal_court/old_north_procession",

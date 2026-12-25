@@ -13,7 +13,7 @@ from generate_far_rift_village_district import DIRS,BARREL,stairs,reward
 from generate_realm_mining_network import Module as MineModule
 R=Path(__file__).resolve().parents[1];D=R/'src/main/resources/data/riftstrata';OUT=D/'structures/reshape/royal_court'
 CONTRACT=R/'docs/world/reshape/royal-court-contract.json'
-FLOORS={'stone_bricks','mossy_stone_bricks','cracked_stone_bricks','chiseled_stone_bricks','polished_andesite','andesite','deepslate_bricks','deepslate_tiles','polished_deepslate','calcite','smooth_sandstone','cut_sandstone','smooth_red_sandstone','polished_blackstone_bricks','chiseled_polished_blackstone','blackstone','dark_oak_planks','spruce_planks','stone_brick_stairs','deepslate_brick_stairs','dark_oak_stairs','smooth_sandstone_stairs','quartz_block','quartz_pillar','cut_copper','oxidized_cut_copper','gold_block','cobbled_deepslate','smooth_stone','cobblestone','packed_mud','mud_bricks'}
+FLOORS={'stone_bricks','mossy_stone_bricks','cracked_stone_bricks','chiseled_stone_bricks','polished_andesite','andesite','deepslate_bricks','deepslate_tiles','polished_deepslate','calcite','smooth_sandstone','cut_sandstone','smooth_red_sandstone','polished_blackstone_bricks','chiseled_polished_blackstone','blackstone','dark_oak_planks','spruce_planks','stone_brick_stairs','deepslate_brick_stairs','dark_oak_stairs','smooth_sandstone_stairs','quartz_block','quartz_pillar','cut_copper','oxidized_cut_copper','gold_block','cobbled_deepslate','cracked_deepslate_bricks','smooth_stone','cobblestone','packed_mud','mud_bricks'}
 class Module(MineModule):
  def cache(self,k,x,y,z,table):
   self.put(x,y,z,'barrel',BARREL,{'id':T('minecraft:barrel'),'LootTable':T('riftstrata:chests/wilderness/reshape_court_'+table)});self.caches[k]=(x,y,z)
@@ -108,6 +108,26 @@ def rotunda():
   pillar(m,x,z,32,41,'chiseled_stone_bricks','quartz_pillar','stone_bricks');m.lamp(x+2,32,z)
  for x,z in ((-12,-42),(36,-42),(-12,-28),(36,-28)):
   m.put(x,32,z,'lectern',{'facing':'south','has_book':'false','powered':'false'})
+ # Narrow, low stone vestibule followed by the tall central vault.
+ # Both outside threshold and entire central five-wide passage remain real.
+ for z in (-50,-49,-48,-47):
+  for x in range(7,18):
+   for y in range(32,39):
+    if x<=10 or x>=14 or y>=36:
+     m.put(x,y,z,'chiseled_stone_bricks'if y in (32,36,38)or x in (10,14)else'polished_andesite')
+  for x in (10,14):m.put(x,35,z,'cut_sandstone')
+  m.put(11,36,z,'cut_sandstone');m.put(12,36,z,'chiseled_stone_bricks');m.put(13,36,z,'cut_sandstone')
+ # Four converging real ribs cut through the inner upper ceiling material,
+ # a suspended central lamp and two tall broken historical pillars.
+ for x,z in inner:
+  if abs(abs(x-12)-abs(z+35))<=1 or abs(x-12)<=1 or abs(z+35)<=1:
+   solids=[y for y in range(39,45)if m.cells.get((x,y,z),('air',))[0]!='air']
+   if solids:m.put(x,min(solids),z,'chiseled_stone_bricks')
+ for y in range(39,44):m.put(12,y,-35,'chain',{'axis':'y','waterlogged':'false'})
+ m.put(12,38,-35,'lantern',{'hanging':'true','waterlogged':'false'})
+ for x,z in ((-10,-45),(34,-25)):
+  for y in range(32,35):m.put(x,y,z,'cracked_stone_bricks')
+  m.put(x+1,32,z,'cobblestone');m.put(x,32,z+1,'mossy_stone_bricks')
  m.cache('processional offering reserve',-9,32,-37,'supplies');m.cache('ritual archive chest',33,32,-37,'archive')
  native(m,'court_guard',12,32,-35);native(m,'lost_sentinel',3,32,-29)
  m.node('north stair mouth',12,32,-52);m.node('south old tower',12,32,-19);m.node('west barracks',-18,32,-35);m.node('east archivum',42,32,-35)
@@ -130,6 +150,35 @@ def barracks():
  for x,z in ((-54,-43),(-46,-43),(-54,-23),(-46,-23)):
   pillar(m,x,z,32,37,'chiseled_stone_bricks','polished_andesite','stone_bricks');m.lamp(x+2,32,z)
  for x,z in ((-41,-30),(-38,-30),(-41,-27)):m.put(x,32,z,'smithing_table')
+ # Enclosed actual side barracks on each side of the main drill lane,
+ # individual doors face it. Each alcove has a two-block wooden bunk
+ # and a wall-mounted weapon rack; no decorative empty containers.
+ for x0,x1,doorX in ((-66,-58,-58),(-42,-34,-42)):
+  for z0,z1 in ((-48,-41),(-39,-33),(-25,-18)):
+   mid=(z0+z1)//2
+   for x in range(x0,x1+1):
+    for z in range(z0,z1+1):
+     if x not in (x0,x1)and z not in (z0,z1):continue
+     if x==doorX and abs(z-mid)<=1:continue
+     for y in range(32,36):m.put(x,y,z,'cracked_stone_bricks'if (z+y)%5 else'mossy_stone_bricks')
+   for x in range(x0+1,x1):
+    if x in (doorX-1,doorX+1):continue
+    if x==(x0+x1)//2:
+     m.put(x,32,z0+1,'dark_oak_planks');m.put(x,32,z0+2,'dark_oak_planks')
+     m.put(x,33,z0+1,'dark_oak_stairs',stairs('south'))
+     m.put(x,33,z0+2,'dark_oak_stairs',stairs('north'))
+   rackX=x0+1 if doorX==x1 else x1-1
+   for z in (z1-2,z1-1):
+    m.put(rackX,32,z,'dark_oak_planks');m.put(rackX,33,z,'iron_bars',{'north':'false','south':'false','east':'false','west':'false','waterlogged':'false'})
+   # real low iron-clad rack for shields, separate guaranteed armory loot.
+   m.put(rackX,34,z1-1,'cut_copper')
+ # Gate watch booths have a visible center choke and protected side
+ # inspection alcoves; 3-wide player corridor preserved all the way.
+ for x0,x1 in ((-57,-53),(-47,-43)):
+  for x,z in product(range(x0,x1+1),range(-55,-50)):
+   if x not in (x0,x1)and z not in (-55,-51):continue
+   if z==-51 and x==(x0+x1)//2:continue
+   for y in range(32,37):m.put(x,y,z,'mossy_stone_bricks'if y==32 else'polished_andesite')
  m.cache('barrack stores',-63,32,-31,'supplies');m.cache('weapon repair stores',-37,32,-21,'armory')
  native(m,'court_guard',-50,32,-31);native(m,'iron_mask_prisoner',-61,32,-24)
  m.node('outer watch road',-50,32,-57);m.node('drill lane',-50,32,-7);m.node('central court',-29,32,-35)
@@ -275,6 +324,23 @@ def crypt(name,x0,x1,z0,z1,west):
    m.put(x,10,z1-16,'polished_blackstone_bricks');m.put(x,10,z1-6,'polished_blackstone_bricks')
   for z in range(z1-15,z1-6):
    m.put(cx-8,10,z,'polished_blackstone_bricks');m.put(cx+8,10,z,'polished_blackstone_bricks')
+  # The royal burial chamber opens an asymmetric east side-gallery from
+  # the lower return pocket. Opposite memorial bay stays intact.
+  for x,z in product(range(cx+5,cx+10),range(z1-9,z1-4)):
+   m.step(x,-6,z,'polished_deepslate');m.put(x,-1,z,'air');m.put(x,0,z,'air')
+  for x,z in product(range(cx+2,cx+5),range(z1-13,z1-9)):
+   m.put(x,-5,z,'chiseled_polished_blackstone')
+   m.put(x,-4,z,'polished_blackstone_bricks'if z not in (z1-13,z1-10)else'cut_sandstone')
+  for x,z in product(range(cx+7,cx+9),range(z1-8,z1-5)):
+   m.put(x,-5,z,'chiseled_stone_bricks')
+  m.put(cx+8,-4,z1-7,'cut_copper');m.lamp(cx+8,-3,z1-7)
+  # Broken western canopy pier, historical fallen cap and rubble lie
+  # outside both route stairs and actual guarded anchor footprint.
+  for y in range(4,10):m.put(cx-8,y,z1-6,'air')
+  for x,z in ((cx-9,z1-7),(cx-7,z1-7),(cx-8,z1-8)):
+   m.put(x,1,z,'cracked_deepslate_bricks')
+  m.node('east royal side chapel',cx+7,-5,z1-9)
+
  m.cache('upper burial offerings',cx-4,17,z0+3,'supplies')
  m.cache('lower royal burial',cx,-5,z1-7,'relic')
  native(m,'court_guard',cx+8,1,z1-12);native(m,'lost_sentinel',cx,1,z0+20)
@@ -297,7 +363,7 @@ def modules():
   passage('sanctum_royal_crypt',(36,70),(43,70),16,16)]
 TABLES={'supplies':reward([('minecraft:bread',3,5),('minecraft:torch',5,8),('minecraft:iron_ingot',2,3)]),
  'archive':reward([('minecraft:book',2,4),('minecraft:lapis_lazuli',4,7),('minecraft:paper',4,6),('minecraft:redstone',2,4)]),
- 'armory':reward([('minecraft:iron_ingot',4,6),('minecraft:arrow',8,12),('minecraft:copper_ingot',3,5)]),
+ 'armory':reward([('minecraft:iron_ingot',4,6),('minecraft:arrow',8,12),('minecraft:copper_ingot',3,5),('minecraft:shield',1,1)]),
  'relic':reward([('minecraft:diamond',1,1),('riftstrata:fallen_star',2,3),('minecraft:gold_ingot',2,4)])}
 def validate(mods):
  # Old source intact in memory and original file; exact original Jigsaw
