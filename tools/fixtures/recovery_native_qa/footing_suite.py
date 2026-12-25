@@ -11,7 +11,7 @@ def audit(d):
     with (d/'native-pairs.tsv').open()as f:
         for r in csv.DictReader(f,delimiter='\t'):
             seed,x,y,z,kind=(int(r['seed']),int(r['x']),int(r['y']),int(r['z']),r['kind']);k=(seed,x,y,z,kind)
-            assert seed in SEEDS and kind in ('bearing','state','revisit')and k not in keys
+            assert seed in SEEDS and (kind in ('bearing','state','revisit')or re.fullmatch(r'zigzag[0-8]',kind))and k not in keys
             keys.add(k);counts[seed,kind]+=1
             if kind=='state':fluid[seed,r['fluid']]+=1
             if int(r['expected'])!=int(r['actual']):mismatches.append(r)
@@ -23,6 +23,10 @@ def audit(d):
         for i,(x,z)in enumerate(coords):
             exp.update((seed,x,y,z,'state')for y in (ys|set(range(-64,320))if i%16==0 else ys))
             exp.update((seed,x,y,z,'bearing')for y in (-64,-56,-49,-32,0,34,36,60,65,73,98,319,320,321))
+        for ax,az in ((-9040,6864),(-9041,6867),(-9037,6871),(-8817,7087),(-2,8190),(8190,-2),(-8194,-8194),(12345,6789)):
+            sx,sz=ax//4*4,az//4*4
+            for j,(dx,y,dz)in enumerate(((0,-63,0),(3,319,3),(0,-63,0),(1,61,2),(0,-63,0),(3,-51,0),(0,111,3),(3,319,3),(0,-63,0))):
+                exp.add((seed,sx+dx,y,sz+dz,'zigzag'+str(j)))
         for i in range(len(coords)-1,-1,-7):
             x,z=coords[i];exp.update((seed,x,y,z,'revisit')for y in (319,-22,62,-62,48,64,-50))
     with (d/'native-bench.tsv').open()as f:
@@ -31,7 +35,7 @@ def audit(d):
     assert {(int(r['seed']),int(r['round']),r['order'])for r in timings}=={(s,n,'new-old'if n else'old-new')for s in SEEDS for n in range(2)} and len(timings)==6
     missing=len(exp-keys);extra=len(keys-exp);present={key for (_,key),n in fluid.items()if n>0}
     # No alternate specimen or preselection if lava/water coverage happens to be absent.
-    return dict(passed=not missing and not extra and not mismatches and all(r['originalHash']==r['candidateHash']for r in timings)and {'lava','water','dry'}<=present,expectedRows=len(exp),receivedRows=len(keys),missing=missing,extra=extra,mismatches=len(mismatches),firstMismatches=mismatches[:12],perSeed={str(s):{k:counts[s,k]for k in ('state','revisit','bearing')}for s in SEEDS},nativeFluidBySeed={str(s):{k:fluid[s,k]for k in ('dry','water','lava','other')}for s in SEEDS},bench=timings,pairsSHA=digest(d/'native-pairs.tsv'),benchSHA=digest(d/'native-bench.tsv'))
+    return dict(passed=not missing and not extra and not mismatches and all(r['originalHash']==r['candidateHash']for r in timings)and {'lava','water','dry'}<=present,expectedRows=len(exp),receivedRows=len(keys),missing=missing,extra=extra,mismatches=len(mismatches),firstMismatches=mismatches[:12],perSeed={str(s):{k:counts[s,k]for k in ('state','revisit','bearing')}for s in SEEDS},withinCellZigzags=sum(n for (_,kind),n in counts.items()if kind.startswith('zigzag')),nativeFluidBySeed={str(s):{k:fluid[s,k]for k in ('dry','water','lava','other')}for s in SEEDS},bench=timings,pairsSHA=digest(d/'native-pairs.tsv'),benchSHA=digest(d/'native-bench.tsv'))
 def main():
     p=argparse.ArgumentParser();p.add_argument('--sole-java-slot',required=True);p.add_argument('--fixture-source-sha',required=True);p.add_argument('--donor-receipt',type=Path,required=True);p.add_argument('--donor-sha',required=True);p.add_argument('--port',type=int,default=32370);a=p.parse_args()
     sha=a.sole_java_slot;assert all(re.fullmatch('[0-9a-f]{40}|[0-9a-f]{64}',v)for v in (sha,a.fixture_source_sha))

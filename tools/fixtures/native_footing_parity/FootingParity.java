@@ -50,6 +50,14 @@ public final class FootingParity{
         obs.write(seed+"\t"+v.x+"\t"+y+"\t"+v.z+"\tstate\t"+id(old)+"\t"+id(fresh)+"\t"+(old.getFluidState().isEmpty()?"dry":old.getFluidState().is(net.minecraft.tags.FluidTags.LAVA)?"lava":old.getFluidState().is(net.minecraft.tags.FluidTags.WATER)?"water":"other")+"\n");}
        for(int y:FEET){var p=new BlockPos(v.x,y,v.z);int old=original(col,p,-64),fresh=trial.bearingBottom(p);if(old!=fresh)faults++;feet++;obs.write(seed+"\t"+v.x+"\t"+y+"\t"+v.z+"\tbearing\t"+old+"\t"+fresh+"\t-\n");}
       }
+      // Reuse the identical interpolation cell with alternating corners and unrelated Y, then repeat original.
+      // Coordinates include positive/negative crossings; compare every occurrence (including repeats) to a stock column.
+      for(int[] anchor:ANCHORS){int sx=Math.floorDiv(anchor[0],4)*4,sz=Math.floorDiv(anchor[1],4)*4;
+       int[][] seq={{0,-63,0},{3,319,3},{0,-63,0},{1,61,2},{0,-63,0},{3,-51,0},{0,111,3},{3,319,3},{0,-63,0}};
+       Map<XZ,NoiseColumn> stock=new HashMap<>();for(int j=0;j<seq.length;j++){int[] t=seq[j];int x=sx+t[0],y=t[1],z=sz+t[2];var key=new XZ(x,z);
+        int old=id(stock.computeIfAbsent(key,v->gen.getBaseColumn(v.x,v.z,w,rs)).getBlock(y)),fresh=id(trial.sample(x,y,z));samples++;if(old!=fresh)faults++;
+        obs.write(seed+"\t"+x+"\t"+y+"\t"+z+"\tzigzag"+j+"\t"+old+"\t"+fresh+"\t-\n");}
+      }
       // Revisit first and last cell after evicting >4 entries; reversed y and nonmonotone y.
       for(int i=coords.size()-1;i>=0;i-=7){var v=coords.get(i);var col=gen.getBaseColumn(v.x,v.z,w,rs);
        for(int y:new int[]{319,-22,62,-62,48,64,-50}){int old=id(col.getBlock(y)),fresh=id(trial.sample(v.x,y,v.z));samples++;if(old!=fresh)faults++;obs.write(seed+"\t"+v.x+"\t"+y+"\t"+v.z+"\trevisit\t"+old+"\t"+fresh+"\t-\n");}}
