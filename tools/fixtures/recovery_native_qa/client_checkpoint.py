@@ -40,3 +40,14 @@ class Checkpoint:
                 assert T.XTestFakeRelativeMotionEvent(d,60,0,0);X.XFlush(d);time.sleep(.07)
         finally:X.XCloseDisplay.argtypes=[P];X.XCloseDisplay(d)
         with (self.out/'manual-test-inputs.jsonl').open('a')as w:w.write(json.dumps(dict(action='relative-look',dx=dx,staged=True))+'\n')
+
+    def journal(self):
+        # Standard L key only in this private, joined test client. No command/chat, network, or external window.
+        P=c.c_void_p;X=c.CDLL('libX11.so.6');T=c.CDLL('libXtst.so.6');X.XOpenDisplay.argtypes=[c.c_char_p];X.XOpenDisplay.restype=P;d=X.XOpenDisplay(self.display.encode());assert d
+        try:
+            X.XStringToKeysym.argtypes=[c.c_char_p];X.XStringToKeysym.restype=c.c_ulong;X.XKeysymToKeycode.argtypes=[P,c.c_ulong];X.XKeysymToKeycode.restype=c.c_uint
+            key=X.XKeysymToKeycode(d,X.XStringToKeysym(b'l'));assert 1<=key<=255
+            T.XTestFakeKeyEvent.argtypes=[P,c.c_uint,c.c_int,c.c_ulong];X.XFlush.argtypes=[P]
+            for state in (1,0):assert T.XTestFakeKeyEvent(d,key,state,0);X.XFlush(d);time.sleep(.11)
+        finally:X.XCloseDisplay.argtypes=[P];X.XCloseDisplay(d)
+        with (self.out/'manual-test-inputs.jsonl').open('a')as w:w.write(json.dumps(dict(action='standard-bound-key',key='L',staged=True))+'\n')
