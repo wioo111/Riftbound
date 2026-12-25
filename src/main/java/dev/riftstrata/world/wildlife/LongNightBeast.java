@@ -2,6 +2,7 @@ package dev.riftstrata.world.wildlife;
 
 import java.util.EnumSet;
 import dev.riftstrata.world.stealth.SoundMemory;
+import dev.riftstrata.world.stealth.LoadedDynamicListener;
 import dev.riftstrata.encounter.BloodNight;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
@@ -399,8 +400,7 @@ abstract class LongNightBeast extends WildMonster {
             DEATH_OPEN=software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlayAndHold("death_exposed");
         // Door/animal samples are owned by MimicEcho; unrelated ACTION must not replace a real STEP.
         private final SoundMemory footfalls=new SoundMemory(this,true,SoundMemory.Category.STEP);
-        private final net.minecraft.world.level.gameevent.DynamicGameEventListener<SoundMemory> ears =
-            new net.minecraft.world.level.gameevent.DynamicGameEventListener<>(footfalls);
+        private final LoadedDynamicListener<SoundMemory> ears = new LoadedDynamicListener<>(footfalls);
         private MimicEcho.Voice heard, opening;
         private int sourceId;
         private long heardUntil, heardAt, phaseAt, muteUntil;
@@ -436,10 +436,14 @@ abstract class LongNightBeast extends WildMonster {
             }
             return super.tickHeadTurn(yaw,speed);
         }
+        @Override public void tick(){
+            super.tick();
+            if(ears!=null&&level() instanceof net.minecraft.server.level.ServerLevel server)ears.refresh(server);
+        }
         @Override public void updateDynamicGameEventListener(
                 java.util.function.BiConsumer<net.minecraft.world.level.gameevent.DynamicGameEventListener<?>,net.minecraft.server.level.ServerLevel> change) {
             super.updateDynamicGameEventListener(change);
-            if(level() instanceof net.minecraft.server.level.ServerLevel server) change.accept(ears,server);
+            if(ears!=null&&level() instanceof net.minecraft.server.level.ServerLevel server) change.accept(ears,server);
         }
         // Keep the baseline village pressure goal; native player combat now begins after the staged reveal.
         @Override void visibleTargets() {}
