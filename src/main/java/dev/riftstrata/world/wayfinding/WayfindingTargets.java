@@ -58,7 +58,7 @@ final class WayfindingTargets {
 
     private static ResourceLocation id(String s) { return new ResourceLocation("riftstrata", s); }
     static Target get(ResourceLocation id) { return TARGETS.get(id); }
-    static final List<ResourceLocation> SURVEY_TARGETS=List.of(id("corruption_ravine"),id("wild_badlands_settlement"),id("far_rift_ring"),id("deep_sea_trench"),id("lost_village"));
+    static final List<ResourceLocation> SURVEY_TARGETS=List.of(id("corruption_ravine"),id("wild_badlands_settlement"),id("far_rift_ring"),id("deep_sea_trench"),id("lost_village"),id("ancient_waystation"));
     @Nullable static ResourceLocation surveyId(@Nullable Target t){
         if(t==null || !Level.OVERWORLD.equals(t.dimension()))return null;
         for(var key:SURVEY_TARGETS)if(t.equals(get(key)))return key;
@@ -808,7 +808,7 @@ final class WayfindingTargets {
         if(family!=null&&type instanceof AdaptiveStockSurfaceStructure stock)return stock.matchesFamily(family);
         if(type==null||target.structure()==null)return false;
         String expected=switch(target.structure().getPath()){
-            case "corruption_rift"->"adaptive_corruption_rift";case "expansion_mine"->"cave_mine";case "shallow_ice_temple"->"micro_ice_temple";
+            case "ancient_waystation"->"ancient_waystation";case "corruption_rift"->"adaptive_corruption_rift";case "expansion_mine"->"cave_mine";case "shallow_ice_temple"->"micro_ice_temple";
             case "shallow_library"->"shallow_library";case "expansion_prison"->"shallow_prison";
             case "expansion_corrupt_altar"->"surface_corrupt_altar";case "crimson_nest"->"crimson_nest";
             case "facility/abandoned_farm"->"abandoned_farm";case "far_rift_relay"->"far_rift_relay";
@@ -949,6 +949,30 @@ final class WayfindingTargets {
         return null;
     }
 
+    private static @Nullable BlockPos waystationEntrance(ServerLevel l,AdaptiveSurfacePiece p,SurfaceRoute route){
+        if(!"waystation".equals(p.nativeFamily())||!dev.riftstrata.world.reshape.WaystationChild.exact(p.waystationChildren()))return null;
+        var path=new ArrayList<BlockPos>();
+        if(route.start().equals(p.world(new BlockPos(12,31,-1)))){
+            for(int z=0;z<=6;z++)path.add(new BlockPos(12,z<=3?32:31,z));
+        }else if(route.start().equals(p.world(new BlockPos(12,26,15)))){
+            int[] grades={26,26,27,28,29,29};
+            for(int i=0;i<grades.length;i++)path.add(new BlockPos(12,grades[i]+1,14-i));
+            path.add(new BlockPos(13,30,9));path.add(new BlockPos(14,30,9));
+            for(int z=8;z>=6;z--)path.add(new BlockPos(14,30,z));
+            path.add(new BlockPos(13,31,6));path.add(new BlockPos(12,31,6));
+        }else return null;
+        var seen=new HashSet<ChunkPos>();
+        java.util.function.Predicate<BlockPos> proof=q->{var c=new ChunkPos(q);if(seen.contains(c))return true;
+            if(!surfaceWitness(l,p,q))return false;seen.add(c);return true;};
+        for(var floor:path){var at=p.world(floor);if(!proof.test(at)||!walkable(l,at))return null;}
+        var face=p.getRotation().rotate(net.minecraft.core.Direction.SOUTH);
+        for(int y=11;y<=30;y++){var at=p.world(new BlockPos(11,y,6));var s=existing(l,at);var back=at.relative(face.getOpposite());
+            if(!proof.test(at)||!proof.test(back)||s==null||!s.is(Blocks.LADDER)
+                ||s.getValue(net.minecraft.world.level.block.LadderBlock.FACING)!=face||!footing(l,back))return null;}
+        var head=p.world(new BlockPos(11,30,6));var hall=p.world(new BlockPos(11,11,7));
+        return air(l,head.above())&&air(l,head.above(2))&&proof.test(hall)&&walkable(l,hall)?p.world(path.get(0)):null;
+    }
+
     private static @Nullable BlockPos adaptiveSurfaceEntrance(ServerLevel level,Target target,AdaptiveSurfacePiece piece,BlockPos origin){
         BlockPos best=null;
         for(var route:piece.approaches()){
@@ -976,7 +1000,7 @@ final class WayfindingTargets {
             if(entry!=null&&inner!=null&&surfaceWitness(level,piece,entry)&&surfaceWitness(level,piece,inner)
                     &&adaptiveRouteOpen(level,piece,route))best=nearest(origin,best,entry);
             if(entry==null&&route.external()){
-                var buried=buriedMouth(level,piece,route);
+                var buried="ancient".equals(target.recipe())?waystationEntrance(level,piece,route):buriedMouth(level,piece,route);
                 if(buried!=null&&adaptiveRouteOpen(level,piece,route))best=nearest(origin,best,buried);
             }
         }

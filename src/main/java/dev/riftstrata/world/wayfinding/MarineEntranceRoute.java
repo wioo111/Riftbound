@@ -21,7 +21,7 @@ final class MarineEntranceRoute {
         if(p.role()!=MarineAdaptivePiece.Role.ROOT||p.getRotation()!=Rotation.NONE)return null;
         var r=new MarineEntranceRoute(level,st,p);int top=p.upperTop()-p.getPosition().getY();
         if(top<48||top>68)return null; // no unproven long unassisted breath interval advertised
-        var mark=r.at(4,top,8);if(Wayfinding.horizontalDistance(mark,origin)>80)return null;
+        var mark=r.at(4,top,8);if(Wayfinding.horizontalDistance(mark,origin)>80L*80L)return null;
         if(!r.is(4,48,15,Blocks.STRIPPED_SPRUCE_LOG)||!r.is(2,52,14,Blocks.SEA_LANTERN)||!r.is(6,49,14,Blocks.RED_WOOL))return null;
         if(!r.air(4,top+1,8)||!r.air(4,top+2,8)||!r.swim(4,top,8))return null;
         // Ordinary ocean water must meet the shaft laterally; reject an isolated water-filled pinhole in stone.
