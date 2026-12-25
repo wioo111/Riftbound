@@ -1007,6 +1007,13 @@ final class WayfindingTargets {
         return new Wayfinding.Result(AREA,level.dimension(),site,"stored_structure_site",candidate.toLong());
     }
 
+    static boolean exactSaleEvidence(Target t,String evidence){
+        return "generated_structure_area".equals(evidence)||"detached_corruption_plan".equals(evidence)
+                ||"detached_structure_plan".equals(evidence)
+                ||"stored_verified_site".equals(evidence)
+                ||storedOnlySurvey(t)&&"stored_structure_site".equals(evidence);
+    }
+
     static boolean genericSurvey(Target t){
         return surveyId(t)!=null && !storedOnlySurvey(t);
     }

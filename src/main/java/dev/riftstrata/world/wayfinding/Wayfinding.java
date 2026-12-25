@@ -53,6 +53,10 @@ public final class Wayfinding {
     private static final long MAX_WORK_NANOS = 750_000L, AREA_RECHECK = Long.MIN_VALUE;
     private static final int POSITIVE_TICKS = 600, AREA_TICKS = 1600, MISS_TICKS = 120, FOLLOW_TICKS = 24_000;
     private static final Map<ServerLevel, State> LEVELS = new WeakHashMap<>();
+    private static final java.util.concurrent.atomic.AtomicLong SURVEY_EPOCH=new java.util.concurrent.atomic.AtomicLong();
+    private static volatile boolean surveyReady;
+    private record SaleRoot(ResourceLocation target,long root){}
+
 
     private Wayfinding() {}
 
@@ -67,6 +71,9 @@ public final class Wayfinding {
     private record Follow(ResourceLocation target, long until, @Nullable BlockPos lastCrystalApproach, @Nullable net.minecraft.world.phys.Vec3 lastCrystalSample) {}
     private static final class State {
         final WayfindingDirectory directory;
+        long surveyEpoch=SURVEY_EPOCH.get();
+        final Set<SaleRoot> currentSaleRoots=new HashSet<>();
+
         CrystalObservation crystalObservation;
         final Map<UUID, Follow> following = new LinkedHashMap<>();
         State(ServerLevel level) { directory = WayfindingDirectory.get(level); }
@@ -102,6 +109,30 @@ public final class Wayfinding {
         }
     }
 
+    // Old directory rows and held item NBT are not authority for a new charge.
+    // A reload starts a new proof epoch; native inputs may have changed.
+    @SubscribeEvent public static void surveyReload(net.minecraftforge.event.AddReloadListenerEvent event){
+        surveyReady=false;SURVEY_EPOCH.incrementAndGet();
+    }
+    @SubscribeEvent public static void surveySynced(net.minecraftforge.event.OnDatapackSyncEvent event){
+        if(event.getPlayer()==null)surveyReady=true;
+    }
+    @SubscribeEvent public static void surveyStarted(net.minecraftforge.event.server.ServerStartedEvent event){
+        surveyReady=true;
+    }
+    @SubscribeEvent public static void surveyStopped(net.minecraftforge.event.server.ServerStoppedEvent event){
+        surveyReady=false;SURVEY_EPOCH.incrementAndGet();
+    }
+    private static void refreshSurveyEpoch(State state){
+        long epoch=SURVEY_EPOCH.get();
+        if(state.surveyEpoch==epoch)return;
+        state.surveyEpoch=epoch;state.currentSaleRoots.clear();
+        // Retain ownership of outstanding native reads until actual completion.
+        state.active.values().forEach(Job::detachAbyssScan);
+        state.active.clear();state.queue.clear();
+        state.answers.clear();state.areaByChunk.clear();
+    }
+
     /** Lookups never queue, read chunks or move entries in the cache. Call only on the server thread. */
     public static Result resolve(ServerLevel level, BlockPos origin, ResourceLocation target) {
         if (!level.getServer().isSameThread()) return unavailable(level, "server_thread_only");
@@ -110,6 +141,7 @@ public final class Wayfinding {
         if (!spec.dimension().equals(level.dimension())) return unavailable(level, "wrong_dimension");
         var state = LEVELS.get(level);
         if (state == null) return unavailable(level, "not_requested");
+        if(state.surveyEpoch!=SURVEY_EPOCH.get())return unavailable(level,"area_recheck");
         var key = Key.forOrigin(target, origin);
         var remembered = state.directory.closest(level,target,origin);
         if (remembered != null) return remembered;
@@ -246,6 +278,7 @@ public final class Wayfinding {
         var spec = WayfindingTargets.get(target);
         if (!level.getWorldBorder().isWithinBounds(origin)) return unavailable(level, "outside_border");
         var state = LEVELS.computeIfAbsent(level, State::new);
+        refreshSurveyEpoch(state);
         // Backpressure is not a new terrain result. Keep the existing AREA anchor
         // and its chunk-load index intact until a search actually gets admitted.
         var key = Key.forOrigin(target, origin);
@@ -326,6 +359,7 @@ public final class Wayfinding {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)) return;
         var state = LEVELS.get(level);
         if(state==null)return;
+        refreshSurveyEpoch(state);
         state.abyssInFlight.removeIf(WayfindingTargets.AbyssScan::reclaimable);
         if(state.queue.isEmpty() && state.recheck.isEmpty() && state.crystalObservation==null)return;
         long begin = System.nanoTime();
@@ -353,8 +387,14 @@ public final class Wayfinding {
                 job.detachAbyssScan();
                 state.active.remove(job.key);
                 var answer = job.best == null ? unavailable(level, job.target.feature() ? "feature_no_fixed_entrance" : job.unresolvedSurvey ? "survey_interrupted" : "no_evidence_in_range") : job.best;
-                if (answer.surveyRoot()!=null && !rememberSurvey(level,WayfindingTargets.surveyId(job.target),answer.surveyRoot()))
-                    answer=unavailable(level,"survey_interrupted");
+                if (answer.surveyRoot()!=null) {
+                    var survey=WayfindingTargets.surveyId(job.target);
+                    if (!rememberSurvey(level,survey,answer.surveyRoot()))answer=unavailable(level,"survey_interrupted");
+                    else if(surveyReady&&state.surveyEpoch==SURVEY_EPOCH.get()
+                            && WayfindingTargets.exactSaleEvidence(job.target,answer.evidence())
+                            && state.currentSaleRoots.size()<4096)
+                        state.currentSaleRoots.add(new SaleRoot(survey,answer.surveyRoot()));
+                }
                 int life = switch (answer.status()) {
                     case ENTRANCE -> POSITIVE_TICKS;
                     case AREA -> AREA_TICKS;
@@ -523,6 +563,7 @@ public final class Wayfinding {
         // Look at nearby loaded chunks only. Never touch absent chunks, including referenced roots.
         int localSide = LOCAL_RADIUS * 2 + 1, localCount = localSide * localSide;
         if (job.target.structure() == null) localCount = 0;
+        if(WayfindingTargets.surveyId(job.target)!=null&&!surveyReady){job.unresolvedSurvey=true;return true;}
         if(job.storedOuterRingStarted>=0 && level.getGameTime()-job.storedOuterRingStarted>=STORED_OUTER_RING_TICKS){
             job.unresolvedSurvey=true;
             job.detachAbyssScan();
@@ -646,6 +687,18 @@ public final class Wayfinding {
     public static boolean knownSurvey(ServerLevel level,ResourceLocation target,long root) {
         var state=LEVELS.get(level);
         return state!=null && state.directory.hasSurvey(target,root) && surveyUsable(level,target,root);
+    }
+
+    /** Purchase boundary only. Native live root evidence supersedes stale speculation;
+     * an unloaded historical Boolean row never authorizes new payment by itself. */
+    public static boolean saleSurvey(ServerLevel level,ResourceLocation target,long root){
+        if(!surveyReady||!knownSurvey(level,target,root))return false;
+        var state=LEVELS.get(level);
+        if(state==null||state.surveyEpoch!=SURVEY_EPOCH.get())return false;
+        var pos=new ChunkPos(root);
+        var loaded=level.getChunkSource().getChunkNow(pos.x,pos.z);
+        if(loaded!=null)return Boolean.TRUE.equals(WayfindingTargets.surveyObservation(level,target,loaded));
+        return state.currentSaleRoots.contains(new SaleRoot(target,root));
     }
 
     private static int surveyRank(Result r) {
