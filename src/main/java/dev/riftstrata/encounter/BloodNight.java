@@ -229,7 +229,8 @@ public final class BloodNight {
             mob.getPersistentData().putBoolean(SPAWN,true);
             mob.getPersistentData().putLong(SPAWN_DAY,day);
             mob.getPersistentData().putLong(SPAWN_ORIGIN,pos.asLong());
-            mob.finalizeSpawn(level,level.getCurrentDifficultyAt(pos),MobSpawnType.EVENT,null,null);
+            net.minecraftforge.event.ForgeEventFactory.onFinalizeSpawn(mob,level,level.getCurrentDifficultyAt(pos),MobSpawnType.EVENT,null,null);
+            if (mob.isSpawnCancelled()) continue;
             mob.restrictTo(pos,24);
             if (level.addFreshEntity(mob)) return;
         }

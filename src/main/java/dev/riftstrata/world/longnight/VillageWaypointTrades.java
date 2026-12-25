@@ -268,12 +268,23 @@ public final class VillageWaypointTrades {
     private static List<VillageWayfinding.MerchantChart> readyCharts(ServerLevel level,AbstractVillager merchant,BlockPos origin,int tier){
         ResourceLocation preferred = contextual(level, origin);
         boolean ringTier=merchant instanceof Villager && tier>=4;
-        return VillageWayfinding.routes().stream().filter(r -> r.level() <= tier)
+        var charts = VillageWayfinding.routes().stream().filter(r -> r.level() <= tier)
             .sorted(java.util.Comparator
                 .comparingInt((VillageWayfinding.Route route) ->
                     ringTier && RING.equals(route.target()) ? -1 : priority(route.target(), preferred)))
             .map(route -> VillageWayfinding.merchantChart(level, origin, route.target()))
             .flatMap(java.util.Optional::stream).toList();
+        // Novices otherwise have only the purple route. The existing warm queue
+        // already surveys tier-two routes; let a genuine one serve as a starter
+        // if purple is not saleable yet, without inventing a target.
+        if (tier != 1 || !(merchant instanceof Villager) || !charts.isEmpty()) return charts;
+        return VillageWayfinding.routes().stream().filter(r -> r.level() == 2)
+            .map(route -> VillageWayfinding.merchantChart(level, origin, route.target()))
+            .flatMap(java.util.Optional::stream)
+            .sorted(java.util.Comparator
+                .comparingDouble((VillageWayfinding.MerchantChart c) -> horizontalDistance(origin,c.anchor()))
+                .thenComparing(c -> c.route().target().toString()))
+            .limit(1).toList();
     }
 
     private static java.util.Set<ResourceLocation> offeredTargets(MerchantOffers offers){
@@ -285,7 +296,15 @@ public final class VillageWaypointTrades {
         return offered;
     }
 
+    private static double horizontalDistance(BlockPos a, BlockPos b){
+        double dx=(double)a.getX()-b.getX(),dz=(double)a.getZ()-b.getZ();
+        return dx*dx+dz*dz;
+    }
+
     private static boolean roomForLateMap(AbstractVillager merchant,int tier,java.util.Set<ResourceLocation> offered){
+        // A novice starter must not permanently displace the purple route.
+        if(merchant instanceof Villager && tier==1)
+            return offered.isEmpty() || offered.size()==1&&!offered.contains(VillageWayfinding.CORRUPTION);
         return offered.size() < (merchant instanceof Villager ? Math.min(3,tier)+(tier>=4?1:0) : 1);
     }
 
@@ -298,7 +317,10 @@ public final class VillageWaypointTrades {
             if(session!=null&&offers.size()>=MAX_NATIVE_ROWS)break;
             if(offered.contains(chart.route().target()))continue;
             int slots=baseSlots+(ringTier&&(offered.contains(RING)||RING.equals(chart.route().target()))?1:0);
-            if(offered.size()>=slots)continue;
+            boolean latePurple = merchant instanceof Villager && tier==1 && offered.size()==1
+                && !offered.contains(VillageWayfinding.CORRUPTION)
+                && VillageWayfinding.CORRUPTION.equals(chart.route().target());
+            if(offered.size()>=slots&&!latePurple)continue;
             VillageWayfinding.newMerchantExplorationMap(level,origin,chart.route().target()).ifPresent(map->{
                 var offer=new MerchantOffer(new ItemStack(Items.EMERALD,chart.route().emeralds()),
                     new ItemStack(Items.COMPASS),map,merchant instanceof WanderingTrader?1:4,5,.05f);
