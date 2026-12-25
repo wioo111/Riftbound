@@ -160,12 +160,12 @@ public final class BadlandsProductionPiece extends StructurePiece {
         var tile=BadlandsProductionSource.tile(lx,lz);var states=BadlandsProductionSource.states(instance.rotation());
         var columns=new ArrayList<Column>(256);int min=region.getMinBuildHeight(),max=region.getMaxBuildHeight();
         for(int x=lx;x<lx+16;x++)for(int z=lz;z<lz+16;z++){
-            int high=111;while(high>=0&&tile.state(x,high,z)==0)high--;
-            if(high<0)continue;
-            // Omit only repetitive basal geological mass below four original uninterrupted courses.
-            // Any explicit air cavity or non-geological authored state ends that run.
-            int basal=0;while(basal<=high&&tile.state(x,basal,z)!=0&&geological(states[tile.state(x,basal,z)]))basal++;
-            int lower=Math.max(0,basal-4);
+            int high=BadlandsProductionSource.metadata().upper(x,z),lower=BadlandsProductionSource.metadata().lower(x,z);
+            if(high==255)continue;
+            // Derived offline from exact grid: hidden basal geology only, at least four retained
+            // courses and every source-exposed side/cavity retained. Validate loaded rows.
+            if(lower>high||high>=112||tile.state(x,high,z)==0)throw new IllegalStateException("source column mask");
+            for(int y=0;y<lower;y++)if(tile.state(x,y,z)==0||!geological(states[tile.state(x,y,z)]))throw new IllegalStateException("non-geological source trim");
             BlockPos bottom=instance.world(new BlockPos(x,lower,z));
             int naturalTop=region.getHeight(Heightmap.Types.WORLD_SURFACE_WG,bottom.getX(),bottom.getZ())-instance.origin().getY();
             int upper=Math.min(max-1-instance.origin().getY(),Math.max(high+3,naturalTop));
@@ -189,7 +189,11 @@ public final class BadlandsProductionPiece extends StructurePiece {
         // then supported attachments, then containers (native postprocess handles neighbor shape connections).
         for(var col:columns){
             var bottom=instance.world(new BlockPos(col.x(),col.lower(),col.z()));
-            for(int y=col.foot()+1;y<bottom.getY();y++)write(region,supplied,bottom.atY(y),STRATUM);
+            for(int y=col.foot()+1;y<bottom.getY();y++){
+                int localY=y-instance.origin().getY();
+                BlockState fill=localY>=0?states[tile.state(col.x(),localY,col.z())]:STRATUM;
+                write(region,supplied,bottom.atY(y),stable(fill,bottom.atY(y))?fill:STRATUM);
+            }
             for(int y=col.lower();y<=col.upper();y++){
                 var q=instance.world(new BlockPos(col.x(),y,col.z()));var s=y<112?states[tile.state(col.x(),y,col.z())]:AIR;
                 if(s.isAir()||s.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE,q)&&!s.hasBlockEntity())write(region,supplied,q,s);

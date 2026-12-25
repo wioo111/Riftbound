@@ -1,0 +1,59 @@
+{
+  "domain": "riftstrata-redcut-terrain-robustness-v1|2026-12-25|predeclared-unbiased",
+  "rows": [
+    {
+      "index": 0,
+      "sha256": "629cecdea59eca60644bc9c576bc05ee351964386099d430cc24f3bbc3415347",
+      "seed": 7105814753089342048,
+      "placementRegionCenter": [
+        -10,
+        11
+      ]
+    },
+    {
+      "index": 1,
+      "sha256": "52f0b9670ab6dfe76561f193e6b4e761c8108252880a4e3093c1fde1123548c9",
+      "seed": 5976480557733175271,
+      "placementRegionCenter": [
+        -12,
+        2
+      ]
+    },
+    {
+      "index": 2,
+      "sha256": "4805aa93854cfc8ae6f784680fa52aa16fe519dd1066f6844c8ee481c5e589a2",
+      "seed": 5189741696187694218,
+      "placementRegionCenter": [
+        7,
+        16
+      ]
+    },
+    {
+      "index": 3,
+      "sha256": "74d124c09d12ced1d2a0e27bbeca7b19d0cadb0de0a7ee10a441b82bef72bb92",
+      "seed": 8417549588219743953,
+      "placementRegionCenter": [
+        -14,
+        11
+      ]
+    },
+    {
+      "index": 4,
+      "sha256": "8c61ffc423af8c02a58aa2856f70a52cd3ae661a9dcad6d3efded64b6d9a191c",
+      "seed": -8331096617781326846,
+      "placementRegionCenter": [
+        -3,
+        -4
+      ]
+    },
+    {
+      "index": 5,
+      "sha256": "d4a2442097fb5ef642e7a30507314a9ae28ef3d3f6c2752c45150e70d13c1368",
+      "seed": -3124860284662227210,
+      "placementRegionCenter": [
+        5,
+        -11
+      ]
+    }
+  ]
+}

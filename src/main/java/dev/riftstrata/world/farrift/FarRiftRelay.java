@@ -60,40 +60,17 @@ public final class FarRiftRelay extends Structure {
     public static void register(IEventBus bus) { TYPES.register(bus); }
     @Override public StructureType<?> type() { return TYPE.get(); }
 
-    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
-        if (!(c.chunkGenerator() instanceof NoiseBasedChunkGenerator noise) || !noise.stable(STOCK) || !pool.is(POOL))
-            return Optional.empty();
+    public dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan nativePlan(GenerationContext c,net.minecraft.world.level.chunk.ChunkGeneratorStructureState confined){
+        if(!(c.chunkGenerator() instanceof NoiseBasedChunkGenerator generator)||!generator.stable(STOCK)||!pool.is(POOL))
+            return new dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan(dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Status.UNKNOWN,null,null,null);
         var template=c.structureTemplateManager().get(TEMPLATE);
-        if (template.isEmpty() || !Footprint.verified(template.get().save(new CompoundTag()))) return Optional.empty();
-        var axisOrigin = new BlockPos(c.chunkPos().getMiddleBlockX(), 0, c.chunkPos().getMiddleBlockZ());
-        // No connectors in the only pool element. Positive depth actually emits the root on Forge 1.20.1.
-        var start = JigsawPlacement.addPieces(c,pool,Optional.empty(),1,axisOrigin,false,
-            Optional.of(Heightmap.Types.WORLD_SURFACE_WG),16);
-        if (start.isEmpty()) return Optional.empty();
-        var stub = start.get();
-        var builder = stub.getPiecesBuilder();
-        var pieces = builder.build().pieces();
-        if (pieces.size()!=1 || !(pieces.get(0) instanceof PoolElementStructurePiece root)) return Optional.empty();
-        var box = root.getBoundingBox();
-        if (box.getXSpan()!=WIDTH || box.getZSpan()!=WIDTH || box.getYSpan()!=HEIGHT
-                || !properElement(root,c.registryAccess())) return Optional.empty();
-        // Leave the original zero-centered arrival island and its safety search unmodified.
-        if (box.maxX()>=-ARRIVAL_CLEAR_RADIUS && box.minX()<=ARRIVAL_CLEAR_RADIUS
-                && box.maxZ()>=-ARRIVAL_CLEAR_RADIUS && box.minZ()<=ARRIVAL_CLEAR_RADIUS) return Optional.empty();
-        int y=box.minY(), mx=box.minX()+3, mz=box.minZ()+3;
-        if (y< c.heightAccessor().getMinBuildHeight()+8 || y+HEIGHT+1>=c.heightAccessor().getMaxBuildHeight())
-            return Optional.empty();
-        // Fixed 49 floor columns. Need truly supported solid footing, not a template that bridges the void.
-        for (int x=box.minX();x<=box.maxX();x++) for (int z=box.minZ();z<=box.maxZ();z++) {
-            var column=column(c,x,z);
-            if (!solid(column,y-1) || !column.getBlock(y).getFluidState().isEmpty()) return Optional.empty();
-            for(int k=1;k<HEIGHT;k++) if(!column.getBlock(y+k).isAir()) return Optional.empty();
-        }
-        // At least one opposing pair of dry, two-block approaches; no bridge or cliff-side mandatory jump.
-        boolean eastWest=approach(c,mx,mz,y,1,0)&&approach(c,mx,mz,y,-1,0);
-        boolean northSouth=approach(c,mx,mz,y,0,1)&&approach(c,mx,mz,y,0,-1);
-        if (!eastWest && !northSouth) return Optional.empty();
-        return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
+        if(template.isEmpty()||!Footprint.verified(template.get().save(new CompoundTag())))return new dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan(dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Status.UNKNOWN,null,null,null);
+        var anchor=new BlockPos(c.chunkPos().getMiddleBlockX(),0,c.chunkPos().getMiddleBlockZ());
+        var selected=JigsawPlacement.addPieces(c,pool,Optional.empty(),1,anchor,false,Optional.of(Heightmap.Types.WORLD_SURFACE_WG),16);
+        return dev.riftstrata.world.reshape.AdaptiveFloatingSites.plan(c,selected,"riftstrata:far_rift_relay",confined);
+    }
+    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
+        return dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.stub(nativePlan(c,null));
     }
 
     private static NoiseColumn column(GenerationContext c,int x,int z) {
@@ -132,6 +109,11 @@ public final class FarRiftRelay extends Structure {
             if (start==null||!start.isValid()||start.getStructure()!=type||start.getChunkPos().toLong()!=key
                     ||start.getPieces().size()!=1||!(start.getPieces().get(0) instanceof PoolElementStructurePiece piece)) continue;
             var box=piece.getBoundingBox();
+            if(piece instanceof dev.riftstrata.world.reshape.AdaptiveSurfacePiece adapted){
+                if(!adapted.validSurface()||!adapted.rootChunk().equals(start.getChunkPos())||!adapted.structureId().equals(ID.toString())
+                    ||!adapted.templateId().equals(TEMPLATE.toString())||!adapted.loadedWitness(level,chunk))continue;
+                box=adapted.authoredBox();
+            }
             if (box.getXSpan()==WIDTH&&box.getZSpan()==WIDTH&&box.getYSpan()==HEIGHT
                     &&pos.getX()==box.minX()+3&&pos.getY()==box.minY()+1&&pos.getZ()==box.minZ()+3
                     &&properElement(piece,level.registryAccess())) matches++;

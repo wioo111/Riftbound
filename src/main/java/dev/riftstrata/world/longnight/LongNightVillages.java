@@ -1,6 +1,9 @@
 package dev.riftstrata.world.longnight;
 
 import java.util.List;
+import dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure;
+import dev.riftstrata.world.reshape.AdaptiveSurfacePiece;
+
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -70,7 +73,7 @@ public final class LongNightVillages {
         for (var id:types) {
             var structure=registry.get(id);
             if (structure==null) continue;
-            var direct=pieceAt(structure,chunk.getStartForStructure(structure),pos,chunk.getPos().toLong());
+            var direct=pieceAt(level,chunk,structure,chunk.getStartForStructure(structure),pos,chunk.getPos().toLong());
             if (direct!=null) return Optional.of(new Site(id,direct));
             var refs=chunk.getReferencesForStructure(structure);
             if (refs.size()>8) continue;
@@ -79,7 +82,7 @@ public final class LongNightVillages {
                 if (ref==chunk.getPos().toLong()) continue;
                 var startChunk=source.getChunkNow(ChunkPos.getX(ref),ChunkPos.getZ(ref));
                 if (startChunk==null) continue;
-                var part=pieceAt(structure,startChunk.getStartForStructure(structure),pos,ref);
+                var part=pieceAt(level,chunk,structure,startChunk.getStartForStructure(structure),pos,ref);
                 if (part!=null) return Optional.of(new Site(id,part));
             }
         }
@@ -110,11 +113,17 @@ public final class LongNightVillages {
         ((DoorBlock)bottom.getBlock()).setOpen(player,level,bottom,lower,true);
         return true;
     }
-    private static PoolElementStructurePiece pieceAt(Structure structure,
+    private static PoolElementStructurePiece pieceAt(ServerLevel level,net.minecraft.world.level.chunk.LevelChunk local,Structure structure,
              net.minecraft.world.level.levelgen.structure.StructureStart start,BlockPos pos,long ref) {
         if (start==null || !start.isValid() || start.getStructure()!=structure || start.getChunkPos().toLong()!=ref
-                || start.getPieces().size()!=1 || !(start.getPieces().get(0) instanceof PoolElementStructurePiece part)
-                || !part.getBoundingBox().isInside(pos)) return null;
-        return part;
+                || start.getPieces().size()!=1 || !(start.getPieces().get(0) instanceof PoolElementStructurePiece part)) return null;
+        if(part instanceof AdaptiveSurfacePiece adaptive){
+            if(!(structure instanceof AdaptiveStockSurfaceStructure stock)
+                    ||!List.of("declining_village","lost_village","cursed_village").contains(stock.nativeFamily())
+                    ||AdaptiveStockSurfaceStructure.completeStart(start).orElse(null)!=adaptive
+                    ||!adaptive.authoredBox().isInside(pos)||!adaptive.loadedWitness(level,local))return null;
+            return adaptive;
+        }
+        return part.getBoundingBox().isInside(pos)?part:null;
     }
 }

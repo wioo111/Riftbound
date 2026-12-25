@@ -53,6 +53,14 @@ public record SurfaceRoute(BlockPos start,Direction forward,int endGrade,int len
         var q=start.relative(forward,24);int grade=g.getBaseHeight(q.getX(),q.getZ(),Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState())-1;
         return new SurfaceRoute(start,forward,Math.max(Math.max(min,sea+1),Math.min(max,grade)),24,sea,Mode.OWNED_LANDING);
     }
+    /** In the independent floating dimension a true nearby land handoff
+     * can be joined; void produces a guarded suspended landing at the
+     * authored deck grade, not a pointless ladder to the world floor. */
+    public static SurfaceRoute adaptFloating(Structure.GenerationContext c,BlockPos start,Direction forward){
+        var plan=adapt(c,start,forward);
+        if(plan.mode()==Mode.DRY&&plan.endGrade()>=c.heightAccessor().getMinBuildHeight()+6)return plan;
+        return new SurfaceRoute(start,forward,start.getY(),16,c.chunkGenerator().getSeaLevel(),Mode.OWNED_LANDING);
+    }
     private static void put(Map<BlockPos,Cell> cells,BlockPos p,BlockState s,boolean foundation){
         var old=cells.putIfAbsent(p,new Cell(p,s,foundation));
         if(old!=null&&(!old.state().equals(s)||old.foundation()!=foundation))throw new IllegalArgumentException("route collision");

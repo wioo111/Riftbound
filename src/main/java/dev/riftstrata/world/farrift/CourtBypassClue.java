@@ -97,11 +97,15 @@ public final class CourtBypassClue {
             var start=owner.getStartForStructure(structure);
             if(start==null||!start.isValid()||start.getStructure()!=structure||start.getChunkPos().toLong()!=key
                 ||start.getPieces().size()!=1||!(start.getPieces().get(0) instanceof PoolElementStructurePiece part)
-                ||!part.getBoundingBox().isInside(pos)||part.getElement().getClass()!=SinglePoolElement.class
-                ||!CollapsedPalaceStructure.matches(part.getBoundingBox(),part.getPosition(),part.getRotation())
+                ||part.getElement().getClass()!=SinglePoolElement.class
                 ||!CollapsedPalaceStructure.world(part.getPosition(),part.getRotation(),LAMP.getX(),LAMP.getY(),LAMP.getZ()).equals(pos))
                 continue;
-            if(CollapsedPalaceStructure.canonicalTemplate(part,level.registryAccess()).isEmpty())continue;
+            var box=part.getBoundingBox();
+            if(part instanceof dev.riftstrata.world.reshape.AdaptiveSurfacePiece adapted){
+                if(!adapted.validSurface()||!adapted.rootChunk().equals(start.getChunkPos())||!adapted.structureId().equals(PALACE.toString())||!adapted.loadedWitness(level,at))continue;
+                box=adapted.authoredBox();
+            }
+            if(!box.isInside(pos)||!CollapsedPalaceStructure.matches(box,part.getPosition(),part.getRotation())||CollapsedPalaceStructure.canonicalTemplate(part,level.registryAccess()).isEmpty())continue;
             if(match!=null)return null;
             match=part;
         }

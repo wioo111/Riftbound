@@ -82,87 +82,15 @@ public final class SuspendedVillageStructure extends Structure {
     public static void register(IEventBus bus){TYPES.register(bus);}
     @Override public StructureType<?> type(){return TYPE.get();}
 
-    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
-        if (!(c.chunkGenerator() instanceof NoiseBasedChunkGenerator generator)
-            || !generator.stable(FAR_RIFT) || !pool.is(POOL) || !neighborsClear(c)) return Optional.empty();
-        // Keep the original random spread, Jigsaw rotation and projected start as the datum.
+    public dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan nativePlan(GenerationContext c,net.minecraft.world.level.chunk.ChunkGeneratorStructureState confined){
+        if(!(c.chunkGenerator() instanceof NoiseBasedChunkGenerator generator)||!generator.stable(FAR_RIFT)||!pool.is(POOL))
+            return new dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Plan(dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.Status.UNKNOWN,null,null,null);
         var anchor=new BlockPos(c.chunkPos().getMiddleBlockX(),SOURCE_OFFSET_Y,c.chunkPos().getMiddleBlockZ());
-        var layout=JigsawPlacement.addPieces(c,pool,Optional.empty(),1,anchor,false,
-            Optional.of(Heightmap.Types.WORLD_SURFACE_WG),32);
-        if(layout.isEmpty())return Optional.empty();
-        var stub=layout.get();
-        var at=stub.position();
-        var biome=generator.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(at.getX()),
-            QuartPos.fromBlock(at.getY()),QuartPos.fromBlock(at.getZ()),c.randomState().sampler());
-        if(biome.unwrapKey().filter(k->BIOMES.contains(k.location())).isEmpty()||!c.validBiome().test(biome))
-            return Optional.empty();
-        var builder=stub.getPiecesBuilder();
-        var pieces=builder.build().pieces();
-        if(pieces.size()!=1 || !(pieces.get(0) instanceof PoolElementStructurePiece root)
-            ||root.getElement().getClass()!=SinglePoolElement.class
-            ||!CollapsedPalaceStructure.matches(root.getBoundingBox(),root.getPosition(),root.getRotation()))
-            return Optional.empty();
-        var p=root.getPosition();
-        var cent=CollapsedPalaceStructure.world(p,root.getRotation(),8,0,9);
-        int start=generator.getBaseHeight(cent.getX(),cent.getZ(),Heightmap.Types.WORLD_SURFACE_WG,
-            c.heightAccessor(),c.randomState());
-        if(p.getY()!=start || start<c.heightAccessor().getMinBuildHeight()+8
-            || start+13>=c.heightAccessor().getMaxBuildHeight())return Optional.empty();
-        var encoded=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE,c.registryAccess()),
-            (SinglePoolElement)root.getElement()).result();
-        if(encoded.isEmpty() || !(encoded.get() instanceof CompoundTag row)
-            || !row.getString("processors").equals("minecraft:empty")
-            || !row.getString("projection").equals("rigid"))return Optional.empty();
-        String name=row.getString("location");
-        boolean courtyard=COURTYARD.toString().equals(name);
-        if(!courtyard&&!DECK.toString().equals(name))return Optional.empty();
-        var template=c.structureTemplateManager().get(courtyard?COURTYARD:DECK);
-        if(template.isEmpty())return Optional.empty();
-        var blocks=authoredBlocks(template.get().save(new CompoundTag()),courtyard);
-        if(blocks.isEmpty())return Optional.empty();
-        var clearance=reservedClearance(blocks.get(),courtyard);
-
-        // This performs no level read/write: fixed native rotation, one bounded height choice.
-        var columns=new java.util.HashMap<Long,NoiseColumn>();
-        java.util.function.BiFunction<Integer,Integer,NoiseColumn> load=(x,z)->columns.computeIfAbsent(
-            BlockPos.asLong(x,0,z),key->generator.getBaseColumn(x,z,c.heightAccessor(),c.randomState()));
-        for(int rise=0;rise<=2;rise++) {
-            var deck=p.above(rise);
-            if(deck.getY()+13>=c.heightAccessor().getMaxBuildHeight())return Optional.empty();
-            var shiftedBiome=generator.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(at.getX()),
-                QuartPos.fromBlock(at.getY()+rise),QuartPos.fromBlock(at.getZ()),c.randomState().sampler());
-            if(shiftedBiome.unwrapKey().filter(k->BIOMES.contains(k.location())).isEmpty()
-                || !c.validBiome().test(shiftedBiome))continue;
-            var posts=plan(deck,root.getRotation(),clearance,load);
-            if(posts.isEmpty())continue;
-            var placed=new ArrayList<PoolElementStructurePiece>();
-            for(var pier:posts.get()){
-                if(pier.depth()==0)continue;
-                var location=id("far_rift/sites/village_split/pier_"+pier.depth());
-                var body=c.structureTemplateManager().get(location);
-                if(body.isEmpty()||!validPier(body.get().save(new CompoundTag()),pier.depth()))return Optional.empty();
-                var tag=new CompoundTag();
-                tag.putString("location",location.toString());
-                tag.putString("processors","minecraft:empty");
-                tag.putString("projection","rigid");
-                var element=SinglePoolElement.CODEC.parse(RegistryOps.create(NbtOps.INSTANCE,c.registryAccess()),tag).result();
-                if(element.isEmpty())return Optional.empty();
-                var bottom=CollapsedPalaceStructure.world(deck,root.getRotation(),pier.x(),0,pier.z())
-                    .below(pier.depth());
-                var box=element.get().getBoundingBox(c.structureTemplateManager(),bottom,Rotation.NONE);
-                if(box.minX()!=bottom.getX()||box.maxX()!=bottom.getX()
-                    ||box.minZ()!=bottom.getZ()||box.maxZ()!=bottom.getZ()
-                    ||box.minY()!=bottom.getY()||box.maxY()!=deck.getY()-1)return Optional.empty();
-                // Native PIECE saved under the same StructureStart as the deck, rotated XZ above.
-                // Every vertical piece is exactly one column and the stock piece clips to its target chunk.
-                placed.add(new PoolElementStructurePiece(c.structureTemplateManager(),element.get(),bottom,1,
-                    Rotation.NONE,box));
-            }
-            root.move(0,rise,0);
-            for(var piece:placed)builder.addPiece(piece);
-            return Optional.of(new GenerationStub(stub.position().above(rise),Either.right(builder)));
-        }
-        return Optional.empty();
+        var selected=JigsawPlacement.addPieces(c,pool,Optional.empty(),1,anchor,false,Optional.of(Heightmap.Types.WORLD_SURFACE_WG),32);
+        return dev.riftstrata.world.reshape.AdaptiveFloatingSites.plan(c,selected,"riftstrata:far_rift/sites/suspended_village",confined);
+    }
+    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
+        return dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure.stub(nativePlan(c,null));
     }
 
     private static boolean neighborsClear(GenerationContext c) {

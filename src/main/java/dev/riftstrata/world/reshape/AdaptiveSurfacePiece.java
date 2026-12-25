@@ -35,17 +35,43 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         CURSED("cursed_village","long_night/cursed_village","long_night/cursed_village",34,18,24,6,true),
         LOST("lost_village","long_night/lost_village","long_night/lost_village",34,18,24,6,true),
         FARM("abandoned_farm","facility/abandoned_farm","facility/abandoned_farm",17,8,19,1,false),
-        WATCHTOWER("watchtower","ancient_watchtower","ancient/watchtower",7,13,7,1,false);
+        WATCHTOWER("watchtower","ancient_watchtower","ancient/watchtower",7,13,7,1,false),
+        PALACE("far_rift_palace","far_rift/sites/collapsed_palace","far_rift/sites/collapsed_palace",17,14,19,0,false),
+        PALACE_GALLERY("far_rift_palace_gallery","far_rift/sites/collapsed_palace","far_rift/sites/collapsed_palace_gallery",17,14,19,0,false),
+        YARD("far_rift_shipyard","far_rift/sites/lost_shipyard","far_rift/sites/lost_shipyard_compact",17,14,19,0,false),
+        YARD_RUPTURED("far_rift_shipyard_ruptured","far_rift/sites/lost_shipyard","far_rift/sites/lost_shipyard_ruptured",17,14,19,0,false),
+        YARD_FULL("far_rift_shipyard_full","far_rift/sites/lost_shipyard","far_rift/sites/lost_shipyard",17,14,19,0,false),
+        OBS("far_rift_observatory","far_rift/sites/starlit_observatory","far_rift/sites/starlit_observatory_compact",17,14,19,0,false),
+        OBS_SCREENED("far_rift_observatory_screened","far_rift/sites/starlit_observatory","far_rift/sites/starlit_observatory_screened",17,14,19,0,false),
+        OBS_FULL("far_rift_observatory_full","far_rift/sites/starlit_observatory","far_rift/sites/starlit_observatory",17,14,19,0,false),
+        WHALE("far_rift_whale","far_rift/sites/whale_skeleton","far_rift/sites/whale_skeleton_compact",17,14,19,0,false),
+        WHALE_FRACTURED("far_rift_whale_fractured","far_rift/sites/whale_skeleton","far_rift/sites/whale_skeleton_fractured",17,14,19,0,false),
+        WHALE_FULL("far_rift_whale_full","far_rift/sites/whale_skeleton","far_rift/sites/whale_skeleton",17,14,19,0,false),
+        DECK("far_rift_village","far_rift/sites/suspended_village","far_rift/sites/village_split/deck",17,14,19,0,false),
+        DECK_COURTYARD("far_rift_village_courtyard","far_rift/sites/suspended_village","far_rift/sites/village_split/deck_courtyard",17,14,19,0,false),
+        DECK_FULL("far_rift_village_full","far_rift/sites/suspended_village","far_rift/sites/suspended_village",17,14,19,0,false),
+        RELAY("far_rift_relay","far_rift_relay","far_rift/relay",7,4,7,0,false);
         public final String name,id,asset;final Vec3i size;final int deck;final boolean village;
         Family(String n,String id,String asset,int w,int h,int d,int deck,boolean village){this.name=n;this.id=id;this.asset=asset;this.size=new Vec3i(w,h,d);this.deck=deck;this.village=village;}
         static Family parse(String name){for(var f:values())if(f.name.equals(name))return f;throw new IllegalArgumentException("surface family");}
         public String processor(){return village?"riftstrata:long_night/frame_anchor":"minecraft:empty";}
         public String templateId(){return "riftstrata:"+asset;}
+        public boolean floating(){return id.startsWith("far_rift/")||id.equals("far_rift_relay");}
+        public static Optional<Family> floatingAsset(String structure,String asset){return Arrays.stream(values()).filter(f->f.floating()&&("riftstrata:"+f.id).equals(structure)&&f.templateId().equals(asset)).findFirst();}
+        /** Only the originally certified natural-floor apron of floorless
+         * shipyard/fossil needs newly supplied walking deck. */
+        boolean floorless(){return this==YARD||this==YARD_RUPTURED||this==WHALE||this==WHALE_FRACTURED;}
+        boolean wideDeck(){return this==DECK||this==DECK_COURTYARD||this==DECK_FULL||this==YARD_FULL||this==WHALE_FULL||this==OBS_FULL;}
+
         List<Port> ports(){return switch(this){
             case GATE->List.of(new Port(new BlockPos(4,0,0),Direction.NORTH));
             case DECLINING,CURSED,LOST->List.of(new Port(new BlockPos(-1,0,1),Direction.WEST),new Port(new BlockPos(34,0,1),Direction.EAST));
             case FARM->List.of(new Port(new BlockPos(8,1,-1),Direction.NORTH),new Port(new BlockPos(8,1,19),Direction.SOUTH));
             case WATCHTOWER->List.of(new Port(new BlockPos(3,1,-1),Direction.NORTH),new Port(new BlockPos(3,1,7),Direction.SOUTH));
+            case PALACE,PALACE_GALLERY,OBS,OBS_SCREENED->List.of(new Port(new BlockPos(8,0,13),Direction.SOUTH));
+            case YARD,YARD_RUPTURED,WHALE,WHALE_FRACTURED->List.of(new Port(new BlockPos(8,0,5),Direction.NORTH),new Port(new BlockPos(8,0,13),Direction.SOUTH));
+            case YARD_FULL,OBS_FULL,WHALE_FULL,DECK,DECK_COURTYARD,DECK_FULL->List.of(new Port(new BlockPos(8,0,-1),Direction.NORTH),new Port(new BlockPos(8,0,19),Direction.SOUTH));
+            case RELAY->List.of(new Port(new BlockPos(3,0,-1),Direction.NORTH),new Port(new BlockPos(3,0,7),Direction.SOUTH));
         };}
     }
     record Port(BlockPos local,Direction direction){}
@@ -57,7 +83,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
     private final ChunkPos root;private final Family family;private final List<SurfaceRoute> routes;private final boolean valid;
     private final BoundingBox authored;
     public AdaptiveSurfacePiece(StructureTemplateManager manager,PoolElementStructurePiece source,ChunkPos root,Family family,List<SurfaceRoute> routes){
-        super(manager,source.getElement(),source.getPosition(),source.getGroundLevelDelta(),source.getRotation(),whole(source.getBoundingBox(),routes));
+        super(manager,source.getElement(),source.getPosition(),source.getGroundLevelDelta(),source.getRotation(),whole(source.getBoundingBox(),routes,family));
         this.manager=manager;this.root=root;this.family=family;this.routes=List.copyOf(routes);this.authored=source.getBoundingBox();
         valid=identity()&&geometry().isPresent();if(!valid)throw new IllegalArgumentException("surface source contract");
     }
@@ -84,7 +110,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
                 var p=origin.offset(StructureTemplate.transform(port.local(),Mirror.NONE,turn,BlockPos.ZERO));
                 if(!route.start().equals(p)||route.forward()!=turn.rotate(port.direction()))return Optional.empty();routes.add(route);}
             var far=origin.offset(StructureTemplate.transform(new BlockPos(f.size.getX()-1,f.size.getY()-1,f.size.getZ()-1),Mirror.NONE,turn,BlockPos.ZERO));
-            var authored=BoundingBox.fromCorners(origin,far);var box=whole(authored,routes);
+            var authored=BoundingBox.fromCorners(origin,far);var box=whole(authored,routes,f);
             if(!Arrays.equals(tag.getIntArray("BB"),array(box))||Math.max(Math.max(Math.abs((box.minX()>>4)-r.x),Math.abs((box.maxX()>>4)-r.x)),
                 Math.max(Math.abs((box.minZ()>>4)-r.z),Math.abs((box.maxZ()>>4)-r.z)))>8)return Optional.empty();
             return Optional.of(new StoredIdentity(r,f,origin,turn,routes,authored,box));
@@ -121,12 +147,12 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         for(var r:routes)text.append('|').append(r.start().asLong()).append(':').append(r.forward().getName()).append(':').append(r.endGrade()).append(':').append(r.length()).append(':').append(r.sea()).append(':').append(r.mode().name());
         try{return HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(text.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)));}catch(java.security.NoSuchAlgorithmException ex){throw new IllegalStateException(ex);}
     }
-    String structureId(){return family==null?"":"riftstrata:"+family.id;}
+    public String structureId(){return family==null?"":"riftstrata:"+family.id;}
     static int[] array(BoundingBox b){return new int[]{b.minX(),b.minY(),b.minZ(),b.maxX(),b.maxY(),b.maxZ()};}
-    private static BoundingBox whole(BoundingBox b,List<SurfaceRoute> routes){
+    private static BoundingBox whole(BoundingBox b,List<SurfaceRoute> routes,Family family){
         int x0=b.minX(),y0=b.minY(),z0=b.minZ(),x1=b.maxX(),y1=b.maxY(),z1=b.maxZ();
         for(var r:routes)for(var c:r.cells()){var p=c.pos();x0=Math.min(x0,p.getX());x1=Math.max(x1,p.getX());y0=Math.min(y0,p.getY());y1=Math.max(y1,p.getY());z0=Math.min(z0,p.getZ());z1=Math.max(z1,p.getZ());}
-        return new BoundingBox(x0,y0,z0,x1,y1,z1);
+        return new BoundingBox(x0,y0-(family.floating()?4:0),z0,x1,y1+(family.floating()?2:0),z1);
     }
     private boolean identity(){
         if(family==null||routes.size()!=family.ports().size()||!getJunctions().isEmpty())return false;
@@ -135,7 +161,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         var expected=BoundingBox.fromCorners(a,b);if(!Arrays.equals(array(expected),array(authored)))return false;
         for(int i=0;i<routes.size();i++){var p=family.ports().get(i);var route=routes.get(i);
             if(!route.start().equals(world(p.local()))||route.forward()!=getRotation().rotate(p.direction()))return false;}
-        var bound=whole(authored,routes);
+        var bound=whole(authored,routes,family);
         return Math.max(Math.max(Math.abs((bound.minX()>>4)-root.x),Math.abs((bound.maxX()>>4)-root.x)),
                 Math.max(Math.abs((bound.minZ()>>4)-root.z),Math.abs((bound.maxZ()>>4)-root.z)))<=8;
     }
@@ -147,6 +173,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         private final Map<Long,List<BlockPos>> authoredColumns=new HashMap<>();
         private final Map<Long,List<SurfaceRoute.Cell>> routeColumns=new HashMap<>();
         private final Map<Long,List<Source>> sources=new HashMap<>();
+        private final Map<Long,BlockPos> floatingFloors=new HashMap<>();
         private final int min,max;private boolean unavailable;
         Protection(Structure.GenerationContext context){
             this.context=context;min=context.heightAccessor().getMinBuildHeight();max=context.heightAccessor().getMaxBuildHeight()-1;
@@ -156,6 +183,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
                 for(var row:col)authoredColumns.computeIfAbsent(key,k->new ArrayList<>()).add(world(row.local()));
             }
             for(var r:routes)for(var row:r.cells()){var p=row.pos();routeColumns.computeIfAbsent(key(p.getX(),p.getZ()),k->new ArrayList<>()).add(row);}
+            if(family.floating())for(var p:floatingPad())floatingFloors.put(key(p.getX(),p.getZ()),p);
         }
         public BoundingBox searchBounds(){var b=getBoundingBox();return new BoundingBox(b.minX(),min,b.minZ(),b.maxX(),max,b.maxZ());}
         private void put(BitSet bits,int y){if(y>=min&&y<=max)bits.set(y-min);}
@@ -167,7 +195,15 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         }
         private BitSet profile(long key,int x,int z){
             if(columns.containsKey(key))return columns.get(key);var bits=new BitSet(max-min+1);var rows=sources.get(key);var specials=routeColumns.get(key);
-            if(rows==null&&specials==null)return bits;
+            if(rows==null&&specials==null&&!floatingFloors.containsKey(key))return bits;
+            if(family.floating()){
+                var pad=floatingFloors.get(key);
+                if(pad!=null)for(int y=pad.getY()-3;y<=pad.getY()+(family.floorless()?6:4);y++)put(bits,y);
+                if(rows!=null){int lo=world(rows.get(0).local()).getY(),hi=world(rows.get(rows.size()-1).local()).getY();
+                    for(int y=lo;y<=hi+2;y++)put(bits,y);}
+                if(specials!=null)for(var row:specials){put(bits,row.pos().getY());if(row.foundation())for(int y=row.pos().getY()-2;y<row.pos().getY();y++)put(bits,y);}
+                columns.put(key,bits);return bits;
+            }
             var p=new BlockPos(x,0,z);var gen=context.chunkGenerator();var col=gen.getBaseColumn(x,z,context.heightAccessor(),context.randomState());
             int top=gen.getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,context.heightAccessor(),context.randomState())-1;
             if(rows!=null){
@@ -189,7 +225,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
             var b=getBoundingBox();if(foreign.maxX()<b.minX()||foreign.minX()>b.maxX()||foreign.maxZ()<b.minZ()||foreign.minZ()>b.maxZ()||foreign.maxY()<min||foreign.minY()>max)return NativeStructureProtection.Verdict.CLEAR;
             int low=Math.max(min,foreign.minY())-min,high=Math.min(max,foreign.maxY())-min;
             for(int x=Math.max(b.minX(),foreign.minX());x<=Math.min(b.maxX(),foreign.maxX());x++)for(int z=Math.max(b.minZ(),foreign.minZ());z<=Math.min(b.maxZ(),foreign.maxZ());z++){
-                long key=key(x,z);if(!sources.containsKey(key)&&!routeColumns.containsKey(key))continue;
+                long key=key(x,z);if(!sources.containsKey(key)&&!routeColumns.containsKey(key)&&!floatingFloors.containsKey(key))continue;
                 var bits=profile(key,x,z);if(unavailable)return NativeStructureProtection.Verdict.UNKNOWN;int hit=bits.nextSetBit(low);
                 if(hit>=0&&hit<=high)return NativeStructureProtection.Verdict.CONFLICT;
             }
@@ -197,6 +233,13 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         }
     }
     public Protection protection(Structure.GenerationContext c){return new Protection(c);}
+    private Set<BlockPos> floatingPad(){
+        if(family==null||!family.floating())return Set.of();var out=new HashSet<BlockPos>();
+        if(family.floorless())for(int x=4;x<=11;x++)for(int z=6;z<=12;z++)out.add(world(new BlockPos(x,0,z)));
+        var g=geometry().orElse(null);if(g!=null)for(var col:g.columns().values())for(var row:col)
+            if(row.local().getY()==0&&full(row.state(),EmptyBlockGetter.INSTANCE,row.local()))out.add(world(row.local()));
+        return Set.copyOf(out);
+    }
     private static long key(int x,int z){return BlockPos.asLong(x,0,z);}
     private Optional<Geometry> geometry(){
         if(family==null)return Optional.empty();var source=manager.get(new ResourceLocation(family.templateId()));
@@ -222,7 +265,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
             if(!anchors.add(at)||!residentSource(family,at,vec,data))return Optional.empty();
             residents.add(new Resident(at,vec,data.copy()));
         }
-        if(family==Family.DECLINING&&residents.size()!=3||family==Family.CURSED&&residents.size()!=4||family==Family.LOST&&residents.size()!=1||family==Family.GATE&&!residents.isEmpty())return Optional.empty();
+        if(family.floating()&&!residents.isEmpty()||family==Family.DECLINING&&residents.size()!=3||family==Family.CURSED&&residents.size()!=4||family==Family.LOST&&residents.size()!=1||family==Family.GATE&&!residents.isEmpty())return Optional.empty();
         var g=new Geometry(Map.copyOf(cols),List.copyOf(residents),Set.copyOf(voids));CACHE.put(source.get(),g);return Optional.of(g);
     }
     private static boolean neutralFrame(CompoundTag tag){
@@ -247,6 +290,11 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         if(!id.getNamespace().equals("minecraft"))return false;
         return id.getPath().matches("(?:deepslate_)?(?:coal|iron|copper|gold|redstone|emerald|lapis|diamond)_ore")
             ||Set.of("gravel","sandstone","red_sandstone","calcite","tuff","clay","mud","rooted_dirt","snow","snow_block","powder_snow","ice","packed_ice","blue_ice","grass","tall_grass","fern","large_fern","dead_bush","cactus","sugar_cane","vine","glow_lichen","seagrass","tall_seagrass","kelp","kelp_plant","sea_pickle","bubble_column","moss_block","moss_carpet","azalea","flowering_azalea","hanging_roots","big_dripleaf","big_dripleaf_stem","small_dripleaf","lily_pad","brown_mushroom","red_mushroom","brown_mushroom_block","red_mushroom_block","mushroom_stem","mangrove_roots","muddy_mangrove_roots","shroomlight","pointed_dripstone","dripstone_block","amethyst_block","budding_amethyst","small_amethyst_bud","medium_amethyst_bud","large_amethyst_bud","amethyst_cluster","dandelion","poppy","blue_orchid","allium","azure_bluet","red_tulip","orange_tulip","white_tulip","pink_tulip","oxeye_daisy","cornflower","lily_of_the_valley","sunflower","lilac","rose_bush","peony","spore_blossom").contains(id.getPath());
+    }
+    private boolean replaceable(BlockState s){
+        if(nativeTerrain(s))return true;
+        return family.floating()&&(s.is(Blocks.END_STONE)||s.is(Blocks.SMOOTH_BASALT)||s.is(Blocks.BASALT)||s.is(Blocks.BLACKSTONE)
+            ||s.is(Blocks.OBSIDIAN)||s.is(Blocks.CHORUS_PLANT)||s.is(Blocks.CHORUS_FLOWER));
     }
     private static boolean full(BlockState s,BlockGetter l,BlockPos p){return !s.isAir()&&!s.hasBlockEntity()&&s.getFluidState().isEmpty()&&!(s.getBlock() instanceof FallingBlock)&&s.isCollisionShapeFullBlock(l,p);}
     private static boolean bearing(BlockState s,BlockGetter l,BlockPos p){return (nativeTerrain(s)||s.is(Blocks.BEDROCK))&&full(s,l,p)&&!s.is(BlockTags.LOGS)&&!s.is(BlockTags.LEAVES)&&!s.is(Blocks.SNOW_BLOCK)&&!s.is(Blocks.ICE)&&!s.is(Blocks.CACTUS)&&!s.is(Blocks.MUSHROOM_STEM)&&!s.is(Blocks.BROWN_MUSHROOM_BLOCK)&&!s.is(Blocks.RED_MUSHROOM_BLOCK);}
@@ -279,27 +327,36 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         var expected=new LinkedHashMap<BlockPos,Source>();var terrain=new LinkedHashMap<BlockPos,BlockState>();var contacts=new HashSet<BlockPos>();var forbidden=new HashSet<BlockPos>();
         for(var p:geom.voids())forbidden.add(world(p));
         for(var col:geom.columns().values())for(var cell:col){var q=world(cell.local());if(new ChunkPos(q).equals(chunk))expected.put(q,new Source(cell.local(),cell.state().rotate(getRotation()),cell.tag()));}
-        var allowed=(java.util.function.Predicate<BlockPos>)(p->inside.test(p)&&!forbidden.contains(p)&&nativeTerrain(region.getBlockState(p)));
+        var allowed=(java.util.function.Predicate<BlockPos>)(p->inside.test(p)&&!forbidden.contains(p)&&replaceable(region.getBlockState(p)));
         var stone=Blocks.COBBLESTONE.defaultBlockState();
         for(var row:expected.entrySet()){
             var q=row.getKey();if(!allowed.test(q)){hold(chunk,"protected source",q);return;}
             if(!region.getBlockState(q).getFluidState().isEmpty()&&full(row.getValue().state(),region,q)&&!add(terrain,q,row.getValue().state())){hold(chunk,"wet shell conflict",q);return;}
         }
+        if(family.floating())for(var p:floatingPad())if(new ChunkPos(p).equals(chunk)){
+            if(!expected.containsKey(p)&&(!allowed.test(p)||!add(terrain,p,Blocks.END_STONE.defaultBlockState()))){hold(chunk,"floating pad protected",p);return;}
+            for(int h=1;h<=(family.floorless()?6:4);h++){var q=p.above(h);if(expected.containsKey(q)||region.getBlockState(q).isAir())continue;
+                if(!allowed.test(q)||!add(terrain,q,Blocks.AIR.defaultBlockState())){hold(chunk,"floating deck headroom",q);return;}}
+            if(!keel(p,3,allowed,terrain,expected)){hold(chunk,"floating finite keel protected",p);return;}
+        }
         for(var col:geom.columns().values()){
             var first=col.get(0);var p=world(first.local());if(!new ChunkPos(p).equals(chunk))continue;
             int lo=p.getY(),hi=world(col.get(col.size()-1).local()).getY(),deck=getPosition().getY()+family.deck;
-            int bottom=Math.min(hi,Math.max(lo,deck+1));int top=Math.min(max,Math.max(hi,supplied.getHeight(Heightmap.Types.WORLD_SURFACE_WG,p.getX()&15,p.getZ()&15)));
+            int bottom=Math.min(hi,Math.max(lo,deck+1));int top=family.floating()?Math.min(max,hi+2):Math.min(max,Math.max(hi,supplied.getHeight(Heightmap.Types.WORLD_SURFACE_WG,p.getX()&15,p.getZ()&15)));
             for(int y=bottom;y<=top;y++){var q=p.atY(y);if(expected.containsKey(q)||forbidden.contains(q)||region.getBlockState(q).isAir())continue;
                 if(!allowed.test(q)||!add(terrain,q,Blocks.AIR.defaultBlockState())){hold(chunk,"protected source headroom",q);return;}}
-            if(first.local().getY()<=family.deck&&full(first.state(),EmptyBlockGetter.INSTANCE,first.local())&&!support(region,p.below(),min,allowed,foreign,terrain,expected,stone,contacts)){
+            if(!family.floating()&&first.local().getY()<=family.deck&&full(first.state(),EmptyBlockGetter.INSTANCE,first.local())&&!support(region,p.below(),min,allowed,foreign,terrain,expected,stone,contacts)){
                 hold(chunk,"no native source footing",p);return;}
         }
         var special=new LinkedHashMap<BlockPos,SurfaceRoute.Cell>();for(var route:routes)for(var row:route.cells())if(new ChunkPos(row.pos()).equals(chunk)){
             if(special.putIfAbsent(row.pos(),row)!=null||expected.containsKey(row.pos())||!allowed.test(row.pos())||!add(terrain,row.pos(),row.state())){hold(chunk,"typed route protected or overlap",row.pos());return;}
         }
-        for(var row:special.values())if(row.foundation()&&!support(region,row.pos().below(),min,allowed,foreign,terrain,expected,stone,contacts)){hold(chunk,"no route footing",row.pos());return;}
+        for(var row:special.values())if(row.foundation()){
+            boolean supported=family.floating()?keel(row.pos(),2,allowed,terrain,expected):support(region,row.pos().below(),min,allowed,foreign,terrain,expected,stone,contacts);
+            if(!supported){hold(chunk,"no route footing",row.pos());return;}
+        }
         var tops=new HashMap<Long,SurfaceRoute.Cell>();for(var row:special.values())tops.merge(key(row.pos().getX(),row.pos().getZ()),row,(a,b)->a.pos().getY()>=b.pos().getY()?a:b);
-        for(var row:tops.values())if(row.state().isAir()){
+        for(var row:tops.values())if(!family.floating()&&row.state().isAir()){
             var p=row.pos();int top=Math.min(max,supplied.getHeight(Heightmap.Types.WORLD_SURFACE_WG,p.getX()&15,p.getZ()&15));
             for(int y=p.getY()+1;y<=top;y++){var q=p.atY(y);if(expected.containsKey(q)||!allowed.test(q)||!add(terrain,q,Blocks.AIR.defaultBlockState())){hold(chunk,"typed route overhead protected",q);return;}}
         }
@@ -342,6 +399,14 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         for(var p:touched)if(region.getBlockState(p).getBlock() instanceof StairBlock||region.getBlockState(p).getBlock() instanceof FenceBlock||region.getBlockState(p).getBlock() instanceof WallBlock||region.getBlockState(p).getBlock() instanceof LadderBlock||!region.getBlockState(p).getFluidState().isEmpty())supplied.markPosForPostprocessing(p);
         if(!expected.isEmpty()||!terrain.isEmpty())AdaptiveSurfaceWitness.verified(region.getLevel(),supplied,this);
         LOG.info("RIFTSTRATA_ADAPTIVE_SURFACE_NATIVE family={} root={} chunk={} source={} terrain={} contacts={} residents={}",nativeFamily(),root,chunk,expected.size(),terrain.size(),contacts.size(),residents.size());
+    }
+    /** A Far Rift site is intentionally floating: finite attached keel,
+     * no soil column to the world bottom and no terrain-fit admission. */
+    private static boolean keel(BlockPos floor,int depth,java.util.function.Predicate<BlockPos> allowed,Map<BlockPos,BlockState> terrain,Map<BlockPos,Source> expected){
+        for(int k=1;k<=depth;k++){var p=floor.below(k);
+            if(expected.containsKey(p)||terrain.containsKey(p)){var prior=expected.containsKey(p)?expected.get(p).state():terrain.get(p);if(!full(prior,EmptyBlockGetter.INSTANCE,p))return false;continue;}
+            if(!allowed.test(p)||!add(terrain,p,Blocks.END_STONE.defaultBlockState()))return false;}
+        return true;
     }
     private static boolean support(WorldGenRegion region,BlockPos start,int min,java.util.function.Predicate<BlockPos> allowed,List<BoundingBox> foreign,Map<BlockPos,BlockState> terrain,Map<BlockPos,Source> source,BlockState stone,Set<BlockPos> contacts){
         var work=new ArrayList<BlockPos>();for(int y=start.getY();y>=min-1;y--){

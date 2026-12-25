@@ -233,6 +233,11 @@ public final class Wayfinding {
         }
         if (!WayfindingTargets.remainsCheckable(level, at)) return;
         var result = WayfindingTargets.loaded(level,t,at.getX() >> 4,at.getZ() >> 4,at);
+        if(WayfindingTargets.modernSurfaceUncertain(level,t,at)){
+            if(result!=null&&result.status()==Status.ENTRANCE&&at.equals(result.position()))
+                state.directory.note(anchor.target(),at,result.evidence(),false,false);
+            return; // UNKNOWN is not demolition, including partial native route visibility.
+        }
         if (result == null) {
             // Compatibility: old "verified_village" covered three natural variants. Only
             // a loaded, authored wrong variant at this anchor can invalidate the old offer.
