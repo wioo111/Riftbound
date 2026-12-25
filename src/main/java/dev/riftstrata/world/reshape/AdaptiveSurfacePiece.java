@@ -449,7 +449,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         for(int i=0;i<canonical.size();i++){var child=canonical.get(i);
             if(!appendGeometry(templates.get(i),child.size(),child.offset(),cols,seen,voids,residents,anchors))return Optional.empty();}
         cols.replaceAll((k,v)->{v.sort(Comparator.comparingInt(q->q.local().getY()));return List.copyOf(v);});
-        if(family.mineComplex()&&residents.size()!=1+MineNetworkWing.residentCount()||family.floating()&&!family.district()&&!family.realm()&&!residents.isEmpty()||family.district()&&residents.size()!=4||family.realm()&&residents.size()!=4+FloatingDistrictWing.residentCount()||family==Family.DECLINING&&residents.size()!=3||family==Family.CURSED&&residents.size()!=4||family==Family.LOST&&residents.size()!=1||family==Family.GATE&&!residents.isEmpty()||family.waystation()&&residents.size()!=(family.royalCourt()?2+RoyalCourtWing.residentCount():2))return Optional.empty();
+        if(family.complexCrimson()&&residents.size()!=10||family.mineComplex()&&residents.size()!=1+MineNetworkWing.residentCount()||family.floating()&&!family.district()&&!family.realm()&&!residents.isEmpty()||family.district()&&residents.size()!=4||family.realm()&&residents.size()!=4+FloatingDistrictWing.residentCount()||family==Family.DECLINING&&residents.size()!=3||family==Family.CURSED&&residents.size()!=4||family==Family.LOST&&residents.size()!=1||family==Family.GATE&&!residents.isEmpty()||family.waystation()&&residents.size()!=(family.royalCourt()?2+RoyalCourtWing.residentCount():2))return Optional.empty();
         var g=new Geometry(Map.copyOf(cols),List.copyOf(residents),Set.copyOf(voids));if(family.composite()){composite=compositeShare(source.get(),canonical,templates,g);return Optional.of(composite);}CACHE.put(source.get(),g);return Optional.of(g);
     }
     private boolean appendGeometry(StructureTemplate template,Vec3i size,BlockPos offset,Map<Long,List<Source>> cols,Set<BlockPos> seen,Set<BlockPos> voids,List<Resident> residents,Set<BlockPos> anchors){
@@ -480,8 +480,21 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         return !tag.contains("Item")&&(!tag.contains("ItemRotation")||tag.contains("ItemRotation",Tag.TAG_BYTE)&&tag.getByte("ItemRotation")==0)
             &&(!tag.contains("ItemDropChance")||tag.contains("ItemDropChance",Tag.TAG_FLOAT)&&tag.getFloat("ItemDropChance")==1F);
     }
+    // Both reviewed expanded crimson source arms use the same ten one-time
+    // local residents. Legacy crimson source retains only its stock spawners.
+    private static final Map<BlockPos,String> CRIMSON_RESIDENTS=Map.ofEntries(
+            Map.entry(new BlockPos(23,85,18),"riftstrata:crimson_hunter"),Map.entry(new BlockPos(84,85,26),"riftstrata:corpse_dog"),
+            Map.entry(new BlockPos(18,69,87),"riftstrata:crimson_hunter"),Map.entry(new BlockPos(86,69,79),"riftstrata:corpse_dog"),
+            Map.entry(new BlockPos(49,53,27),"riftstrata:crimson_hunter"),Map.entry(new BlockPos(79,53,53),"riftstrata:corpse_dog"),
+            Map.entry(new BlockPos(29,37,76),"riftstrata:crimson_hunter"),Map.entry(new BlockPos(78,37,86),"riftstrata:corpse_dog"),
+            Map.entry(new BlockPos(19,21,55),"riftstrata:crimson_hunter"),Map.entry(new BlockPos(57,21,86),"riftstrata:corpse_dog"));
     private static boolean residentSource(Family f,BlockPos p,Vec3 pos,CompoundTag data){
         String id=data.getString("id");
+        if(f.complexCrimson()){
+            String expected=CRIMSON_RESIDENTS.get(p);
+            return expected!=null&&expected.equals(id)&&data.getAllKeys().equals(Set.of("id","PersistenceRequired"))
+                &&data.contains("PersistenceRequired",Tag.TAG_BYTE)&&data.getByte("PersistenceRequired")==1&&pos.equals(Vec3.atBottomCenterOf(p));
+        }
         if(f.royalCourt()){
             String expected=p.equals(new BlockPos(3,2,-5))?"riftstrata:copper_sentinel":p.equals(new BlockPos(19,2,-4))?"riftstrata:ruin_scavenger":RoyalCourtWing.residentId(p);
             return expected!=null&&expected.equals(id)&&data.getBoolean("PersistenceRequired")&&pos.equals(Vec3.atBottomCenterOf(p));
@@ -596,8 +609,13 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
             var p=row.pos();int top=Math.min(max,supplied.getHeight(Heightmap.Types.WORLD_SURFACE_WG,p.getX()&15,p.getZ()&15));
             for(int y=p.getY()+1;y<=top;y++){var q=p.atY(y);if(expected.containsKey(q)||!allowed.test(q)||!add(terrain,q,Blocks.AIR.defaultBlockState())){hold(chunk,"typed route overhead protected",q);return;}}
         }
+        // Only the newly authored finite Crimson residents honour the
+        // current hostile-spawn policy here; all legacy structure-spawner
+        // blocks and untouched source residents keep prior native behaviour.
+        boolean residentAdmission=!family.complexCrimson()||region.getLevel().getDifficulty()!=net.minecraft.world.Difficulty.PEACEFUL
+            &&region.getLevel().getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING);
         // Exact authored entities are never replayed into a pre-existing native position.
-        var residents=new ArrayList<Resident>();for(var r:geom.residents()){
+        var residents=new ArrayList<Resident>();if(residentAdmission)for(var r:geom.residents()){
             var q=world(r.local());if(!new ChunkPos(q).equals(chunk))continue;
             if(!inside.test(q)||residentCount(proto,r,false)!=0){hold(chunk,"authored entity anchor occupied",q);return;}residents.add(r);
         }
@@ -617,7 +635,7 @@ public final class AdaptiveSurfacePiece extends PoolElementStructurePiece {
         if(!expected.isEmpty()){
             var source=manager.get(new ResourceLocation(family.templateId())).orElseThrow();var clip=new BoundingBox(chunk.getMinBlockX(),writable.minY(),chunk.getMinBlockZ(),chunk.getMaxBlockX(),writable.maxY(),chunk.getMaxBlockZ());
             var settings=new StructurePlaceSettings().setRotation(getRotation()).setRotationPivot(BlockPos.ZERO).setBoundingBox(clip)
-                    .setIgnoreEntities(false).setFinalizeEntities(true).setKeepLiquids(false).setKnownShape(true);
+                    .setIgnoreEntities(!residentAdmission).setFinalizeEntities(true).setKeepLiquids(false).setKnownShape(true);
             if(family.village)settings.addProcessor(dev.riftstrata.world.longnight.VillageFrameAnchor.stockProcessor());
             if(family.waystation())settings.addProcessor(JigsawReplacementProcessor.INSTANCE);
             if(intersectsXZ(authored,chunk)&&!source.placeInWorld(region,getPosition(),getPosition(),settings,random,2)){hold(chunk,"source placement refused",getPosition());return;}
