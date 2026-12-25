@@ -122,6 +122,56 @@ def build(variant):
   # Actual chest is in room footprint with cardinal approach, floor bearing and no forced encounter.
   x,z=CACHE[y];assert (x,z) in mask and (x+1,z) in mask
   assign(x,y,z,'chest',{'facing':'east','type':'single','waterlogged':'false'},{'id':'minecraft:chest','LootTable':'riftstrata:chests/crimson_'+('spine_supplies' if y in(37,69) else 'cache')})
+ # Targeted visible 3D morphology, different at each level. Build geometry from actual filled
+ # source, with every original core state/BE and all exact two-high resident footprints protected.
+ resident_near={(x+dx,y,z+dz) for y,sites in RESIDENTS.items() for x,z in sites for dx in range(-2,3) for dz in range(-2,3)}
+ def sculpt(x,y,z,name,attrs=None):
+  p=(x,y,z);assert p not in old and (p not in b.blocks or b.blocks[p][2] is None),p
+  b.set(x,y,z,name,attrs)
+ def tissue(x,y,z,material='nether_wart_block'):
+  p=(x,y,z)
+  if p not in old and b.blocks.get(p,('missing',))[0]=='minecraft:air':sculpt(*p,material,{'axis':'y'} if material=='crimson_hyphae' else None);return True
+  return False
+ # Upper capillary constriction: offset overhead cartilage strips are anchored to its actual
+ # shallow roof; their low scallops change perceived height without reducing two-player cells.
+ for x,z in ((50,56),(49,57),(48,58),(47,60),(46,61),(45,62)):
+  if (x,88,z) in b.blocks:tissue(x,87,z,'nether_wart_block')
+ # Basin: actual depressed crescent floor (-1) running along the tissue island away from the
+ # two resident activity squares and main ladder/cross route. The physical one-step rim is
+ # visible on entry and can be climbed in either direction. Explicit side and lower shell.
+ basin={(x,z) for x in range(14,23) for z in range(69,83) if ((x-18)/4)**2+((z-76)/7)**2<=1 and (x,69,z) not in resident_near and b.blocks.get((x,69,z),('x',))[0]=='minecraft:air' and b.blocks.get((x,68,z),('x',))[0] in ('minecraft:red_sandstone','minecraft:crimson_planks')}
+ assert len(basin)>=20
+ for x,z in basin:
+  assert (x,67,z) not in old;sculpt(x,67,z,'mud_bricks');sculpt(x,68,z,'air')
+ for x,z in basin:
+  for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)):
+   p=(x+dx,68,z+dz)
+   if p not in b.blocks:sculpt(*p,'red_terracotta')
+   if (x+dx,z+dz) not in basin and (x+dx,67,z+dz) not in b.blocks and b.blocks[p][0]!='minecraft:air':sculpt(x+dx,67,z+dz,'red_terracotta')
+ # Mid-nest membrane: extend the existing lower septum with two actual solid lobes and an
+ # explicit 1-block slit beneath their common roof. Clear alternatives around both ends.
+ for x in (78,80):
+  for h in range(53,58):
+   assert (x,53,47) not in resident_near
+   tissue(x,h,47,'nether_wart_block' if h in (53,54,56) else 'crimson_hyphae')
+ for x in (78,79,80):
+  for h in (55,56,57):tissue(x,h,47,'nether_wart_block')
+ # Divided 37 pocket: asymmetric vesicle pendants supported by the high roof, distinct from
+ # membrane's slit and lower basin. No changes to either head row or floor.
+ for cx,cz in ((31,79),(39,86)):
+  for dx,dz in ((0,0),(1,0),(-1,0),(0,1),(0,-1)):
+   x,z=cx+dx,cz+dz
+   if b.blocks.get((x,42,z),('x',))[0] not in ('minecraft:air','x'):
+    tissue(x,41,z,'nether_wart_block');
+    if (dx,dz)==(0,0):tissue(x,40,z,'crimson_hyphae');tissue(x,39,z,'red_mushroom_block')
+ # Deep heart: an actual suspended asymmetric sac with a central warm underside, hanging
+ # from the tall chamber roof and branching toward both surrounding tissue valves.
+ for h,r in ((25,1),(26,2),(27,3),(28,2)):
+  for x in range(54-r,55+r):
+   for z in range(77-r,78+r):
+    if (x-54)**2+(z-77)**2<=r*r:tissue(x,h,z,'shroomlight' if h==25 and (x,z)==(54,77) else 'nether_wart_block')
+ for x,z in ((51,77),(50,77),(49,76),(49,75),(57,77),(58,78),(58,79),(55,80),(55,81),(56,81)):
+  tissue(x,27,z,'crimson_hyphae')
  return b,old,edits,masks
 
 if __name__=='__main__':

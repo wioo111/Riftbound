@@ -2,7 +2,7 @@
 from generate_crimson_complex import *
 from collections import deque
 from itertools import product
-import re,math
+import re,math,subprocess
 
 def actual(path):
  t=parse_spans(gzip.decompress(path if isinstance(path,bytes) else path.read_bytes()));assert tuple(map(number,t['size'][1]))==SIZE
@@ -39,6 +39,34 @@ if __name__=='__main__':
     assert all((x+dx,h+dy,z+dz) in s for dx,dy,dz in ((1,0,0),(-1,0,0),(0,0,1),(0,0,-1),(0,1,0)))
    covered.update((x,z) for x,_,z in seen);layer.append((y,len(seen)))
   ext=(max(x for x,z in covered)-min(x for x,z in covered)+1,max(z for x,z in covered)-min(z for x,z in covered)+1);assert min(ext)>=101,ext
+  # The independent art revision actually lowers a crescent floor under the basin, rather
+  # than simply changing a texture. Both one-block step directions have 3-block jump clearance.
+  lower={p for p in s if p[1]==68 and s[p]=='air' and s.get((p[0],67,p[2]))=='mud_bricks'};assert len(lower)==66
+  higher={p for p in s if p[1]==69 and stand(p)};terrain=lower|higher;seen={(51,69,54)};q=deque(seen)
+  while q:
+   x,y,z=q.popleft()
+   for dx,dz,dy in product((-1,0,1),(-1,0,1),(-1,0,1)):
+    if abs(dx)+abs(dz)!=1:continue
+    p=x+dx,y+dy,z+dz
+    if p not in terrain or p in seen:continue
+    if dy and not all(s.get((xx,h,zz)) in air for xx,zz in ((x,z),(p[0],p[2])) for h in range(max(y,p[1]),max(y,p[1])+3)):continue
+    seen.add(p);q.append(p)
+  assert lower<=seen and higher<=seen
+  for x,y,z in lower:
+   assert all((x+dx,y+dy,z+dz) in s for dx,dy,dz in ((1,0,0),(-1,0,0),(0,0,1),(0,0,-1),(0,1,0)))
+  # The suspended septum has a genuine narrow slit with solid ends; the heart has a fixed
+  # source light. Every new sculptural solid connects orthogonally to surviving older structure.
+  assert all(s[(79,h,47)]=='air' for h in (53,54)) and s[79,55,47]=='nether_wart_block'
+  assert all(s[(x,h,47)]=='nether_wart_block' for x in(78,80) for h in(53,54)) and s[54,25,77]=='shroomlight'
+  prior=actual(subprocess.check_output(['git','show',f'5ab0972319f78e71a4cefc7cd16fde1f1dc9aa0ed5da933c6ae2b4f4a523e5fd:src/main/resources/data/riftstrata/structures/world/corruption/nest_complex_{i}.nbt']))
+  assert {p:v for p,v in rows.items() if v[2]}=={p:v for p,v in prior.items() if v[2]}
+  solid={p for p,v in s.items() if v not in ('air','ladder')};connected={p for p in solid if prior.get(p)==rows[p]};q=deque(connected)
+  while q:
+   x,y,z=q.popleft()
+   for dx,dy,dz in ((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)):
+    p=x+dx,y+dy,z+dz
+    if p in solid and p not in connected:connected.add(p);q.append(p)
+  assert solid==connected
   # Verify exact resident entity NBT, actual 5x5 dry walk footprint and optional safe bypass.
   t=parse_spans(gzip.decompress(path.read_bytes()));roster={}
   for e in t['entities'][1]:
@@ -69,4 +97,4 @@ if __name__=='__main__':
     for x,z in product((0,116),repeat=2):
      u,v=rot(x,z);wx=rx*16+u-ox;wz=rz*16+v-oz;assert abs(wx//16-rx)<=8 and abs(wz//16-rz)<=8
     cases+=1
-  print(i,'raw',hashlib.sha256(path.read_bytes()).hexdigest(),'typed',len(rows),'old exact',len(old)-len(edits),'old intact BE',sum(bool(v[2]) for v in old.values()),'opened floor shelves',len(edits),'layers',layer,'reachable footprint',ext,'signed bounds',cases,'finite native residents',len(roster))
+  print(i,'raw',hashlib.sha256(path.read_bytes()).hexdigest(),'typed',len(rows),'old exact',len(old)-len(edits),'old intact BE',sum(bool(v[2]) for v in old.values()),'opened floor shelves',len(edits),'layers',layer,'reachable footprint',ext,'signed bounds',cases,'finite native residents',len(roster),'rooted lower basin feet',len(lower))
