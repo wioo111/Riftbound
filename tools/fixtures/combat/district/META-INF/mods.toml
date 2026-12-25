@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="Private QA only"
+[[mods]]
+modId="districtcombatqa"
+version="1"
+displayName="Private native sea district combat observer"
