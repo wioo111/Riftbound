@@ -28,7 +28,7 @@ public final class BadlandsProductionPiece extends StructurePiece {
     private static final DeferredRegister<StructurePieceType> TYPES=DeferredRegister.create(Registries.STRUCTURE_PIECE,"riftstrata");
     private static final RegistryObject<StructurePieceType> TYPE=TYPES.register("badlands_production_piece",()->BadlandsProductionPiece::new);
     private static final ResourceLocation STRUCTURE=new ResourceLocation("riftstrata","wild_badlands_settlement");
-    private static final BlockState STRATUM=Blocks.SMOOTH_RED_SANDSTONE.defaultBlockState(),AIR=Blocks.AIR.defaultBlockState();
+    static final BlockState STRATUM=Blocks.SMOOTH_RED_SANDSTONE.defaultBlockState(),AIR=Blocks.AIR.defaultBlockState();
     private final BadlandsProductionTown.Instance instance;
     private final int order;
     public static void register(IEventBus bus){TYPES.register(bus);}
@@ -95,7 +95,7 @@ public final class BadlandsProductionPiece extends StructurePiece {
     private static void hold(ChunkPos chunk,BadlandsProductionTown.Instance i,String reason){
         com.mojang.logging.LogUtils.getLogger().warn("RIFTSTRATA_BADLANDS_PRODUCTION_HOLD root={} chunk={} reason={}",i.root(),chunk,reason);
     }
-    private static boolean clearForeign(WorldGenRegion region,ChunkAccess chunk,BadlandsProductionTown.Instance i,List<BoundingBox> foreign){
+    static boolean clearForeign(WorldGenRegion region,ChunkAccess chunk,BadlandsProductionTown.Instance i,List<BoundingBox> foreign){
         var key=region.registryAccess().registryOrThrow(Registries.STRUCTURE).get(STRUCTURE);
         if(key==null)return false;
         var own=chunk.getAllReferences().get(key);
@@ -118,7 +118,7 @@ public final class BadlandsProductionPiece extends StructurePiece {
         }
         return true;
     }
-    private static boolean protectedCell(ChunkAccess chunk,BlockPos p,List<BoundingBox> foreign){
+    static boolean protectedCell(ChunkAccess chunk,BlockPos p,List<BoundingBox> foreign){
         if(chunk.getBlockEntityNbt(p)!=null||chunk.getBlockEntity(p)!=null)return true;
         for(var b:foreign)if(b.isInside(p))return true;
         return false;
@@ -147,14 +147,15 @@ public final class BadlandsProductionPiece extends StructurePiece {
         var foreign=new ArrayList<BoundingBox>();
         if(!clearForeign(region,supplied,instance,foreign)){hold(chunk,instance,"missing or ambiguous native structure metadata");return;}
         try{
-            boolean success=order<127?source(region,supplied,writable,foreign):approach(region,supplied,writable,foreign);
+            var footings=new HashMap<BlockPos,Integer>();
+            boolean success=order<127?source(region,supplied,writable,foreign,footings):approach(region,supplied,writable,foreign,footings);
             if(success){
-                BadlandsProductionWitness.note(region.getLevel(),supplied,instance);
+                BadlandsProductionWitness.note(region.getLevel(),supplied,instance,footings);
                 com.mojang.logging.LogUtils.getLogger().info("RIFTSTRATA_BADLANDS_PRODUCTION_WRITE root={} chunk={} order={}",instance.root(),chunk,order);
             }
         }catch(Exception e){hold(chunk,instance,e.toString());}
     }
-    private boolean source(WorldGenRegion region,ChunkAccess supplied,BoundingBox writable,List<BoundingBox> foreign)throws Exception{
+    private boolean source(WorldGenRegion region,ChunkAccess supplied,BoundingBox writable,List<BoundingBox> foreign,Map<BlockPos,Integer> footings)throws Exception{
         var c=supplied.getPos();BlockPos a=instance.local(new BlockPos(c.getMinBlockX(),instance.origin().getY(),c.getMinBlockZ()));
         int lx=a.getX()&~15,lz=a.getZ()&~15;
         var tile=BadlandsProductionSource.tile(lx,lz);var states=BadlandsProductionSource.states(instance.rotation());
@@ -183,7 +184,7 @@ public final class BadlandsProductionPiece extends StructurePiece {
                 var q=instance.world(new BlockPos(x,y,z));var target=y<112?states[tile.state(x,y,z)]:AIR;
                 if(!writable.isInside(q)||!preflight(supplied,q,target,foreign)){hold(c,instance,"typed conflict "+q+" "+supplied.getBlockState(q));return false;}
             }
-            columns.add(new Column(x,z,lower,upper,footing));
+            columns.add(new Column(x,z,lower,upper,footing));footings.put(bottom,footing);
         }
         // All actual local operations were preflighted before mutation. First foundation/full solid and clear air,
         // then supported attachments, then containers (native postprocess handles neighbor shape connections).
@@ -210,7 +211,7 @@ public final class BadlandsProductionPiece extends StructurePiece {
         }
         return true;
     }
-    private boolean approach(WorldGenRegion region,ChunkAccess supplied,BoundingBox writable,List<BoundingBox> foreign){
+    private boolean approach(WorldGenRegion region,ChunkAccess supplied,BoundingBox writable,List<BoundingBox> foreign,Map<BlockPos,Integer> footings){
         var plan=BadlandsAdaptiveApproach.plan(instance);
         var changes=new LinkedHashMap<BlockPos,BlockState>();var lowest=new HashMap<Long,BlockPos>();
         for(var row:plan.cells()){
@@ -228,6 +229,7 @@ public final class BadlandsProductionPiece extends StructurePiece {
                 changes.put(p,STRATUM);y--;
             }
             if(y<region.getMinBuildHeight()){hold(supplied.getPos(),instance,"approach no rooted bearing "+bottom);return false;}
+            footings.put(bottom,y);
         }
         for(var e:changes.entrySet())if(!writable.isInside(e.getKey())||!preflight(supplied,e.getKey(),e.getValue(),foreign)){
             hold(supplied.getPos(),instance,"approach protected "+e.getKey());return false;}
