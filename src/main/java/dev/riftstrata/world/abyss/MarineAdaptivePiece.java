@@ -67,7 +67,10 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
     public static NativeStructureProtection.Verdict stock(Structure.GenerationContext c,NativeStructureProtection.Survey survey,List<MarineAdaptivePiece> pieces){
         var boxes=pieces.stream().map(MarineAdaptivePiece::getBoundingBox).toList();var search=BoundingBox.encapsulatingBoxes(boxes).orElseThrow();
         // Vanilla exact first-valid generated boxes, never proximity alone.
-        for(var pair:new String[][]{{"minecraft:ocean_monuments","4"},{"minecraft:shipwrecks","4"},{"minecraft:ocean_ruins","4"},{"minecraft:ruined_portals","4"},{"minecraft:buried_treasures","1"},{"minecraft:mineshafts","8"},{"minecraft:strongholds","8"}}){
+        // A large underwater site and its adapted high return may enter genuine coastal land.
+        // The stock native start and the precise writer relation decide, never biome proximity.
+        for(var pair:new String[][]{{"minecraft:ocean_monuments","4"},{"minecraft:shipwrecks","4"},{"minecraft:ocean_ruins","4"},{"minecraft:ruined_portals","4"},{"minecraft:buried_treasures","1"},{"minecraft:mineshafts","8"},{"minecraft:strongholds","8"},
+            {"minecraft:villages","9"},{"minecraft:pillager_outposts","8"},{"minecraft:desert_pyramids","8"},{"minecraft:jungle_temples","8"},{"minecraft:swamp_huts","8"},{"minecraft:igloos","8"},{"minecraft:trail_ruins","8"},{"minecraft:ancient_cities","8"},{"minecraft:woodland_mansions","8"}}){
             var v=survey.checkStock(pair[0],search,Integer.parseInt(pair[1]),box->relation(c,pieces,box));if(v!=NativeStructureProtection.Verdict.CLEAR)return v;
         }
         return NativeStructureProtection.Verdict.CLEAR;
@@ -344,7 +347,7 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
 
     /** Actual stock relation: no noise-height terrain veto, only real conflicting authored or necessary foundation cells. */
     public NativeStructureProtection.Verdict relation(Structure.GenerationContext c,BoundingBox foreign){
-        if(!inXZOverlap(getBoundingBox(),foreign))return NativeStructureProtection.Verdict.CLEAR;
+        if(foreign.minY()>getBoundingBox().maxY()||!inXZOverlap(getBoundingBox(),foreign))return NativeStructureProtection.Verdict.CLEAR;
         var template=c.structureTemplateManager().get(asset);var r=template.isPresent()?rows(template.get()):null;if(r==null)return NativeStructureProtection.Verdict.UNKNOWN;
         for(int p:r.packed()){int x=rowX(p),y=rowY(p),z=rowZ(p);if(x>=foreign.minX()&&x<=foreign.maxX()&&y>=foreign.minY()&&y<=foreign.maxY()&&z>=foreign.minZ()&&z<=foreign.maxZ())return NativeStructureProtection.Verdict.CONFLICT;}
         for(var p:extra(r).keySet())if(foreign.isInside(p))return NativeStructureProtection.Verdict.CONFLICT;
@@ -353,8 +356,10 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
             var col=c.chunkGenerator().getBaseColumn(p.getX(),p.getZ(),c.heightAccessor(),c.randomState());
             for(int y=p.getY()-1;y>=c.heightAccessor().getMinBuildHeight();y--){
                 var q=new BlockPos(p.getX(),y,p.getZ());var state=col.getBlock(y);
-                if(nativeBed(state,q))break;
+                // The actual local writer refuses a protected contact even when it is the
+                // first stable native bed; detached admission must make the same decision.
                 if(foreign.isInside(q))return NativeStructureProtection.Verdict.CONFLICT;
+                if(nativeBed(state,q))break;
             }
         }
         return NativeStructureProtection.Verdict.CLEAR;
@@ -418,14 +423,17 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
             if(!water.equals(proto.getBlockState(q))){rollbackVent(region,proto,changed,up,water);return false;}
             changed.add(q); // include the attempted cell even if the native setter throws after mutation
             if(!region.setBlock(q,up,2)||!up.equals(proto.getBlockState(q))){rollbackVent(region,proto,changed,up,water);return false;}
-        }}catch(RuntimeException unavailable){rollbackVent(region,proto,changed,up,water);return false;}
+        }}catch(RuntimeException unavailable){LOG.warn("RIFTSTRATA_MARINE_HOLD vent mutation tile={}",proto.getPos(),unavailable);rollbackVent(region,proto,changed,up,water);return false;}
         for(int y=37;y<=upperTop-getPosition().getY();y++)if(!up.equals(proto.getBlockState(local(4,y,8)))){rollbackVent(region,proto,changed,up,water);return false;}
         // Only now publish the actual continuous chain for the existing late source mask.
         for(int y=48;y<=upperTop-getPosition().getY();y++)expected.put(local(4,y,8),up);
         return true;
     }
     private static void rollbackVent(WorldGenRegion region,ProtoChunk proto,List<BlockPos> changed,BlockState up,BlockState water){
-        for(int i=changed.size()-1;i>=0;i--){var q=changed.get(i);if(up.equals(proto.getBlockState(q))&&(!region.setBlock(q,water,2)||!water.equals(proto.getBlockState(q))))LOG.warn("RIFTSTRATA_MARINE_HOLD vent rollback tile={} pos={}",proto.getPos(),q);}
+        for(int i=changed.size()-1;i>=0;i--){var q=changed.get(i);
+            try{if(up.equals(proto.getBlockState(q))&&(!region.setBlock(q,water,2)||!water.equals(proto.getBlockState(q))))LOG.warn("RIFTSTRATA_MARINE_HOLD vent rollback tile={} pos={}",proto.getPos(),q);}
+            catch(RuntimeException unavailable){LOG.warn("RIFTSTRATA_MARINE_HOLD vent rollback exception tile={} pos={}",proto.getPos(),q,unavailable);}
+        }
     }
     private void hold(ChunkPos chunk,String why,BlockPos pos){LOG.warn("RIFTSTRATA_MARINE_HOLD root={} tile={} role={} asset={} reason={} pos={}",new ChunkPos(rootKey),chunk,role,asset,why,pos);}
     @Override public void postProcess(WorldGenLevel level,StructureManager structures,ChunkGenerator generator,RandomSource random,BoundingBox writable,ChunkPos chunk,BlockPos start){
