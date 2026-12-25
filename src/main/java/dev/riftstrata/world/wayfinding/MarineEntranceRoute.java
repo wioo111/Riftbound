@@ -1,0 +1,60 @@
+package dev.riftstrata.world.wayfinding;
+
+import dev.riftstrata.world.abyss.*;
+import java.util.*;
+import javax.annotation.Nullable;
+import net.minecraft.core.*;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+
+/** A visible buoy is not an open entrance. Verify surface access, distinct down/up lanes, and the first breathable chamber.
+ * Every test reads fully resident blocks in native completed clips, without requesting a neighbor. */
+final class MarineEntranceRoute {
+    private final ServerLevel level;private final StructureStart st;private final MarineAdaptivePiece p;
+    private final Map<Long,LevelChunk> checked=new HashMap<>();
+    private MarineEntranceRoute(ServerLevel level,StructureStart st,MarineAdaptivePiece p){this.level=level;this.st=st;this.p=p;}
+    @Nullable static BlockPos open(ServerLevel level,StructureStart st,MarineAdaptivePiece p,BlockPos origin){
+        if(p.role()!=MarineAdaptivePiece.Role.ROOT||p.getRotation()!=Rotation.NONE)return null;
+        var r=new MarineEntranceRoute(level,st,p);int top=p.upperTop()-p.getPosition().getY();
+        if(top<48||top>68)return null; // no unproven long unassisted breath interval advertised
+        var mark=r.at(4,top,8);if(Wayfinding.horizontalDistance(mark,origin)>80)return null;
+        if(!r.is(4,48,15,Blocks.STRIPPED_SPRUCE_LOG)||!r.is(2,52,14,Blocks.SEA_LANTERN)||!r.is(6,49,14,Blocks.RED_WOOL))return null;
+        if(!r.air(4,top+1,8)||!r.air(4,top+2,8)||!r.swim(4,top,8))return null;
+        // Ordinary ocean water must meet the shaft laterally; reject an isolated water-filled pinhole in stone.
+        boolean entry=false;for(var d:Direction.Plane.HORIZONTAL){int dx=d.getStepX(),dz=d.getStepZ();
+            for(int y=top;y>=Math.max(47,top-1);y--){boolean clear=true;
+                for(int n=1;n<=3;n++){int x=4+n*dx,z=8+n*dz;if(!r.swim(x,y,z)){clear=false;break;}
+                    if(n==3&&!r.air(x,y+1,z)&&!(r.swim(x,y+1,z)&&r.air(x,y+2,z))){clear=false;break;}}
+                if(clear)entry=true;
+            }
+        }
+        if(!entry||!r.is(4,36,8,Blocks.SOUL_SAND))return null;
+        for(int y=37;y<=47;y++){var bubble=r.get(4,y,8);
+            if(bubble==null||!bubble.is(Blocks.BUBBLE_COLUMN)||bubble.getValue(BubbleColumnBlock.DRAG_DOWN)||!r.swim(4,y,9))return null;
+        }
+        // At the normal sea level y48, a swimmer crosses diagonally through signed open headroom into the adjacent down lane.
+        // For extended shafts validate both lanes all the way from their new actual sea-surface mouth.
+        for(int y=48;y<=top;y++){if(!r.swim(4,y,8))return null;
+            if(!r.swim(4,y,9)&&!(y==top&&r.air(4,y,9)))return null;}
+        for(int z=9;z<=13;z++)if(!r.swim(4,37,z))return null;
+        if(!r.swim(4,38,13)||!r.swim(4,39,13)||!r.air(4,40,13)||!r.air(4,41,13))return null;
+        return mark; // same tested route reverses through the neighboring upward current
+    }
+    private BlockPos at(int x,int y,int z){return p.getPosition().offset(x,y,z);}
+    @Nullable private BlockState get(int x,int y,int z){
+        var a=at(x,y,z);if(level.isOutsideBuildHeight(a)||!level.getWorldBorder().isWithinBounds(a))return null;
+        int cx=a.getX()>>4,cz=a.getZ()>>4;long k=net.minecraft.world.level.ChunkPos.asLong(cx,cz);
+        var c=checked.get(k);if(c==null){
+            c=level.getChunkSource().getChunkNow(cx,cz);if(c==null||!MarinePlacementWitness.proves(level,c,st,p))return null;
+            checked.put(k,c);}
+        return c.getBlockState(a);
+    }
+    private boolean air(int x,int y,int z){var s=get(x,y,z);return s!=null&&s.isAir();}
+    private boolean is(int x,int y,int z,Block b){var s=get(x,y,z);return s!=null&&s.is(b);}
+    private boolean swim(int x,int y,int z){var s=get(x,y,z);return s!=null&&s.getFluidState().is(FluidTags.WATER)&&s.getFluidState().isSource()
+        &&(s.is(Blocks.WATER)||s.is(Blocks.BUBBLE_COLUMN)||s.is(Blocks.SEAGRASS)||s.is(Blocks.TALL_SEAGRASS)||s.is(Blocks.KELP)||s.is(Blocks.KELP_PLANT));}
+}

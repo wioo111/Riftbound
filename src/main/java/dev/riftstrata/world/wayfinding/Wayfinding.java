@@ -221,8 +221,7 @@ public final class Wayfinding {
                 ||!state.directory.positiveEntrance(target,at)||isInvalidated(level,target,at))return false;
         var spec=WayfindingTargets.get(target);
         if(spec==null||!spec.dimension().equals(level.dimension()))return false;
-        if(level.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4)!=null
-                &&WayfindingTargets.modernSurfaceUncertain(level,spec,at)){
+        if(WayfindingTargets.modernSurfaceUncertain(level,spec,at)){
             // Partial, obstructed or unsupported modern proof may not charge a player.
             // Leave the old saved chart intact so a missing route can become readable again.
             var now=WayfindingTargets.loaded(level,spec,at.getX()>>4,at.getZ()>>4,at);
