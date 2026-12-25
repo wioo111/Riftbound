@@ -242,7 +242,7 @@ final class WayfindingTargets {
                 case "corruption" -> bestLadder(level, piece, origin, new BlockPos(10,25,7), new BlockPos(20,25,16));
                 case "crimson" -> nearest(origin,crimson(level,piece,origin),crimsonMouth(level,start,piece));
                 case "buoy" -> buoy(level, piece);
-                case "badlands" -> badlands(level, piece, origin);
+                case "badlands" -> surveyRoot==null?null:badlands(level,piece,origin);
                 case "ring" -> ring(level, piece, origin);
                 case "ancient" -> ancient(level,piece,origin);
                 case "mine" -> mine(level,piece,origin);
@@ -995,13 +995,13 @@ final class WayfindingTargets {
         if(encoded.isEmpty()||!(encoded.get() instanceof CompoundTag element))return false;
         var box=piece.getBoundingBox();
         return legacyGenericIdentity(level,start.getChunkPos(),target,piece.getPosition(),piece.getRotation(),
-                new int[]{box.minX(),box.minY(),box.minZ(),box.maxX(),box.maxY(),box.maxZ()},element);
+                new int[]{box.minX(),box.minY(),box.minZ(),box.maxX(),box.maxY(),box.maxZ()},element,false);
     }
 
     /** Historical compact identities only. A new registered native subclass must
      * supply its own exact roster matcher rather than broadening these dimensions. */
     private static boolean legacyGenericIdentity(ServerLevel level,ChunkPos root,Target target,BlockPos pos,
-            net.minecraft.world.level.block.Rotation turn,int[] bounds,CompoundTag element){
+            net.minecraft.world.level.block.Rotation turn,int[] bounds,CompoundTag element,boolean serializedLegacy){
         if(pos.getX()!=root.getMinBlockX()||pos.getZ()!=root.getMinBlockZ()
                 ||!"minecraft:single_pool_element".equals(element.getString("element_type"))
                 ||!"rigid".equals(element.getString("projection")))return false;
@@ -1019,11 +1019,15 @@ final class WayfindingTargets {
             }
             case "badlands" -> {
                 // Both documented historical dimensions and original pool variants.
+                boolean alias=Set.of("riftstrata:wild_badlands/settlement_compact","riftstrata:wild_badlands/settlement_compact_a","riftstrata:wild_badlands/settlement_compact_b").contains(asset);
+                if(alias)asset=asset.replace("settlement_compact","settlement");
                 if(!(asset.equals("riftstrata:wild_badlands/settlement_a")&&processor.equals("riftstrata:long_night/frame_anchor")
                         ||asset.equals("riftstrata:wild_badlands/settlement_b")&&processor.equals("minecraft:empty")
                         ||asset.equals("riftstrata:wild_badlands/settlement")
                         &&Set.of("minecraft:empty","riftstrata:long_night/frame_anchor").contains(processor)))return false;
-                dims=new int[][]{{43,18,35},{59,21,51}};
+                // Raw legacy 59 may still name old IDs. Once native construction has run,
+                // the migration resolves that historical piece to its exact preserved compact asset.
+                dims=alias?new int[][]{{59,21,51}}:serializedLegacy?new int[][]{{43,18,35},{59,21,51}}:new int[][]{{43,18,35}};
             }
             default -> {return false;}
         }
@@ -1313,7 +1317,7 @@ final class WayfindingTargets {
         if(!Wayfinding.surveyUsable(level,surveyId(t),candidate.toLong()))return null;
         if(scan.planningStarted){
             if(scan.inputs==null||!scan.inputs.current(level,t))return null;
-            if(!scan.postPlanNative||scan.proposed==null||scan.presence==null||scan.presence.seen||!scan.presence.absent)return null;
+            if(!scan.postPlanNative||scan.proposed==null||scan.presence==null||!scan.presence.provenAbsent())return null;
             var start=scan.proposed.start();
             // A rejected modern structure may represent unresolved native protection;
             // preserve UNKNOWN rather than extrapolating from an ungenerated root.
@@ -1401,13 +1405,13 @@ final class WayfindingTargets {
             var pos=new BlockPos(piece.getInt("PosX"),piece.getInt("PosY"),piece.getInt("PosZ"));
             int[] bounds=piece.getIntArray("BB");
             if(lostSurvey(t)?!lostRootBounds(level,candidate,pos,turn,bounds)
-                    :!legacyGenericIdentity(level,candidate,t,pos,turn,bounds,element))return null;
+                    :!legacyGenericIdentity(level,candidate,t,pos,turn,bounds,element,true))return null;
             center=new BlockPos(bounds[0]+(bounds[3]-bounds[0])/2,bounds[1]+(bounds[4]-bounds[1])/2,bounds[2]+(bounds[5]-bounds[2])/2);
         }
         if(level.isOutsideBuildHeight(site)||level.isOutsideBuildHeight(center)
                 || !level.getWorldBorder().isWithinBounds(site))return null;
         scan.unresolved=false;
-        return new Wayfinding.Result(AREA,level.dimension(),site,"stored_verified_site",candidate.toLong());
+        return new Wayfinding.Result(AREA,level.dimension(),center,"stored_verified_site",candidate.toLong());
     }
 
     static boolean exactSaleEvidence(Target t,String evidence){
