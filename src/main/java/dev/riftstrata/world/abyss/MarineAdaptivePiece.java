@@ -74,6 +74,26 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
         var boxes=pieces.stream().map(MarineAdaptivePiece::getBoundingBox).toList();var search=BoundingBox.encapsulatingBoxes(boxes).orElseThrow();
         return survey.checkDirected(caller,target,search,reach,boxes,box->relation(c,pieces,box),NativeStructureProtection::knownDirected);
     }
+    public record Stored(Role role,ResourceLocation asset,BlockPos pos,Rotation rotation,long root,int upper,BoundingBox authored){}
+    public static Optional<Stored> decodeStored(ChunkPos root,CompoundTag tag){
+        try{
+            if(!"riftstrata:marine_adaptive".equals(tag.getString("id"))||!tag.contains("MarineFormat",Tag.TAG_INT)||tag.getInt("MarineFormat")!=FORMAT||!tag.contains("MarineRole",Tag.TAG_STRING)||!tag.contains("MarineAsset",Tag.TAG_STRING)||!tag.contains("MarineRoot",Tag.TAG_LONG)||tag.getLong("MarineRoot")!=root.toLong()||!tag.contains("MarineUpper",Tag.TAG_INT)||!tag.contains("PosX",Tag.TAG_INT)||!tag.contains("PosY",Tag.TAG_INT)||!tag.contains("PosZ",Tag.TAG_INT)||!tag.contains("rotation",Tag.TAG_STRING)||!tag.contains("pool_element",Tag.TAG_COMPOUND))return Optional.empty();
+            var role=Role.valueOf(tag.getString("MarineRole"));var asset=ResourceLocation.tryParse(tag.getString("MarineAsset"));if(!assetMatches(role,asset))return Optional.empty();
+            var element=tag.getCompound("pool_element");if(!"minecraft:single_pool_element".equals(element.getString("element_type"))||!asset.toString().equals(element.getString("location"))||!"minecraft:empty".equals(element.getString("processors"))||!"rigid".equals(element.getString("projection")))return Optional.empty();
+            var rotation=Rotation.valueOf(tag.getString("rotation"));var pos=new BlockPos(tag.getInt("PosX"),tag.getInt("PosY"),tag.getInt("PosZ"));var d=dimensions(role);
+            var end=pos.offset(StructureTemplate.transform(new BlockPos(d[0]-1,d[1]-1,d[2]-1),Mirror.NONE,rotation,BlockPos.ZERO));
+            var authored=BoundingBox.fromCorners(pos,end);int top=tag.getInt("MarineUpper");var full=extent(authored,top);
+            if(!upperValid(role,authored,top)||!within(root,full)||!Arrays.equals(tag.getIntArray("BB"),new int[]{full.minX(),full.minY(),full.minZ(),full.maxX(),full.maxY(),full.maxZ()}))return Optional.empty();
+            return Optional.of(new Stored(role,asset,pos,rotation,root.toLong(),top,authored));
+        }catch(RuntimeException malformed){return Optional.empty();}
+    }
+    public static boolean completeStoredAbyss(ChunkPos root,CompoundTag start){return OceanDistrictLayout.completeStored(root,start);}
+    public static boolean completeStoredPalace(ChunkPos root,CompoundTag start){
+        var children=start.getList("Children",Tag.TAG_COMPOUND);if(children.size()!=2||!"riftstrata:expansion_sunken_palace".equals(start.getString("id"))||start.getInt("ChunkX")!=root.x||start.getInt("ChunkZ")!=root.z)return false;
+        var x=decodeStored(root,children.getCompound(0));var y=decodeStored(root,children.getCompound(1));if(x.isEmpty()||y.isEmpty())return false;
+        var a=x.get();var b=y.get();int front=a.asset().getPath().endsWith("_0")?5:13;
+        return a.role()==Role.PALACE&&b.role()==Role.RETURN&&a.rotation()==b.rotation()&&b.pos().equals(a.pos().offset(StructureTemplate.transform(new BlockPos(front-2,2,-9),Mirror.NONE,a.rotation(),BlockPos.ZERO)));
+    }
     public static boolean completeAbyss(StructureStart start){return OceanDistrictLayout.complete(start);}
     public static boolean completePalace(StructureStart start){
         if(start==null||!start.isValid()||start.getPieces().size()!=2||!(start.getPieces().get(0) instanceof MarineAdaptivePiece a)||!(start.getPieces().get(1) instanceof MarineAdaptivePiece b)||!a.valid||!b.valid||a.role!=Role.PALACE||b.role!=Role.RETURN||a.rootKey!=start.getChunkPos().toLong()||b.rootKey!=a.rootKey||a.getRotation()!=b.getRotation())return false;
@@ -170,7 +190,7 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
     private BlockPos local(int x,int y,int z){return getPosition().offset(StructureTemplate.transform(new BlockPos(x,y,z),Mirror.NONE,getRotation(),BlockPos.ZERO));}
     private BlockPos rowPos(int p){return local(p&31,(p>>>10)&63,(p>>>5)&31);}
     private BlockState rowState(Rows r,int row){return r.palette()[r.packed()[row]>>>16].rotate(getRotation());}
-    private static final int[][] ROOT_FEET={{3,28,8},{3,28,20},{7,24,8},{7,24,20},{11,20,8},{11,20,20},{15,16,8},{15,16,20},{19,12,8},{19,12,20},{23,8,8},{23,8,20},{27,4,14}};
+    private static final int[][] ROOT_FEET={{3,28,8},{3,28,20},{7,24,8},{7,24,20},{11,20,8},{11,20,20},{15,16,8},{15,16,20},{19,12,8},{19,12,20},{23,8,8},{23,8,20},{27,4,14},{14,15,21},{16,15,21}};
     private List<Foot> feet(Rows r){
         var out=new ArrayList<Foot>();var fill=Blocks.DARK_PRISMARINE.defaultBlockState();
         if(role==Role.ROOT){fill=Blocks.COBBLED_DEEPSLATE.defaultBlockState();for(var f:ROOT_FEET)out.add(new Foot(local(f[0],f[1],f[2]),fill));return out;}
@@ -184,7 +204,7 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
             for(int y=49;y<=upperTop-getPosition().getY();y++)for(int x=3;x<=5;x++)for(int z=7;z<=9;z++)out.put(local(x,y,z),water);
         }else if(role==Role.RETURN){
             for(int y=5;y<=upperTop-getPosition().getY();y++)for(int x=0;x<5;x++)for(int z=0;z<=2;z++){
-                var s=x==0||x==4?stone:water;
+                var s=x==0||x==4||(z==0||z==2)&&y<upperTop-getPosition().getY()-1?stone:water;
                 if(z==1&&(x==1||x==3))s=Blocks.BUBBLE_COLUMN.defaultBlockState().setValue(BubbleColumnBlock.DRAG_DOWN,x==1);
                 out.put(local(x,y,z),s);
             }
@@ -228,6 +248,11 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
         var reg=region.registryAccess().registryOrThrow(Registries.STRUCTURE);
         var own=reg.get(new ResourceLocation("riftstrata",role==Role.PALACE||role==Role.RETURN?"expansion_sunken_palace":"abyss_trench"));
         if(own==null)return null;var refs=proto.getReferencesForStructure(own);if(!refs.contains(rootKey)&&local.toLong()!=rootKey)return null;
+        int rootX=ChunkPos.getX(rootKey),rootZ=ChunkPos.getZ(rootKey);if(!region.hasChunk(rootX,rootZ))return null;
+        var sourceRoot=region.getChunk(rootX,rootZ,ChunkStatus.STRUCTURE_STARTS,false);if(sourceRoot==null)return null;
+        var ownStart=sourceRoot.getStartForStructure(own);
+        if(role==Role.PALACE||role==Role.RETURN?!completePalace(ownStart):!completeAbyss(ownStart))return null;
+        if(ownStart.getPieces().stream().noneMatch(part->part instanceof MarineAdaptivePiece p&&p.validMarine()&&p.role()==role&&p.asset().equals(asset)&&p.getPosition().equals(getPosition())&&p.getRotation()==getRotation()&&p.upperTop()==upperTop))return null;
         var all=new ArrayList<BoundingBox>();int visited=0;
         for(var e:proto.getAllReferences().entrySet())for(long key:e.getValue()){
             if(e.getKey()==own&&key==rootKey)continue;if(++visited>96)return null;
@@ -297,6 +322,7 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
         }
         try{
             for(var e:expected.entrySet()){var s=proto.getBlockState(e.getKey());if(!s.equals(e.getValue())&&!wetEquivalent(e.getValue(),s)){hold(chunk,"initial readback",e.getKey());return;}}
+            for(var f:feet(r))if(inChunk(chunk,f.floor())){boolean rooted=false;for(int y=f.floor().getY()-1;y>=region.getMinBuildHeight();y--){var p=new BlockPos(f.floor().getX(),y,f.floor().getZ());var state=proto.getBlockState(p);if(nativeBed(state,p)){rooted=true;break;}if(!state.equals(f.fill()))break;}if(!rooted){hold(chunk,"support readback",f.floor());return;}}
             for(var c:body)if(!beMatches(region,c)){hold(chunk,"block entity readback",c.pos());return;}
         }catch(RuntimeException invalid){hold(chunk,"source readback",getPosition());return;}
         if(role==Role.BODY&&!AbyssDistrictResidents.populate(region,proto,new ChunkPos(rootKey),asset,getPosition(),getRotation())){hold(chunk,"district residents",getPosition());return;}

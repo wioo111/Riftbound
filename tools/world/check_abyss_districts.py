@@ -52,6 +52,8 @@ def prove(sign,root):
       for d in D:
        q=tuple(a+b for a,b in zip(p,d))
        if q not in done and world.get(q) in wet:done.add(q);todo.append(q)
+    for x in (-1,1):
+      for y in range(17,27):assert (x,y,7) in done,(root,sign,"root return",x,y)
     for i,(x,z) in enumerate(C):
       x*=sign
       assert (x,14,z) in done,(root,sign,i,'body')

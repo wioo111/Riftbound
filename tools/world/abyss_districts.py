@@ -167,26 +167,46 @@ def marker():
 def root_alias(root_id):
     raw=gzip.decompress((R/(root_id+'.nbt')).read_bytes());t=parse_spans(raw)
     pal=t['palette'][1];rows=t['blocks'][1]
-    occupied={tuple(map(number,b['pos'][1])) for b in rows}
+    occupied={tuple(map(number,b['pos'][1])):b for b in rows}
     def key(p):return p['Name'][1],tuple(sorted((k,v[1]) for k,v in p.get('Properties',(None,{}))[1].items()))
-    keys=[key(p) for p in pal];extra=[];added=[]
-    path={(x,y,z) for x in range(14,17) for y in range(36,39) for z in range(14,29)}|{(x,y,z) for x in range(3,17) for y in (36,37) for z in (13,14,15)}
-    for p in sorted(path):
-        assert p not in occupied,(root_id,p)
-        k=abyss.state(W)
+    keys=[key(p) for p in pal];extra=[];added=[];changes=[];changed=set()
+    path={(x,y,z):abyss.state(W) for x in range(14,17) for y in range(36,39) for z in range(14,29)}
+    path.update({(x,y,z):abyss.state(W) for x in range(3,17) for y in (36,37) for z in (13,14,15)})
+    # Restored local paired down/up source lane at historical old root (14/16,z21).
+    # Only explicit original natural rock at the three-high lower crossover is converted.
+    cut={(x,y,z) for x,z in ((16,20),(16,19),(14,19),(14,20)) for y in range(17,20)}
+    for q in cut:path[q]=abyss.state(W)
+    for x in (14,16):
+      path[x,15,21]=abyss.state(D)
+      path[x,16,21]=abyss.state('soul_sand' if x==14 else 'magma_block')
+      for y in range(17,26):path[x,y,21]=abyss.state('bubble_column',drag='false' if x==14 else 'true')
+      for z in (21,22,23):
+       for y in (26,27):path[x,y,z]=abyss.state(W)
+    for x in (13,17):
+      path[x,25,22]=abyss.state(S if x==13 else L)
+    for q,k in sorted(path.items()):
         if k not in keys:
-          keys.append(k);extra.append(abyss.payload(10,{'Name':abyss.strtag(k[0])}))
-        added.append(abyss.payload(10,{'pos':abyss.seq(3,*p),'state':abyss.integer(keys.index(k))}))
-    changes=[]
+          keys.append(k);n,props=k;entry={'Name':abyss.strtag(n)}
+          if props:entry['Properties']=abyss.tagmap({a:abyss.strtag(b) for a,b in props})
+          extra.append(abyss.payload(10,entry))
+        if q in occupied:
+          old=occupied[q];prior=keys[number(old['state'][1])][0]
+          assert q in cut and 'nbt' not in old and prior in {'minecraft:tuff','minecraft:cobbled_deepslate','minecraft:deepslate_tiles'},(root_id,q,prior)
+          end=old['state'][3];changes.append((end-4,end,number_to_bytes(keys.index(k))));changed.add(q)
+        else:added.append(abyss.payload(10,{'pos':abyss.seq(3,*q),'state':abyss.integer(keys.index(k))}))
+    assert changed==cut,(root_id,changed^cut)
     for field,count,values in (('palette',len(pal),extra),('blocks',len(rows),added)):
       at,new=put_state(raw,field,count+len(values));changes.extend(((at,at+4,new),(t[field][3],t[field][3],b''.join(values))))
     out=replace(raw,changes);q=parse_spans(out)
-    assert len(q['blocks'][1])==len(rows)+len(path) and q['size'][1]==t['size'][1]
+    assert len(q['blocks'][1])==len(rows)+len(added) and q['size'][1]==t['size'][1]
     def span(d,n):return d[min(v[2] for v in n.values()):max(v[3] for v in n.values())+1]
     for field in ('palette','blocks','entities'):
-      for a,b in zip(t[field][1],q[field][1]):assert span(raw,a)==span(out,b)
+      for a,b in zip(t[field][1],q[field][1]):
+       if field=='blocks' and tuple(map(number,a['pos'][1])) in changed:continue
+       assert span(raw,a)==span(out,b)
     (R/(root_id+'_route.nbt')).write_bytes(gzip.compress(out,compresslevel=9,mtime=0))
-    print(root_id,'original rows preserved',len(rows),'new wet rows',len(path))
+    print(root_id,'original rows kept',len(rows)-len(changed),'exact crossover rock cuts',len(changed),'new rows',len(added))
+def number_to_bytes(i):return i.to_bytes(4,'big',signed=True)
 if __name__=='__main__':
     for i in range(5):
       b=body(i); write(b,'body_'+NAMES[i])

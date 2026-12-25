@@ -15,7 +15,7 @@ public final class OceanDistrictLayout {
     private static final int[][] C={{0,27},{40,67},{80,27},{40,-13},{80,-53}};
     private static final int[][] K={{40,27},{80,67},{80,-13},{40,-53}};
     private static final int[][] PORTS={{5,5},{19,5},{5,19},{19,19}};
-    private static final String[] BODY={"archive","market","foundry","ossuary","relay"};
+    private static final String[] BODY_NAMES={"archive","market","foundry","ossuary","relay"};
     public record Spec(MarineAdaptivePiece.Role role,ResourceLocation asset,BlockPos pos,Rotation rotation,int upper){}
     private static Spec at(MarineAdaptivePiece.Role r,String id,BlockPos c,int x,int y,int z,Rotation rot,int upper){return new Spec(r,new ResourceLocation("riftstrata",id),c.offset(x,y,z),rot,upper);}
     private static String face(int[] p,int[] k){return p[0]<k[0]?"w":p[0]>k[0]?"e":p[1]<k[1]?"n":"s";}
@@ -24,7 +24,7 @@ public final class OceanDistrictLayout {
         var out=new ArrayList<Spec>(62);out.add(at(ROOT,root,center,-15,0,-14,Rotation.NONE,upper));
         for(int i=0;i<5;i++){
             int x=C[i][0]*sign,z=C[i][1];
-            out.add(at(BODY,"abyss/district/body_"+BODY[i],center,x-12,12,z-12,Rotation.NONE,0));
+            out.add(at(BODY,"abyss/district/body_"+BODY_NAMES[i],center,x-12,12,z-12,Rotation.NONE,0));
             for(var p:PORTS)out.add(at(SHAFT,"abyss/district/shaft_"+(p[0]==5?"up":"down"),center,x-12+p[0]-2,23,z-12+p[1]-2,Rotation.NONE,0));
         }
         for(int i=0;i<4;i++){
@@ -66,4 +66,18 @@ public final class OceanDistrictLayout {
         }
         return false;
     }
+    public static boolean completeStored(ChunkPos root,net.minecraft.nbt.CompoundTag start){
+        if(!"riftstrata:abyss_trench".equals(start.getString("id"))||!start.contains("ChunkX",net.minecraft.nbt.Tag.TAG_INT)||!start.contains("ChunkZ",net.minecraft.nbt.Tag.TAG_INT)||start.getInt("ChunkX")!=root.x||start.getInt("ChunkZ")!=root.z)return false;
+        var children=start.getList("Children",net.minecraft.nbt.Tag.TAG_COMPOUND);if(children.size()!=62)return false;
+        var decoded=new ArrayList<MarineAdaptivePiece.Stored>(62);
+        for(int i=0;i<62;i++){var d=MarineAdaptivePiece.decodeStored(root,children.getCompound(i));if(d.isEmpty())return false;decoded.add(d.get());}
+        var first=decoded.get(0);if(first.role()!=ROOT||first.rotation()!=Rotation.NONE)return false;
+        var center=first.pos().offset(15,0,14);if(center.getX()!=root.getMiddleBlockX()||center.getZ()!=root.getMiddleBlockZ())return false;
+        for(int sign:new int[]{-1,1}){var expected=specs(center,first.asset().getPath(),sign,first.upper());boolean ok=true;
+            for(int i=0;i<62;i++){var a=decoded.get(i);var b=expected.get(i);if(a.role()!=b.role()||!a.asset().equals(b.asset())||!a.pos().equals(b.pos())||a.rotation()!=b.rotation()||(i==0&&a.upper()!=b.upper())){ok=false;break;}}
+            if(ok)return true;
+        }
+        return false;
+    }
+
 }
