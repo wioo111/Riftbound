@@ -1,0 +1,258 @@
+{
+  "scope": "Exact unchanged stopped physical world, specified source state properties and native saved metadata; no client or player movement.",
+  "source": "dc1fc78d32bba87d36fcfaa9d1c6895abc05c5ebb7a9a32fe60aef92c9ae16eb",
+  "gridSHA": "9df1b75c760c0230e0cf49adecbafa8ca65c0795e1e2aad3e23c9c4be8e4a568",
+  "production": "cac704f0c2c01b0beb47a12b38c0152a7eda99888ec416469c8e17cc29f14a86",
+  "root": [
+    -558,
+    436
+  ],
+  "origin": [
+    -9040,
+    36,
+    6864
+  ],
+  "seed": 7105814753089342048,
+  "pieceDigest": "f72522628e0e62eb2441ca32910dd049064d9b6805c20c4305c59ce01a5cbf25",
+  "actualSavedPieces": 128,
+  "actualFull": 197,
+  "physicalReceiptSHA": "e1e94c521ba83ef5d598f10095163e93b9d06676743715f60f026e53cd06af14",
+  "priorColdReadbackSHA": "93efc79137438e513d9c26f0a6621d10702af232d413933472396e36cb8bc807",
+  "authoredReceiptSHA": "7989199b948cc4237bb772d7380a9321d92ac5811e41553b4df9480e59dab4a3",
+  "worldUnchanged": true,
+  "nativeSourceWitnesses": {
+    "expected": 229110,
+    "observed": 229110,
+    "matched": 229110,
+    "missing": 0,
+    "firstMissing": [],
+    "faults": {},
+    "firstMismatch": [],
+    "passed": true
+  },
+  "sourceMechanisms": 712,
+  "mechanismCounts": {
+    "bell": 6,
+    "iron_door": 4,
+    "ladder": 103,
+    "lever": 2,
+    "powered_rail": 64,
+    "rail": 290,
+    "spruce_pressure_plate": 4,
+    "spruce_trapdoor": 227,
+    "stone_pressure_plate": 2,
+    "tripwire": 8,
+    "tripwire_hook": 2
+  },
+  "mechanismMismatchCount": 0,
+  "authoredRouteGroups": [
+    {
+      "group": "cart",
+      "segments": 2,
+      "forwardReverseCenters": 40,
+      "distinctY": 3,
+      "uniqueRows": 96,
+      "mismatchCount": 0
+    },
+    {
+      "group": "cart2",
+      "segments": 2,
+      "forwardReverseCenters": 26,
+      "distinctY": 3,
+      "uniqueRows": 57,
+      "mismatchCount": 0
+    },
+    {
+      "group": "approach",
+      "segments": 4,
+      "forwardReverseCenters": 210,
+      "distinctY": 1,
+      "uniqueRows": 573,
+      "mismatchCount": 0
+    },
+    {
+      "group": "upper",
+      "segments": 7,
+      "forwardReverseCenters": 146,
+      "distinctY": 7,
+      "uniqueRows": 291,
+      "mismatchCount": 0
+    },
+    {
+      "group": "kitchen",
+      "segments": 5,
+      "forwardReverseCenters": 242,
+      "distinctY": 1,
+      "uniqueRows": 543,
+      "mismatchCount": 0
+    },
+    {
+      "group": "front",
+      "segments": 4,
+      "forwardReverseCenters": 178,
+      "distinctY": 4,
+      "uniqueRows": 483,
+      "mismatchCount": 0
+    },
+    {
+      "group": "west",
+      "segments": 2,
+      "forwardReverseCenters": 88,
+      "distinctY": 4,
+      "uniqueRows": 165,
+      "mismatchCount": 0
+    },
+    {
+      "group": "down",
+      "segments": 7,
+      "forwardReverseCenters": 270,
+      "distinctY": 14,
+      "uniqueRows": 567,
+      "mismatchCount": 0
+    },
+    {
+      "group": "seam",
+      "segments": 4,
+      "forwardReverseCenters": 160,
+      "distinctY": 11,
+      "uniqueRows": 342,
+      "mismatchCount": 0
+    },
+    {
+      "group": "rail",
+      "segments": 4,
+      "forwardReverseCenters": 112,
+      "distinctY": 1,
+      "uniqueRows": 201,
+      "mismatchCount": 0
+    },
+    {
+      "group": "deep",
+      "segments": 4,
+      "forwardReverseCenters": 68,
+      "distinctY": 9,
+      "uniqueRows": 93,
+      "mismatchCount": 0
+    },
+    {
+      "group": "ladder",
+      "segments": 6,
+      "forwardReverseCenters": 188,
+      "distinctY": 25,
+      "uniqueRows": 326,
+      "mismatchCount": 0
+    },
+    {
+      "group": "pit",
+      "segments": 8,
+      "forwardReverseCenters": 254,
+      "distinctY": 25,
+      "uniqueRows": 555,
+      "mismatchCount": 0
+    },
+    {
+      "group": "trestle",
+      "segments": 6,
+      "forwardReverseCenters": 398,
+      "distinctY": 5,
+      "uniqueRows": 723,
+      "mismatchCount": 0
+    },
+    {
+      "group": "chapel",
+      "segments": 6,
+      "forwardReverseCenters": 140,
+      "distinctY": 22,
+      "uniqueRows": 229,
+      "mismatchCount": 0
+    },
+    {
+      "group": "graveyard",
+      "segments": 2,
+      "forwardReverseCenters": 44,
+      "distinctY": 1,
+      "uniqueRows": 105,
+      "mismatchCount": 0
+    },
+    {
+      "group": "vault",
+      "segments": 5,
+      "forwardReverseCenters": 106,
+      "distinctY": 3,
+      "uniqueRows": 204,
+      "mismatchCount": 0
+    },
+    {
+      "group": "watch",
+      "segments": 2,
+      "forwardReverseCenters": 70,
+      "distinctY": 14,
+      "uniqueRows": 135,
+      "mismatchCount": 0
+    },
+    {
+      "group": "inn",
+      "segments": 4,
+      "forwardReverseCenters": 138,
+      "distinctY": 6,
+      "uniqueRows": 342,
+      "mismatchCount": 0
+    },
+    {
+      "group": "grocer",
+      "segments": 3,
+      "forwardReverseCenters": 82,
+      "distinctY": 1,
+      "uniqueRows": 186,
+      "mismatchCount": 0
+    },
+    {
+      "group": "stable",
+      "segments": 1,
+      "forwardReverseCenters": 28,
+      "distinctY": 1,
+      "uniqueRows": 78,
+      "mismatchCount": 0
+    },
+    {
+      "group": "forge",
+      "segments": 2,
+      "forwardReverseCenters": 76,
+      "distinctY": 1,
+      "uniqueRows": 213,
+      "mismatchCount": 0
+    },
+    {
+      "group": "return",
+      "segments": 9,
+      "forwardReverseCenters": 356,
+      "distinctY": 36,
+      "uniqueRows": 873,
+      "mismatchCount": 0
+    },
+    {
+      "group": "freight",
+      "segments": 3,
+      "forwardReverseCenters": 188,
+      "distinctY": 2,
+      "uniqueRows": 477,
+      "mismatchCount": 0
+    },
+    {
+      "group": "sourceEntry",
+      "segments": 1,
+      "forwardReverseCenters": 78,
+      "distinctY": 1,
+      "uniqueRows": 225,
+      "mismatchCount": 0
+    }
+  ],
+  "routeUniqueSupportFeetHeadRows": 7317,
+  "routeMismatchCount": 0,
+  "cachesNativeUnopenedWithClearLid": 26,
+  "changedSourceCellsSince533": 101,
+  "changedMismatchCount": 0,
+  "smelterFaces": 6,
+  "rawEvidenceSHA": "e749281781e11950b23b5aeb62914172a2a3264e09b7a52f3c3a7f95353e387c",
+  "notCovered": "Later 5e3ff4df and 18bae636 art source grids, real redstone state changes, player path execution, client lighting/visual recognition"
+}
