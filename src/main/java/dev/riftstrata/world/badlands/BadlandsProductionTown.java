@@ -11,6 +11,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
+import net.minecraft.world.level.block.Blocks;
+import dev.riftstrata.world.reshape.NativeStructureProtection;
+import dev.riftstrata.world.reshape.NativeStructureProtection.Verdict;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.*;
@@ -131,8 +135,8 @@ public final class BadlandsProductionTown extends Structure {
                 if(top<lo+1||top+3>=hi)continue;
                 NoiseColumn col=c.chunkGenerator().getBaseColumn(q.getX(),q.getZ(),c.heightAccessor(),c.randomState());
                 var state=col.getBlock(top);int mode,end;
-                if(state.getFluidState().is(net.minecraft.tags.FluidTags.WATER)&&col.getBlock(top+1).isAir()){
-                    mode=2;end=top-base-1;
+                if(state.is(Blocks.WATER)&&col.getBlock(top+1).isAir()){
+                    mode=2;end=top-base;
                 }else if(BadlandsProductionPiece.stable(state,q.atY(top))&&col.getBlock(top+1).isAir()&&col.getBlock(top+2).isAir()){
                     mode=1;end=top-base;
                 }else continue;
@@ -147,7 +151,83 @@ public final class BadlandsProductionTown extends Structure {
         }
         return Optional.ofNullable(best);
     }
-    public static Optional<Instance> nativeAdmission(GenerationContext c){return preview(c);}
+    /** Protected stock starts are compared to the actual intended local columns and route,
+     * not a generous phantom building box. The same confined native state is shared by nested callers. */
+    public record NativePlan(Verdict verdict,Optional<Instance> instance,List<BoundingBox> logicalBoxes,
+                             java.util.function.Function<BoundingBox,Verdict> relation){}
+    public static NativePlan nativePlan(GenerationContext c,ChunkGeneratorStructureState confined){
+        var designed=preview(c);if(designed.isEmpty())return new NativePlan(Verdict.UNKNOWN,Optional.empty(),List.of(),q->Verdict.UNKNOWN);
+        var i=designed.get();
+        var host=new BlockPos(c.chunkPos().getMiddleBlockX(),c.chunkGenerator().getBaseHeight(c.chunkPos().getMiddleBlockX(),
+            c.chunkPos().getMiddleBlockZ(),Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState()),c.chunkPos().getMiddleBlockZ());
+        if(!c.validBiome().test(c.biomeSource().getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(host.getX()),
+            net.minecraft.core.QuartPos.fromBlock(host.getY()),net.minecraft.core.QuartPos.fromBlock(host.getZ()),c.randomState().sampler())))
+            return new NativePlan(Verdict.CONFLICT,Optional.empty(),List.of(),q->Verdict.CLEAR);
+        var relation=new Relation(c,i);
+        var survey=confined==null?NativeStructureProtection.begin(c):NativeStructureProtection.begin(c,confined);
+        int min=c.heightAccessor().getMinBuildHeight(),max=c.heightAccessor().getMaxBuildHeight()-1;
+        BoundingBox search=new BoundingBox(i.origin().getX()-32,min,i.origin().getZ()-32,
+            i.origin().getX()+255,max,i.origin().getZ()+255);
+        for(String family:List.of("villages","pillager_outposts","ruined_portals","mineshafts","strongholds",
+            "desert_pyramids","jungle_temples","swamp_huts","igloos","trail_ruins","ancient_cities","woodland_mansions",
+            "ocean_monuments","shipwrecks","ocean_ruins","buried_treasures")){
+            var result=survey.checkStock("minecraft:"+family,search,8,relation::apply);
+            if(result!=Verdict.CLEAR)return new NativePlan(result,Optional.empty(),List.of(),q->Verdict.CLEAR);
+        }
+        var boxes=new ArrayList<BoundingBox>(129);
+        for(int n=0;n<(i.adaptiveApproachMode()==3?129:128);n++)boxes.add(BadlandsProductionPiece.bounds(i,n));
+        return new NativePlan(Verdict.CLEAR,designed,List.copyOf(boxes),relation::apply);
+    }
+    public static Optional<Instance> nativeAdmission(GenerationContext c){return nativePlan(c,null).instance();}
+    public static Optional<Instance> nativeAdmission(GenerationContext c,ChunkGeneratorStructureState confined){return nativePlan(c,confined).instance();}
+    private static final class Relation {
+        final GenerationContext c;final Instance i;
+        final Map<Long,BadlandsProductionSource.Tile> tiles=new LinkedHashMap<>(6,.75f,true);
+        final BadlandsAdaptiveApproach.Plan approach;
+        final net.minecraft.world.level.block.state.BlockState[] palette;
+        Relation(GenerationContext c,Instance i){
+            this.c=c;this.i=i;approach=BadlandsAdaptiveApproach.plan(i);
+            try{palette=BadlandsProductionSource.states(i.rotation());}catch(Exception e){throw new IllegalStateException(e);}
+        }
+        BadlandsProductionSource.Tile tile(int x,int z)throws java.io.IOException{
+            int lx=x&~15,lz=z&~15;long key=ChunkPos.asLong(lx,lz);var t=tiles.get(key);
+            if(t==null){t=BadlandsProductionSource.tile(lx,lz);if(tiles.size()==4)tiles.remove(tiles.keySet().iterator().next());tiles.put(key,t);}return t;
+        }
+        Verdict apply(BoundingBox box){
+            try{
+                // Exact approach cell and potential foundation interval after shared noise-column contact.
+                for(var row:approach.cells()){
+                    var p=i.world(row.local());
+                    if(box.isInside(p))return Verdict.CONFLICT;
+                    if(row.foundation()&&p.getX()>=box.minX()&&p.getX()<=box.maxX()&&p.getZ()>=box.minZ()&&p.getZ()<=box.maxZ()
+                        &&box.maxY()<p.getY()&&bearingTouches(p,box))return Verdict.CONFLICT;
+                }
+                var o=i.origin();int x0=Math.max(o.getX(),box.minX()),x1=Math.min(o.getX()+223,box.maxX());
+                int z0=Math.max(o.getZ(),box.minZ()),z1=Math.min(o.getZ()+223,box.maxZ());
+                for(int wx=x0;wx<=x1;wx++)for(int wz=z0;wz<=z1;wz++){
+                    var l=i.local(new BlockPos(wx,o.getY(),wz));int x=l.getX(),z=l.getZ();var t=tile(x,z);
+                    int high=111;while(high>=0&&t.state(x,high,z)==0)high--;
+                    if(high<0)continue;int basal=0;
+                    while(basal<=high&&t.state(x,basal,z)!=0&&BadlandsProductionPiece.geological(palette[t.state(x,basal,z)]))basal++;
+                    int lower=o.getY()+Math.max(0,basal-4),upper=o.getY()+high+3;
+                    if(box.maxY()>=lower){
+                        if(box.minY()<=upper)return Verdict.CONFLICT;
+                        int natural=c.chunkGenerator().getBaseHeight(wx,wz,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
+                        if(box.minY()<=natural)return Verdict.CONFLICT;
+                    }else if(bearingTouches(new BlockPos(wx,lower,wz),box))return Verdict.CONFLICT;
+                }
+                return Verdict.CLEAR;
+            }catch(Exception invalid){return Verdict.UNKNOWN;}
+        }
+        boolean bearingTouches(BlockPos p,BoundingBox box){
+            var col=c.chunkGenerator().getBaseColumn(p.getX(),p.getZ(),c.heightAccessor(),c.randomState());
+            for(int y=p.getY()-1;y>=c.heightAccessor().getMinBuildHeight();y--){
+                var q=p.atY(y);if(BadlandsProductionPiece.stable(col.getBlock(y),q))return false;
+                if(box.isInside(q))return true;
+            }
+            return false;
+        }
+    }
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
         var result=nativeAdmission(c);if(result.isEmpty())return Optional.empty();
         var i=result.get();var builder=new StructurePiecesBuilder();
@@ -155,7 +235,9 @@ public final class BadlandsProductionTown extends Structure {
         builder.addPiece(new BadlandsProductionPiece(i,127));
         if(i.adaptiveApproachMode()==3)builder.addPiece(new BadlandsProductionPiece(i,128));
         // Native Structure.generate performs the original biome host test on this actual root datum.
-        return Optional.of(new GenerationStub(new BlockPos(c.chunkPos().getMiddleBlockX(),i.origin().getY()+GROUND,c.chunkPos().getMiddleBlockZ()),Either.right(builder)));
+        int x=c.chunkPos().getMiddleBlockX(),z=c.chunkPos().getMiddleBlockZ();
+        int y=c.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
+        return Optional.of(new GenerationStub(new BlockPos(x,y,z),Either.right(builder)));
     }
     public static Optional<Instance> fromStart(StructureStart start){
         if(start==null||!start.isValid()||!(start.getStructure() instanceof BadlandsProductionTown))return Optional.empty();

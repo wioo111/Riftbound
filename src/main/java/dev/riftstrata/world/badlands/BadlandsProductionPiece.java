@@ -69,7 +69,7 @@ public final class BadlandsProductionPiece extends StructurePiece {
             ||!s.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE,pos))return false;
         return s.is(Blocks.BEDROCK)||geological(s);
     }
-    private static boolean geological(BlockState s){
+    static boolean geological(BlockState s){
         return s.is(BlockTags.BASE_STONE_OVERWORLD)||s.is(BlockTags.DIRT)||s.is(BlockTags.TERRACOTTA)
             ||s.is(Blocks.RED_SANDSTONE)||s.is(Blocks.SANDSTONE)||s.is(Blocks.SMOOTH_RED_SANDSTONE)
             ||s.is(Blocks.SMOOTH_SANDSTONE)||s.is(Blocks.TUFF)||s.is(Blocks.CALCITE)||s.is(Blocks.CLAY)
@@ -99,7 +99,9 @@ public final class BadlandsProductionPiece extends StructurePiece {
         var key=region.registryAccess().registryOrThrow(Registries.STRUCTURE).get(STRUCTURE);
         if(key==null)return false;
         var own=chunk.getAllReferences().get(key);
-        if(own==null||!own.contains(i.root().toLong()))return false;
+        if(own==null||!own.contains(i.root().toLong())||!region.hasChunk(i.root().x,i.root().z))return false;
+        var ownerRoot=region.getChunk(i.root().x,i.root().z,ChunkStatus.STRUCTURE_STARTS,false);
+        if(ownerRoot==null||!BadlandsProductionTown.fromStart(ownerRoot.getAllStarts().get(key)).filter(i::equals).isPresent())return false;
         // WorldGenRegion only preprovided STRUCTURE_STARTS metadata, never world blocks in external chunks.
         for(var e:chunk.getAllReferences().entrySet())for(long l:e.getValue()){
             var q=new ChunkPos(l);if(e.getKey()==key&&q.equals(i.root()))continue;

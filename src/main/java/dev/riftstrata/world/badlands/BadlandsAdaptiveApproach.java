@@ -51,7 +51,7 @@ public final class BadlandsAdaptiveApproach {
             lane(cells,floors,endX,34,228,FLOOR);lane(cells,floors,endX,34,229,FLOOR);
             nodes.add(new Node(new BlockPos(endX,35,228),Kind.WALK));nodes.add(new Node(new BlockPos(endX,35,229),Kind.WALK));
             int lo=Math.min(34,endGrade),hi=Math.max(34,endGrade);
-            tread(cells,floors,endX,lo,230,FLOOR);
+            lane(cells,floors,endX,lo,230,FLOOR);
             for(int y=lo+1;y<=hi+2;y++){
                 put(cells,endX+1,y,230,FLOOR,false);
                 put(cells,endX-1,y,230,FLOOR,false);
@@ -79,7 +79,7 @@ public final class BadlandsAdaptiveApproach {
                 dx==0?Blocks.SPRUCE_FENCE_GATE.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH):FENCE,false);
         }
         Optional<Node> outside=mode==DRY?Optional.of(new Node(new BlockPos(endX,endGrade+1,240),Kind.WALK)):
-            mode==WATER?Optional.of(new Node(new BlockPos(endX,endGrade+1,240),Kind.SWIM)):Optional.empty();
+            mode==WATER?Optional.of(new Node(new BlockPos(endX,endGrade,240),Kind.SWIM)):Optional.empty();
         return new Plan(List.copyOf(cells.values()),List.copyOf(nodes),outside,exitZ);
     }
     public static Plan plan(BadlandsProductionTown.Instance i){return plan(i.adaptiveApproachEnd(),i.adaptiveApproachMode(),i.adaptiveApproachEndX());}
