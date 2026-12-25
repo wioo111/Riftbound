@@ -114,7 +114,7 @@ def actor(mob,p):
             b'nbt':group({b'id':(8,('riftstrata:'+mob).encode()),b'PersistenceRequired':(1,b'\x01')})}
 
 def state(name,props):
-    result={b'Name':(8,('minecraft:'+name).encode())}
+    result={b'Name':(8,(name if ':' in name else 'minecraft:'+name).encode())}
     if props:result[b'Properties']=(10,{k.encode():(8,v.encode()) for k,v in sorted(props.items())})
     return result
 
