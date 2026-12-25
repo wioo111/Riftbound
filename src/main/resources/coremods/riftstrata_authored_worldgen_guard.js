@@ -39,15 +39,16 @@ function initializeCoreMod(){
             }
         }
         function opcodeNext(a){do{a=a.getNext();}while(a!==null&&a.getOpcode()<0);return a;}
+        function opcodePrevious(a){do{a=a.getPrevious();}while(a!==null&&a.getOpcode()<0);return a;}
         if(place===null||setter===null)throw new Error('native ore predicate/setter missing');
         var decision=opcodeNext(place),pop=opcodeNext(setter),increment=opcodeNext(pop),jump=opcodeNext(increment);
         if(!(decision instanceof J)||decision.getOpcode()!==O.IFEQ||pop.getOpcode()!==O.POP
                 ||increment.getOpcode()!==O.IINC||!(jump instanceof J)||jump.getOpcode()!==O.GOTO)
             throw new Error('native ore flow changed');
         // Confirm the exact vanilla local holding the actual target block state.
-        var state=setter.getPrevious(),targetField=state.getPrevious(),targetLocal=targetField.getPrevious();
+        var state=opcodePrevious(setter),targetField=opcodePrevious(state),targetLocal=opcodePrevious(targetField);
         if(state.getOpcode()!==O.ICONST_0||!(targetField instanceof Field)||targetField.owner!==target
-                ||targetField.name!==A.mapField('f_161033_')||!(targetLocal instanceof V)||targetLocal.var!==58)
+                ||targetField.name!==A.mapField('f_161033_')||!(targetLocal instanceof V)||targetLocal['var']!==58)
             throw new Error('native ore local contract changed');
         // This runs only after the real vanilla canPlaceOre predicate and
         // its original RNG draws, before direct section mutation. On deny
