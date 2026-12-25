@@ -1578,5 +1578,11 @@
   "riftstrata.summon_sensing.mine.sorting_gate": "分选厅的北门。绕过矿槽进车间。",
   "riftstrata.summon_sensing.mine.rail_gate": "装卸台的北门。沿站台走，记住来路。",
   "riftstrata.summon_sensing.mine.sorting_furnace": "矿槽旁有座高炉，可带燃料冶炼矿料。",
-  "riftstrata.summon_sensing.mine.rail_anvil": "装卸台下有铁砧，可用合适材料修装备。"
+  "riftstrata.summon_sensing.mine.rail_anvil": "装卸台下有铁砧，可用合适材料修装备。",
+  "riftstrata.summon_sensing.sea.buoy": "蓝灯浮标旁有两道水井。",
+  "riftstrata.summon_sensing.sea.descent": "从平静水道下潜，气泡留作返程。",
+  "riftstrata.summon_sensing.sea.bottom_turn": "井底顺横道转向气室。",
+  "riftstrata.summon_sensing.sea.first_air": "沿横道游到尽头，抬头换气。",
+  "riftstrata.summon_sensing.sea.return_current": "换足气，沿原横道回到上升水流。",
+  "riftstrata.summon_sensing.sea.rise": "随气泡上浮，浮标就在水面。"
 }

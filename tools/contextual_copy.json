@@ -1522,5 +1522,29 @@
   "riftstrata.summon_sensing.mine.rail_anvil": [
     "装卸台下有铁砧，可用合适材料修装备。",
     "An anvil stands below the loading platform. Bring matching material to repair your gear."
+  ],
+  "riftstrata.summon_sensing.sea.buoy": [
+    "蓝灯浮标旁有两道水井。",
+    "Two lanes meet beside the buoy light."
+  ],
+  "riftstrata.summon_sensing.sea.descent": [
+    "从平静水道下潜，气泡留作返程。",
+    "Dive in the still lane; save the rising bubbles for the way back."
+  ],
+  "riftstrata.summon_sensing.sea.bottom_turn": [
+    "井底顺横道转向气室。",
+    "Turn into the cross-passage at the bottom."
+  ],
+  "riftstrata.summon_sensing.sea.first_air": [
+    "沿横道游到尽头，抬头换气。",
+    "Swim to the end of the passage and surface for air."
+  ],
+  "riftstrata.summon_sensing.sea.return_current": [
+    "换足气，沿原横道回到上升水流。",
+    "Take a breath; retrace the passage to the rising current."
+  ],
+  "riftstrata.summon_sensing.sea.rise": [
+    "随气泡上浮，浮标就在水面。",
+    "Ride the bubbles back to the surface buoy."
   ]
 }

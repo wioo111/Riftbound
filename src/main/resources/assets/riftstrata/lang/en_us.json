@@ -1578,5 +1578,11 @@
   "riftstrata.summon_sensing.mine.sorting_gate": "The sorting hall’s north door. Skirt the ore bins to reach the workshop.",
   "riftstrata.summon_sensing.mine.rail_gate": "The loading platform’s north door. Follow the platform and note the way back.",
   "riftstrata.summon_sensing.mine.sorting_furnace": "A blast furnace stands beside the ore bins. Bring fuel to smelt ore.",
-  "riftstrata.summon_sensing.mine.rail_anvil": "An anvil stands below the loading platform. Bring matching material to repair your gear."
+  "riftstrata.summon_sensing.mine.rail_anvil": "An anvil stands below the loading platform. Bring matching material to repair your gear.",
+  "riftstrata.summon_sensing.sea.buoy": "Two lanes meet beside the buoy light.",
+  "riftstrata.summon_sensing.sea.descent": "Dive in the still lane; save the rising bubbles for the way back.",
+  "riftstrata.summon_sensing.sea.bottom_turn": "Turn into the cross-passage at the bottom.",
+  "riftstrata.summon_sensing.sea.first_air": "Swim to the end of the passage and surface for air.",
+  "riftstrata.summon_sensing.sea.return_current": "Take a breath; retrace the passage to the rising current.",
+  "riftstrata.summon_sensing.sea.rise": "Ride the bubbles back to the surface buoy."
 }
