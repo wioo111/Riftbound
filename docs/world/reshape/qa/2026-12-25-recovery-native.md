@@ -95,3 +95,6 @@ The exact official production candidate `dc1fc78d32bba87d36fcfaa9d1c6895abc05c5e
 
 The root is unchanged, 128 valid pieces, 197 intended chunks, and all 591 far target save slots were still empty in the detached run. No favorable-seed substitution. This is actual integrated native root evaluation time in two controlled observations, not broad game FPS, entire town-generation time, memory reduction or isolated causal proof for one optimization. Complete dc1 physical persistence remains pending. New memory telemetry records actual PID RSS/HWM at READY, 1/32/64/96/128/160/197 FULL and 20 stable actual ticks; older 3b only has 5-second telemetry, so no aligned RSS inference is justified from it. A cache-only matched benchmark needs its own same-source paired build.
 
+
+Historical Boss evidence recheck: the repository-mandated `python -B tools/verify_bosses.py history --archive-root <clean checkout>` ran from a verified clean detached checkout of exact archival revision `9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088`; exit 0 and 27 PASS records. Log SHA-256 `8680b5e2311a06f3a4954fb81489678d51c19688f0c7c5e88bf086a688296a87`. The archived inputs and clean checkout were not altered. This validates the historical evidence only, not current Boss play or current final JAR.
+
