@@ -182,9 +182,9 @@ way('orchard_lane',[(74,27,77),(56,27,77),(56,27,81),(39,27,81)])
 way('well_turn',[(74,27,79),(90,27,79)])
 way('forge_haul',[(81,27,72),(97,27,72),(97,29,65),(103,29,65)])
 way('grain_delivery',[(97,29,65),(97,31,55),(97,31,50),(104,31,50)])
-way('ruined_cottage_lane',[(112,31,50),(126,31,50),(126,31,38)])
+way('ruined_cottage_lane',[(97,31,50),(97,31,39),(126,31,39),(126,31,38)])
 way('graveyard_path',[(84,31,22),(84,31,10),(100,31,10),(100,31,19)])
-way('east_return',[(97,31,50),(100,31,50),(100,31,20)])
+way('east_return',[(97,31,50),(103,31,50),(103,31,20),(100,31,20)])
 way('old_escape',[(56,27,77),(56,27,59),(43,27,59),(43,27,40),(43,28,31),(33,28,31),(33,28,17),(33,28,0)])
 # Low wall and broken lane flank, not a circular perimeter fence.
 lowwall([(44,137),(44,129),(51,129),(51,125)],24,(2,3,6))
@@ -227,6 +227,8 @@ for x,z in [(40,111),(40,117),(44,110)]:crate(x,25,z)
 stash('home_luggage',44,25,108);stash('loft_belongings',55,30,110)
 window(46,27,105,board=True);window(53,27,105);window(59,27,117,axis='z');window(46,27,123,board=True);window(39,26,110,axis='z')
 gable_x(42,59,105,123,31,'spruce',broken=lambda x,y,z:x<=44 and z>=121)
+# Header transfers the one existing beam across the real staircase opening.
+box(47,30,114,48,30,114,None);beam_z(46,30,113,115);beam_z(49,30,113,115);beam_x(46,49,32,114)
 # kitchen projection has different roof cross-section, a low shed, not a repeat gable.
 for x in range(38,46):
  for z in range(108,121):cell(x,29+(x-38)//3,z,stair('dark_oak','east'))
@@ -279,8 +281,8 @@ site('barn_dog','corpse_dog',110,25,114,'barn','装卸直线冲刺，侧栏掩�
 
 # Orchard: terraced communal planting, irrigation trench and roofless fence corner.
 lowwall([(22,57),(22,90),(36,90)],27,(17,18,19))
-lowwall([(22,57),(57,57),(57,66)],27,(19,20))
-for x,z in [(28,63),(38,63),(48,63),(28,72),(42,72),(51,69),(48,84),(30,92)]:
+lowwall([(22,57),(57,57),(57,66)],27,(19,20,21,22))
+for x,z in [(28,63),(38,63),(48,63),(28,72),(42,72),(51,69),(44,87),(30,92)]:
     tree(x,z,27,5,1,dead=(x+z)%3==0)
 for z in range(60,74):
     box(53,26,z,54,27,z,None);cell(53,25,z,'coarse_dirt');cell(54,25,z,'dirt')
@@ -292,7 +294,7 @@ beam_z(26,31,77,89);beam_z(39,31,77,89)
 for x in range(25,41):
  for z in range(76,91):
     if x<29 and z<81:continue
-    cell(x,32-(x-25)//5,z,stair('spruce','west'))
+    cell(x,max(31,32-(x-25)//5),z,stair('spruce','west'))
 beam_x(26,39,30,89)
 for x,z in[(27,78),(28,78),(29,79),(36,86)]:crate(x,28,z)
 stash('orchard_tools',28,28,86,'barrel:facing=up')
@@ -320,7 +322,7 @@ role('well',[78,14,82,86,34,90],'枯井、木轴与真正地下返程梯','担�
 # Well-side paths deliberately avoid the open shaft.
 way('well_approach',[(74,27,90),(78,27,90),(84,27,90),(84,27,89)],'coarse_dirt',1)
 # Storehouse forecourt branches around, rather than through, well.
-way('scribe_lane',[(70,26,94),(66,27,94),(62,27,94)],'coarse_dirt',3)
+way('scribe_lane',[(70,27,92),(66,27,92),(66,27,94),(62,27,94)],'coarse_dirt',3)
 
 # SCRIBE COTTAGE: public map room and low private rear alcove, not another farmhouse loft.
 box(48,27,86,62,27,100,'spruce_planks')
@@ -416,7 +418,7 @@ stash('shelter_supplies',92,28,92)
 # Dragged luggage on one flank leaves the actual 3-wide stair throat visible.
 for x,z in[(102,87),(103,88),(104,88)]:cell(x,28,z,'barrel')
 cell(102,28,91,'white_carpet');cell(104,28,92,'red_carpet')
-for x in (96,100):post(x,92,28,31)
+post(96,93,28,31);post(100,92,28,31);beam_z(96,31,92,93)
 beam_x(96,100,31,92)
 light(96,30,92,True)
 way('shelter_inside',[(91,27,79),(94,27,79),(94,27,92),(98,27,92)],'mossy_cobblestone',1,terrain=False)
@@ -428,9 +430,10 @@ for z in range(92,78,-1):
         cell(x,y,z,stair('stone_brick','south')if z<92 else'mossy_cobblestone')
         box(x,y+1,z,x,y+3,z,None)
     for x in(96,100):
-        box(x,y,z,x,y+3,z,'stone_bricks')
+        if z<92 or x==100:box(x,y,z,x,y+3,z,'stone_bricks')
     if y<=22:box(96,y+4,z,100,y+4,z,'stone_bricks')
 routes['shelter_descent']=st
+door(91,28,79,'west',open_=True)
 role('shelter_house',[91,14,77,107,38,95],'公共物资棚、避难地窖主梯','搬运路线集中于地窖口，纸箱和行李堆在扶手外',[91,28,79],[98,15,79])
 
 # REFUGE: irregular joined rooms, wet-wall history and true alternate exits.
@@ -460,6 +463,13 @@ stash('refuge_rations',101,15,66);stash('refuge_keepsake',84,15,60)
 for x in(83,84,85,89,90):cell(x,15,59,'spruce_fence')
 for x in(83,84):cell(x,16,59,'spruce_planks')
 way('refuge_main',[(98,14,79),(98,14,73),(92,14,73),(92,14,60),(92,14,58)],'stone_bricks',1,terrain=False)
+# The stone-shell south lintel retains the real final three lower stair steps.
+for z in (79,80,81):
+    y=27-(92-z)
+    for x in(97,98,99):
+        cell(x,y,z,stair('stone_brick','south'));box(x,y+1,z,x,y+3,z,None)
+    if z>79:
+        for x in(96,100):box(x,y,z,x,y+3,z,'stone_bricks')
 # Optional branch to the shaft beneath the dry well. Lined passages preserve the air pocket.
 box(83,13,78,86,18,86,'stone_bricks');box(84,15,79,85,17,86,None)
 box(83,15,78,86,17,80,None)
@@ -479,7 +489,7 @@ site('refuge_watch','lampless_watchman',89,15,63,'refuge','曾经的避难值守
 role('refuge',[82,13,44,104,19,86],'避难长室、睡铺配给和两条独立返程','地下急救、拆箱和临时挡门有一致撤离方向；井路后凿',[98,15,79],[92,15,44])
 
 # CRYPT AND EAST RETURN: optional real iron gate, never blocks main route.
-box(86,13,35,101,19,45,'stone_bricks');box(87,15,36,100,18,44,None)
+box(86,13,35,101,19,45,'stone_bricks');box(87,15,36,100,18,44,None);box(91,15,45,93,17,45,None)
 box(81,13,36,86,19,42,'mossy_stone_bricks');box(82,15,37,85,18,41,None)
 box(86,15,39,86,16,39,None);door(86,15,39,'east','iron',False)
 markers['grave_gate']=[86,15,39]
@@ -534,6 +544,7 @@ for z in(25,33,43):
 for x in(78,89):
     for z in(31,39):box(x,36,z,x,38,z,'chain');light(x,35,z,True)
 way('nave_route',[(84,31,48),(84,31,42),(84,31,32),(84,31,23),(84,31,22)],'stone_bricks',1,terrain=False)
+door(84,32,48,'south',open_=True);door(84,32,22,'north',open_=True)
 # Tower lower stone block, upper 1m shift on timber corbels (lean reads in silhouette).
 box(65,31,33,72,42,42,'stone_bricks');box(66,32,34,71,41,41,None)
 box(72,32,36,72,35,38,None);box(71,32,36,71,35,38,None)
@@ -614,7 +625,7 @@ site('ruin_werewolf','werewolf',129,32,30,'ruined_cottage','破墙可进入也�
 # trail continue to boundary, no giant empty decorative lot.
 for x,z in[(29,16),(39,19),(30,37),(38,8),(55,27)]:
     tree(x,z,int(height[x,z]),7,-1,True)
-lowwall([(27,32),(27,10),(40,10)],28,(6,7,8,20,21))
+lowwall([(27,32),(27,10),(40,10)],28,(6,7,8,20,21,27,28,29))
 for x,z in[(29,12),(36,16),(32,18)]:
     cell(x,29,z,'barrel:facing=up')
 role('evacuation_path',[24,24,0,59,38,60],'顺旧果园和外墙的备用返程','本地村民从低院墙离开，家用桶沿离村方向散落',[43,28,59],[33,29,0])
