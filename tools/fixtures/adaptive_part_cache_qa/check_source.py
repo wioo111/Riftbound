@@ -43,4 +43,12 @@ with TemporaryDirectory()as temp:
         try:exact_package_delta(x,y)
         except AssertionError:negative+=1
         else:raise AssertionError('unsafe package delta accepted')
+    # Reject external orphan and incomplete/malformed MCA headers, including symlinks.
+    world=q/'world';(world/'region').mkdir(parents=True)
+    assert target_slots(world)==dict(checked=867,present=[],allAbsent=True)
+    x,z=-558,436;ext=world/'region'/f'c.{x}.{z}.mcc';region=world/'region'/f'r.{x//32}.{z//32}.mca'
+    ext.write_bytes(b'bad');assert not target_slots(world)['allAbsent'];ext.unlink();negative+=1
+    region.write_bytes(bytes(4096));assert not target_slots(world)['allAbsent'];negative+=1
+    region.write_bytes(bytes(8192));assert target_slots(world)['allAbsent'];region.unlink()
+    region.symlink_to(q/'missing');assert not target_slots(world)['allAbsent'];negative+=1
 print(json.dumps(dict(scope='synthetic source/parser guards only; no native claim',positiveArms=2,negativeChecks=negative),indent=2))

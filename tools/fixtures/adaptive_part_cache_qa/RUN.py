@@ -35,15 +35,17 @@ def tree_digest(rows):return hashlib.sha256(json.dumps(rows,sort_keys=True,separ
 def target_slots(world):
     present=[];headers={};checked=0
     for x,z,kind in product(range(-558-8,-558+9),range(436-8,436+9),('region','entities','poi')):
-        p=world/kind/f'r.{x//32}.{z//32}.mca'
+        d=world/kind;p=d/f'r.{x//32}.{z//32}.mca';external=d/f'c.{x}.{z}.mcc'
+        if d.is_symlink()or(d.exists()and not d.is_dir()):present.append([kind,x,z,'directory'])
+        if external.exists()or external.is_symlink():present.append([kind,x,z,'external'])
         if p not in headers:
-            if p.exists():
-                with p.open('rb')as f:header=f.read(4096)
-                assert len(header)==4096
+            if p.is_symlink()or(p.exists()and not p.is_file()):headers[p]=b'INVALID'
+            elif not p.exists():headers[p]=None
+            else:
+                with p.open('rb')as f:header=f.read(8192)
                 headers[p]=header
-            else:headers[p]=bytes(4096)
-        slot=4*((x%32)+(z%32)*32);v=headers[p][slot:slot+4]
-        if any(v):present.append([kind,x,z])
+        h=headers[p];slot=4*((x%32)+(z%32)*32)
+        if h is not None and(len(h)!=8192 or any(h[slot:slot+4])):present.append([kind,x,z,'slot'])
         checked+=1
     return dict(checked=checked,present=present,allAbsent=not present)
 def cold_world(world):
@@ -105,7 +107,7 @@ def main():
     assert donor.is_relative_to(a.donor_receipt.parent)and not runtime.is_relative_to(donor)and dr['clean']and dr['passed']and dr['javaExit']==0 and dr['eof']and set(dr['dimensions'])==DIMS and dr['bind']['seed']==SEED and not any(dr['forces'].values())
     original=tree(donor);assert original==dr['worldFiles']and dr['rawSHA']==sha(a.donor_receipt.parent/'native.log');coldBefore=cold_world(donor);assert coldBefore['seed']==SEED and coldBefore['slots']==dict(checked=867,present=[],allAbsent=True)and not any(coldBefore['forced'].values())
     donor_size=sum(p.stat().st_size for p in donor.rglob('*')if p.is_file()and p.name!='session.lock')
-    assert mem()>=(a.heap_mib+1536)*1024**2 and shutil.disk_usage(W).free>donor_size+1024**3
+    assert mem()>=(a.heap_mib+1536)*1024**2 and shutil.disk_usage(W).free>donor_size+int(5.25*1024**3)
     with socket.socket()as sk:sk.bind(('127.0.0.1',a.port))
     runtime.mkdir();world=runtime/'AdaptiveCacheParityQA';shutil.copytree(donor,world,ignore=shutil.ignore_patterns('session.lock'));assert tree(world)==original and cold_world(world)==coldBefore
     (runtime/'libraries').symlink_to(forge/'libraries');(runtime/'mods').mkdir();(runtime/'mods/Production.jar').symlink_to(a.production);(runtime/'mods/Observer.jar').symlink_to(a.observer)
@@ -115,11 +117,11 @@ def main():
     (runtime/'server.properties').write_text(settings);(runtime/'server.properties.requested').write_text(settings)
     bind=dict(arm=a.arm,source=a.source_sha,production=a.production_sha,mapped=a.mapped_sha,observer=a.observer_sha,observerManifest=a.observer_manifest_sha,observerMapped=a.observer_mapped_sha,official=a.official_receipt_sha,java=a.java_sha,forgeArgs=a.forge_args_sha,donor=a.donor_receipt_sha,donorTree=tree_digest(original),seed=SEED,heap=a.heap_mib,cpu=2,sourcePins=source_pins(a.production))
     (runtime/'input.json').write_text(json.dumps(bind,indent=2)+'\n')
-    assert subprocess.run(['pgrep','-x','java'],stdout=subprocess.DEVNULL).returncode==1 and mem()>=(a.heap_mib+1536)*1024**2
+    assert subprocess.run(['pgrep','-x','java'],stdout=subprocess.DEVNULL).returncode==1 and mem()>=(a.heap_mib+1536)*1024**2 and shutil.disk_usage(W).free>5*1024**3
     cmd=[str(a.java),'-Xms256m',f'-Xmx{a.heap_mib}m','-XX:ActiveProcessorCount=2',f'-Dadaptive.cache.arm={a.arm}','@'+args,'nogui']
     started=time.monotonic();proc=subprocess.Popen(cmd,cwd=runtime,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,start_new_session=True)
     (runtime/'owned-java-child.json').write_text(json.dumps(dict(pid=proc.pid,bind=bind)))
-    q=queue.Queue(maxsize=4096);raw=runtime/'native.log';terminated=False;stop_request=None;eof=False;dims=set()
+    q=queue.Queue(maxsize=4096);raw=runtime/'native.log';terminated=False;stop_request=None;stop_reason=None;eof=False;dims=set();last_guard=0
     def pump():
         for line in proc.stdout:q.put(line)
         q.put(None)
@@ -127,8 +129,12 @@ def main():
     with raw.open('x')as out:
         while True:
             now=time.monotonic()
-            if now-started>720 and stop_request is None and proc.poll()is None:
-                stop_request=now;out.write('QA> TIMEOUT HOLD normal stop requested\n');out.flush()
+            if now-last_guard>=1:
+                last_guard=now
+                pressure=shutil.disk_usage(W).free<5*1024**3 or mem()<int(1.5*1024**3)
+            else:pressure=False
+            if (now-started>720 or pressure)and stop_request is None and proc.poll()is None:
+                stop_request=now;stop_reason='RESOURCE_GUARD'if pressure else'TIMEOUT';out.write('QA> '+stop_reason+' HOLD normal stop requested\n');out.flush()
                 try:proc.stdin.write('save-all flush\nstop\n');proc.stdin.flush()
                 except BrokenPipeError:pass
                 try:proc.send_signal(signal.SIGQUIT)
@@ -148,7 +154,7 @@ def main():
     try:after=cold_world(world)
     except Exception as exc:after=None;error=type(exc).__name__+': '+str(exc)
     clean=rc==0 and eof and not terminated and stop_request is None and dims==DIMS and after==coldBefore
-    receipt=dict(bind=bind,clean=clean,passed=bool(clean and unchanged and audit['passed']),javaExit=rc,eof=eof,dimensions=sorted(dims),donorUnchanged=unchanged,coldBefore=coldBefore,coldAfter=after,coldError=error,worldFiles=tree(world),rawSHA=sha(raw),audit=audit,wallTimeSeconds=time.monotonic()-started,scope='controlled native source object cohort only; no natural generation, gameplay, client memory or performance claim')
+    receipt=dict(bind=bind,clean=clean,passed=bool(clean and unchanged and audit['passed']),javaExit=rc,eof=eof,stopReason=stop_reason,dimensions=sorted(dims),donorUnchanged=unchanged,coldBefore=coldBefore,coldAfter=after,coldError=error,worldFiles=tree(world),rawSHA=sha(raw),audit=audit,wallTimeSeconds=time.monotonic()-started,scope='controlled native source object cohort only; no natural generation, gameplay, client memory or performance claim')
     (runtime/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2))
     if not receipt['passed']:raise SystemExit(2)
 if __name__=='__main__':main()

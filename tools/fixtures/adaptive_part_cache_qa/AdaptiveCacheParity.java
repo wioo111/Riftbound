@@ -47,7 +47,9 @@ public final class AdaptiveCacheParity {
     private static Memory memory(String phase)throws Exception{
         long before=collections();long[] heap=new long[3],rss=new long[3];
         for(int i=0;i<3;i++){
-            System.gc();Thread.sleep(150);
+            long prior=collections();System.gc();long deadline=System.nanoTime()+java.util.concurrent.TimeUnit.SECONDS.toNanos(10);
+            while(collections()<=prior&&System.nanoTime()<deadline)Thread.sleep(25);
+            need(collections()>prior,"controlled per-sample GC not observed");Thread.sleep(150);
             heap[i]=ManagementFactory.getMemoryMXBean().getHeapMemoryUsage().getUsed();rss[i]=proc("VmRSS");
             log("MEMORY_SAMPLE phase="+phase+" sample="+i+" heap="+heap[i]+" RSS="+rss[i]+" HWM="+proc("VmHWM")+" gc="+collections());
         }
