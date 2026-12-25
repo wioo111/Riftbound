@@ -1,0 +1,12 @@
+{
+  "scope": "serialized original and modular production NBT; no Forge/world/player pass",
+  "routes": 4,
+  "sourceStepsByVariantAndGate": [
+    114,
+    107,
+    114,
+    107
+  ],
+  "supportedLadderVisits": 52,
+  "obstructionAndLadderNegatives": 16
+}

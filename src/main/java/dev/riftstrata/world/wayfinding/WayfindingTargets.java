@@ -974,6 +974,7 @@ final class WayfindingTargets {
     private static @Nullable BlockPos buriedMouth(ServerLevel l,AdaptiveSurfacePiece p,SurfaceRoute r){
         var fs=p.nativeFamily();
         if(PurpleComplexRoute.source(fs,p.templateId()))return PurpleComplexRoute.mouth(l,p,r);
+        if(MineNetworkRoute.source(fs,p.templateId()))return MineNetworkRoute.mouth(l,p,r);
         boolean purple=fs.equals("purple_w")||fs.equals("purple_e"),
                 crimson=fs.equals("crimson_w")||fs.equals("crimson_e"),
                 micro=fs.equals("micro_ice_w")||fs.equals("micro_ice_e");

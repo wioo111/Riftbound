@@ -1,0 +1,43 @@
+"""Cross-check the two actual production ore-mine doors against both original arms and new modular NBT sources."""
+import argparse,hashlib,json,re
+from pathlib import Path
+from check_wayfinding_marine_rail_sources import actual
+
+def paths(java):
+    out={}
+    for k,v in re.findall(r'(SORT|RAIL|BASE_W|BASE_E)=\{(\{[^;]*?\})\}(?=;|,BASE_)',java):
+        corners=[tuple(map(int,row)) for row in re.findall(r'\{(-?\d+),(-?\d+)\}',v)];assert corners
+        q=[corners[0]]
+        for (x,z),(xx,zz) in zip(corners,corners[1:]):
+            assert (x==xx)!=(z==zz);dx=(xx>x)-(xx<x);dz=(zz>z)-(zz<z)
+            q.extend((x+k*dx,z+k*dz) for k in range(1,abs(xx-x)+abs(zz-z)+1))
+        out[k]=q
+    assert set(out)=={'SORT','RAIL','BASE_W','BASE_E'},out.keys();return out
+
+def main():
+    here=Path(__file__).resolve().parents[1];arg=argparse.ArgumentParser();arg.add_argument('source',nargs='?',type=Path,default=here);a=arg.parse_args()
+    path=paths((here/'src/main/java/dev/riftstrata/world/wayfinding/MineNetworkRoute.java').read_text())
+    assets=a.source/'src/main/resources/data/riftstrata/structures'
+    manifest=json.loads((a.source/'docs/world/reshape/mine-network-contract.json').read_text());assert manifest['outerPorts']==[[-35,8,-57],[50,16,-57]]
+    counts=[];neg=0
+    for arm,base in ((0,'BASE_W'),(1,'BASE_E')):
+        m=actual(assets/f'ancient/expansion_mine_{arm}.nbt')
+        read={'north_lift_head','western_sorting_hall','northeast_rail_platform','lift_rail','lift_sorting',f'front_{arm}'}
+        mods=[v for v in manifest['variants'][str(arm)]['modules']if v['asset'].split('/')[-1]in read];assert len(mods)==6
+        for mod in mods:
+            offset=mod['offset'];p=assets/(mod['asset'].split(':')[1]+'.nbt');assert hashlib.sha256(p.read_bytes()).hexdigest()==mod['sha256']
+            for ijk,state in actual(p).items():
+                pt=tuple(i+j for i,j in zip(ijk,offset));assert pt not in m,pt;m[pt]=state
+        def get(q):return m.get(q,(None,{}))[0]
+        for key,floor,through in [('SORT',8,10),('RAIL',16,16)]:
+            allwalk=[(x,floor+1,z)for x,z in path[key]]+[(x,1,z)for x,z in path[base]]
+            def verify():
+                return (all(get((x,y-1,z))in ('deepslate_bricks','deepslate_tiles')and get((x,y,z))=='air'and get((x,y+1,z))=='air' for x,y,z in allwalk)
+                        and all(m.get((10,y,-32))==('ladder',{'facing':'south','waterlogged':'false'})and get((10,y,-33))=='deepslate_bricks' for y in range(1,through+1))
+                        and (through<16 or (get((10,17,-32))=='air' and get((10,18,-32))=='air')))
+            assert verify(),[(q,get(q),get((q[0],q[1]-1,q[2])),get((q[0],q[1]+1,q[2])))for q in allwalk if get(q)!='air' or get((q[0],q[1]-1,q[2]))not in ('deepslate_bricks','deepslate_tiles') or get((q[0],q[1]+1,q[2]))!='air']
+            for pt,bad in [(allwalk[7],('stone',{})),((10,5,-32),('air',{})),((10,7,-33),('air',{})),(allwalk[-1],('gravel',{}))]:
+                saved=m[pt];m[pt]=bad;assert not verify();m[pt]=saved;neg+=1
+            counts.append(len(allwalk))
+    print(json.dumps(dict(scope='serialized original and modular production NBT; no Forge/world/player pass',routes=4,sourceStepsByVariantAndGate=counts,supportedLadderVisits=52,obstructionAndLadderNegatives=neg),indent=2))
+if __name__=='__main__':main()
