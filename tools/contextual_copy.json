@@ -1394,5 +1394,9 @@
   "riftstrata.badlands.deep_seal_clue": [
     "矿脉深处的古拱与印纹出自同一文明。手持旧王印，潜行时朝空气使用，便可探查古代驿站。若四周仍无回响，先去找废轨、铜饰与通风井。",
     "The buried arch and seal bear the same ancient mark. Hold the Old King Seal, crouch and use it toward open air to survey an ancient waystation. If no lead returns, look for old rails, copperwork and a vent shaft."
+  ],
+  "riftstrata.summon_sensing.listening": [
+    "回声还远。把它留在手中，听一会儿。",
+    "Keep it in hand and listen. The echo is still distant."
   ]
 }
