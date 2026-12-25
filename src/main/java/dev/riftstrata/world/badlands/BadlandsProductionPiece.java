@@ -73,7 +73,7 @@ public final class BadlandsProductionPiece extends StructurePiece {
         return s.is(BlockTags.BASE_STONE_OVERWORLD)||s.is(BlockTags.DIRT)||s.is(BlockTags.TERRACOTTA)
             ||s.is(Blocks.RED_SANDSTONE)||s.is(Blocks.SANDSTONE)||s.is(Blocks.SMOOTH_RED_SANDSTONE)
             ||s.is(Blocks.SMOOTH_SANDSTONE)||s.is(Blocks.TUFF)||s.is(Blocks.CALCITE)||s.is(Blocks.CLAY)
-            ||s.is(Blocks.PACKED_MUD)||s.is(Blocks.COARSE_DIRT)||s.is(Blocks.MUD)||s.is(Blocks.GRAVEL)||s.is(Blocks.SAND)||s.is(Blocks.RED_SAND)
+            ||s.is(Blocks.MAGMA_BLOCK)||s.is(Blocks.PACKED_MUD)||s.is(Blocks.COARSE_DIRT)||s.is(Blocks.MUD)||s.is(Blocks.GRAVEL)||s.is(Blocks.SAND)||s.is(Blocks.RED_SAND)
             ||s.is(Blocks.COAL_ORE)||s.is(Blocks.DEEPSLATE_COAL_ORE)||s.is(Blocks.IRON_ORE)||s.is(Blocks.DEEPSLATE_IRON_ORE)
             ||s.is(Blocks.GOLD_ORE)||s.is(Blocks.DEEPSLATE_GOLD_ORE)||s.is(Blocks.COPPER_ORE)||s.is(Blocks.DEEPSLATE_COPPER_ORE)
             ||s.is(Blocks.REDSTONE_ORE)||s.is(Blocks.DEEPSLATE_REDSTONE_ORE)||s.is(Blocks.LAPIS_ORE)||s.is(Blocks.DEEPSLATE_LAPIS_ORE)
