@@ -15,13 +15,12 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 
 /**
- * Diagnostic exact native noise sampler. Same constructor, full world height,
+ * Exact native noise sampler. Same constructor, full world height,
  * noise settings, fluid picker, empty beard and Blender as the pinned Forge
  * 1.20.1 NoiseBasedChunkGenerator.iterateNoiseColumn. We do not generate or
  * acquire any real chunk. Reuses at most four native 1-cell interpolation
- * regions, and can select only the necessary Y cells. Production admission
- * stays on the original native column method until independent equivalence
- * against actual native base columns is established.
+ * regions, and can select only the necessary Y cells. Production admission uses a scoped sampler after three-seed native parity;
+ * unsupported generators retain the original native column path.
  */
 public final class NativeFootingSampler implements AutoCloseable {
     private static final class NativeAccess {

@@ -143,8 +143,12 @@ public final class BadlandsProductionTown extends Structure {
             if(h==Integer.MIN_VALUE){h=c.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());heights.put(key,h);}
             return h;
         }
-        int bearingBottom(BlockPos p){
+        int bearingBottom(BlockPos p,NativeFootingSampler sampler){
             long key=p.asLong();int bottom=lowestBearing.get(key);if(bottom!=Integer.MIN_VALUE)return bottom;
+            if(sampler!=null){
+                try{bottom=sampler.bearingBottom(p);lowestBearing.put(key,bottom);return bottom;}
+                catch(RuntimeException unavailable){/* Exact original native fallback. */}
+            }
             var col=c.chunkGenerator().getBaseColumn(p.getX(),p.getZ(),c.heightAccessor(),c.randomState());
             bottom=c.heightAccessor().getMinBuildHeight();
             for(int y=p.getY()-1;y>=bottom;y--)if(BadlandsProductionPiece.stable(col.getBlock(y),p.atY(y))){bottom=y+1;break;}
@@ -242,13 +246,13 @@ public final class BadlandsProductionTown extends Structure {
             approach=BadlandsAdaptiveApproach.plan(i).cells().stream().map(row->new ApproachWitness(i.world(row.local()),row.foundation())).toList();
         }
         Verdict apply(BoundingBox box){
-            try{
+            try(var sampler=NativeFootingSampler.open(c).orElse(null)){
                 // Exact approach cell and potential foundation interval after shared noise-column contact.
                 for(var row:approach){
                     var p=row.world();
                     if(box.isInside(p))return Verdict.CONFLICT;
                     if(row.foundation()&&p.getX()>=box.minX()&&p.getX()<=box.maxX()&&p.getZ()>=box.minZ()&&p.getZ()<=box.maxZ()
-                        &&box.maxY()<p.getY()&&bearingTouches(p,box))return Verdict.CONFLICT;
+                        &&box.maxY()<p.getY()&&bearingTouches(p,box,sampler))return Verdict.CONFLICT;
                 }
                 var o=i.origin();int x0=Math.max(o.getX(),box.minX()),x1=Math.min(o.getX()+223,box.maxX());
                 int z0=Math.max(o.getZ(),box.minZ()),z1=Math.min(o.getZ()+223,box.maxZ());
@@ -262,16 +266,16 @@ public final class BadlandsProductionTown extends Structure {
                         if(box.minY()<=upper){coreConflict=true;return Verdict.CONFLICT;}
                         int natural=terrain.height(wx,wz);
                         if(box.minY()<=natural){coreConflict=true;return Verdict.CONFLICT;}
-                    }else if(bearingTouches(new BlockPos(wx,lower,wz),box)){coreConflict=true;return Verdict.CONFLICT;}
+                    }else if(bearingTouches(new BlockPos(wx,lower,wz),box,sampler)){coreConflict=true;return Verdict.CONFLICT;}
                 }
                 return Verdict.CLEAR;
             }catch(Exception invalid){return Verdict.UNKNOWN;}
         }
-        boolean bearingTouches(BlockPos p,BoundingBox box){
+        boolean bearingTouches(BlockPos p,BoundingBox box,NativeFootingSampler sampler){
             // Exact interval of cells examined by the original top-down
             // support walk; the first stable block itself is never written.
             if(p.getX()<box.minX()||p.getX()>box.maxX()||p.getZ()<box.minZ()||p.getZ()>box.maxZ())return false;
-            return Math.max(terrain.bearingBottom(p),box.minY())<=Math.min(p.getY()-1,box.maxY());
+            return Math.max(terrain.bearingBottom(p,sampler),box.minY())<=Math.min(p.getY()-1,box.maxY());
         }
     }
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
