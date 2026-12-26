@@ -14,6 +14,8 @@ import net.minecraft.world.phys.HitResult;
 import dev.riftstrata.Riftstrata;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -23,6 +25,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
@@ -40,6 +43,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -53,6 +58,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 /** Near-wall ambusher; all movement and hits are owned by the logical server. */
 public final class CragBurrower extends Monster implements GeoEntity {
     private static final ResourceLocation CORRUPTION = new ResourceLocation(Riftstrata.ID, "corruption");
+    private static final TagKey<Biome> ORDINARY_CAVE = TagKey.create(Registries.BIOME,
+            new ResourceLocation(Riftstrata.ID,"ordinary_cave_ecology"));
     private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(CragBurrower.class, EntityDataSerializers.INT);
     private static final int REST=0,WINDUP=1,DASH=2,RECOVER=3,DIG=4,EMERGE=5;
     private static final EntityDataAccessor<Float> SIZE=SynchedEntityData.defineId(CragBurrower.class,EntityDataSerializers.FLOAT);
@@ -143,10 +150,19 @@ public final class CragBurrower extends Monster implements GeoEntity {
             .add(Attributes.FOLLOW_RANGE, 14);
     }
 
+    public static boolean ordinaryCaveBiome(Holder<Biome> biome){
+        return biome.is(ORDINARY_CAVE)&&!biome.is(Biomes.DEEP_DARK)&&!biome.is(CORRUPTION);
+    }
+
     public static boolean canSpawn(EntityType<CragBurrower> type, ServerLevelAccessor level,
                                    MobSpawnType reason, BlockPos pos, RandomSource random) {
         if (reason == MobSpawnType.NATURAL || reason == MobSpawnType.CHUNK_GENERATION) {
-            if (pos.getY() > 35 || !level.getBiome(pos).is(CORRUPTION) || level.canSeeSky(pos)) return false;
+            if (pos.getY() > 35 || reason==MobSpawnType.NATURAL&&!level.hasChunkAt(pos)) return false;
+            var biome=level.getBiome(pos);
+            if(level.canSeeSky(pos))return false;
+            if(!biome.is(CORRUPTION)
+                    &&(reason!=MobSpawnType.NATURAL||!level.getLevel().dimension().equals(Level.OVERWORLD)
+                        ||!ordinaryCaveBiome(biome)))return false;
             if (!hasRockFace(level, pos)) return false;
         }
         return Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
