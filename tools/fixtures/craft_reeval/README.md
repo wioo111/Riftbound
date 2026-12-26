@@ -33,3 +33,14 @@ python -B "$QA/tools/fixtures/recovery_native_qa/cloud_lane.py" --lane validatio
   --out "$FRESH_VILLAGE_RUN_OUTPUT" --port "$FREE_PORT"
 ```
 Three separate disclosed controlled admissions to actual authored stands in one isolated copy, native survival new actor with one ordinary brush only, actual native item use and normal ticks (no manual actor doTick), real item acquisition/one wear, crypt actual menu exact stock transfer, no test placement/refill/forced chunks. Cold actual same UUID loads persisted full inventory and rechecks spent gravel and empty original crypt. Native and independent saved NBT/manifest evidence, exact source coordinates, actual original donor unchanged. Do not claim unassisted traversal, an old village rerun, or I40 record acquisition unless the actual first crypt roll yielded that record. Never manipulate loot seed or select another donor to guarantee the 15% record. Other archaeology families remain controlled-only until separately real natural sources are obtained.
+
+## Optional I06–15 and I37–38 one controlled boot
+Exact historical CraftSixProbe and StormObserver are SHA-pinned from the frozen repository; the reproducible test-only adapter adds actual repaired item inventory readback, skips unrelated manually emitted armor-combat event checks already owned by F, and starts the old storm test only after native repair suite complete. The storm native player is now explicitly admitted with the ordinary PlayerList/connection and native server ticks; removed manual player.doTick. Controlled thunder and real native lightning are still declared, followed by production scheduled local pulse and target dissipation. No spontaneous weather or source acquisition claim. Run after P0 and only with F allocation; source input can be the immutable actual official source checkout:
+```
+python -B "$QA/tools/fixtures/recovery_native_qa/cloud_lane.py" --lane validation --id craft-highrisk-v1 -- \
+  python -B "$OBSERVER/run_highrisk.py" --validation-lane --workspace "$RECOVERY" --qa-checkout "$QA" \
+  --repo "$TOOLCHAIN/source-364c20af1f8c" --official "$TOOLCHAIN/actual-364c20af1f8c" --forge "$TOOLCHAIN/forge-runtime" \
+  --java "$JAVA" --renamer "$TOOLCHAIN/mappings" --receipt-sha dbaebb95ac6f3ddeba248f39e33578c36635527f8a6f0b6bfb51a674bdba3b87 \
+  --out "$FRESH_HIGHRISK_OUTPUT" --port "$FREE_PORT"
+```
+`prepare_highrisk.py --repo FROZEN_REPO` checks exact original source SHA and builds an in-memory adapter; `check_highrisk_parser.py` tests corrupt synthetic evidence only. The one boot produces independent raw assertion timeline, complete native stages, clean four named dimensions, zero persisted forced loading; no actual native result before authorized execution.
