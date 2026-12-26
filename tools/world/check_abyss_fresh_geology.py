@@ -14,7 +14,16 @@ def source_contract():
     prefix='src/main/java/dev/riftstrata/world/abyss/';p=prefix+'MarineAdaptivePiece.java';old=subprocess.check_output(['git','show',BASE+':'+p],cwd=ROOT).decode();now=(ROOT/p).read_text()
     a='    private static final Set<String> NATIVE_PATHS';b='    public static boolean wetEquivalent';assert old[old.index(a):old.index(b)]==now[now.index(a):now.index(b)]
     assert '!prep.containsKey(p)&&MarineFreshGeology.initial' in now and 'body.stream().map(Cell::pos).toList()' in now and 'old.hasBlockEntity()&&' not in now[now.index('boolean geology='):now.index('int supports=0;')]
-    late=(ROOT/(prefix+'MarineFreshSettlement.java')).read_text();assert 'owners.size()==1&&i>=0&&authored.get(i)' in late and 'r.stage==Stage.NEW_CHUNK&&sourceGeode' in late and 'Stage.GRAVITY,Set.of(),new BitSet()' in late and 'chunk.getHeight()>384' in late
+    late=(ROOT/(prefix+'MarineFreshSettlement.java')).read_text();assert 'owners.size()==1&&i>=0&&authored.get(i)' in late and 'r.stage==Stage.NEW_CHUNK&&sourceGeode' in late and 'chunk.getHeight()>384' in late
+    # Final footing retains only the exact original contact ownership/mask.
+    # No contacts still drops those references; the authored geode mask is
+    # always cleared, so GRAVITY cannot reuse the NEW_CHUNK geode permission.
+    assert 'if(wet.isEmpty()&&r.contacts.isEmpty())return new Step(null,true,true);' in late
+    assert 'Stage.GRAVITY,r.contacts.isEmpty()?Set.of():r.owners,new BitSet(),r.contacts.isEmpty()?new BitSet():r.occupied,r.contacts' in late
+    assert 'r.contacts,r.occupied,p->r.stage!=Stage.GRAVITY?MarineFreshFooting.Protection.CLEAR:r.owners.size()==1?foreignStatus(level,null,chunk,r.owners,p):MarineFreshFooting.Protection.CONFLICT' in late
+    f=(ROOT/(prefix+'MarineFreshFooting.java')).read_text()
+    assert 'if(occupied.get(at)||y==chunk.getMinBuildHeight())return hold' in f
+    assert 'if(verdict==Protection.UNKNOWN)return waiting();if(verdict==Protection.CONFLICT)return hold' in f
     for marker in ('region.getChunk(x,z,ChunkStatus.STRUCTURE_STARTS,false)','level.getChunkSource().getChunkNow(x,z)','part.getBoundingBox().isInside(p)','state!=null&&!state.hasBlockEntity()','expected.get(p)','!phase.equals("gravity_once")&&geology.test','hasBE(chunk,p)'):
         assert marker in late,marker
     g=(ROOT/(prefix+'MarineFreshGeology.java')).read_text();assert 'chunk.getStatus()!=ChunkStatus.CARVERS' in g and 'generatorSettings().value().oreVeinsEnabled()' in g and 'getBaseColumn(p.getX(),p.getZ(),chunk,' in g and 'getBlock(p.getY()).equals(actual)' in g and 'SHELL_REACH=8' in g
