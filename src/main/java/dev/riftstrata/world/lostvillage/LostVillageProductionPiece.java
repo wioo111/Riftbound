@@ -117,6 +117,20 @@ public final class LostVillageProductionPiece extends StructurePiece {
         var old=supplied.getBlockState(w);
         return !protectedCell(supplied,w,foreign)&&(old.equals(target)||adaptiveReplaceable(old));
     }
+    private record NaturalPumpkin(BlockState before,BlockState below){}
+    /** Only the actual fresh source typed AIR cut may remove a vanilla
+     * natural patch pumpkin on grass. Never extend the general geology,
+     * footing, approach, or late repair whitelist to this plant. */
+    private static boolean preflightTyped(ChunkAccess supplied,BlockPos w,BlockState target,List<BoundingBox> foreign,
+                                           Map<BlockPos,NaturalPumpkin> naturalPumpkins){
+        if(preflight(supplied,w,target,foreign))return true;
+        if(supplied.getClass()!=ProtoChunk.class||supplied.getStatus()!=ChunkStatus.CARVERS
+            ||supplied.isUpgrading()||supplied.isOldNoiseGeneration()||!target.isAir()
+            ||protectedCell(supplied,w,foreign)||protectedCell(supplied,w.below(),foreign))return false;
+        var old=supplied.getBlockState(w);var below=supplied.getBlockState(w.below());
+        if(!old.equals(Blocks.PUMPKIN.defaultBlockState())||!below.is(Blocks.GRASS_BLOCK))return false;
+        naturalPumpkins.put(w,new NaturalPumpkin(old,below));return true;
+    }
     @Override public void postProcess(WorldGenLevel level,StructureManager structures,ChunkGenerator generator,RandomSource random,BoundingBox writable,ChunkPos chunk,BlockPos start){
         if(!(level instanceof WorldGenRegion region)||!canonicalBounds()||!region.getCenter().equals(chunk))return;
         var supplied=region.getChunk(chunk.x,chunk.z,ChunkStatus.CARVERS,false);
@@ -141,7 +155,7 @@ public final class LostVillageProductionPiece extends StructurePiece {
         var c=supplied.getPos();BlockPos a=instance.local(new BlockPos(c.getMinBlockX(),instance.origin().getY(),c.getMinBlockZ()));
         int lx=a.getX()&~15,lz=a.getZ()&~15;
         var tile=LostVillageProductionSource.tile(lx,lz);var states=LostVillageProductionSource.states(instance.rotation());
-        var columns=new ArrayList<Column>(256);int min=region.getMinBuildHeight(),max=region.getMaxBuildHeight();
+        var columns=new ArrayList<Column>(256);var naturalPumpkins=new HashMap<BlockPos,NaturalPumpkin>();int min=region.getMinBuildHeight(),max=region.getMaxBuildHeight();
         for(int x=lx;x<lx+16;x++)for(int z=lz;z<lz+16;z++){
             int high=LostVillageProductionSource.metadata().upper(x,z),lower=LostVillageProductionSource.metadata().lower(x,z);
             if(high==255)continue;
@@ -164,7 +178,7 @@ public final class LostVillageProductionPiece extends StructurePiece {
             for(int wy=footing+1;wy<bottom.getY();wy++)if(!writable.isInside(bottom.atY(wy))||!preflight(supplied,bottom.atY(wy),STRATUM,foreign)){hold(c,instance,"foundation conflict "+bottom.atY(wy));return false;}
             for(int y=lower;y<=upper;y++){
                 var q=instance.world(new BlockPos(x,y,z));var target=y<64?states[tile.state(x,y,z)]:AIR;
-                if(!writable.isInside(q)||!preflight(supplied,q,target,foreign)){hold(c,instance,"typed conflict "+q+" "+supplied.getBlockState(q));return false;}
+                if(!writable.isInside(q)||!preflightTyped(supplied,q,target,foreign,naturalPumpkins)){hold(c,instance,"typed conflict "+q+" "+supplied.getBlockState(q));return false;}
             }
             columns.add(new Column(x,z,lower,upper,footing));footings.put(bottom,footing);
         }
@@ -179,7 +193,17 @@ public final class LostVillageProductionPiece extends StructurePiece {
             }
             for(int y=col.lower();y<=col.upper();y++){
                 var q=instance.world(new BlockPos(col.x(),y,col.z()));var s=y<64?states[tile.state(col.x(),y,col.z())]:AIR;
-                if(s.isAir()||s.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE,q)&&!s.hasBlockEntity())write(region,supplied,q,s);
+                if(s.isAir()||s.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE,q)&&!s.hasBlockEntity()){
+                    var pumpkin=naturalPumpkins.get(q);
+                    if(pumpkin!=null&&!supplied.getBlockState(q).equals(pumpkin.before()))
+                        throw new IllegalStateException("native pumpkin changed after typed preflight "+q);
+                    write(region,supplied,q,s);
+                    if(pumpkin!=null){
+                        if(!s.isAir()||!supplied.getBlockState(q).isAir())throw new IllegalStateException("native pumpkin typed AIR readback "+q);
+                        com.mojang.logging.LogUtils.getLogger().info("RIFTSTRATA_LOST_VILLAGE_NATURAL_PUMPKIN_CARVE root={} chunk={} pos={} before={} belowBefore={} target={} status={} fresh=true ownRefs=true foreignAndBeProtected=true",
+                            instance.root(),c,q,pumpkin.before(),pumpkin.below(),s,supplied.getStatus());
+                    }
+                }
             }
         }
         for(var col:columns)for(int y=col.lower();y<=Math.min(63,col.upper());y++){
