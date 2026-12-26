@@ -1,0 +1,19 @@
+{
+  "scope": "Predeclared controlled native terrain recheck for two actual zero-attack bugs, one legitimate condition, and native negative terrain controls. No natural generation or human gameplay claim.",
+  "oldSource": "dc1fc78d32bba87d36fcfaa9d1c6895abc05c5ebb7a9a32fe60aef92c9ae16eb",
+  "oldProductionSHA": "cac704f0c2c01b0beb47a12b38c0152a7eda99888ec416469c8e17cc29f14a86",
+  "oldReceiptSHA": "2634a1fd7ad9f4e4dc48004aa6701412c1c9af4f9c065a7e4c15db934934e4f3",
+  "oldRawSHA": "8d3e860f47c00c92f22ac082811f24c2e4f988de29e436b6d9d088c443ae105e",
+  "seed": 3332026,
+  "difficulty": "normal",
+  "fixedDayTime": 18000,
+  "profile": "native flat, no structures, natural regeneration and spawning disabled only in this private controlled room, survival actor ordinary full unenchanted iron; no shield or attack input for each terrain case",
+  "cases": [
+    {"id": "rift_hound", "condition": "hound_room", "physicalChanges": 0, "initialDistance": 3.0, "cap": 300, "review": "old zero; actual native gather/pounce/recover and HP hit admitted through same LOS/horizontal range; ordinary target band 2–4 HP"},
+    {"id": "crag_burrower", "condition": "crag_rock", "physicalChanges": 2, "initialDistance": 3.5, "cap": 300, "review": "real sturdy BASE_STONE_OVERWORLD side behind creature, clear floor; genuine WINDUP then DASH before actual attempted hit; conditional ordinary target band 2–4 HP"},
+    {"id": "crag_burrower", "condition": "crag_soft", "physicalChanges": 35, "initialDistance": 7.0, "cap": 300, "review": "continuous real DIRT layer and same loaded chunk; actual DIG/EMERGE and return on source-supported path; no damage while buried; no mandatory hurt if out of attack range"},
+    {"id": "corrosion_wing", "condition": "wing_room", "physicalChanges": 0, "initialDistance": 4.0, "cap": 300, "review": "old zero; actual native WARNING, DIVE, HP hit in clear room; separately review real HP against 4–7 heavy target band"},
+    {"id": "corrosion_wing", "condition": "wing_wall", "physicalChanges": 189, "initialDistance": 4.0, "cap": 300, "review": "complete full-height actual room divider between actor and wing; no LOS, warning, dive, attack or damage through wall"},
+    {"id": "corrosion_wing", "condition": "wing_low", "physicalChanges": 513, "initialDistance": 4.0, "cap": 300, "review": "real low ceiling and visible native player; actual feet height separation remains <1.3, no false launch, no native attack or damage"}
+  ]
+}
