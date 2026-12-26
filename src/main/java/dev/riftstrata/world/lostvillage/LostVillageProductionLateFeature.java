@@ -10,6 +10,7 @@ import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.*;
@@ -165,7 +166,10 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
                 return;
             }
             need(!expected.hasBlockEntity(),"source block entity must not be recreated "+p);
-            need(!LostVillageProductionPiece.protectedCell(chunk,p,receipt.foreign()),"protected source delta "+p);
+            if(LostVillageProductionPiece.protectedCell(chunk,p,receipt.foreign())){
+                logProtectedSourceDelta(p,local,now,expected);
+                throw new IllegalStateException("protected source delta "+p);
+            }
             // A native waterlogged attachment keeps its actual connection/orientation.
             if(now.getBlock()==expected.getBlock()&&now.hasProperty(BlockStateProperties.WATERLOGGED)&&now.getValue(BlockStateProperties.WATERLOGGED)
                 &&expected.hasProperty(BlockStateProperties.WATERLOGGED)&&!expected.getValue(BlockStateProperties.WATERLOGGED)){
@@ -175,6 +179,29 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
             }
             need(natural(now),"non-natural source delta "+p+" "+now);
             add(p,now,expected);
+        }
+        /** Failure-only diagnostic. Direct existing maps are read; do not use
+         * LevelChunk.getBlockEntity (may instantiate pending data), world
+         * registry lookup, neighbor reads, or serialize any block entity. */
+        void logProtectedSourceDelta(BlockPos p,BlockPos local,BlockState now,BlockState expected){
+            try{
+                var nbt=chunk.getBlockEntityNbt(p);
+                BlockEntity be=chunk instanceof ProtoChunk proto?proto.getBlockEntities().get(p)
+                    :chunk instanceof LevelChunk level?level.getBlockEntities().get(p):null;
+                var matching=receipt.foreign().stream().filter(b->b.isInside(p)).toList();
+                var refs=receipt.references().entrySet().stream().map(e->e.getKey().getClass().getSimpleName()+
+                    e.getValue().stream().sorted().map(v->new ChunkPos(v).toString()).toList()).sorted().toList();
+                LOG.warn("RIFTSTRATA_LOST_VILLAGE_PROTECTED_SOURCE_DETAIL root={} chunk={} local={} pos={} expected={} actual={} phase={} border={} status={} chunkClass={} upgrading={} oldNoise={} pendingBe={} pendingBeId={} existingBe={} existingBeId={} foreignCount={} foreignBoxes={} initialRefs={}",
+                    receipt.initial().instance().root(),chunk.getPos(),local,p,expected,now,
+                    chunk instanceof ProtoChunk?"top_layer":"first_load",border,chunk.getStatus(),chunk.getClass().getSimpleName(),
+                    chunk.isUpgrading(),chunk.isOldNoiseGeneration(),nbt!=null,nbt==null?"none":nbt.getString("id"),be!=null,
+                    be==null?"none":BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(be.getType()),matching.size(),matching.stream().limit(8).toList(),refs);
+            }catch(RuntimeException diagnostic){
+                // The original protected-cell HOLD is authoritative, even if a
+                // diagnostic cannot be constructed for a custom native type.
+                LOG.warn("RIFTSTRATA_LOST_VILLAGE_PROTECTED_SOURCE_DETAIL_UNAVAILABLE root={} chunk={} pos={} reason={}",
+                    receipt.initial().instance().root(),chunk.getPos(),p,diagnostic.getClass().getSimpleName());
+            }
         }
         void add(BlockPos p,BlockState now,BlockState target){
             if(now.equals(target))return;
