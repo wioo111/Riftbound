@@ -624,12 +624,12 @@
     "The Blood Moon rises. Strange hunters roam; sleep to pass the night."
   ],
   "riftstrata.far_rift.repair": [
-    "两铜座上各放一块哭泣的黑曜石，再持紫水晶碎片点磁石。",
-    "Place crying obsidian on both copper brackets, then use an amethyst shard on the lodestone."
+    "两侧铜座补齐哭泣的黑曜石，再持紫水晶碎片右键磁石。",
+    "Fix both copper sockets with crying obsidian. Right-click lodestone with amethyst shard."
   ],
   "riftstrata.far_rift.ready": [
-    "门环已修复，持紫水晶碎片右键磁石。",
-    "Ring restored. Use an amethyst shard on the lodestone."
+    "门环已修复，持紫水晶碎片右键中央磁石。",
+    "Ring restored. Right-click the central lodestone with an amethyst shard."
   ],
   "riftstrata.far_rift.waiting": [
     "两处落脚点都不安全，先留在原地。裂隙会再找安全的落点。",

@@ -187,6 +187,7 @@ public final class FarRiftPortal {
         if (!cueRecipient(player,level,center) || !cueAvailable(INSPECTION_CUES,player,level)
                 || frameAxis(level,center).filter(a->a==axis).isEmpty() || !repaired(level,center,axis)) return;
         INSPECTION_CUES.put(player,level.getGameTime()+40);
+        tell(player, "ready");
         var shard=new ItemParticleOption(ParticleTypes.ITEM,new ItemStack(Items.AMETHYST_SHARD));
         level.sendParticles(player,shard,false,center.getX()+.5,center.getY()+1.15,center.getZ()+.5,
             8,.18,.28,.18,.015);
@@ -200,6 +201,7 @@ public final class FarRiftPortal {
         var a=existing(level,first); var b=existing(level,second);
         if (a==null || b==null || a.is(Blocks.CRYING_OBSIDIAN) && b.is(Blocks.CRYING_OBSIDIAN)) return;
         INSPECTION_CUES.put(player,level.getGameTime()+40);
+        tell(player, "repair");
         var material=new BlockParticleOption(ParticleTypes.BLOCK,Blocks.CRYING_OBSIDIAN.defaultBlockState());
         if (!a.is(Blocks.CRYING_OBSIDIAN)) missingSocket(player,level,first,material);
         if (!b.is(Blocks.CRYING_OBSIDIAN)) missingSocket(player,level,second,material);
@@ -308,6 +310,7 @@ public final class FarRiftPortal {
                             || frameAxis(level,center).filter(a->a==axis).isEmpty()
                             || !repaired(level,center,axis)) return;
                     REPAIR_CUES.put(player,level.getGameTime()+40);
+                    tell(player, "ready");
                     level.sendParticles(ParticleTypes.REVERSE_PORTAL,center.getX()+.5,center.getY()+1.2,center.getZ()+.5,
                         12,.35,.55,.35,.035);
                     level.playSound(null,center,SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.BLOCKS,.75f,1.2f);
