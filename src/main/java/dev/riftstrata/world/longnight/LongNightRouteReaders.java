@@ -6,7 +6,6 @@ import dev.riftstrata.world.wayfinding.Wayfinding;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -15,6 +14,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -70,16 +70,20 @@ public final class LongNightRouteReaders {
         event.setCancellationResult(InteractionResult.CONSUME);
     }
     private static boolean stockBoard(SignBlockEntity sign,boolean fullVillage) {
-        if (sign.isWaxed()) return false;
+        return !sign.isWaxed() && stockText(sign.getFrontText(),sign.getBackText(),fullVillage);
+    }
+    static boolean stockText(SignText front,SignText back,boolean fullVillage) {
+        var blank=Component.Serializer.toJsonTree(Component.literal(""));
         for (boolean filtered : new boolean[]{false,true}) {
             for (int i=0;i<4;i++){
-                var line=sign.getFrontText().getMessage(i,filtered);
-                if(fullVillage||i==0){
-                    var expected=fullVillage?RURAL_BOARD.get(i):STOCK_LABEL;
-                    if(!(line.getContents() instanceof TranslatableContents key)||!key.getKey().equals(expected)
-                            ||key.getArgs().length!=0||!line.getSiblings().isEmpty()||!line.getStyle().isEmpty())return false;
-                }else if(!line.getString().isBlank())return false;
-                if(!sign.getBackText().getMessage(i,filtered).getString().isBlank())return false;
+                var expected=fullVillage||i==0
+                        ? Component.Serializer.toJsonTree(Component.translatable(fullVillage?RURAL_BOARD.get(i):STOCK_LABEL))
+                        : blank;
+                // The native JSON decoder creates a value-empty Style distinct from Style.EMPTY.
+                // Compare canonical component JSON, including args, fallback, siblings and styles,
+                // and also check the actual blank lines of both native text/filter views.
+                if(!Component.Serializer.toJsonTree(front.getMessage(i,filtered)).equals(expected)
+                        ||!Component.Serializer.toJsonTree(back.getMessage(i,filtered)).equals(blank))return false;
             }
         }
         return true;
