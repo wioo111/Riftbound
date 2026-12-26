@@ -52,8 +52,11 @@ record OrdinaryHostileWeights() implements BiomeModifier {
     // Keep the existing 30% weight-only policy on non-stock rows, without
     // imposing a new singleton pack on unknown or observably altered data.
     static int revised(int weight){return weight==0?0:Math.max(1,(int)((3L*weight+5)/10));}
-    private static int stockWeight(int weight){
-        return weight==0?0:Math.max(1,(int)((STOCK_WEIGHT_PERCENT*(long)weight+50)/100));
+    private static int stockWeight(String key,int weight){
+        // stockKey accepts plains only from the exact minecraft biome key.
+        // Retain the 15% singleton rule in every other known biome.
+        int percent="plains".equals(key)?10:STOCK_WEIGHT_PERCENT;
+        return weight==0?0:Math.max(1,(int)((percent*(long)weight+50)/100));
     }
     static boolean targets(Holder<Biome> biome){
         return biome.is(BiomeTags.IS_OVERWORLD)||biome.is(new ResourceLocation("riftstrata","corruption"))
@@ -105,7 +108,7 @@ record OrdinaryHostileWeights() implements BiomeModifier {
             var row=rows.get(i);if(!ordinary(row.type))continue;
             int old=row.getWeight().asInt();
             boolean stock=exactStockRow(key,original,rows,row);
-            int adjusted=stock?stockWeight(old):revised(old);
+            int adjusted=stock?stockWeight(key,old):revised(old);
             int min=stock?STOCK_MIN_COUNT:row.minCount,max=stock?STOCK_MAX_COUNT:row.maxCount;
             if(adjusted!=old||min!=row.minCount||max!=row.maxCount)
                 rows.set(i,new MobSpawnSettings.SpawnerData(row.type,adjusted,min,max));
