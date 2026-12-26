@@ -37,7 +37,8 @@ public record SurfaceRoute(BlockPos start,Direction forward,int endGrade,int len
         for(int length:new int[]{16,24}){
             var q=start.relative(forward,length);int grade=g.getBaseHeight(q.getX(),q.getZ(),Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState())-1;
             var col=g.getBaseColumn(q.getX(),q.getZ(),c.heightAccessor(),c.randomState());
-            if(grade>=Math.max(min,sea+1)&&grade<=max){
+            // The native fluid level is exclusive: a solid grade at sea is dry when its actual headroom is air.
+            if(grade>=Math.max(min,sea)&&grade<=max){
                 var floor=col.getBlock(grade);
                 if(!floor.hasBlockEntity()&&floor.getFluidState().isEmpty()&&!(floor.getBlock() instanceof FallingBlock)
                     &&floor.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE,q.atY(grade))&&col.getBlock(grade+1).isAir()&&col.getBlock(grade+2).isAir())
