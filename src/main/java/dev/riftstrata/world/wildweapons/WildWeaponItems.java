@@ -24,7 +24,7 @@ final class WildWeaponItems {
     private WildWeaponItems() {}
 
     static final class Nightwatch extends CrossbowItem {
-        Nightwatch() { super(new Item.Properties().durability(390)); }
+        Nightwatch() { super(new Item.Properties().durability(500)); }
         @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             // Vanilla owns ammo loading, durability, enchantments, launch spread and firework handling.
             if (level.isClientSide() || !isCharged(player.getItemInHand(hand))) return super.use(level, player, hand);
@@ -45,7 +45,7 @@ final class WildWeaponItems {
         FuneralBell() { super(Tiers.IRON, 7f, -3.1f, new Item.Properties()); }
     }
     static final class PaleHunter extends BowItem {
-        PaleHunter() { super(new Item.Properties().durability(340)); }
+        PaleHunter() { super(new Item.Properties().durability(420)); }
         @Override public AbstractArrow customArrow(AbstractArrow arrow) {
             // The expensive named bow has a permanent ordinary shot advantage,
             // including against bosses; perk eligibility and vanilla arrow
