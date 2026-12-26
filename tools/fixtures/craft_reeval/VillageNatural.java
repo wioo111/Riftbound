@@ -157,8 +157,9 @@ public final class VillageNatural {
                 need(expected.getCount()==1&&!tile.saveWithoutMetadata().contains("LootTable"),"native authored brush roll/consume");
                 if(expected.is(Items.FILLED_MAP)){
                     var key=VillageWayfinding.fieldTarget(expected);var mark=expected.getTagElement(VillageWayfinding.MAP_TAG);
-                    need(key!=null&&key.toString().equals("riftstrata:lost_village")&&mark!=null
-                        &&mark.getLong("anchor")!=instance.entryFeet().asLong(),"current own-village chart escaped exclusion");
+                    need(key!=null&&key.toString().equals("riftstrata:lost_village")&&mark!=null&&mark.contains("anchor",Tag.TAG_LONG)
+                        &&mark.getLong("anchor")!=instance.entryFeet().asLong()
+                        &&(!mark.contains("root")||mark.contains("root",Tag.TAG_LONG)&&mark.getLong("root")!=instance.root().toLong()),"current own-village chart escaped exclusion");
                 }
                 row("UNPACK scene="+index+" item="+expected.save(new CompoundTag()));
             }
