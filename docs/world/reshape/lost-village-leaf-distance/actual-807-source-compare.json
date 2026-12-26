@@ -1,0 +1,282 @@
+{
+  "scope": "Actual append-only emitted log excerpt compared to exact source raw; no live Anvil access or physical proof.",
+  "source": "807edcdcbcde5c00b4d9640954a05f5671983e87d4bbeaed43257c383189ff4a",
+  "root": [
+    -424,
+    393
+  ],
+  "seed": 7105814753089342048,
+  "origin": [
+    -6848,
+    98,
+    6224
+  ],
+  "rotation": "CLOCKWISE_180",
+  "rawExcerptSHA256": "4a35b7e1ab078f3d0b1ecf0577267ab7ca2ca1016d0041fa95757e628c895c54",
+  "rows": [
+    {
+      "category": "persistent_oak_distance_only",
+      "world": [
+        -6732,
+        130,
+        6276
+      ],
+      "local": [
+        27,
+        32,
+        91
+      ],
+      "sourcePart": 14,
+      "sourcePartSHA256": "11eabb5df8391b6b8f9c08834ef50f2456e48c742f45372893f6081f93033f34",
+      "sourceRaw": "oak_leaves:persistent=true",
+      "sourceBounds": [
+        24,
+        33
+      ],
+      "expected": {
+        "Name": "minecraft:oak_leaves",
+        "Properties": {
+          "distance": 7,
+          "persistent": true,
+          "waterlogged": false
+        }
+      },
+      "actual": {
+        "Name": "minecraft:oak_leaves",
+        "Properties": {
+          "distance": 4,
+          "persistent": true,
+          "waterlogged": false
+        }
+      }
+    },
+    {
+      "category": "persistent_oak_distance_only",
+      "world": [
+        -6730,
+        129,
+        6305
+      ],
+      "local": [
+        25,
+        31,
+        62
+      ],
+      "sourcePart": 12,
+      "sourcePartSHA256": "e057252efbaa5369287e78406eb26fe555a19b639236069e2f2c6398730edb9e",
+      "sourceRaw": "oak_leaves:persistent=true",
+      "sourceBounds": [
+        24,
+        33
+      ],
+      "expected": {
+        "Name": "minecraft:oak_leaves",
+        "Properties": {
+          "distance": 7,
+          "persistent": true,
+          "waterlogged": false
+        }
+      },
+      "actual": {
+        "Name": "minecraft:oak_leaves",
+        "Properties": {
+          "distance": 3,
+          "persistent": true,
+          "waterlogged": false
+        }
+      }
+    },
+    {
+      "category": "persistent_oak_distance_only",
+      "world": [
+        -6732,
+        131,
+        6301
+      ],
+      "local": [
+        27,
+        33,
+        66
+      ],
+      "sourcePart": 13,
+      "sourcePartSHA256": "8cf4a0436b3a2c87f58502fc2aa070638d0309b6cdfb1c7f708c534e88825187",
+      "sourceRaw": "oak_leaves:persistent=true",
+      "sourceBounds": [
+        24,
+        33
+      ],
+      "expected": {
+        "Name": "minecraft:oak_leaves",
+        "Properties": {
+          "distance": 7,
+          "persistent": true,
+          "waterlogged": false
+        }
+      },
+      "actual": {
+        "Name": "minecraft:oak_leaves",
+        "Properties": {
+          "distance": 4,
+          "persistent": true,
+          "waterlogged": false
+        }
+      }
+    },
+    {
+      "category": "protected_source_unresolved_separate",
+      "world": [
+        -6726,
+        129,
+        6242
+      ],
+      "local": [
+        21,
+        31,
+        125
+      ],
+      "sourcePart": 16,
+      "sourcePartSHA256": "df16ef840f8b362cdc388d3b7b1a812f38e0c10dad4027027b5daaeb624f4df8",
+      "sourceRaw": "air",
+      "sourceBounds": [
+        25,
+        28
+      ],
+      "expected": {
+        "Name": "minecraft:air"
+      },
+      "actual": null
+    },
+    {
+      "category": "persistent_oak_distance_only",
+      "world": [
+        -6742,
+        131,
+        6303
+      ],
+      "local": [
+        37,
+        33,
+        64
+      ],
+      "sourcePart": 22,
+      "sourcePartSHA256": "9ed94edfa1165ff7d71dda0317d3eb312ead043ca1431509ff551475707538a6",
+      "sourceRaw": "oak_leaves:persistent=true",
+      "sourceBounds": [
+        24,
+        33
+      ],
+      "expected": {
+        "Name": "minecraft:oak_leaves",
+        "Properties": {
+          "distance": 7,
+          "persistent": true,
+          "waterlogged": false
+        }
+      },
+      "actual": {
+        "Name": "minecraft:oak_leaves",
+        "Properties": {
+          "distance": 4,
+          "persistent": true,
+          "waterlogged": false
+        }
+      }
+    },
+    {
+      "category": "persistent_oak_distance_only",
+      "world": [
+        -6740,
+        130,
+        6305
+      ],
+      "local": [
+        35,
+        32,
+        62
+      ],
+      "sourcePart": 21,
+      "sourcePartSHA256": "17606917b6aeae0bd59cdeb164242b4f963115826285f69e620c5d28e553622e",
+      "sourceRaw": "oak_leaves:persistent=true",
+      "sourceBounds": [
+        24,
+        33
+      ],
+      "expected": {
+        "Name": "minecraft:oak_leaves",
+        "Properties": {
+          "distance": 7,
+          "persistent": true,
+          "waterlogged": false
+        }
+      },
+      "actual": {
+        "Name": "minecraft:oak_leaves",
+        "Properties": {
+          "distance": 2,
+          "persistent": true,
+          "waterlogged": false
+        }
+      }
+    },
+    {
+      "category": "persistent_oak_distance_only",
+      "world": [
+        -6748,
+        127,
+        6283
+      ],
+      "local": [
+        43,
+        29,
+        84
+      ],
+      "sourcePart": 23,
+      "sourcePartSHA256": "95aeef064ddd94a7886fc9d04f1b6c526eb5d6b20ed4dc6290ade304e35a0a42",
+      "sourceRaw": "oak_leaves:persistent=true",
+      "sourceBounds": [
+        24,
+        31
+      ],
+      "expected": {
+        "Name": "minecraft:oak_leaves",
+        "Properties": {
+          "distance": 7,
+          "persistent": true,
+          "waterlogged": false
+        }
+      },
+      "actual": {
+        "Name": "minecraft:oak_leaves",
+        "Properties": {
+          "distance": 1,
+          "persistent": true,
+          "waterlogged": false
+        }
+      }
+    },
+    {
+      "category": "protected_source_unresolved_separate",
+      "world": [
+        -6772,
+        131,
+        6346
+      ],
+      "local": [
+        67,
+        33,
+        21
+      ],
+      "sourcePart": 37,
+      "sourcePartSHA256": "7fe6290df285009532946d7a4318b390655af5b7fb677b07193c8401a2db94c2",
+      "sourceRaw": "air",
+      "sourceBounds": [
+        28,
+        31
+      ],
+      "expected": {
+        "Name": "minecraft:air"
+      },
+      "actual": null
+    }
+  ]
+}
