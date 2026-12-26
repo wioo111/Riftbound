@@ -516,17 +516,21 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
             if(geology){if(old.is(Blocks.RAW_COPPER_BLOCK))copper++;else geode++;}
         }
         int supports=0;
+        // Initial exact floor/contact provenance is scoped to the City roster.
+        boolean city=role==Role.ROOT||role==Role.BODY||role==Role.GALLERY||role==Role.TURN||role==Role.MARKER||role==Role.SHAFT;
+        var contacts=new ArrayList<MarineFreshFooting.Anchor>();
         for(var f:feet(r)){
             var floor=f.floor();if(!inChunk(chunk,floor))continue;
-            boolean rooted=false;var run=new ArrayList<BlockPos>();
+            boolean rooted=false;int contact=0;BlockState originalBed=null;var run=new ArrayList<BlockPos>();
             for(int y=floor.getY()-1;y>=region.getMinBuildHeight();y--){
                 var p=new BlockPos(floor.getX(),y,floor.getZ());var old=proto.getBlockState(p);
                 if(protectedAt(protection,p)||old.hasBlockEntity()||proto.getBlockEntity(p)!=null){hold(chunk,"protected foundation",p);return;}
-                if(nativeBed(old,p)){rooted=true;break;}
+                if(nativeBed(old,p)){rooted=true;contact=y;originalBed=old;break;}
                 if(!writable.isInside(p)||!nativeTerrain(old)||expected.containsKey(p)){hold(chunk,"foundation ownership",p);return;}
                 run.add(p);
             }
             if(!rooted){hold(chunk,"no native bed",floor);return;}
+            if(city){var authoredFloor=expected.get(floor);if(authoredFloor==null||authoredFloor.isAir()||!authoredFloor.getFluidState().isEmpty()){hold(chunk,"unproved footing floor",floor);return;}contacts.add(new MarineFreshFooting.Anchor(floor,contact,authoredFloor,originalBed,f.fill()));}
             for(int i=run.size()-1;i>=0;i--){var p=run.get(i);prep.put(p,f.fill());expected.put(p,f.fill());supports++;}
         }
         // Complete preflight before first mutation; masonry/foundations before water/air.
@@ -546,7 +550,7 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
         }catch(RuntimeException invalid){hold(chunk,"source readback",getPosition());return;}
         if(role==Role.BODY&&!AbyssDistrictResidents.populate(region,proto,new ChunkPos(rootKey),asset,getPosition(),getRotation())){hold(chunk,"district residents",getPosition());return;}
         if(role==Role.WRECK&&!LargeWreckResident.populate(region,proto,new ChunkPos(rootKey),asset,getPosition(),getRotation())){hold(chunk,"wreck resident",getPosition());return;}
-        if(!MarineFreshSettlement.capture(region,proto,nativeOwner(region),rootKey,expected,body.stream().map(Cell::pos).toList())){hold(chunk,"late source mask",getPosition());return;}
+        if(!MarineFreshSettlement.capture(region,proto,nativeOwner(region),rootKey,expected,body.stream().map(Cell::pos).toList(),city,contacts)){hold(chunk,"late source mask",getPosition());return;}
         MarinePlacementWitness.note(region,proto,this);
         if(copper>0||geode>0)LOG.info("RIFTSTRATA_MARINE_NATIVE_GEOLOGY root={} tile={} phase=initial rawCopper={} geode={}",new ChunkPos(rootKey),chunk,copper,geode);
         LOG.info("RIFTSTRATA_MARINE_NATIVE root={} tile={} role={} asset={} authored={} supports={} expected={}",new ChunkPos(rootKey),chunk,role,asset,body.size(),supports,expected.size());

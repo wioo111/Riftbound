@@ -25,7 +25,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.SimpleStateProv
 
 /** Narrow proof of stock native geology in an exact fresh source cell.
  * This is deliberately not nativeTerrain/nativeBed and is never called by
- * ordinary geology/footings, old chunks, extra routes or gravity correction. */
+ * ordinary terrain replacement, old chunks, extra routes or ordinary gravity correction. */
 final class MarineFreshGeology {
     private static final ResourceLocation GEODE=new ResourceLocation("minecraft","amethyst_geode");
     private static final int SHELL_REACH=8;
@@ -87,6 +87,8 @@ final class MarineFreshGeology {
     }
     /** Called only after the existing fresh captured authored-mask and
      * exact native section/owner/no-player guards, never after reload. */
+    // Read-only exact native geode proof for a non-writing fresh footing bridge.
+    static boolean bearingGeode(ServerLevel level,ChunkAccess chunk,BlockPos p,BlockState actual){return late(level,chunk,p,actual);}
     static boolean late(ServerLevel level,ChunkAccess chunk,BlockPos p,BlockState actual){
         if(!inner(actual))return false;
         try{
