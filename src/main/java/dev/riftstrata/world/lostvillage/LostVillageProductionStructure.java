@@ -2,6 +2,8 @@ package dev.riftstrata.world.lostvillage;
 
 import dev.riftstrata.world.badlands.BadlandsProductionPiece;
 import dev.riftstrata.world.badlands.BadlandsAdaptiveApproach;
+import dev.riftstrata.world.badlands.NativeFootingSampler;
+import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
@@ -131,13 +133,49 @@ public final class LostVillageProductionStructure extends Structure {
             if(!state.getFluidState().isEmpty()||!(state.is(Blocks.SAND)||state.is(Blocks.RED_SAND)||state.is(Blocks.GRAVEL)))return false;
         }return false;
     }
-    private static List<Candidate> candidates(GenerationContext c){
+    /** Per-admission primitive memo, shared only across this root's actual candidate relations.
+     * No retained NoiseColumn, level or shared/global sampler; fixed caps fail back
+     * to identical native reads, never to an assumed bearing or height. */
+    private static final class TerrainMemo {
+        private static final int HEIGHT_CAP=24_576,BEARING_CAP=32_768;
+        private final GenerationContext c;
+        private final Long2IntOpenHashMap heights=new Long2IntOpenHashMap();
+        private final Long2IntOpenHashMap bearings=new Long2IntOpenHashMap();
+        TerrainMemo(GenerationContext c){this.c=c;heights.defaultReturnValue(Integer.MIN_VALUE);bearings.defaultReturnValue(Integer.MIN_VALUE);}
+        int height(int x,int z){
+            long key=ChunkPos.asLong(x,z);int h=heights.get(key);
+            if(h==Integer.MIN_VALUE){
+                h=c.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
+                if(heights.size()<HEIGHT_CAP)heights.put(key,h);
+            }
+            return h;
+        }
+        int bearingBottom(BlockPos p,NativeFootingSampler sampler){
+            long key=p.asLong();boolean packed=BlockPos.of(key).equals(p);
+            int bottom=packed?bearings.get(key):Integer.MIN_VALUE;
+            if(bottom!=Integer.MIN_VALUE)return bottom;
+            if(sampler!=null&&sampler.available()){
+                try{
+                    bottom=sampler.bearingBottom(p);
+                    if(packed&&bearings.size()<BEARING_CAP)bearings.put(key,bottom);
+                    return bottom;
+                }catch(RuntimeException unavailable){sampler.disable();/* Preserve exact original native column fallback. */}
+            }
+            var col=c.chunkGenerator().getBaseColumn(p.getX(),p.getZ(),c.heightAccessor(),c.randomState());
+            bottom=c.heightAccessor().getMinBuildHeight();
+            for(int y=p.getY()-1;y>=bottom;y--)if(BadlandsProductionPiece.stable(col.getBlock(y),p.atY(y))){bottom=y+1;break;}
+            if(packed&&bearings.size()<BEARING_CAP)bearings.put(key,bottom);
+            return bottom;
+        }
+    }
+    private static List<Candidate> candidates(GenerationContext c){return candidates(c,new TerrainMemo(c));}
+    private static List<Candidate> candidates(GenerationContext c,TerrainMemo terrain){
         final int lo=c.heightAccessor().getMinBuildHeight(),hi=c.heightAccessor().getMaxBuildHeight();
         if(hi-lo<72)return List.of();
         int bx=c.chunkPos().getMinBlockX()-64,bz=c.chunkPos().getMinBlockZ()-64;
         int[] h=new int[81];int k=0;
         for(int x=8;x<144;x+=16)for(int z=8;z<144;z+=16)
-            h[k++]=c.chunkGenerator().getBaseHeight(bx+x,bz+z,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState())-1;
+            h[k++]=terrain.height(bx+x,bz+z)-1;
         Arrays.sort(h);
         int base=Math.max(lo+4,Math.min(hi-68,h[h.length/2]-GROUND));
         BlockPos origin=new BlockPos(bx,base,bz);
@@ -150,7 +188,7 @@ public final class LostVillageProductionStructure extends Structure {
             for(int x=66;x<=77;x++){
                 if(x==69||x==70)continue; // ladder backing stays within the same native chunk
                 BlockPos q=plain.world(new BlockPos(x-6,0,160));
-                int top=c.chunkGenerator().getBaseHeight(q.getX(),q.getZ(),Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState())-1;
+                int top=terrain.height(q.getX(),q.getZ())-1;
                 if(top<lo+1||top+3>=hi)continue;
                 NoiseColumn col=c.chunkGenerator().getBaseColumn(q.getX(),q.getZ(),c.heightAccessor(),c.randomState());
                 var state=col.getBlock(top);int mode,end;
@@ -166,7 +204,7 @@ public final class LostVillageProductionStructure extends Structure {
             }
             int exteriorZ=174;
             var outside=plain.world(new BlockPos(64,GROUND,exteriorZ));
-            int landing=c.chunkGenerator().getBaseHeight(outside.getX(),outside.getZ(),Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
+            int landing=terrain.height(outside.getX(),outside.getZ());
             int fallback=Math.max(lo+4,Math.min(hi-6,landing))-base;
             var deck=new Instance(c.chunkPos(),origin,r,VERSION,fallback,3,70);
             if(LostVillageApproach.fits(deck,lo,hi))options.add(new Candidate(deck,10_000L+Math.abs((long)fallback-GROUND)));
@@ -179,7 +217,8 @@ public final class LostVillageProductionStructure extends Structure {
                              java.util.function.Function<BoundingBox,Verdict> relation){}
     public static NativePlan nativePlan(GenerationContext c,ChunkGeneratorStructureState confined){
         if(!hostEligible(c))return new NativePlan(Verdict.CONFLICT,Optional.empty(),List.of(),q->Verdict.CLEAR);
-        var alternatives=candidates(c);
+        var terrain=new TerrainMemo(c);
+        var alternatives=candidates(c,terrain);
         if(alternatives.isEmpty())return new NativePlan(Verdict.UNKNOWN,Optional.empty(),List.of(),q->Verdict.UNKNOWN);
         var survey=confined==null?NativeStructureProtection.begin(c):NativeStructureProtection.begin(c,confined);
         var excludedRotations=EnumSet.noneOf(Rotation.class);
@@ -187,7 +226,7 @@ public final class LostVillageProductionStructure extends Structure {
         for(var option:alternatives){
             var i=option.instance();if(excludedRotations.contains(i.rotation()))continue;
             Relation relation;
-            try{relation=new Relation(c,i);}catch(RuntimeException invalid){return new NativePlan(Verdict.UNKNOWN,Optional.empty(),List.of(),q->Verdict.UNKNOWN);}
+            try{relation=new Relation(c,i,terrain);}catch(RuntimeException invalid){return new NativePlan(Verdict.UNKNOWN,Optional.empty(),List.of(),q->Verdict.UNKNOWN);}
             BoundingBox search=new BoundingBox(i.origin().getX()-32,min,i.origin().getZ()-32,
                 i.origin().getX()+175,max,i.origin().getZ()+175);
             Verdict result=Verdict.CLEAR;
@@ -216,17 +255,23 @@ public final class LostVillageProductionStructure extends Structure {
     public static Optional<Instance> nativeAdmission(GenerationContext c){return nativePlan(c,null).instance();}
     public static Optional<Instance> nativeAdmission(GenerationContext c,ChunkGeneratorStructureState confined){return nativePlan(c,confined).instance();}
     private static final class Relation {
-        final GenerationContext c;final Instance i;
-        final BadlandsAdaptiveApproach.Plan approach;boolean coreConflict;
-        Relation(GenerationContext c,Instance i){this.c=c;this.i=i;approach=LostVillageApproach.plan(i);}
+        final GenerationContext c;final Instance i;final TerrainMemo terrain;
+        final List<ApproachWitness> approach;boolean coreConflict;
+        private record ApproachWitness(BlockPos world,boolean foundation){}
+        Relation(GenerationContext c,Instance i,TerrainMemo terrain){
+            this.c=c;this.i=i;this.terrain=terrain;
+            approach=LostVillageApproach.plan(i).cells().stream().map(row->new ApproachWitness(i.world(row.local()),row.foundation())).toList();
+        }
         Verdict apply(BoundingBox box){
-            try{
+            // Each invocation owns and closes its native interpolation objects. A
+            // returned relation retains only bounded primitive terrain memo values.
+            try(var sampler=NativeFootingSampler.open(c).orElse(null)){
                 // Exact approach cell and potential foundation interval after shared noise-column contact.
-                for(var row:approach.cells()){
-                    var p=i.world(row.local());
+                for(var row:approach){
+                    var p=row.world();
                     if(box.isInside(p))return Verdict.CONFLICT;
                     if(row.foundation()&&p.getX()>=box.minX()&&p.getX()<=box.maxX()&&p.getZ()>=box.minZ()&&p.getZ()<=box.maxZ()
-                        &&box.maxY()<p.getY()&&bearingTouches(p,box))return Verdict.CONFLICT;
+                        &&box.maxY()<p.getY()&&bearingTouches(p,box,sampler))return Verdict.CONFLICT;
                 }
                 var o=i.origin();int x0=Math.max(o.getX(),box.minX()),x1=Math.min(o.getX()+143,box.maxX());
                 int z0=Math.max(o.getZ(),box.minZ()),z1=Math.min(o.getZ()+143,box.maxZ());
@@ -238,20 +283,22 @@ public final class LostVillageProductionStructure extends Structure {
                     int lower=o.getY()+low,upper=o.getY()+high+3;
                     if(box.maxY()>=lower){
                         if(box.minY()<=upper){coreConflict=true;return Verdict.CONFLICT;}
-                        int natural=c.chunkGenerator().getBaseHeight(wx,wz,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
+                        int natural=terrain.height(wx,wz);
                         if(box.minY()<=natural){coreConflict=true;return Verdict.CONFLICT;}
-                    }else if(bearingTouches(new BlockPos(wx,lower,wz),box)){coreConflict=true;return Verdict.CONFLICT;}
+                    }else if(bearingTouches(new BlockPos(wx,lower,wz),box,sampler)){coreConflict=true;return Verdict.CONFLICT;}
                 }
                 return Verdict.CLEAR;
             }catch(Exception invalid){return Verdict.UNKNOWN;}
         }
-        boolean bearingTouches(BlockPos p,BoundingBox box){
-            var col=c.chunkGenerator().getBaseColumn(p.getX(),p.getZ(),c.heightAccessor(),c.randomState());
-            for(int y=p.getY()-1;y>=c.heightAccessor().getMinBuildHeight();y--){
-                var q=p.atY(y);if(box.isInside(q))return true;
-                if(BadlandsProductionPiece.stable(col.getBlock(y),q))return false;
-            }
-            return false;
+        boolean bearingTouches(BlockPos p,BoundingBox box,NativeFootingSampler sampler){
+            int min=c.heightAccessor().getMinBuildHeight();
+            if(p.getX()<box.minX()||p.getX()>box.maxX()||p.getZ()<box.minZ()||p.getZ()>box.maxZ()
+                    ||box.maxY()<min||box.minY()>=p.getY()||p.getY()<=min)return false;
+            // The original loop checks box membership BEFORE testing the first
+            // stable contact. Guard that first bearing cell too; if no stable
+            // contact exists, the guarded interval reaches the actual world floor.
+            int guardedBottom=Math.max(min,terrain.bearingBottom(p,sampler)-1);
+            return Math.max(guardedBottom,box.minY())<=Math.min(p.getY()-1,box.maxY());
         }
     }
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
