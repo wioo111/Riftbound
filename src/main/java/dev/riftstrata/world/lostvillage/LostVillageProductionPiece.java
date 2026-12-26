@@ -121,11 +121,11 @@ public final class LostVillageProductionPiece extends StructurePiece {
     /** Only the actual fresh source typed AIR cut may remove a vanilla
      * natural patch pumpkin on grass. Never extend the general geology,
      * footing, approach, or late repair whitelist to this plant. */
-    private static boolean preflightTyped(ChunkAccess supplied,BlockPos w,BlockState target,List<BoundingBox> foreign,
+    private static boolean preflightTyped(ChunkAccess supplied,BlockPos w,BlockState target,boolean originalSourceAir,List<BoundingBox> foreign,
                                            Map<BlockPos,NaturalPumpkin> naturalPumpkins){
         if(preflight(supplied,w,target,foreign))return true;
         if(supplied.getClass()!=ProtoChunk.class||supplied.getStatus()!=ChunkStatus.CARVERS
-            ||supplied.isUpgrading()||supplied.isOldNoiseGeneration()||!target.isAir()
+            ||supplied.isUpgrading()||supplied.isOldNoiseGeneration()||!originalSourceAir||!target.isAir()
             ||protectedCell(supplied,w,foreign)||protectedCell(supplied,w.below(),foreign))return false;
         var old=supplied.getBlockState(w);var below=supplied.getBlockState(w.below());
         if(!old.equals(Blocks.PUMPKIN.defaultBlockState())||!below.is(Blocks.GRASS_BLOCK))return false;
@@ -178,7 +178,8 @@ public final class LostVillageProductionPiece extends StructurePiece {
             for(int wy=footing+1;wy<bottom.getY();wy++)if(!writable.isInside(bottom.atY(wy))||!preflight(supplied,bottom.atY(wy),STRATUM,foreign)){hold(c,instance,"foundation conflict "+bottom.atY(wy));return false;}
             for(int y=lower;y<=upper;y++){
                 var q=instance.world(new BlockPos(x,y,z));var target=y<64?states[tile.state(x,y,z)]:AIR;
-                if(!writable.isInside(q)||!preflightTyped(supplied,q,target,foreign,naturalPumpkins)){hold(c,instance,"typed conflict "+q+" "+supplied.getBlockState(q));return false;}
+                boolean originalSourceAir=y<LostVillageProductionSource.HEIGHT&&tile.state(x,y,z)==0;
+                if(!writable.isInside(q)||!preflightTyped(supplied,q,target,originalSourceAir,foreign,naturalPumpkins)){hold(c,instance,"typed conflict "+q+" "+supplied.getBlockState(q));return false;}
             }
             columns.add(new Column(x,z,lower,upper,footing));footings.put(bottom,footing);
         }
