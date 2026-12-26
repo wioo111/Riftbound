@@ -65,13 +65,22 @@ public final class MarineAdaptivePiece extends PoolElementStructurePiece {
         catch(RuntimeException unavailable){return NativeStructureProtection.Verdict.UNKNOWN;}
     }
     public static NativeStructureProtection.Verdict stock(Structure.GenerationContext c,NativeStructureProtection.Survey survey,List<MarineAdaptivePiece> pieces){
+        return stock(c,survey,pieces,false);
+    }
+    /** Only the complete city currently has the rigid co-existence profiles.
+     * Other marine families retain their previous actual reservation relation
+     * until independently revalidated with the mobile-stock protection. */
+    public static NativeStructureProtection.Verdict stockCity(Structure.GenerationContext c,NativeStructureProtection.Survey survey,List<MarineAdaptivePiece> pieces){
+        return stock(c,survey,pieces,true);
+    }
+    private static NativeStructureProtection.Verdict stock(Structure.GenerationContext c,NativeStructureProtection.Survey survey,List<MarineAdaptivePiece> pieces,boolean city){
         var boxes=pieces.stream().map(MarineAdaptivePiece::getBoundingBox).toList();var search=BoundingBox.encapsulatingBoxes(boxes).orElseThrow();
         // Vanilla exact first-valid generated boxes, never proximity alone.
         // A large underwater site and its adapted high return may enter genuine coastal land.
         // The stock native start and the precise writer relation decide, never biome proximity.
         for(var pair:new String[][]{{"minecraft:ocean_monuments","4"},{"minecraft:shipwrecks","4"},{"minecraft:ocean_ruins","4"},{"minecraft:ruined_portals","4"},{"minecraft:buried_treasures","1"},{"minecraft:mineshafts","8"},{"minecraft:strongholds","8"},
             {"minecraft:villages","9"},{"minecraft:pillager_outposts","8"},{"minecraft:desert_pyramids","8"},{"minecraft:jungle_temples","8"},{"minecraft:swamp_huts","8"},{"minecraft:igloos","8"},{"minecraft:trail_ruins","8"},{"minecraft:ancient_cities","8"},{"minecraft:woodland_mansions","8"}}){
-            var v=survey.checkStock(pair[0],search,Integer.parseInt(pair[1]),box->relation(c,pieces,box));if(v!=NativeStructureProtection.Verdict.CLEAR)return v;
+            var v=city?survey.checkMarineStock(pair[0],search,Integer.parseInt(pair[1]),box->relation(c,pieces,box)):survey.checkStock(pair[0],search,Integer.parseInt(pair[1]),box->relation(c,pieces,box));if(v!=NativeStructureProtection.Verdict.CLEAR)return v;
         }
         return NativeStructureProtection.Verdict.CLEAR;
     }

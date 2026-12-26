@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /** A visible buoy is not an open entrance. Verify surface access, distinct down/up lanes, and the first breathable chamber.
  * Every test reads fully resident blocks in native completed clips, without requesting a neighbor. */
@@ -21,7 +22,7 @@ final class MarineEntranceRoute {
         return new MarineEntranceRoute(level,st,p).open(origin);
     }
     @Nullable private BlockPos open(BlockPos origin){
-        if(p.role()!=MarineAdaptivePiece.Role.ROOT||p.getRotation()!=Rotation.NONE)return null;
+        if(p.role()!=MarineAdaptivePiece.Role.ROOT||!MarineAdaptivePiece.completeAbyss(st))return null;
         var r=this;int top=p.upperTop()-p.getPosition().getY();
         if(top<48||top>383)return null; // same hard bound as the native ROOT layout; never search above its own surface
         var mark=r.at(4,top,8);if(Wayfinding.horizontalDistance(mark,origin)>80L*80L)return null;
@@ -56,8 +57,8 @@ final class MarineEntranceRoute {
         var actor=viewer.blockPosition();var r=new MarineEntranceRoute(level,st,p);
         var mark=r.open(actor);if(mark==null||!mark.equals(door))return null;
         int top=p.upperTop()-p.getPosition().getY();
-        var a=actor.subtract(p.getPosition());int x=a.getX(),y=a.getY(),z=a.getZ();
-        var eye=BlockPos.containing(viewer.getEyePosition()).subtract(p.getPosition());
+        var a=r.local(actor);int x=a.getX(),y=a.getY(),z=a.getZ();
+        var eye=r.local(BlockPos.containing(viewer.getEyePosition()));
         // Feet often remain in water at y39 before the eyes reach the y40 air pocket.
         if(x==4&&z==13&&y>=39&&y<=41&&eye.getX()==4&&eye.getZ()==13
                 &&eye.getY()>=40&&r.air(eye.getX(),eye.getY(),eye.getZ())){
@@ -117,7 +118,11 @@ final class MarineEntranceRoute {
                 &&floor.isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE,q)
                 &&air(x,y,z)&&air(x,y+1,z);
     }
-    private BlockPos at(int x,int y,int z){return p.getPosition().offset(x,y,z);}
+    private BlockPos at(int x,int y,int z){return p.getPosition().offset(StructureTemplate.transform(new BlockPos(x,y,z),Mirror.NONE,p.getRotation(),BlockPos.ZERO));}
+    private BlockPos local(BlockPos world){
+        var inverse=switch(p.getRotation()){case NONE->Rotation.NONE;case CLOCKWISE_90->Rotation.COUNTERCLOCKWISE_90;case CLOCKWISE_180->Rotation.CLOCKWISE_180;case COUNTERCLOCKWISE_90->Rotation.CLOCKWISE_90;};
+        return StructureTemplate.transform(world.subtract(p.getPosition()),Mirror.NONE,inverse,BlockPos.ZERO);
+    }
     @Nullable private BlockState get(int x,int y,int z){
         var a=at(x,y,z);if(level.isOutsideBuildHeight(a)||!level.getWorldBorder().isWithinBounds(a))return null;
         int cx=a.getX()>>4,cz=a.getZ()>>4;long k=net.minecraft.world.level.ChunkPos.asLong(cx,cz);

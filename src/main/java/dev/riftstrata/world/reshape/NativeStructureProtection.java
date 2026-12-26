@@ -20,10 +20,10 @@ import net.minecraft.world.level.levelgen.structure.placement.*;
 public final class NativeStructureProtection {
     private NativeStructureProtection(){}
     public enum Verdict { CLEAR, CONFLICT, UNKNOWN }
-    public record Start(Verdict verdict,List<BoundingBox> boxes) {
+    public record Start(Verdict verdict,List<BoundingBox> boxes,boolean relocatedOcean) {
         public Start { boxes=List.copyOf(boxes); }
-        public static Start empty(){return new Start(Verdict.CLEAR,List.of());}
-        public static Start unknown(){return new Start(Verdict.UNKNOWN,List.of());}
+        public static Start empty(){return new Start(Verdict.CLEAR,List.of(),false);}
+        public static Start unknown(){return new Start(Verdict.UNKNOWN,List.of(),false);}
     }
     public static List<StructureSet.StructureSelectionEntry> nativeMemberOrder(StructureSet set,long seed,ChunkPos root){
         var remaining=new ArrayList<>(set.structures());
@@ -229,7 +229,19 @@ public final class NativeStructureProtection {
                             c.structureTemplateManager(),c.seed(),root,0,c.heightAccessor(),other.biomes()::contains);
                     if(!start.isValid())continue; // only failure permits native fallback
                     var boxes=start.getPieces().stream().map(StructurePiece::getBoundingBox).toList();
-                    return boxes.isEmpty()?Start.unknown():new Start(Verdict.CLEAR,boxes);
+                    // Ocean ruins and shipwrecks are the exact stock native
+                    // templates whose Y is changed by postProcess using live
+                    // terrain. Their immutable native template XZ bounds are
+                    // valid here, but the initial Y (ruins start at 90) is not.
+                    String id=key.get().location().toString();
+                    boolean ruin=(id.equals("minecraft:ocean_ruin_warm")||id.equals("minecraft:ocean_ruin_cold"))
+                        &&other.getClass()==net.minecraft.world.level.levelgen.structure.structures.OceanRuinStructure.class;
+                    boolean ship=(id.equals("minecraft:shipwreck")||id.equals("minecraft:shipwreck_beached"))
+                        &&other.getClass()==net.minecraft.world.level.levelgen.structure.structures.ShipwreckStructure.class;
+                    String cls=ruin?"net.minecraft.world.level.levelgen.structure.structures.OceanRuinPieces$OceanRuinPiece":
+                        ship?"net.minecraft.world.level.levelgen.structure.structures.ShipwreckPieces$ShipwreckPiece":"";
+                    boolean relocated=(ruin||ship)&&start.getPieces().stream().allMatch(piece->piece.getClass().getName().equals(cls));
+                    return boxes.isEmpty()?Start.unknown():new Start(Verdict.CLEAR,boxes,relocated);
                 }
                 return Start.empty();
             }catch(RuntimeException unavailable){return Start.unknown();}
@@ -257,6 +269,17 @@ public final class NativeStructureProtection {
             return List.copyOf(result);
         }
         public Verdict checkStock(String id,BoundingBox search,int reach,Function<BoundingBox,Verdict> relation){
+            return checkStock(id,search,reach,relation,false);
+        }
+        /** A marine writer must conservatively avoid the genuine exact
+         * horizontal native template footprint of those two mobile stock
+         * families: later native feature placement determines their final Y.
+         * Ordinary stationary stock and other callers retain the exact 3D
+         * detached relation. Never broaden a guessed/unsupported stock class. */
+        public Verdict checkMarineStock(String id,BoundingBox search,int reach,Function<BoundingBox,Verdict> relation){
+            return checkStock(id,search,reach,relation,id.equals("minecraft:ocean_ruins")||id.equals("minecraft:shipwrecks"));
+        }
+        private Verdict checkStock(String id,BoundingBox search,int reach,Function<BoundingBox,Verdict> relation,boolean mobileOcean){
             var key=new ResourceLocation(id);
             if(!key.getNamespace().equals("minecraft"))return Verdict.UNKNOWN;
             try{
@@ -269,8 +292,13 @@ public final class NativeStructureProtection {
                     var k=new Key(key,root.toLong());var start=memo.starts.get(k);
                     if(start==null){start=stock(set,root);if(start.verdict()!=Verdict.UNKNOWN)memo.starts.put(k,start);}
                     if(start.verdict()!=Verdict.CLEAR)return start.verdict();
+                    if(mobileOcean&&!start.boxes().isEmpty()&&!start.relocatedOcean())return Verdict.UNKNOWN;
                     for(var box:start.boxes()){
-                        var result=Objects.requireNonNull(relation.apply(box));
+                        // Reservation only: no vertical piece extent or terrain
+                        // write is expanded. Exact XZ catches all possible
+                        // relocated authored/return/footing intersections.
+                        var prospective=mobileOcean?new BoundingBox(box.minX(),c.heightAccessor().getMinBuildHeight(),box.minZ(),box.maxX(),c.heightAccessor().getMaxBuildHeight()-1,box.maxZ()):box;
+                        var result=Objects.requireNonNull(relation.apply(prospective));
                         if(result!=Verdict.CLEAR)return result;
                     }
                 }
