@@ -427,6 +427,26 @@ def spawn_resources(identifier,target=DATA):
             "type":"forge:add_spawns","biomes":f"#riftstrata:{tag}",
             "spawners":{"type":"riftstrata:wraith","weight":w,"minCount":min_count,"maxCount":max_count}})
 
+def entity_loot(identifier):
+    guaranteed = "minecraft:" + {"wendigo": "bone", "wraith": "string", "coffin_revenant": "bone", "werewolf": "leather", "mimic": "rotten_flesh", "night_hag": "string", "drowner": "rotten_flesh", "shriek_wraith": "string"}[identifier]
+    item="minecraft:string" if identifier in {"wraith","night_hag","shriek_wraith"} else "minecraft:bone" if identifier in {"wendigo","coffin_revenant"} else "minecraft:rotten_flesh"
+    loot = {"type":"minecraft:entity","pools":[
+        {"rolls":1,"entries":[{"type":"minecraft:item","name":guaranteed}],"conditions":[{"condition":"minecraft:killed_by_player"}]},
+        {"rolls":1,"entries":[{"type":"minecraft:item","name":item}],"conditions":[
+            {"condition":"minecraft:killed_by_player"},
+            {"condition":"minecraft:random_chance_with_looting","chance":.25,"looting_multiplier":.075}]}]}
+    bonus = {"night_hag": ("riftstrata_334_hag_silverlight_material", "minecraft:glowstone_dust"),
+             "mimic": ("riftstrata_334_mimic_magic_fragment", "minecraft:amethyst_shard")}.get(identifier)
+    if bonus is not None:
+        pool_name, reward = bonus
+        loot["pools"].append({"name": pool_name, "rolls": 1,
+            "entries": [{"type": "minecraft:item", "name": reward,
+                         "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]}],
+            "conditions": [{"condition": "minecraft:killed_by_player"},
+                           {"condition": "minecraft:random_chance", "chance": .25}]})
+    return loot
+
+
 def generate(with_audio=False):
     en,zh,sounds={},{},{}
     for identifier,(english,chinese,palette,frequency,style,height,windup,action_en,action_zh) in MODELS.items():
@@ -442,13 +462,7 @@ def generate(with_audio=False):
         if identifier=="mimic":
             mimic_immersion.fragments()
             if with_audio: mimic_immersion.audio()
-        guaranteed = "minecraft:" + {"wendigo": "bone", "wraith": "string", "coffin_revenant": "bone", "werewolf": "leather", "mimic": "rotten_flesh", "night_hag": "string", "drowner": "rotten_flesh", "shriek_wraith": "string"}[identifier]
-        item="minecraft:string" if identifier in {"wraith","night_hag","shriek_wraith"} else "minecraft:bone" if identifier in {"wendigo","coffin_revenant"} else "minecraft:rotten_flesh"
-        dump(DATA / f"loot_tables/entities/{identifier}.json", {"type":"minecraft:entity","pools":[
-            {"rolls":1,"entries":[{"type":"minecraft:item","name":guaranteed}],"conditions":[{"condition":"minecraft:killed_by_player"}]},
-            {"rolls":1,"entries":[{"type":"minecraft:item","name":item}],"conditions":[
-                {"condition":"minecraft:killed_by_player"},
-                {"condition":"minecraft:random_chance_with_looting","chance":.25,"looting_multiplier":.075}]}]})
+        dump(DATA / f"loot_tables/entities/{identifier}.json", entity_loot(identifier))
         spawn_resources(identifier)
     from immersion_drowner import generate as drowner
     drowner.generate(); drowner.fragments()

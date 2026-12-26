@@ -14,6 +14,35 @@
           "condition": "minecraft:killed_by_player"
         }
       ]
+    },
+    {
+      "name": "riftstrata_334_sentinel_piercing",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "riftstrata:armor_piercing_arrow",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.3333333333333333
+        }
+      ]
     }
   ]
 }

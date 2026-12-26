@@ -33,6 +33,25 @@
           "looting_multiplier": 0.08
         }
       ]
+    },
+    {
+      "name": "riftstrata_334_prisoner_repair",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.25
+        }
+      ]
     }
   ]
 }
