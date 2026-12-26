@@ -7,6 +7,7 @@ from collections import deque,Counter
 import argparse,gzip,hashlib,json,re,sys,subprocess
 import numpy as np
 from check_badlands_adaptive_approach import geometry
+from badlands_kitchen_door_overlay import apply,DOORS
 R=Path(__file__).resolve().parents[1]
 A=R/'art/world/badlands';O=R/'src/main/resources/data/riftstrata/badlands_production'
 sha=lambda b:hashlib.sha256(b).hexdigest()
@@ -14,10 +15,11 @@ def file_sha(p):return sha(p.read_bytes())
 def write_new(p,data):
     p=Path(p).resolve();assert not p.exists();p.parent.mkdir(parents=True,exist_ok=True)
     with p.open('xb')as f:f.write(data)
-M=json.loads((O/'source-manifest.json').read_text());raw=(A/'grid.bin').read_bytes()
+M=json.loads((O/'source-manifest.json').read_text());raw,pal_bytes,overlay=apply((A/'grid.bin').read_bytes(),(A/'palette.txt').read_bytes());assert all(M[k]==v for k,v in overlay.items())
 assert sha(raw)==M['gridSHA'] and sha((O/'integration.json').read_bytes())==M['integrationSHA']
 v=np.frombuffer(raw,dtype='<u2').reshape(224,224,112)
-p=(O/'palette.txt').read_text().splitlines();assert file_sha(O/'palette.txt')==M['paletteSHA']
+p=(O/'palette.txt').read_text().splitlines();assert file_sha(O/'palette.txt')==M['paletteSHA'] and (O/'palette.txt').read_bytes()==pal_bytes
+assert {tuple(map(int,(x,y,z))):p[int(v[x,z,y])]for x,z,y in np.argwhere(np.isin(v,[p.index(d)for d in DOORS.values()]))}==DOORS
 mask_raw=gzip.decompress((O/'column-mask.bin.gz').read_bytes());assert sha(mask_raw)==M['columnMaskSHA']
 mask=np.frombuffer(mask_raw,dtype='uint8').reshape(224,224,2)
 J=json.loads((O/'integration.json').read_text())
@@ -26,10 +28,19 @@ def name(x,y,z):
     q=p[int(v[x,z,y])].split(':',1)[0]
     return 'minecraft:'+('skeleton_skull'if q=='wither_skeleton_skull'else q)
 def isair(n):
-    return n=='air'or n.startswith(('ladder','rail','powered_rail','iron_door','red_carpet','stone_pressure_plate','dead_bush','spruce_pressure_plate','tripwire','lever','light_weighted_pressure_plate'))
+    return n in DOORS.values()or n=='air'or n.startswith(('ladder','rail','powered_rail','iron_door','red_carpet','stone_pressure_plate','dead_bush','spruce_pressure_plate','tripwire','lever','light_weighted_pressure_plate'))
 def issolid(n):
-    return not isair(n)and not any(s in n for s in ('_fence','_wall','_trapdoor','_pane','_bars','chest','slab','bed:','chain','lantern','water','brewing','cactus','magma','torch','pot','campfire','bell','candle','skull','cobweb'))
+    return not isair(n)and not n.startswith('spruce_door:')and not any(s in n for s in ('_fence','_wall','_trapdoor','_pane','_bars','chest','slab','bed:','chain','lantern','water','brewing','cactus','magma','torch','pot','campfire','bell','candle','skull','cobweb'))
+assert all(isair(s)and not isair(s.replace('open=true','open=false')) and not issolid(s.replace('open=true','open=false'))for s in DOORS.values())
 air=np.array(list(map(isair,p)))[v];floor=np.array(list(map(issolid,p)))[v]
+# Existing route graph is provably identical for the production overlay's
+# initial open pose only; the native close/open test is still separate.
+art_v=np.frombuffer((A/'grid.bin').read_bytes(),dtype='<u2').reshape(224,224,112)
+art_p=(A/'palette.txt').read_text().splitlines()
+assert np.array_equal(air,np.array(list(map(isair,art_p)))[art_v])
+assert np.array_equal(floor,np.array(list(map(issolid,art_p)))[art_v])
+assert np.count_nonzero(v!=art_v)==4
+del art_v,art_p
 walk=floor&np.roll(air,-1,2)&np.roll(air,-2,2)
 def g(x,z,y):return p[int(v[x,z,y])]
 def valid(q):

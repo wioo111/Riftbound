@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import hashlib,json,gzip,struct,sys,array
+from badlands_kitchen_door_overlay import apply,BASE_SOLIDS,DOORS
 R=Path(__file__).resolve().parents[1]; A=R/'art/world/badlands'; O=R/'src/main/resources/data/riftstrata/badlands_production'
 sha=lambda b:hashlib.sha256(b).hexdigest()
 manifest={n:h for h,n in (line.split('  ',1) for line in (A/'SNAPSHOT.sha256').read_text().splitlines())}
 for name in ('grid.bin','palette.txt'):
  assert sha((A/name).read_bytes())==manifest[name],name
-index=json.loads((A/'integration.json').read_text()); palette=(A/'palette.txt').read_text().splitlines(); assert palette[0]=='air' and len(palette)<65536
-raw=(A/'grid.bin').read_bytes(); assert len(raw)==224*224*112*2 and index['size']==[224,112,224]
+index=json.loads((A/'integration.json').read_text()); raw,production_palette,overlay=apply((A/'grid.bin').read_bytes(),(A/'palette.txt').read_bytes())
+palette=production_palette.decode().splitlines();assert palette[0]=='air' and len(palette)<65536
+assert len(raw)==224*224*112*2 and index['size']==[224,112,224]
 assert len(index['parts'])==127 and sum(len(v)-1 for v in index['route_support_blocks'].values())==102 and len(index['containers'])==26
 assert len(index['route_support_blocks'])==24 and len(index['areas'])==14
 out={}; coverage=bytearray(len(raw)); occupied=0
@@ -24,11 +26,11 @@ for i,p in enumerate(index['parts']):
  count=sum(v!=0 for (v,) in struct.iter_unpack('<H',data)); assert count>0; occupied+=count
  out[name]=gzip.compress(bytes(data),compresslevel=9,mtime=0)
  assert gzip.decompress(out[name])==data
-assert occupied==2361490
+assert occupied==BASE_SOLIDS+len(DOORS)
 assert all(flag or raw[i]==0 for i,flag in enumerate(coverage)), 'omitted nonzero source byte'
 rows=['# order\tx\ty\tz\tdx\tdy\tdz']
 rows += ['\t'.join(map(str,[p['order'],*p['origin'],*p['size']])) for p in index['parts']]
-out['parts.tsv']=('\n'.join(rows)+'\n').encode(); out['palette.txt']=(A/'palette.txt').read_bytes(); out['integration.json']=(A/'integration.json').read_bytes()
+out['parts.tsv']=('\n'.join(rows)+'\n').encode(); out['palette.txt']=production_palette; out['integration.json']=(A/'integration.json').read_bytes()
 # Only trim basal geologic mass hidden on every side in the exact authored grid.
 # The first exposed side/cavity, all non-geology and four original top courses remain.
 grid=array.array('H'); grid.frombytes(raw)
@@ -62,7 +64,7 @@ for x in range(224):
   mask+=bytes((low,high));trimmed+=low;columns+=1
 assert len(mask)==224*224*2 and columns>0
 out['column-mask.bin.gz']=gzip.compress(mask,9,mtime=0)
-out['source-manifest.json']=(json.dumps({'gridSHA':sha(raw),'paletteSHA':sha(out['palette.txt']),'integrationSHA':sha(out['integration.json']),'sourceSolids':occupied,'visibleOrTypedSolids':occupied-trimmed,'hiddenBasalSolidRows':trimmed,'columns':columns,'columnMaskSHA':sha(mask),'parts':127,'partsSHA':{n:sha(v) for n,v in out.items() if n.startswith('parts/')}},sort_keys=True,indent=2)+'\n').encode()
+out['source-manifest.json']=(json.dumps({**overlay,'gridSHA':sha(raw),'paletteSHA':sha(out['palette.txt']),'integrationSHA':sha(out['integration.json']),'sourceSolids':occupied,'visibleOrTypedSolids':occupied-trimmed,'hiddenBasalSolidRows':trimmed,'columns':columns,'columnMaskSHA':sha(mask),'parts':127,'partsSHA':{n:sha(v) for n,v in out.items() if n.startswith('parts/')}},sort_keys=True,indent=2)+'\n').encode()
 check='--check' in sys.argv
 for name,data in out.items():
  p=O/name

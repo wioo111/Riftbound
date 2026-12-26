@@ -205,3 +205,7 @@ skeleton_skull:rotation=4
 candle:candles=2,lit=true
 lever:face=floor,facing=east
 light_weighted_pressure_plate
+spruce_door:facing=west,half=lower,hinge=right,open=true,powered=false
+spruce_door:facing=west,half=upper,hinge=right,open=true,powered=false
+spruce_door:facing=west,half=lower,hinge=left,open=true,powered=false
+spruce_door:facing=west,half=upper,hinge=left,open=true,powered=false

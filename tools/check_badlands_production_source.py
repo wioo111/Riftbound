@@ -8,9 +8,15 @@ A=R/'art/world/badlands'; O=R/'src/main/resources/data/riftstrata/badlands_produ
 source=(A/'grid.bin').read_bytes(); original=json.loads((A/'integration.json').read_text())
 manifest=json.loads((O/'source-manifest.json').read_text())
 sha=lambda b:hashlib.sha256(b).hexdigest()
-assert manifest['gridSHA']==sha(source) and manifest['integrationSHA']==sha((A/'integration.json').read_bytes())
+assert manifest['artGridSHA']==sha(source)=='18bae6361712ba973602e7cc36f1fea9be4f630f14c2be110b0f4ac3f37b65b6'
+assert manifest['artPaletteSHA']==sha((A/'palette.txt').read_bytes())=='4555d97c5ed7580638ae7a2b3a5e5d925f0a1a6d7dc8a752e4631b58d5135b84'
+assert manifest['integrationSHA']==sha((A/'integration.json').read_bytes())
 assert (O/'integration.json').read_bytes()==(A/'integration.json').read_bytes()
-assert (O/'palette.txt').read_bytes()==(A/'palette.txt').read_bytes()
+doors={(78,y,z):f'spruce_door:facing=west,half={half},hinge={hinge},open=true,powered=false'
+       for z,hinge in ((102,'right'),(103,'left')) for y,half in ((35,'lower'),(36,'upper'))}
+old_palette=(A/'palette.txt').read_bytes()
+assert (O/'palette.txt').read_bytes()==old_palette+('\n'.join(doors.values())+'\n').encode()
+assert manifest['productionOverlay']==[dict(position=list(q),before='air',after=s)for q,s in doors.items()]
 palette=(O/'palette.txt').read_text().splitlines()
 restored=bytearray(len(source)); coverage=bytearray(len(source)); exact_solids=0
 rows=(O/'parts.tsv').read_text().splitlines()[1:]
@@ -27,7 +33,16 @@ for i,row in enumerate(rows):
             a=((xx*224+zz)*112+y)*2;b=a+dy*2
             assert not any(coverage[a:b]);coverage[a:b]=b'\1'*(dy*2)
             restored[a:b]=data[k:k+dy*2];k+=dy*2
-assert restored==source and exact_solids==2361490
+old_ids=struct.iter_unpack('<H',source);new_ids=struct.iter_unpack('<H',restored)
+changes={}
+for i,((a,),(b,)) in enumerate(zip(old_ids,new_ids)):
+    if a!=b:
+        x,r=divmod(i,224*112);z,y=divmod(r,112)
+        assert a==0 and palette[b]==doors[(x,y,z)]
+        changes[x,y,z]=palette[b]
+assert changes==doors and exact_solids==2361494 and manifest['sourceSolids']==2361494
+assert manifest['gridSHA']==sha(restored) and manifest['paletteSHA']==sha((O/'palette.txt').read_bytes())
+source=bytes(restored)
 v=array.array('H');v.frombytes(source)
 if sys.byteorder!='little':v.byteswap()
 mask=gzip.decompress((O/'column-mask.bin.gz').read_bytes());assert len(mask)==224*224*2 and sha(mask)==manifest['columnMaskSHA']
@@ -48,7 +63,16 @@ for x in range(224):
         assert all(at(nx,y,nz) for nx,nz in ((x-1,z),(x+1,z),(x,z-1),(x,z+1)))
         if y>0:assert at(x,y-1,z)
         trimmed+=1
-assert trimmed==manifest['hiddenBasalSolidRows'] and exact_solids-trimmed==manifest['visibleOrTypedSolids']
+assert trimmed==manifest['hiddenBasalSolidRows']==2019931 and exact_solids-trimmed==manifest['visibleOrTypedSolids']==341563
+assert sum(hi-lo+1 for lo,hi in zip(mask[::2],mask[1::2]))==424510
+# The four original AIR cells become open typed door states, not a broader
+# obstacle approximation. Same X/Z vertical halves remain adjacent in all turns.
+for turn in range(4):
+    r=lambda x,z:((x,z),(223-z,x),(223-x,223-z),(z,223-x))[turn]
+    a,b=r(78,102),r(78,103)
+    assert sum(abs(i-j)for i,j in zip(a,b))==1
+    assert all(band(78,z)[0]<=35<36<=band(78,z)[1]for z in(102,103))
+assert all(palette[at(78,37,z)]=='air' for z in(102,103))
 for name,points in original['route_support_blocks'].items():
  for x,y,z in points:
     low,high=band(x,z); assert low<=y<=high, (name,(x,y,z),low,high)
@@ -78,6 +102,6 @@ for k in range(4):
                 a,b=rot(x,z,k); assert -8<=(a-112)//16<=8 and -8<=(b-112)//16<=8
 forbidden=[(k,rot(70,255,k)) for k in (1,2)]
 assert all(any((q-112)//16==-9 for q in p)for _,p in forbidden)
-print('SOURCE_STATIC exact 127 parts; 2361490 raw solids; visible/typed',exact_solids-trimmed,'hidden geology',trimmed,
+print('SOURCE_STATIC exact 127 parts; 2361494 production solids (2361490 immutable art +4 doors); visible/typed',exact_solids-trimmed,'hidden geology',trimmed,
       '; 24 groups/102 route segments, 26 caches, 21 encounter feet, 14 edits; 4 rotations/native +/-8 bounds')
 print('Native behavior, original authored routes, actual local support, protected old/stock interaction and cold survival remain to be tested.')

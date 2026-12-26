@@ -1,10 +1,12 @@
 {
+  "artGridSHA": "18bae6361712ba973602e7cc36f1fea9be4f630f14c2be110b0f4ac3f37b65b6",
+  "artPaletteSHA": "4555d97c5ed7580638ae7a2b3a5e5d925f0a1a6d7dc8a752e4631b58d5135b84",
   "columnMaskSHA": "9d3f8d551e8c7859a57944ba6960831e9f14dbda46ae19422cdcff2611883d86",
   "columns": 50176,
-  "gridSHA": "18bae6361712ba973602e7cc36f1fea9be4f630f14c2be110b0f4ac3f37b65b6",
+  "gridSHA": "4900098ed828faebf8584532f8633bbe35c1d9696ba055509166a1ec4f612bc5",
   "hiddenBasalSolidRows": 2019931,
   "integrationSHA": "2159a78cb244ff6f635ff3f674738d9d2d2846f7c0c6eb2c40b6248307de257d",
-  "paletteSHA": "4555d97c5ed7580638ae7a2b3a5e5d925f0a1a6d7dc8a752e4631b58d5135b84",
+  "paletteSHA": "b8bf80a4042d17260dc7690974e871977f9aaefade7ec1cbff3bb2be6ec0fc57",
   "parts": 127,
   "partsSHA": {
     "parts/000.bin.gz": "48cc1cc53ea812afcf478a64f0376f322266feb351e53855acd06748691d341e",
@@ -79,7 +81,7 @@
     "parts/069.bin.gz": "9ba5f79ae9a009d180e458d29783dde2069ee66f677cfc6f87ba93577a175bb0",
     "parts/070.bin.gz": "cf7123320d8d9ca8224aedb40a02163ddbb90f503975625f6327ca0c9c29be77",
     "parts/071.bin.gz": "ef461efae61df57e8bd06e90e7bc5b150c151c8e2975728003a829355fc248f7",
-    "parts/072.bin.gz": "872fe1ba716518af2f13e5d5ce74755dbb1fbbbcee47784850ab5e7ac3f809aa",
+    "parts/072.bin.gz": "0c4ae033cc07e4864905acaae91957b917785b80bae89d4aac5f0a3944385040",
     "parts/073.bin.gz": "e9a6b2df50a1a75930d1a2304db87368654254a22fbd51b609b556cf2c7ba683",
     "parts/074.bin.gz": "c1c7cbcfb0282debb31d4f43617f6373f7bc5e08dea79b2451fd7cbfcce31929",
     "parts/075.bin.gz": "1ee038a2bd18b2b2cc4252d01ee5299e46f2390c633fa27c92c06303d90888f5",
@@ -135,6 +137,44 @@
     "parts/125.bin.gz": "1a8515796fd436c77ca17a447f4693600fbf9364a8aab2c4b3366421e52c69d6",
     "parts/126.bin.gz": "1bbab44002a16d30618f89c0b688bcd7d4d7b5fab4f5a0bbf470ea5db2e500ac"
   },
-  "sourceSolids": 2361490,
-  "visibleOrTypedSolids": 341559
+  "productionOverlay": [
+    {
+      "after": "spruce_door:facing=west,half=lower,hinge=right,open=true,powered=false",
+      "before": "air",
+      "position": [
+        78,
+        35,
+        102
+      ]
+    },
+    {
+      "after": "spruce_door:facing=west,half=upper,hinge=right,open=true,powered=false",
+      "before": "air",
+      "position": [
+        78,
+        36,
+        102
+      ]
+    },
+    {
+      "after": "spruce_door:facing=west,half=lower,hinge=left,open=true,powered=false",
+      "before": "air",
+      "position": [
+        78,
+        35,
+        103
+      ]
+    },
+    {
+      "after": "spruce_door:facing=west,half=upper,hinge=left,open=true,powered=false",
+      "before": "air",
+      "position": [
+        78,
+        36,
+        103
+      ]
+    }
+  ],
+  "sourceSolids": 2361494,
+  "visibleOrTypedSolids": 341563
 }
