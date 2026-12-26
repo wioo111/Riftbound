@@ -24,7 +24,7 @@ def load(path,plan,roster,roles):
     rawDigest=digest(raw);native=raw.read_text(errors='strict');rows=[] if not jsonl.exists()else[json.loads(l)for l in jsonl.read_text().splitlines()]
     resolved=path/'native-execution.json';complete=False
     if resolved.is_file():
-        evidence=json.loads(resolved.read_text());require(evidence['rawSHA']==rawDigestand evidence['timelineSHA']==digest(jsonl)and evidence['source']==inp['source']and evidence['production']==inp['production']and evidence['observer']==inp['observer']and evidence['observed']==len(rows),'raw/native final receipt mismatch')
+        evidence=json.loads(resolved.read_text());require(evidence['rawSHA']==rawDigest and evidence['timelineSHA']==digest(jsonl)and evidence['source']==inp['source']and evidence['production']==inp['production']and evidence['observer']==inp['observer']and evidence['observed']==len(rows),'raw/native final receipt mismatch')
         require(json.loads((path/'warm-35.json').read_text())==rows,'append-only rows not exact final readback');require('HOSTILE_QA WARM_ONLY 'in native and 'HOSTILE_QA HOLD 'not in native and 'All dimensions are saved'in native,'final native shutdown not verified')
         require({row['case']['id']for row in rows}==set(inp['cohort']),'unaccounted exact final cohort');complete=True
     require(len(rows)==len({r['case']['id']for r in rows}), 'duplicate native case IDs within cohort')
