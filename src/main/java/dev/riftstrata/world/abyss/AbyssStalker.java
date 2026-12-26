@@ -46,6 +46,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public final class AbyssStalker extends WaterAnimal implements Enemy, GeoEntity {
     private static final int SWIM = 0, CIRCLE = 1, WARNING = 2, RUSH = 3, RECOVER = 4;
     private static final int WARNING_TICKS = 18, RUSH_TICKS = 10, REST_TICKS = 75;
+    private static final int CIRCLE_BASE_TICKS = 25, CIRCLE_MAX_TICKS = 45;
+    private static final double CIRCLE_MIN_PROGRESS = .005;
     private static final double BOX_EPSILON = 1.0e-7;
     private static final int MAX_SWEEP_AXIS_CELLS = 4;
     private static final int[] REFUGE_XZ = {-3, 0, 3}, REFUGE_Y = {-1, 0, 5};
@@ -228,12 +230,22 @@ public final class AbyssStalker extends WaterAnimal implements Enemy, GeoEntity 
         } else super.travel(input);
     }
 
+    /** A bounded continuation for an already advancing native side path. The
+     * original 25-tick cutoff rejected actual visible/open-water circling
+     * before arrival. Never extend stalled, reversing or unmeasurable motion. */
+    static boolean continuingCircle(int elapsed,double previousDistance,double remainingDistance){
+        return elapsed>=CIRCLE_BASE_TICKS&&elapsed<CIRCLE_MAX_TICKS
+            &&Double.isFinite(previousDistance)&&Double.isFinite(remainingDistance)
+            &&previousDistance-remainingDistance>CIRCLE_MIN_PROGRESS;
+    }
+
     private final class Hunt extends Goal {
         private Player prey;
         private Vec3 origin;
         private Vec3 side;
         private int elapsed;
         private int sinceLastClear;
+        private double lastCircleDistance;
         private long nextProbe=Long.MIN_VALUE;
         Hunt() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
 
@@ -273,6 +285,7 @@ public final class AbyssStalker extends WaterAnimal implements Enemy, GeoEntity 
             phase(CIRCLE);
             elapsed = 0;
             sinceLastClear = 0;
+            lastCircleDistance = position().distanceTo(side);
             if (!getNavigation().moveTo(side.x, side.y, side.z, 1.15)) retreat();
         }
 
@@ -295,8 +308,23 @@ public final class AbyssStalker extends WaterAnimal implements Enemy, GeoEntity 
                 }
             }
             elapsed++;
-            if (current == CIRCLE && (position().distanceToSqr(side) <= 1.0 || elapsed >= 25)) {
-                if (position().distanceToSqr(side) > 1.0 || !openWater(position()) || !openWater(prey.position())) {
+            if (current == CIRCLE) {
+                double previousDistance=lastCircleDistance;
+                lastCircleDistance=position().distanceTo(side);
+                if (!Double.isFinite(lastCircleDistance)) {retreat();return;}
+                if (lastCircleDistance>1.0) {
+                    if (elapsed<CIRCLE_BASE_TICKS) return;
+                    // Preserve the original 3.5-block side and actual swimming
+                    // path. Every extra tick must measurably approach that same
+                    // side; no stationary timer extension, no teleport, no new
+                    // search, and no circling into sealed refuges.
+                    if (!continuingCircle(elapsed,previousDistance,lastCircleDistance)
+                            || getNavigation().isDone() || !hasLineOfSight(prey)
+                            || !openWater(side) || !openWater(position()) || !openWater(prey.position())) retreat();
+                    return;
+                }
+                if (!openWater(position()) || !openWater(prey.position())
+                        || elapsed>=CIRCLE_BASE_TICKS && (!hasLineOfSight(prey)||!openWater(side))) {
                     retreat();
                     return;
                 }
