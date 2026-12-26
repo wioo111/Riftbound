@@ -245,14 +245,7 @@ public final class LostVillageProductionPiece extends StructurePiece {
         BlockPos cage=instance.world(m.markers.get("forge_cage"));
         if(new ChunkPos(cage).equals(supplied.getPos())){
             if(!(region.getBlockEntity(cage) instanceof SpawnerBlockEntity be))throw new IllegalStateException("authored cage missing "+cage);
-            var tag=new CompoundTag();tag.putShort("Delay",(short)60);tag.putShort("MinSpawnDelay",(short)100);
-            tag.putShort("MaxSpawnDelay",(short)160);tag.putShort("SpawnCount",(short)1);tag.putShort("MaxNearbyEntities",(short)1);
-            tag.putShort("RequiredPlayerRange",(short)4);tag.putShort("SpawnRange",(short)2);
-            var data=new CompoundTag();var entity=new CompoundTag();entity.putString("id","riftstrata:coffin_revenant");
-            data.put("entity",entity);tag.put("SpawnData",data);
-            be.getSpawner().load(region.getLevel(),cage,tag);
-            be.getPersistentData().putByte("RiftstrataLostForgeCage",(byte)1);be.setChanged();
-            if(!validForgeTag(be.saveWithFullMetadata()))throw new IllegalStateException("authored cage payload "+cage);
+            initializeForgeCage(be,cage);
         }
         BlockPos frame=instance.world(m.markers.get("frame"));
         if(new ChunkPos(frame).equals(supplied.getPos())){
@@ -275,6 +268,20 @@ public final class LostVillageProductionPiece extends StructurePiece {
     static boolean validArchaeologyTag(CompoundTag tag,ResourceLocation table){
         return tag.getString("id").equals("minecraft:brushable_block")
             &&tag.getString("LootTable").equals(table.toString())&&!tag.contains("item");
+    }
+    /** Native BaseSpawner.load accepts a nullable Level. Supplying the live
+     * ServerLevel while this ProtoChunk is generating triggers setNextSpawnData
+     * -> getBlockState -> synchronous wait for the same native chunk.
+     * Null uses the identical native data import without world notification. */
+    static void initializeForgeCage(SpawnerBlockEntity be,BlockPos cage){
+        var tag=new CompoundTag();tag.putShort("Delay",(short)60);tag.putShort("MinSpawnDelay",(short)100);
+        tag.putShort("MaxSpawnDelay",(short)160);tag.putShort("SpawnCount",(short)1);tag.putShort("MaxNearbyEntities",(short)1);
+        tag.putShort("RequiredPlayerRange",(short)4);tag.putShort("SpawnRange",(short)2);
+        var data=new CompoundTag();var entity=new CompoundTag();entity.putString("id","riftstrata:coffin_revenant");
+        data.put("entity",entity);tag.put("SpawnData",data);
+        be.getSpawner().load(null,cage,tag);
+        be.getPersistentData().putByte("RiftstrataLostForgeCage",(byte)1);be.setChanged();
+        if(!validForgeTag(be.saveWithFullMetadata()))throw new IllegalStateException("authored cage payload "+cage);
     }
     static boolean validForgeTag(CompoundTag tag){
         return tag.getString("id").equals("minecraft:mob_spawner")&&tag.getInt("Delay")==60
