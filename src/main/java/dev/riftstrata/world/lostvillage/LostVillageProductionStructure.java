@@ -22,6 +22,7 @@ import dev.riftstrata.world.reshape.NativeStructureProtection;
 import dev.riftstrata.world.reshape.NativeStructureProtection.Verdict;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.phys.AABB;
@@ -143,6 +144,8 @@ public final class LostVillageProductionStructure extends Structure {
         private final Long2IntOpenHashMap bearings=new Long2IntOpenHashMap();
         TerrainMemo(GenerationContext c){this.c=c;heights.defaultReturnValue(Integer.MIN_VALUE);bearings.defaultReturnValue(Integer.MIN_VALUE);}
         int height(int x,int z){
+            if(c.chunkGenerator().getClass()!=NoiseBasedChunkGenerator.class)
+                return c.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
             long key=ChunkPos.asLong(x,z);int h=heights.get(key);
             if(h==Integer.MIN_VALUE){
                 h=c.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
@@ -150,22 +153,16 @@ public final class LostVillageProductionStructure extends Structure {
             }
             return h;
         }
-        int bearingBottom(BlockPos p,NativeFootingSampler sampler){
+        OptionalInt sampledBearingBottom(BlockPos p,NativeFootingSampler sampler){
+            if(sampler==null||!sampler.available())return OptionalInt.empty();
             long key=p.asLong();boolean packed=BlockPos.of(key).equals(p);
             int bottom=packed?bearings.get(key):Integer.MIN_VALUE;
-            if(bottom!=Integer.MIN_VALUE)return bottom;
-            if(sampler!=null&&sampler.available()){
-                try{
-                    bottom=sampler.bearingBottom(p);
-                    if(packed&&bearings.size()<BEARING_CAP)bearings.put(key,bottom);
-                    return bottom;
-                }catch(RuntimeException unavailable){sampler.disable();/* Preserve exact original native column fallback. */}
-            }
-            var col=c.chunkGenerator().getBaseColumn(p.getX(),p.getZ(),c.heightAccessor(),c.randomState());
-            bottom=c.heightAccessor().getMinBuildHeight();
-            for(int y=p.getY()-1;y>=bottom;y--)if(BadlandsProductionPiece.stable(col.getBlock(y),p.atY(y))){bottom=y+1;break;}
-            if(packed&&bearings.size()<BEARING_CAP)bearings.put(key,bottom);
-            return bottom;
+            if(bottom!=Integer.MIN_VALUE)return OptionalInt.of(bottom);
+            try{
+                bottom=sampler.bearingBottom(p);
+                if(packed&&bearings.size()<BEARING_CAP)bearings.put(key,bottom);
+                return OptionalInt.of(bottom);
+            }catch(RuntimeException unavailable){sampler.disable();return OptionalInt.empty();}
         }
     }
     private static List<Candidate> candidates(GenerationContext c){return candidates(c,new TerrainMemo(c));}
@@ -292,13 +289,24 @@ public final class LostVillageProductionStructure extends Structure {
         }
         boolean bearingTouches(BlockPos p,BoundingBox box,NativeFootingSampler sampler){
             int min=c.heightAccessor().getMinBuildHeight();
-            if(p.getX()<box.minX()||p.getX()>box.maxX()||p.getZ()<box.minZ()||p.getZ()>box.maxZ()
-                    ||box.maxY()<min||box.minY()>=p.getY()||p.getY()<=min)return false;
-            // The original loop checks box membership BEFORE testing the first
-            // stable contact. Guard that first bearing cell too; if no stable
-            // contact exists, the guarded interval reaches the actual world floor.
-            int guardedBottom=Math.max(min,terrain.bearingBottom(p,sampler)-1);
-            return Math.max(guardedBottom,box.minY())<=Math.min(p.getY()-1,box.maxY());
+            var sampled=terrain.sampledBearingBottom(p,sampler);
+            if(sampled.isPresent()){
+                if(p.getX()<box.minX()||p.getX()>box.maxX()||p.getZ()<box.minZ()||p.getZ()>box.maxZ())return false;
+                // Include the first stable contact: the original checks box
+                // membership BEFORE evaluating that cell's stability.
+                int guardedBottom=Math.max(min,sampled.getAsInt()-1);
+                return Math.max(guardedBottom,box.minY())<=Math.min(p.getY()-1,box.maxY());
+            }
+            // Unsupported, disabled or failed sampler: exact historical short
+            // circuit, including protected cells before deeper state reads. Do
+            // not compute/cache a full fallback bottom: a later native error
+            // must not replace an earlier definite protected-cell conflict.
+            var col=c.chunkGenerator().getBaseColumn(p.getX(),p.getZ(),c.heightAccessor(),c.randomState());
+            for(int y=p.getY()-1;y>=min;y--){
+                var q=p.atY(y);if(box.isInside(q))return true;
+                if(BadlandsProductionPiece.stable(col.getBlock(y),q))return false;
+            }
+            return false;
         }
     }
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){

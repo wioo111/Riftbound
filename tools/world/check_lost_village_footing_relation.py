@@ -9,9 +9,13 @@ for token in ('HEIGHT_CAP=24_576,BEARING_CAP=32_768', 'BlockPos.of(key).equals(p
               'if(heights.size()<HEIGHT_CAP)heights.put(key,h)',
               'if(packed&&bearings.size()<BEARING_CAP)bearings.put(key,bottom)',
               'try(var sampler=NativeFootingSampler.open(c).orElse(null))',
-              'sampler.disable();', 'c.chunkGenerator().getBaseColumn(p.getX(),p.getZ(),c.heightAccessor(),c.randomState())',
-              'BadlandsProductionPiece.stable(col.getBlock(y),p.atY(y))',
-              'Math.max(min,terrain.bearingBottom(p,sampler)-1)',
+              'sampler.disable();return OptionalInt.empty();',
+              'if(sampler==null||!sampler.available())return OptionalInt.empty();',
+              'if(c.chunkGenerator().getClass()!=NoiseBasedChunkGenerator.class)',
+              'var q=p.atY(y);if(box.isInside(q))return true;',
+              'BadlandsProductionPiece.stable(col.getBlock(y),q)', 'c.chunkGenerator().getBaseColumn(p.getX(),p.getZ(),c.heightAccessor(),c.randomState())',
+
+              'Math.max(min,sampled.getAsInt()-1)',
               'Math.max(guardedBottom,box.minY())<=Math.min(p.getY()-1,box.maxY())',
               'if(box.isInside(p))return Verdict.CONFLICT', 'if(box.minY()<=upper){coreConflict=true;return Verdict.CONFLICT;}',
               'if(result==Verdict.UNKNOWN)return new NativePlan(result,Optional.empty()',
@@ -41,4 +45,25 @@ for min_y in (-64,0,53):
                 for inside in (False,True):
                     assert original(stable,foot,min_y,low,high,inside)==interval(stable,foot,min_y,low,high,inside),(stable,foot,min_y,low,high,inside)
                     checks+=1
-print(f'PASS {checks} interval cases; preserved first stable contact; native parity and physical timing not measured')
+# Fail-closed historical fallback: a state-read failure below or directly at a
+# confirmed protected cell must never replace that earlier CONFLICT. A failure
+# above the box remains UNKNOWN, and a prior stable contact remains CLEAR.
+class ReadFailure(Exception):pass
+def fallback(foot,min_y,lo,hi,stable,throws):
+    try:
+        for y in range(foot-1,min_y-1,-1):
+            if lo<=y<=hi:return 'CONFLICT'
+            if y==throws:raise ReadFailure
+            if y in stable:return 'CLEAR'
+        return 'CLEAR'
+    except ReadFailure:return 'UNKNOWN'
+assert fallback(10,-5,2,3,set(),1)=='CONFLICT'
+assert fallback(10,-5,2,3,set(),3)=='CONFLICT'
+assert fallback(10,-5,2,3,set(),4)=='UNKNOWN'
+assert fallback(10,-5,2,3,{5},4)=='CLEAR'
+assert fallback(10,-5,-4,-2,set(),None)=='CONFLICT'
+assert fallback(10,-5,-9,-6,set(),None)=='CLEAR'
+code=s[s.index('boolean bearingTouches('):s.index('@Override protected Optional<GenerationStub>')]
+assert code.index('if(box.isInside(q))return true;') < code.index('BadlandsProductionPiece.stable(col.getBlock(y),q)')
+assert code.count('getBaseColumn(')==1 and 'bearings.put(' not in code
+print(f'PASS {checks} interval cases plus 6 historical early-box/error fallback cases; native parity/physical timing not measured')
