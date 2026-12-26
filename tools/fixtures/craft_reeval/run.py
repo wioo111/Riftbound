@@ -17,23 +17,24 @@ def locked(path):
   try:fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
   except BlockingIOError:return True
   else:fcntl.flock(f,fcntl.LOCK_UN);return False
-def gate(qa,sole):
+def gate(qa,sole,combat=False):
  root=qa/'.local/recovery-toolchain/cloud-lanes'
  if sole:
   assert not any(locked(root/(x+'.lock'))for x in ('validation','combat'))
   assert subprocess.run(['pgrep','-x','java'],stdout=subprocess.DEVNULL).returncode==1
   return dict(mode='sole',nonPerformance=True)
- assert os.environ.get('RIFT_QA_LANE')=='validation'and os.sched_getaffinity(0)=={3,4,5,6}
+ lane='combat'if combat else 'validation';cpus=[0,1,2]if combat else [3,4,5,6]
+ assert os.environ.get('RIFT_QA_LANE')==lane and os.sched_getaffinity(0)==set(cpus)
  lock=Path(os.environ.get('RIFT_QA_LANE_LOCK',''));inp=Path(os.environ.get('RIFT_QA_LANE_INPUT',''))
- assert lock.is_file()and not lock.is_symlink()and lock.resolve()==root/'validation.lock'and locked(lock)
+ assert lock.is_file()and not lock.is_symlink()and lock.resolve()==root/(lane+'.lock')and locked(lock)
  assert inp.is_file()and not inp.is_symlink()and inp.parent.resolve()==root and re.fullmatch(r'[a-z0-9][a-z0-9-]{3,119}\.input\.json',inp.name)
  assert not inp.with_name(inp.name.replace('.input.json','.receipt.json')).exists()
  data=json.loads(inp.read_bytes())
- assert data['lane']=='validation'and data['cpu']==[3,4,5,6]and data['exclusivePerformance']is False
+ assert data['lane']==lane and data['cpu']==cpus and data['exclusivePerformance']is False
  assert data['guardDiskFloor']==5*1024**3 and data['guardDiskCushion']>=128*1024**2 and data['guardMinimumMemAvailable']>=1536*1024**2
  args=data['argv'];matches=[i for i,v in enumerate(args)if Path(v).name==Path(sys.argv[0]).name and Path(v).resolve()==Path(sys.argv[0]).resolve()]
  assert len(matches)==1 and args[matches[0]+1:]==sys.argv[1:]
- return dict(mode='validation',cpu=[3,4,5,6],allocationSHA=sha(inp),nonPerformance=True)
+ return dict(mode=lane,cpu=cpus,allocationSHA=sha(inp),nonPerformance=True)
 def available(w):return mem()>=1536*1024**2 and shutil.disk_usage(w).free>5*1024**3+128*1024**2
 def parse(log):
  rows={};counts=collections.defaultdict(collections.Counter);done=0;sites=set();holds=[];dims=set()
@@ -66,12 +67,12 @@ def cold_readback(world):
  assert set(forced)==DIMS and not any(forced.values())
  return dict(levelName=level['LevelName'],seed=options['seed'],generateStructures=False,forcedChunks=forced)
 def main():
- p=argparse.ArgumentParser(description=__doc__);g=p.add_mutually_exclusive_group(required=True);g.add_argument('--validation-lane',action='store_true');g.add_argument('--confirmed-sole-java-slot',action='store_true')
+ p=argparse.ArgumentParser(description=__doc__);g=p.add_mutually_exclusive_group(required=True);g.add_argument('--validation-lane',action='store_true');g.add_argument('--combat-lane',action='store_true',help='exact live F-allocated combat CPU lane only; non-performance controlled brush case');g.add_argument('--confirmed-sole-java-slot',action='store_true')
  for k in ('workspace','qa-checkout','official','forge','java','renamer','out'):p.add_argument('--'+k,type=Path,required=True)
  p.add_argument('--receipt-sha',required=True);p.add_argument('--port',type=int,required=True);a=p.parse_args()
  assert sys.platform.startswith('linux')
  w=a.workspace.resolve(strict=True);qa=a.qa_checkout.resolve(strict=True)
- assert qa==w/'worktrees/qa';allocation=gate(qa,a.confirmed_sole_java_slot)
+ assert qa==w/'worktrees/qa';allocation=gate(qa,a.confirmed_sole_java_slot,a.combat_lane)
  for k in ('official','forge','java','renamer'):
   q=getattr(a,k).resolve(strict=True);assert q.is_relative_to(w);setattr(a,k,q)
  o=a.out.resolve();assert o.is_relative_to(w)and o!=w and not o.exists()
