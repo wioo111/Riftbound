@@ -38,7 +38,7 @@ public final class MarineFreshSettlement {
     private static final DeferredRegister<Feature<?>> FEATURES=DeferredRegister.create(ForgeRegistries.FEATURES,"riftstrata");
     static {FEATURES.register("marine_fresh_settlement",Top::new);}
     public static void register(IEventBus bus){FEATURES.register(bus);}
-    private static final int MAX_PENDING=128,MAX_ROWS=262144,MAX_LOCAL=24576,MAX_GRAVITY_LOCAL=8192,MAX_EDITS=384,MAX_GRAVITY_EDITS=64,QUIET=80,MAX_AGE=1200;
+    private static final int MAX_PENDING=128,MAX_ROWS=262144,MAX_LOCAL=24576,MAX_GRAVITY_LOCAL=8192,MAX_EDITS=384,MAX_GRAVITY_EDITS=64,QUIET=80,MAX_AGE=1200,MAX_GRAVITY_LIFETIME=6000;
     private static final Map<LevelChunkSection,Pending> PENDING=new WeakHashMap<>();
     private static final Map<ServerLevel,ArrayDeque<Ready>> READY=new WeakHashMap<>();
     private static final Map<ServerLevel,Ready> ACTIVE=new WeakHashMap<>();
@@ -52,7 +52,16 @@ public final class MarineFreshSettlement {
     private static final class Ready {
         final Identity identity;final WeakReference<LevelChunk> chunk;final WeakReference<LevelChunkSection> section;
         final Int2ObjectOpenHashMap<BlockState> cells;final long born;final Stage stage;final Set<Owner> owners;final BitSet authored;
-        int quiet;volatile boolean canceled;
+        int quiet,activeTicks;long observedTick=Long.MIN_VALUE;volatile boolean canceled;
+        /** Count unique real world game ticks only. A queue revisit in the
+         * same END never advances quiet/active twice; any unavailable or
+         * skipped tick interrupts the actual consecutive gravity settle. */
+        void observeGravity(long now,boolean ticking){
+            if(observedTick==now){if(!ticking)quiet=0;return;}
+            if(observedTick==Long.MIN_VALUE||now!=observedTick+1||!ticking)quiet=0;
+            observedTick=now;
+            if(ticking){activeTicks++;quiet++;}
+        }
         Ready(Identity id,LevelChunk chunk,Int2ObjectOpenHashMap<BlockState> cells,long born,Stage stage,Set<Owner> owners,BitSet authored){
             identity=id;this.chunk=new WeakReference<>(chunk);section=new WeakReference<>(key(chunk));this.cells=cells;this.born=born;this.stage=stage;this.owners=owners;this.authored=authored;
         }
@@ -301,14 +310,18 @@ public final class MarineFreshSettlement {
         if(r.canceled||r.section.get()!=key(chunk)||!exact(r.identity,level,chunk)){
             invalidateReady(r);return new Step(null,false);
         }
-        if(level.getGameTime()-r.born>MAX_AGE){
-            LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD phase={} expiry tile={}",r.stage,c);
+        long now=level.getGameTime(),age=now-r.born;
+        // Preserve the original initial FULL deadline. Gravity may become
+        // resident outside simulation distance: its active budget counts real
+        // ticking time, with a separate absolute finite lifetime from load.
+        if(age<0||r.stage==Stage.NEW_CHUNK&&age>MAX_AGE||r.stage==Stage.GRAVITY&&age>MAX_GRAVITY_LIFETIME){
+            LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD phase={} expiry tile={} age={} active={} quiet={} reason={}",r.stage,c,age,r.activeTicks,r.quiet,r.stage==Stage.GRAVITY?"dormant_deadline":"initial_deadline");
             invalidateReady(r);return new Step(null,false);
         }
         var actual=level.getChunkSource().getChunkNow(c.x,c.z);
         // The load event may precede publication of the FULL future.
         // Wait finitely for this already-supplied identity, never request it.
-        if(actual==null)return new Step(r,false);
+        if(actual==null){if(r.stage==Stage.GRAVITY)r.observeGravity(now,false);return new Step(r,false);}
         if(actual!=chunk||chunk.isUpgrading()||chunk.isOldNoiseGeneration()){
             invalidateReady(r);return new Step(null,false);
         }
@@ -317,7 +330,8 @@ public final class MarineFreshSettlement {
             invalidateReady(r);return new Step(null,false);
         }
         if(r.stage==Stage.GRAVITY){
-            if(level.isPositionEntityTicking(new BlockPos(c.getMiddleBlockX(),level.getSeaLevel(),c.getMiddleBlockZ())))r.quiet++;else r.quiet=0;
+            r.observeGravity(now,level.isPositionEntityTicking(new BlockPos(c.getMiddleBlockX(),level.getSeaLevel(),c.getMiddleBlockZ())));
+            if(r.activeTicks>MAX_AGE){LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD phase=GRAVITY expiry tile={} age={} active={} quiet={} reason=active_budget",c,age,r.activeTicks,r.quiet);invalidateReady(r);return new Step(null,false);}
             if(r.quiet<QUIET)return new Step(r,false);
         }
         if(!allowed)return new Step(r,false);
@@ -329,7 +343,10 @@ public final class MarineFreshSettlement {
         if(result==Apply.HOLD||r.canceled||level.getChunkSource().getChunkNow(c.x,c.z)!=chunk||!exact(r.identity,level,chunk)){
             invalidateReady(r);return new Step(null,true);
         }
-        if(r.stage==Stage.GRAVITY)return new Step(null,true,true);
+        if(r.stage==Stage.GRAVITY){
+            LOG.info("RIFTSTRATA_MARINE_GRAVITY_READBACK tile={} age={} active={} quiet={}",c,age,r.activeTicks,r.quiet);
+            return new Step(null,true,true);
+        }
         var wet=exposed(r.cells);
         if(wet==null){
             LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD gravity mask budget tile={}",c);invalidateReady(r);return new Step(null,true);
