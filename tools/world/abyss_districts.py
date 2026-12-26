@@ -262,7 +262,7 @@ def functional_decks(b,i,core):
       if (x,h,27) not in fixed and b.blocks.get((x,h,27),((W,),None))[0][0]!='minecraft:water':write(x,h,27,S if i in(1,2) else L)
     for x in range(10,15):
      p=(x,7,27)
-     if p not in written and p not in fixed:write(x,7,27,L if x==12 else ridge_material,**({'axis':'x'} if i==3 else {}))
+     if p not in written and p not in fixed:write(x,7,27,L if x==12 else ridge_material,**({'axis':'x'} if i==3 and x!=12 else {}))
     labels=(('档案区','ARCHIVE'),('商市','MARKET'),('铸造区','FOUNDRY'),('墓窟','OSSUARY'),('中继站','RELAY'))
     sign=next((x,4,26) for x in (9,15) if (x,4,26) not in fixed and (x,4,26) not in written and b.blocks[(x,4,27)][0][0] not in ('minecraft:air','minecraft:water'))
     b.sign(*sign,[labels[i][0],labels[i][1],'上游 ↑','Swim up ↑']);_,be=b.blocks[sign];b.put(*sign,'spruce_wall_sign',be,facing='north',waterlogged='true')

@@ -75,13 +75,39 @@ public final class MarinePlacementWitness {
         var st=c.getStartForStructure(target);var l=exact(st,t);if(l==null||st.getChunkPos().toLong()!=root)return;
         int ix=rosterIndex(st,l,p);long need=l.need(q);if(ix<0||(need&(1L<<ix))==0)return;
         var id=new Id(region.getLevel().dimension().location().toString(),t,root,q.toLong(),l.digest());
-        synchronized(rows){if(rejected.contains(k))return;var r=rows.computeIfAbsent(k,u->new HashMap<>());if(!r.containsKey(id)&&r.size()>=MAX)return;
+        synchronized(rows){if(rejected.contains(k)||stored.contains(k))return;var r=rows.computeIfAbsent(k,u->new HashMap<>());if(!r.containsKey(id)&&r.size()>=MAX)return;
             var prev=r.get(id);r.put(id,new Progress((prev!=null&&prev.need()==need?prev.done():0)|(1L<<ix),need));}
     }
     /** Late repairs that cannot complete invalidate every marine claim on precisely this native chunk.
      * A rejected late clip must never retain an initial receipt through a save or partial later notes. */
     private static final Set<LevelChunkSection> rejected=Collections.newSetFromMap(new WeakHashMap<>());
-    public static void invalidateNative(ChunkAccess chunk){var k=key(chunk);if(k!=null)synchronized(rows){rejected.add(k);rows.remove(k);}}
+    // Loaded durable rows predate this fresh transaction. Never overwrite or
+    // invalidate one merely because a stale generation callback was refused.
+    private static final Set<LevelChunkSection> stored=Collections.newSetFromMap(new WeakHashMap<>());
+    private static final Set<LevelChunkSection> provisional=Collections.newSetFromMap(new WeakHashMap<>());
+    static boolean beginNative(ProtoChunk chunk){
+        var k=key(chunk);if(k==null)return false;
+        synchronized(rows){if(stored.contains(k)||rejected.contains(k))return false;provisional.add(k);return true;}
+    }
+    static void completeNative(ChunkAccess chunk){
+        var k=key(chunk);boolean publish=false;
+        if(k!=null)synchronized(rows){publish=!stored.contains(k)&&!rejected.contains(k)&&provisional.remove(k);}
+        // Outside the witness lock, save only after the final native readback.
+        if(publish)chunk.setUnsaved(true);
+    }
+    static void invalidateProvisionalSection(LevelChunkSection section){
+        if(section!=null)synchronized(rows){
+            if(!stored.contains(section)&&provisional.remove(section)){rows.remove(section);rejected.add(section);}
+        }
+    }
+    public static void invalidateNative(ChunkAccess chunk){
+        var k=key(chunk);boolean changed=false;
+        if(k!=null)synchronized(rows){
+            if(stored.contains(k))return;
+            changed=provisional.remove(k);changed|=rows.remove(k)!=null;rejected.add(k);
+        }
+        if(changed)chunk.setUnsaved(true);
+    }
     public static boolean proves(ServerLevel level,LevelChunk chunk,StructureStart st,MarineAdaptivePiece p){
         if(st==null||!p.validMarine()||st.getChunkPos().toLong()!=p.rootKey())return false;
         String t=type(p);var target=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(new ResourceLocation(t));if(target==null)return false;
@@ -90,10 +116,10 @@ public final class MarinePlacementWitness {
         if(!root.equals(chunk.getPos())&&!chunk.getReferencesForStructure(target).contains(root.toLong()))return false;
         var l=exact(st,t);if(l==null||rosterIndex(st,l,p)<0)return false;long need=l.need(chunk.getPos());if(need==0)return false;
         var id=new Id(level.dimension().location().toString(),t,root.toLong(),chunk.getPos().toLong(),l.digest());
-        synchronized(rows){var r=rows.get(key(chunk));var pr=r==null?null:r.get(id);return pr!=null&&pr.need()==need&&pr.complete();}
+        synchronized(rows){var k=key(chunk);if(provisional.contains(k)||rejected.contains(k))return false;var r=rows.get(k);var pr=r==null?null:r.get(id);return pr!=null&&pr.need()==need&&pr.complete();}
     }
     @SubscribeEvent public static void save(ChunkDataEvent.Save e){
-        var c=e.getChunk();var list=new ListTag();synchronized(rows){if(rejected.contains(key(c))){e.getData().remove(KEY);return;}var r=rows.get(key(c));if(r!=null)for(var entry:r.entrySet()){
+        var c=e.getChunk();var list=new ListTag();synchronized(rows){if(rejected.contains(key(c))||provisional.contains(key(c))){e.getData().remove(KEY);return;}var r=rows.get(key(c));if(r!=null)for(var entry:r.entrySet()){
             var id=entry.getKey();var v=entry.getValue();if(!v.complete()||id.local()!=c.getPos().toLong())continue;
             var row=new CompoundTag();row.putString("Dimension",id.dimension());row.putString("Structure",id.structure());row.putLong("Root",id.root());row.putLong("Local",id.local());row.putString("Layout",id.layout());row.putLong("Mask",v.need());list.add(row);
         }}
@@ -105,7 +131,7 @@ public final class MarinePlacementWitness {
             long m=r.getLong("Mask"),local=r.getLong("Local");String h=r.getString("Layout");if(local!=c.getPos().toLong()||m<=0||h.length()!=64)return;
             var id=new Id(r.getString("Dimension"),r.getString("Structure"),r.getLong("Root"),local,h);if(map.put(id,new Progress(m,m))!=null)return;
         }
-        synchronized(rows){if(!rejected.contains(k))rows.put(k,map);}
+        synchronized(rows){if(!rejected.contains(k)&&!provisional.contains(k)){rows.put(k,map);stored.add(k);}}
     }
     private MarinePlacementWitness(){}
 }

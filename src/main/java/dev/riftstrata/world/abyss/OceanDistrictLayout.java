@@ -5,6 +5,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import static dev.riftstrata.world.abyss.MarineAdaptivePiece.Role.*;
@@ -67,19 +69,31 @@ public final class OceanDistrictLayout {
         }
         if(out.size()!=62)throw new IllegalStateException("marine full roster");return List.copyOf(out);
     }
+    /** Rigid co-transform of the entire native 62-piece network about its
+     * immutable root midpoint. No local arrangement, individual art asset,
+     * door, return port, source actor or marker is omitted/repositioned. */
+    public static List<Spec> specs(BlockPos center,String root,int sign,int upper,Rotation quarter){
+        var original=specs(center,root,sign,upper);if(quarter==Rotation.NONE)return original;
+        return original.stream().map(s->new Spec(s.role(),s.asset(),center.offset(rotate(s.pos().subtract(center),quarter)),s.rotation().getRotated(quarter),s.upper())).toList();
+    }
+    static BlockPos rotate(BlockPos offset,Rotation turn){return StructureTemplate.transform(offset,Mirror.NONE,turn,BlockPos.ZERO);}
+    static BlockPos centerOf(BlockPos rootPos,Rotation quarter){return rootPos.offset(rotate(new BlockPos(15,0,14),quarter));}
     static Optional<List<MarineAdaptivePiece>> build(Structure.GenerationContext c,BlockPos center,String root,int sign,int upper){
+        return build(c,center,root,sign,upper,Rotation.NONE);
+    }
+    static Optional<List<MarineAdaptivePiece>> build(Structure.GenerationContext c,BlockPos center,String root,int sign,int upper,Rotation quarter){
         var pieces=new ArrayList<MarineAdaptivePiece>(62);
-        for(var s:specs(center,root,sign,upper)){
+        for(var s:specs(center,root,sign,upper,quarter)){
             var p=MarineAdaptivePiece.create(c,s.role(),s.asset(),s.pos(),s.rotation(),s.upper());if(p.isEmpty())return Optional.empty();pieces.add(p.get());
         }
         return Optional.of(List.copyOf(pieces));
     }
     public static boolean complete(StructureStart start){
         if(start==null||!start.isValid()||start.getStructure().getClass()!=AbyssTrench.class||start.getPieces().size()!=62||!(start.getPieces().get(0) instanceof MarineAdaptivePiece first)||!first.validMarine()||first.role()!=ROOT||first.rootKey()!=start.getChunkPos().toLong())return false;
-        ChunkPos root=start.getChunkPos();BlockPos center=first.getPosition().offset(15,0,14);
-        if(center.getX()!=root.getMiddleBlockX()||center.getZ()!=root.getMiddleBlockZ()||first.getRotation()!=Rotation.NONE)return false;
+        ChunkPos root=start.getChunkPos();var quarter=first.getRotation();BlockPos center=centerOf(first.getPosition(),quarter);
+        if(center.getX()!=root.getMiddleBlockX()||center.getZ()!=root.getMiddleBlockZ())return false;
         for(int sign:new int[]{-1,1})for(boolean full:new boolean[]{true,false}){
-            var expected=full?specs(center,first.asset().getPath(),sign,first.upperTop()):legacySpecs(center,first.asset().getPath(),sign,first.upperTop());boolean ok=true;
+            if(!full&&quarter!=Rotation.NONE)continue;var expected=full?specs(center,first.asset().getPath(),sign,first.upperTop(),quarter):legacySpecs(center,first.asset().getPath(),sign,first.upperTop());boolean ok=true;
             for(int i=0;i<62;i++){
                 var s=expected.get(i);
                 if(!(start.getPieces().get(i) instanceof MarineAdaptivePiece p)||!p.validMarine()||p.rootKey()!=root.toLong()||p.role()!=s.role()||!p.asset().equals(s.asset())||!p.getPosition().equals(s.pos())||p.getRotation()!=s.rotation()||(i==0&&p.upperTop()!=s.upper())){ok=false;break;}
@@ -93,9 +107,9 @@ public final class OceanDistrictLayout {
         var children=start.getList("Children",net.minecraft.nbt.Tag.TAG_COMPOUND);if(children.size()!=62)return false;
         var decoded=new ArrayList<MarineAdaptivePiece.Stored>(62);
         for(int i=0;i<62;i++){var d=MarineAdaptivePiece.decodeStored(root,children.getCompound(i));if(d.isEmpty())return false;decoded.add(d.get());}
-        var first=decoded.get(0);if(first.role()!=ROOT||first.rotation()!=Rotation.NONE)return false;
-        var center=first.pos().offset(15,0,14);if(center.getX()!=root.getMiddleBlockX()||center.getZ()!=root.getMiddleBlockZ())return false;
-        for(int sign:new int[]{-1,1})for(boolean full:new boolean[]{true,false}){var expected=full?specs(center,first.asset().getPath(),sign,first.upper()):legacySpecs(center,first.asset().getPath(),sign,first.upper());boolean ok=true;
+        var first=decoded.get(0);if(first.role()!=ROOT)return false;var quarter=first.rotation();
+        var center=centerOf(first.pos(),quarter);if(center.getX()!=root.getMiddleBlockX()||center.getZ()!=root.getMiddleBlockZ())return false;
+        for(int sign:new int[]{-1,1})for(boolean full:new boolean[]{true,false}){if(!full&&quarter!=Rotation.NONE)continue;var expected=full?specs(center,first.asset().getPath(),sign,first.upper(),quarter):legacySpecs(center,first.asset().getPath(),sign,first.upper());boolean ok=true;
             for(int i=0;i<62;i++){var a=decoded.get(i);var b=expected.get(i);if(a.role()!=b.role()||!a.asset().equals(b.asset())||!a.pos().equals(b.pos())||a.rotation()!=b.rotation()||(i==0&&a.upper()!=b.upper())){ok=false;break;}}
             if(ok)return true;
         }
