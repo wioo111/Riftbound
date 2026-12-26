@@ -12,6 +12,7 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import dev.riftstrata.Riftstrata;
+import dev.riftstrata.world.landforms.OrdinaryHostileAdmission;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -162,7 +163,7 @@ public final class CragBurrower extends Monster implements GeoEntity {
             if(level.canSeeSky(pos))return false;
             if(!biome.is(CORRUPTION)
                     &&(reason!=MobSpawnType.NATURAL||!level.getLevel().dimension().equals(Level.OVERWORLD)
-                        ||!ordinaryCaveBiome(biome)))return false;
+                        ||!ordinaryCaveBiome(biome)||!OrdinaryHostileAdmission.enabled(level.getLevel())))return false;
             if (!hasRockFace(level, pos)) return false;
         }
         return Monster.checkMonsterSpawnRules(type, level, reason, pos, random);

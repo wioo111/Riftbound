@@ -31,4 +31,11 @@
 
 ## 复测要求
 
-精确同新版 release JAR、同原生观察器协议、固定同一 seed/锚点分别做三个全新的配对自然窗口；保留分种/分层原始候选、实际出生、所有来源与已证NATURAL存量、其他原版和模组绝对数。控制证明实际注册是 `forge:none` 且新普通Crag行不存在，处理组证明当前 exact modifier、新Crag行24/1/1并保持原生cap。实际加载岩洞和夜地表分开；旧种子失败不可改选。追加有限原生特殊来源、非白天暗处、普通与结构覆盖的身份对照以及两个重叠玩家/离线重登无持久修改；静态模型不替代原生。预算24仅首轮假设，不宣称两层已达标。夜地表实际旧基线低于深洞，下一独立审核根据实际配对数据及自然层分类决定是否需要分层预算，避免将地表四类挤进地下或反之。
+精确同新版 release JAR、同原生观察器协议、固定同一 seed/锚点分别做三个全新的配对自然窗口；保留分种/分层原始候选、实际出生、所有来源与已证NATURAL存量、其他原版和模组绝对数。控制证明实际注册是 `forge:none` 且新普通Crag行不存在，处理组证明当前 exact modifier、新Crag行24/1/1并保持原生cap。实际加载岩洞和夜地表分开；旧种子失败不可改选。追加有限原生特殊来源、非白天暗处、普通与结构覆盖的身份对照以及两个重叠玩家/离线重登无持久修改；静态模型不替代原生。预算24仅首轮假设，不宣称两层已达标。独立评审后收紧原生来源证明与分层预算：
+
+- `PotentialSpawns` 只记录实际第二次候选成员查询的最邻近 ForgeFactory → NaturalSpawner.mobsAt → canSpawnMobAt → isValidSpawnPostitionForType 的相邻类与 JVM descriptor；`SpawnPlacementCheck` 只在最邻近 ForgeFactory → SpawnPlacements → 同一个 native valid-position descriptor 成立时允许预算判断。不使用映射名、不跳过中间嵌套调用，cheap scope 通过后每次最多32栈帧。任何不匹配即消费/清理凭据、保留原生结果。Forge EventFactory 在所有监听返回后才读取未修改视图的背后实际列表，因此记录 live list，并在真实 placement 阶段重新验证实际 loaded biome 行的逐项对象身份和候选类型；后注册的监听修改列表也不会误触门禁。
+- 同一个≤24个加载实体的空间查询。aggregate已满时无需分类；少于24时才对实际活体当前BlockPos通过 `getChunkNow`、已有 `hasPrimedHeightmap(MOTION_BLOCKING_NO_LEAVES)` 的FULL chunk，取原生 `chunk.getHeight(...,x&15,z&15)+1`，与QA原生 `Level.getHeight` 语义一致。`y >= top-2` 为地表（包含树荫真实地面），其余地下；缺失/越界不读取不priming，不拒绝分层，只使用已知aggregate。新候选按出生层为每个重叠玩家短预留，未知层使该快照回到aggregate。原生 noise generator 精确类和 OVERWORLD/LARGE_BIOMES/AMPLIFIED 正式设置才分层，非标准/flat保留aggregate24。
+- 地表旧均值13.417的60–75%减量目标上限为5.367，首轮预算5；夜地表窗口地下旧均值51.75的剩余目标12.938–20.70、白天地下旧67.458的剩余目标16.865–26.983，交集16.865–20.70，首轮预算19。5+19=24，不把一个层级的额度借给另一个层级；这些是实测旧基线驱动的预登记假设，不是保证所有地形的绝对数量或实际密度。跨层运动、快照期间实体消亡/非自然进入、20tick保守预约等均可影响实际存量，必须留真实数据。
+- 原生源、注册、实际岩面和低亮条件独立保留；普通Crag新分支同时核实 exact active ordinary modifier，控制forge:none或外部新增普通row不会无条件开启新栖息逻辑。原腐化、旧结构固定出生及其他特殊理由不受此新增gate触及。
+
+原生 ABI 已直接读取固定 Forge 官方映射 classfile：`ChunkAccess.getHeight` 缺map会 `Heightmap.primeHeightmaps`，已加载存在则返回 firstAvailable−1；`Level.getHeight` 已加载返回该值+1；`LevelChunk.getStatus` 恒FULL。所有实际方法、类和descriptor已核；真实新包编译和原生运行、源证明实际开销、分层实际密度、旧档/多人及多种子自然体验均待独立真实验证。
