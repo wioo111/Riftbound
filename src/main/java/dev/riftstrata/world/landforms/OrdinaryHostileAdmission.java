@@ -40,7 +40,9 @@ import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
+import net.minecraftforge.eventbus.EventBus;
 import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.IEventBusInvokeDispatcher;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -75,6 +77,8 @@ public final class OrdinaryHostileAdmission {
     // direct or nested event cannot consume stale proof into a denial.
     private record Frame(Class<?> owner,MethodType type){}
     private static final StackWalker WALKER=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
+    private static final Frame DISPATCH=new Frame(EventBus.class,MethodType.methodType(boolean.class,Event.class,IEventBusInvokeDispatcher.class));
+    private static final Frame POST=new Frame(EventBus.class,MethodType.methodType(boolean.class,Event.class));
     private static final Frame VALID_POSITION=new Frame(NaturalSpawner.class,MethodType.methodType(boolean.class,
             ServerLevel.class,MobCategory.class,StructureManager.class,ChunkGenerator.class,
             MobSpawnSettings.SpawnerData.class,BlockPos.MutableBlockPos.class,double.class));
@@ -91,18 +95,21 @@ public final class OrdinaryHostileAdmission {
             MobSpawnType.class,BlockPos.class,RandomSource.class,boolean.class)),
         new Frame(SpawnPlacements.class,MethodType.methodType(boolean.class,EntityType.class,ServerLevelAccessor.class,
             MobSpawnType.class,BlockPos.class,RandomSource.class)),VALID_POSITION};
+    private static boolean matches(StackWalker.StackFrame frame,Frame expected){
+        return frame.getDeclaringClass()==expected.owner()&&frame.getMethodType().equals(expected.type());
+    }
     private static boolean nativePath(Frame[] expected){
         return WALKER.walk(stream->{
             var it=stream.limit(32).iterator();
             while(it.hasNext()){
                 var frame=it.next();
-                if(frame.getDeclaringClass()!=ForgeEventFactory.class)continue;
-                // The nearest factory frame must match; never skip a nested
-                // unknown factory/caller to find a deeper genuine spawner.
-                for(int i=0;i<expected.length;i++){
-                    if(i!=0){if(!it.hasNext())return false;frame=it.next();}
-                    if(frame.getDeclaringClass()!=expected[i].owner()||!frame.getMethodType().equals(expected[i].type()))return false;
-                }
+                if(frame.getDeclaringClass()!=EventBus.class)continue;
+                // Forge EventBus 6.0.5: the nearest actual two-arg dispatcher
+                // is called by one-arg post, then immediately by the factory.
+                // A direct nested post must fail here, even if a legitimate
+                // outer ForgeFactory/native placement remains deeper down.
+                if(!matches(frame,DISPATCH)||!it.hasNext()||!matches(it.next(),POST))return false;
+                for(var wanted:expected)if(!it.hasNext()||!matches(it.next(),wanted))return false;
                 return true;
             }
             return false;
