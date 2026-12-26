@@ -127,6 +127,15 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
         for(var key:expected.getProperties())if(!CONNECTION.contains(key.getName())&&!Objects.equals(now.getValues().get(key),expected.getValues().get(key)))return false;
         return true;
     }
+    /** Authored persistent oak leaves do not decay at any native distance.
+     * TreeFeature and LeavesBlock's scheduled tick may recalculate precisely
+     * that property, with unchanged block identity, persistence and fluid.
+     * This is read-only source acceptance, never a replacement permission. */
+    static boolean persistentOakDistanceEquivalent(BlockState now,BlockState expected){
+        return now.is(Blocks.OAK_LEAVES)&&expected.is(Blocks.OAK_LEAVES)
+            &&now.getValue(LeavesBlock.PERSISTENT)&&expected.getValue(LeavesBlock.PERSISTENT)
+            &&now.equals(expected.setValue(LeavesBlock.DISTANCE,now.getValue(LeavesBlock.DISTANCE)));
+    }
     private static void need(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}
     private static final class Builder {
         final ChunkAccess chunk;final Receipt receipt;final boolean border;final int cap;
@@ -138,7 +147,7 @@ public final class LostVillageProductionLateFeature extends Feature<NoneFeatureC
         void check(BlockPos p,BlockState expected,BlockPos local){
             if(!in(p))return;checked++;
             var now=chunk.getBlockState(p);
-            if(now.equals(expected)||connectedEquivalent(now,expected)){
+            if(now.equals(expected)||connectedEquivalent(now,expected)||persistentOakDistanceEquivalent(now,expected)){
                 if(expected.hasBlockEntity()){
                     var be=chunk.getBlockEntity(p);
                     var tag=be==null?chunk.getBlockEntityNbt(p):be.saveWithFullMetadata();
