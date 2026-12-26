@@ -2,6 +2,7 @@ package dev.riftstrata.world.crafts;
 
 import dev.riftstrata.world.wayfinding.VillageWayfinding;
 import dev.riftstrata.world.wayfinding.Wayfinding;
+import java.util.HashSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
@@ -11,11 +12,15 @@ import net.minecraft.world.inventory.CartographyTableMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MapItem;
+import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import net.minecraft.world.level.Level;
 
 /** Narrow server-side extension of vanilla cartography. Vanilla owns the input slots and consumption. */
 public final class ChartMaintenance {
     private static final String PENDING = "RiftstrataRechartPending";
+    // Existing paid relinks only; bounded, no rechart-map mutation or new survey.
+    private static final int MAX_EXISTING_RECHART_LINKS = 16;
+    private static final String SETTLED_ID = "settledId";
     private ChartMaintenance() {}
 
     public static boolean compass(ItemStack stack) {
@@ -34,14 +39,17 @@ public final class ChartMaintenance {
             BlockPos previous=BlockPos.of(proof.getLong("anchor"));
             var settled=Wayfinding.rechartedMap(server,id);
             if (!settled.isEmpty() || Wayfinding.canRememberRechart(server)) {
+                var chain=settled.isEmpty()?null:resolvedExisting(server,target,id,previous,state,old,settled);
                 var replacement=settled.isEmpty()
                         ? Wayfinding.otherEntrance(server,origin,target,previous,0).map(Wayfinding.Result::position).orElse(null)
-                        : validSettled(server,settled,target,previous);
+                        : chain==null?null:chain.position();
                 if (replacement!=null) {
                     output=old.copyWithCount(1);
                     var pending=output.getOrCreateTagElement(PENDING);
                     pending.putLong("new",replacement.asLong());
                     pending.putLong("origin",origin.asLong());
+                    if(chain!=null)pending.putInt(SETTLED_ID,chain.id());
+                    else pending.remove(SETTLED_ID);
                 } else if (settled.isEmpty()) Wayfinding.requestMerchant(server,origin,target);
             }
         }
@@ -52,13 +60,37 @@ public final class ChartMaintenance {
         return true;
     }
 
-    private static BlockPos validSettled(ServerLevel level,ItemStack map,ResourceLocation target,BlockPos old) {
-        var proof=map.getTagElement(VillageWayfinding.MAP_TAG);
-        if (VillageWayfinding.isSurvey(map) || !target.equals(VillageWayfinding.mapTarget(map)) || proof==null
-                || !level.dimension().location().toString().equals(proof.getString("dimension"))
-                || !proof.contains("anchor",Tag.TAG_LONG)) return null;
-        var position=BlockPos.of(proof.getLong("anchor"));
-        return !position.equals(old) && Wayfinding.saleEntrance(level,target,position) ? position : null;
+    private record Existing(int id, BlockPos position, ItemStack item) {}
+
+    /** Follow an already stored A->B->C relink only when B's own anchor was
+     * positively demolished. An unknown/temporarily blocked doorway is not
+     * authority to skip B. Never register a new link for an old copy here. */
+    private static Existing resolvedExisting(ServerLevel level,ResourceLocation target,int oldId,BlockPos old,
+            MapItemSavedData original,ItemStack originalMap,ItemStack map) {
+        var originalProof=originalMap.getTagElement(VillageWayfinding.MAP_TAG);
+        if(originalProof==null||originalProof.contains("kind")||oldId<0||original.locked||!level.dimension().equals(original.dimension)
+                ||level.isOutsideBuildHeight(old)||!level.getWorldBorder().isWithinBounds(old))return null;
+        var seenIds=new HashSet<Integer>();seenIds.add(oldId);
+        var seenAnchors=new HashSet<Long>();seenAnchors.add(old.asLong());
+        for(int step=0;step<MAX_EXISTING_RECHART_LINKS;step++){
+            if(map.isEmpty()||!map.is(Items.FILLED_MAP)||!target.equals(VillageWayfinding.mapTarget(map)))return null;
+            var proof=map.getTagElement(VillageWayfinding.MAP_TAG);
+            // A pending menu preview is never a stored, already paid map.
+            if(map.getTag()==null||map.getTag().contains(PENDING))return null;
+            var id=MapItem.getMapId(map);
+            var state=MapItem.getSavedData(map,level);
+            if(proof==null||proof.contains("kind")||!proof.contains("anchor",Tag.TAG_LONG)
+                    ||!level.dimension().location().toString().equals(proof.getString("dimension"))
+                    ||id==null||id<0||!seenIds.add(id)||state==null||state.locked
+                    ||!level.dimension().equals(state.dimension))return null;
+            var position=BlockPos.of(proof.getLong("anchor"));
+            if(!seenAnchors.add(position.asLong())||level.isOutsideBuildHeight(position)
+                    ||!level.getWorldBorder().isWithinBounds(position))return null;
+            if(Wayfinding.saleEntrance(level,target,position))return new Existing(id,position,map);
+            if(!Wayfinding.isDemolished(level,target,position)||step+1>=MAX_EXISTING_RECHART_LINKS)return null;
+            map=Wayfinding.rechartedMap(level,id);
+        }
+        return null;
     }
 
     private static boolean demolished(ServerLevel level,ItemStack old,ResourceLocation target) {
@@ -82,8 +114,13 @@ public final class ChartMaintenance {
         var old=BlockPos.of(proof.getLong("anchor"));
         var expected=BlockPos.of(pending.getLong("new"));
         var map=Wayfinding.rechartedMap(level,id);
-        if (!map.isEmpty()) return expected.equals(validSettled(level,map,target,old)) ? new Take(id,map,target,null) : null;
-        if (!Wayfinding.canRememberRechart(level)) return null;
+        if (!map.isEmpty()) {
+            if(!pending.contains(SETTLED_ID,Tag.TAG_INT))return null;
+            var chain=resolvedExisting(level,target,id,old,state,out,map);
+            return chain!=null&&chain.id()==pending.getInt(SETTLED_ID)&&expected.equals(chain.position())
+                    ?new Take(id,chain.item(),target,null):null;
+        }
+        if (pending.contains(SETTLED_ID)||!Wayfinding.canRememberRechart(level)) return null;
         var result=Wayfinding.otherEntrance(level,BlockPos.of(pending.getLong("origin")),target,old,0)
                 .filter(r -> expected.equals(r.position())).orElse(null);
         return result==null ? null : new Take(id,ItemStack.EMPTY,target,result);
