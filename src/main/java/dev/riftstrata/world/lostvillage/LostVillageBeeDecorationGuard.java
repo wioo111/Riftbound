@@ -24,7 +24,7 @@ public final class LostVillageBeeDecorationGuard {
             if(context==null||pos==null||!(context.level() instanceof WorldGenRegion region)
                 ||!Level.OVERWORLD.equals(region.getLevel().dimension()))return true;
             var q=new ChunkPos(pos);
-            if(!region.hasChunk(q.x,q.z)||!region.ensureCanWrite(pos))return true;
+            if(!region.hasChunk(q.x,q.z))return true;
             // false means the already-supplied region only. No server chunk
             // request, ticket, generation, or recursive native plan.
             var supplied=region.getChunk(q.x,q.z,ChunkStatus.CARVERS,false);
@@ -40,7 +40,7 @@ public final class LostVillageBeeDecorationGuard {
             int x=local.getX(),y=local.getY(),z=local.getZ();
             var source=LostVillageProductionSource.metadata();
             int low=source.lower(x,z),high=source.upper(x,z);
-            if(high==255||y<low||y>high+3)return true;
+            if(low>high||high>=LostVillageProductionSource.HEIGHT||y<low||y>high+3)return true;
             var tile=LostVillageProductionSource.tile(x&~15,z&~15);
             if(tile.state(x,y,z)!=0||!proto.getBlockState(pos).isAir())return true;
             // Do not instantiate a pending block entity or inspect its payload.
@@ -50,10 +50,12 @@ public final class LostVillageBeeDecorationGuard {
             var foreign=new ArrayList<BoundingBox>();
             if(!LostVillageProductionPiece.clearForeign(region,proto,i,foreign))return true;
             for(var box:foreign)if(box.isInside(pos))return true;
+            // Native radius diagnostics must not run for unrelated candidates.
+            if(!region.ensureCanWrite(pos))return true;
             LOG.info("RIFTSTRATA_LOST_VILLAGE_NATIVE_BEE_CANDIDATE_GUARD root={} chunk={} center={} pos={} local={} status={}",
                 i.root(),q,region.getCenter(),pos,local,proto.getStatus());
             return false;
-        }catch(IOException|RuntimeException unknown){
+        }catch(IOException|RuntimeException|LinkageError unknown){
             // A failed proof never becomes an exclusion of vanilla decoration.
             return true;
         }
