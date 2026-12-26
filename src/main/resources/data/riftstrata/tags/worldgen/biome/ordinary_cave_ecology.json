@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "#riftstrata:long_night_wraith_surface",
+    "minecraft:dark_forest",
+    "minecraft:swamp",
+    "minecraft:snowy_plains",
+    "minecraft:taiga",
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves"
+  ]
+}
