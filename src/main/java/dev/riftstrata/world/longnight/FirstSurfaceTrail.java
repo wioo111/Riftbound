@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -27,6 +28,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.Half;
+import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
@@ -50,8 +56,20 @@ public final class FirstSurfaceTrail {
     private static final ResourceLocation MINE = id("long_night/trail/mine");
     private record Gate(long until) {}
     private static final Map<UUID,Gate> NEXT = new HashMap<>();
-    private record Pair(BlockPos a, Block first, BlockPos b, Block second) {}
-    private record Site(ResourceLocation structure,String template,String family,String text,Pair[] signatures) {}
+    private record Pair(BlockPos a, Block first, BlockPos b, Block second,
+                        @javax.annotation.Nullable BlockState exactFirst,@javax.annotation.Nullable BlockState exactSecond) {
+        Pair(BlockPos a,Block first,BlockPos b,Block second){this(a,first,b,second,null,null);}
+        Pair(BlockPos a,BlockState first,BlockPos b,BlockState second){this(a,first.getBlock(),b,second.getBlock(),first,second);}
+    }
+    private record Site(ResourceLocation structure,String template,String family,String text,Pair[] signatures,boolean modernOnly) {
+        Site(ResourceLocation structure,String template,String family,String text,Pair[] signatures){this(structure,template,family,text,signatures,false);}
+    }
+    private static BlockState campRoof(Direction facing){
+        return Blocks.SPRUCE_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,facing)
+            .setValue(BlockStateProperties.HALF,Half.BOTTOM).setValue(BlockStateProperties.STAIRS_SHAPE,StairsShape.STRAIGHT)
+            .setValue(BlockStateProperties.WATERLOGGED,false);
+    }
+    private static BlockState campBeam(){return Blocks.SPRUCE_LOG.defaultBlockState().setValue(BlockStateProperties.AXIS,Direction.Axis.Z);}
     private record Witness(BlockPos at,String text) {}
     private static final Site[] SITES = {
         new Site(id("facility/abandoned_farm"),"riftstrata:facility/abandoned_farm","abandoned_farm","surface_farm",new Pair[]{
@@ -59,7 +77,13 @@ public final class FirstSurfaceTrail {
             new Pair(new BlockPos(2,5,14),Blocks.OAK_PLANKS,new BlockPos(2,4,14),Blocks.OAK_LOG)}),
         new Site(id("ancient_watchtower"),"riftstrata:ancient/watchtower","watchtower","surface_tower",new Pair[]{
             new Pair(new BlockPos(3,4,0),Blocks.CUT_COPPER,new BlockPos(2,1,0),Blocks.YELLOW_WOOL),
-            new Pair(new BlockPos(3,4,6),Blocks.CUT_COPPER,new BlockPos(2,1,6),Blocks.YELLOW_WOOL)})
+            new Pair(new BlockPos(3,4,6),Blocks.CUT_COPPER,new BlockPos(2,1,6),Blocks.YELLOW_WOOL)}),
+        // First ordinary sighting of the native forest camp. Two distinct
+        // actual opposite roof/beam pairs from the unchanged source asset;
+        // require the adaptive writer's real clip witness, not stock lookalikes.
+        new Site(id("long_night/forest_hunting_camp"),"riftstrata:long_night/forest_hunting_camp","forest_hunting_camp","surface_hunting_camp",new Pair[]{
+            new Pair(new BlockPos(1,5,10),campRoof(Direction.EAST),new BlockPos(2,5,11),campBeam()),
+            new Pair(new BlockPos(10,5,18),campRoof(Direction.WEST),new BlockPos(9,5,19),campBeam())},true)
     };
     private FirstSurfaceTrail() {}
     private static ResourceLocation id(String path){return new ResourceLocation(Riftstrata.ID,path);}
@@ -167,7 +191,7 @@ public final class FirstSurfaceTrail {
         if(modern!=null&&(!modern.validSurface()||!modern.rootChunk().equals(owner.getPos())
                 ||!modern.structureId().equals(site.structure().toString())
                 ||!modern.nativeFamily().equals(site.family())||!modern.templateId().equals(site.template())))return null;
-        if(modern==null&&piece.getClass()!=PoolElementStructurePiece.class)return null;
+        if(modern==null&&(site.modernOnly()||piece.getClass()!=PoolElementStructurePiece.class))return null;
         var box=start.getBoundingBox();BlockPos feet=p.blockPosition();
         if(feet.getX()<box.minX()-32||feet.getX()>box.maxX()+32||feet.getZ()<box.minZ()-32||feet.getZ()>box.maxZ()+32
                 ||feet.getY()<box.minY()-12||feet.getY()>box.maxY()+12)return null;
@@ -177,7 +201,8 @@ public final class FirstSurfaceTrail {
         for(Pair pair:site.signatures()){
             BlockPos a=world(piece,pair.a()),b=world(piece,pair.b());
             if(!piece.getBoundingBox().isInside(a)||!piece.getBoundingBox().isInside(b)
-                    ||!matches(l,a,pair.first())||!matches(l,b,pair.second()))continue;
+                    ||!matches(l,a,pair.first(),pair.exactFirst(),piece.getRotation())
+                    ||!matches(l,b,pair.second(),pair.exactSecond(),piece.getRotation()))continue;
             if(modern!=null){
                 var ac=l.getChunkSource().getChunkNow(a.getX()>>4,a.getZ()>>4);
                 var bc=l.getChunkSource().getChunkNow(b.getX()>>4,b.getZ()>>4);
@@ -192,10 +217,12 @@ public final class FirstSurfaceTrail {
     private static BlockPos world(PoolElementStructurePiece p,BlockPos local){
         return p.getPosition().offset(StructureTemplate.transform(local,Mirror.NONE,p.getRotation(),BlockPos.ZERO));
     }
-    private static boolean matches(ServerLevel l,BlockPos p,Block expected){
+    private static boolean matches(ServerLevel l,BlockPos p,Block expected,@javax.annotation.Nullable BlockState exact,Rotation rotation){
         if(l.isOutsideBuildHeight(p)||!l.getWorldBorder().isWithinBounds(p))return false;
         var c=l.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4);
-        return c!=null&&c.getBlockState(p).is(expected);
+        if(c==null)return false;
+        var actual=c.getBlockState(p);
+        return actual.is(expected)&&(exact==null||actual.equals(exact.rotate(rotation)));
     }
     private static boolean visible(ServerLevel l,ServerPlayer p,BlockPos at){
         var eye=p.getEyePosition();var to=Vec3.atCenterOf(at);var delta=to.subtract(eye);

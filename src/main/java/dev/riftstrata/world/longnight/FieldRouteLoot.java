@@ -4,6 +4,15 @@ import java.util.Map;
 import dev.riftstrata.world.wayfinding.VillageWayfinding;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.state.properties.ChestType;
+import dev.riftstrata.world.reshape.AdaptiveStockSurfaceStructure;
+import net.minecraftforge.common.util.FakePlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.*;
 import net.minecraft.tags.BiomeTags;
@@ -36,9 +45,33 @@ final class FieldRouteLoot {
         Map.entry("minecraft:chests/simple_dungeon","crystal_cavern"),
         Map.entry("riftstrata:chests/corruption_cache","crimson_nest"),
         Map.entry("riftstrata:chests/wilderness/altar","corruption_ravine"),
+        Map.entry("riftstrata:chests/wilderness/hunter","lost_village"),
         Map.entry("riftstrata:chests/wilderness/reshape_mine_deep","ancient_waystation"),
         Map.entry("riftstrata:chests/wilderness/reshape_court_relic","far_rift_ring"));
     private FieldRouteLoot(){}
+    private static final String CAMP="riftstrata:long_night/forest_hunting_camp";
+    private static final String CAMP_HUNTER_TABLE="riftstrata:chests/wilderness/hunter";
+    private static final BlockPos CAMP_CHEST=new BlockPos(4,2,16);
+
+    /** This table is shared by multiple ruins. Only the original authored
+     * hunting camp chest in its actually witnessed native source clip qualifies. */
+    private static boolean nativeCampChest(ServerLevel level,LevelChunk local,BlockPos at){
+        var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(new ResourceLocation(CAMP));
+        if(type==null||!(local.getBlockEntity(at) instanceof ChestBlockEntity))return false;
+        var refs=local.getReferencesForStructure(type);
+        if(refs.size()!=1)return false;
+        long ref=refs.iterator().nextLong();var chunk=level.getChunkSource().getChunkNow(ChunkPos.getX(ref),ChunkPos.getZ(ref));
+        if(chunk==null)return false;
+        var start=chunk.getStartForStructure(type);
+        if(start==null||!start.isValid()||!start.getChunkPos().equals(chunk.getPos())||start.getStructure()!=type)return false;
+        var p=AdaptiveStockSurfaceStructure.completeStart(start).orElse(null);
+        if(p==null||!p.rootChunk().equals(chunk.getPos())||!p.nativeFamily().equals("forest_hunting_camp")
+                ||!CAMP.equals(p.structureId())||!CAMP.equals(p.templateId())||!p.authoredBox().isInside(at)
+                ||!p.world(CAMP_CHEST).equals(at)||!p.loadedWitness(level,local))return false;
+        var expected=Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING,Direction.EAST)
+            .setValue(ChestBlock.TYPE,ChestType.SINGLE).setValue(ChestBlock.WATERLOGGED,false).rotate(p.getRotation());
+        return local.getBlockState(at).equals(expected);
+    }
     private static final StackWalker FRAMES=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
     private static final java.lang.invoke.MethodType FILL=java.lang.invoke.MethodType.methodType(void.class,
         net.minecraft.world.Container.class,net.minecraft.world.level.storage.loot.LootParams.class,long.class);
@@ -64,11 +97,14 @@ final class FieldRouteLoot {
     // Vanilla splits stock to fill at most its available cells. A clue must never push an original item off the end.
     // Count the real filled slots without touching a still-sealed inventory or invoking its unpack twice.
     static boolean hasRoom(RandomizableContainerBlockEntity chest,ObjectArrayList<ItemStack> loot){
-        if(!(chest instanceof ChestBlockEntity)&&!(chest instanceof BarrelBlockEntity))return false;
+        return hasRoom(chest,loot,0);
+    }
+    private static boolean hasRoom(RandomizableContainerBlockEntity chest,ObjectArrayList<ItemStack> loot,int reserved){
+        if(reserved<0||(!(chest instanceof ChestBlockEntity)&&!(chest instanceof BarrelBlockEntity)))return false;
         var saved=chest.saveWithoutMetadata();
         if(saved.contains("LootTable"))return false;
         var items=saved.getList("Items",Tag.TAG_COMPOUND);
-        return spare(loot,chest.getContainerSize()-items.size(),chest.getMaxStackSize());
+        return spare(loot,chest.getContainerSize()-items.size()-reserved,chest.getMaxStackSize());
     }
     static boolean spare(ObjectArrayList<ItemStack> loot,int slots,int cap){
         if(slots<1||cap<1)return false;
@@ -84,6 +120,7 @@ final class FieldRouteLoot {
     static boolean apply(ObjectArrayList<ItemStack> loot,LootContext ctx){
         var table=ctx.getQueriedLootTableId();if(table==null)return false;
         String name=SOURCES.get(table.toString());if(name==null)return false;
+        boolean camp=CAMP_HUNTER_TABLE.equals(table.toString());
         ServerLevel level=ctx.getLevel();
         if(!level.getServer().isSameThread()||!level.dimension().equals(Level.OVERWORLD)
             ||level.getServer().getLootData().getLootTable(table).getParamSet()!=LootContextParamSets.CHEST)return true;
@@ -100,7 +137,12 @@ final class FieldRouteLoot {
             int empty=0;for(var stack:cart.getItemStacks())if(stack.isEmpty())empty++;
             if(!spare(loot,empty,cart.getMaxStackSize()))return true;
             if(level.getBiome(at).is(BiomeTags.IS_BADLANDS))name="wild_badlands_settlement";
-        }else if(!(c.getBlockEntity(at) instanceof RandomizableContainerBlockEntity chest)||!net.minecraft.world.phys.Vec3.atCenterOf(at).equals(vec)||!nativeUnpack(false)||!hasRoom(chest,loot))return true;
+        }else if(!(c.getBlockEntity(at) instanceof RandomizableContainerBlockEntity chest)||!net.minecraft.world.phys.Vec3.atCenterOf(at).equals(vec)||!nativeUnpack(false)||!hasRoom(chest,loot,camp?2:0))return true;
+        // The existing downstream hunter_wilderness modifier may still add
+        // raw venison. Conservatively leave TWO slots for its stock, besides
+        // the optional note; no change to any roll or order.
+        if(camp&&(!(ctx.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof ServerPlayer player)
+                ||player instanceof FakePlayer||!nativeCampChest(level,c,at)))return true;
         if((table.getPath().equals("chests/wilderness/reshape_mine_deep")||table.getPath().equals("chests/wilderness/reshape_court_relic"))
                 &&!dev.riftstrata.world.wayfinding.Wayfinding.nativeDeepRecordSource(level,at,table))return true;
         var target=new ResourceLocation("riftstrata",name);
@@ -109,6 +151,10 @@ final class FieldRouteLoot {
         if(ctx.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof ServerPlayer p){
             var inv=p.getInventory();
             for(int slot=0;slot<inv.getContainerSize();slot++)if(target.equals(VillageWayfinding.fieldTarget(inv.getItem(slot))))return true;
+        }
+        if(camp){
+            VillageWayfinding.campClueBook(level,at).ifPresent(loot::add);
+            return true; // genuine optional field note only; never a fake map
         }
         // Only exact local/current entrance evidence can create a vanilla map. Otherwise the book
         // names observable landmarks, and its explicit in-air gesture can start the ordinary bounded search later.

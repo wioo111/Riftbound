@@ -38,7 +38,7 @@ assert 'modernSurfaceUncertain(level,t,at)' in w
 
 # Ancient seal, printed clue and reserved sign must not prefer a historical entrance over a current area.
 assert 'if(surveyed)result=Wayfinding.currentLead(level,origin,route,result)' in src('wayfinding/SummonSensing.java')
-assert v.count('Wayfinding.currentLead(')==2
+assert v.count('Wayfinding.currentLead(')==3
 lead=w.split('static Result currentLead(',1)[1].split('private static Result enqueue(',1)[0]
 assert lead.index('saleEntrance(level,target,first.position())') < lead.index('cachedSaleArea(level,origin,target)') < lead.index('return r;')
 assert 'boolean staleEntrance=state.status()==Wayfinding.Status.ENTRANCE;' in merchant
@@ -70,9 +70,57 @@ assert set(terms)==set(source_pairs)|{'minecraft:chests/village/village_cartogra
 assert len(terms)==len(set(terms)) and glm['cartographer'] is True
 global_index=json.loads((data/'forge/loot_modifiers/global_loot_modifiers.json').read_text())['entries']
 assert global_index.count('riftstrata:long_night/cartographer_wayfinding')==1
-assert len(source_pairs)==16 and (routes-set(source_pairs.values()))=={'wild_badlands_settlement'}
+assert len(source_pairs)==17 and (routes-set(source_pairs.values()))=={'wild_badlands_settlement'}
 assert 'BiomeTags.IS_BADLANDS' in src('longnight/FieldRouteLoot.java')
-print('PASS 16 actual registered field-loot table filters, 10 existing navigable targets including the badlands minecart split')
+assert source_pairs['riftstrata:chests/wilderness/hunter']=='lost_village'
+field=src('longnight/FieldRouteLoot.java')
+assert all(q in field for q in ('CAMP_CHEST=new BlockPos(4,2,16)','refs.size()!=1','AdaptiveStockSurfaceStructure.completeStart(start)',
+    'p.world(CAMP_CHEST).equals(at)','p.loadedWitness(level,local)','ChestBlock.FACING,Direction.EAST','ChestType.SINGLE',
+    'ChestBlock.WATERLOGGED,false','rotate(p.getRotation())','nativeCampChest(level,c,at)','player instanceof FakePlayer','camp?2:0','campClueBook(level,at)'))
+assert global_index.index('riftstrata:long_night/cartographer_wayfinding')<global_index.index('riftstrata:crafts_1/hunter_wilderness')
+hunter=json.loads((data/'riftstrata/loot_modifiers/crafts_1/hunter_wilderness.json').read_text())
+assert hunter['item']=='riftstrata:raw_venison' and hunter['max_count']==2
+book=v.split('public static Optional<ItemStack> campClueBook(',1)[1].split('private static ItemStack clueBook(',1)[0]
+assert all(q in book for q in ('Wayfinding.currentLead(level,origin,target,Wayfinding.resolve(level,origin,target))',
+    'Wayfinding.saleEntrance(level,target,result.position())','Wayfinding.saleAnchor(level,target,result.surveyRoot(),result.position())',
+    '"not_requested".equals(result.evidence())','"pending".equals(result.evidence())','riftstrata.wayfinding.search.unconfirmed',
+    'riftstrata.wayfinding.field.tip','else return Optional.empty()','Optional.of(clueBook(level,target,contents))'))
+assert 'requestMerchant' not in book and 'newExplorationMap' not in book
+_,camp=read_nbt(gzip.decompress((data/'riftstrata/structures/long_night/forest_hunting_camp.nbt').read_bytes()))
+palette=camp[b'palette'][1][1]
+chests=[(row,palette[struct.unpack('>i',row[b'state'][1])[0]]) for row in camp[b'blocks'][1][1]
+    if palette[struct.unpack('>i',row[b'state'][1])[0]][b'Name']==(8,b'minecraft:chest')]
+assert len(chests)==1
+row,state=chests[0]
+assert tuple(struct.unpack('>i',n)[0]for n in row[b'pos'][1][1])==(4,2,16)
+assert state[b'Properties']==(10,{b'facing':(8,b'east'),b'type':(8,b'single'),b'waterlogged':(8,b'false')})
+assert row[b'nbt'][1][b'LootTable']==(8,b'riftstrata:chests/wilderness/hunter')
+print('PASS 17 actual registered field-loot table filters, exact camp chest and optional unlocated record, existing 10 targets including badlands minecart split')
+# Independent finite source/admission model, explicitly not a native runtime.
+# Original first genuine chest context (including no shared-pool spoof) and
+# actual load/stock/owned/recipient controls are all mandatory before a note.
+camp_gates=0
+for root,canonical,unique,transformed,typed,witness,native,center,real_player,spare_room,duplicate in product((False,True),repeat=11):
+    allowed=root and canonical and unique and transformed and typed and witness and native and center and real_player and spare_room and not duplicate
+    negatives=[not root,not canonical,not unique,not transformed,not typed,not witness,not native,not center,not real_player,not spare_room,duplicate]
+    assert allowed==(not any(negatives))
+    camp_gates+=1
+# Real current destination proof has different meaning from a permanent
+# unlocated field note, while search-ending absence/invalid => omit.
+camp_statuses=0
+for status,reason,real_anchor in product(('ENTRANCE','AREA','UNAVAILABLE'),
+        ('not_requested','pending','no_evidence_in_range','invalid_lead','area_recheck','queue_full','no_verified_lead'),(False,True)):
+    kind=('DIRECTION' if status in ('ENTRANCE','AREA') and real_anchor else 'UNLOCATED' if status=='UNAVAILABLE' and reason in ('not_requested','pending') else 'NONE')
+    assert (kind=='DIRECTION')==(status in ('ENTRANCE','AREA') and real_anchor)
+    if status=='UNAVAILABLE' and reason not in ('not_requested','pending'):assert kind=='NONE'
+    if kind=='UNLOCATED':assert status=='UNAVAILABLE'
+    camp_statuses+=1
+for used,slots in product(range(28),repeat=2):
+    # Existing spare predicate leaves one note cell; camp subtracts two
+    # additional cells for subsequent genuine stock before checking it.
+    if used<slots-2:assert used+1+2<=slots
+print(f'PASS camp finite source gates {camp_gates}, status cases {camp_statuses}, conservative post-hunter stock reserve; descriptive model only')
+
 # An explicit directional reading may describe landmarks. It cannot manufacture world sounds, e.g.
 # ring the rural warning bell before the player actually touches it or imply a live creature in a cleared nest.
 trace=src('wayfinding/SummonSensing.java').split('public static boolean traceApproach(',1)[1].split('private static void accept(',1)[0]

@@ -74,6 +74,10 @@
         },
         {
           "condition": "forge:loot_table_id",
+          "loot_table_id": "riftstrata:chests/wilderness/hunter"
+        },
+        {
+          "condition": "forge:loot_table_id",
           "loot_table_id": "riftstrata:chests/wilderness/reshape_mine_deep"
         },
         {

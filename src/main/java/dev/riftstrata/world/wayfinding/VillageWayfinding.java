@@ -184,14 +184,44 @@ public final class VillageWayfinding {
 
     public static ItemStack newClueBook(ServerLevel level, BlockPos origin, ResourceLocation target) {
         Route route = ROUTES.get(target);
+        Component contents = route == null ? Component.translatable("riftstrata.wayfinding.missing") :
+            Component.translatable(route.nameKey()).append("\n\n").append(clue(level, origin, route));
+        return clueBook(level,target,contents);
+    }
+
+    /** The genuine native hunting-camp cache may contain a field record.
+     * It never issues a chart or schedules a survey on chest unpack. */
+    public static Optional<ItemStack> campClueBook(ServerLevel level,BlockPos origin) {
+        var target=id("lost_village");var route=ROUTES.get(target);
+        if(route==null||!level.getServer().isSameThread()||!level.dimension().equals(net.minecraft.world.level.Level.OVERWORLD)
+                ||level.isOutsideBuildHeight(origin)||!level.getWorldBorder().isWithinBounds(origin))return Optional.empty();
+        var result=Wayfinding.currentLead(level,origin,target,Wayfinding.resolve(level,origin,target));
+        var hint=Component.translatable("riftstrata.wayfinding.clue."+route.clue());
+        Component lead;
+        boolean local=result.position()!=null&&level.dimension().equals(result.dimension())
+            &&!level.isOutsideBuildHeight(result.position())&&level.getWorldBorder().isWithinBounds(result.position());
+        if(local&&result.status()==Wayfinding.Status.ENTRANCE&&Wayfinding.saleEntrance(level,target,result.position()))
+            lead=Component.translatable("riftstrata.wayfinding.entrance",direction(origin,result.position())).append("\n").append(hint);
+        else if(local&&result.status()==Wayfinding.Status.AREA&&result.surveyRoot()!=null
+                &&Wayfinding.saleAnchor(level,target,result.surveyRoot(),result.position()))
+            lead=Component.translatable("riftstrata.wayfinding.area",direction(origin,result.position())).append("\n").append(hint);
+        else if(result.status()==Wayfinding.Status.UNAVAILABLE&&("not_requested".equals(result.evidence())||"pending".equals(result.evidence())))
+            // A real field note persists longer than any search job. No
+            // claimed direction, target coordinates, or transient countdown.
+            lead=Component.translatable("riftstrata.wayfinding.search.unconfirmed",Component.translatable(route.shortKey()),hint);
+        else return Optional.empty();
+        var contents=Component.translatable(route.nameKey()).append("\n\n").append(lead)
+            .append("\n\n").append(Component.translatable("riftstrata.wayfinding.field.tip"));
+        return Optional.of(clueBook(level,target,contents));
+    }
+
+    private static ItemStack clueBook(ServerLevel level,ResourceLocation target,Component contents) {
         ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
         var tag = book.getOrCreateTag();
         tag.putString("title", "Wayfinding / 寻路");
         tag.putString("author", "Riftstrata");
         tag.putBoolean("resolved", true);
         var pages = new ListTag();
-        Component contents = route == null ? Component.translatable("riftstrata.wayfinding.missing") :
-            Component.translatable(route.nameKey()).append("\n\n").append(clue(level, origin, route));
         pages.add(StringTag.valueOf(Component.Serializer.toJson(contents)));
         tag.put("pages", pages);
         FieldRouteReading.mark(book,level,target);

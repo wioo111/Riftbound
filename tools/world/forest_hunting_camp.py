@@ -55,6 +55,13 @@ class Camp:
         # terrain beyond; sparse supported boundary cells only.
         for x,z in ((8,3),(8,4),(7,5),(16,15),(16,16),(15,16),(17,17),(18,17),(13,20),(14,20)):
             self.deck(x,z,'podzol',3);self.put(x,0,z,'dirt')
+        # The weathered side entry transitions once from the surrounding
+        # natural foot level to the supported camp deck. Keep only one
+        # deliberate lower tread and real two-high-plus headroom; no
+        # expansion of the clearing or perimeter terrain modification.
+        assert all((9,y,6) not in self.rows for y in range(4))
+        self.put(9,0,6,'mossy_cobblestone')
+        for y in range(1,4):self.put(9,y,6,'air')
     def shelter(self):
         # One-sided hunting space: north arrival, east unloading porch,
         # western bed wall, a genuine pitched roof running north-south.
