@@ -2,7 +2,8 @@ package dev.riftstrata.world.lostvillage;
 
 import dev.riftstrata.world.badlands.BadlandsProductionPiece;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.contents.TranslatableContents;
+import com.google.gson.JsonParser;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.level.block.entity.*;
@@ -307,22 +308,27 @@ public final class LostVillageProductionPiece extends StructurePiece {
         if(!before.equals(actual))throw new IllegalStateException("authored sign unrelated payload changed "+sign);
     }
     static boolean validBoardTag(CompoundTag tag){
-        if(!tag.getString("id").equals("minecraft:sign")||tag.getBoolean("is_waxed"))return false;
+        if(!tag.getString("id").equals("minecraft:sign")
+            ||tag.contains("is_waxed")&&(!tag.contains("is_waxed",Tag.TAG_BYTE)||tag.getBoolean("is_waxed")))return false;
         var keys=List.of("retreat","cellar","bell_tower","old_well");
         try{
             for(String face:List.of("front_text","back_text")){
+                if(!tag.contains(face,Tag.TAG_COMPOUND))return false;
                 var text=tag.getCompound(face);
-                if(text.contains("color")&&(!text.contains("color",Tag.TAG_STRING)||!text.getString("color").equals("black"))||text.getBoolean("has_glowing_text"))return false;
-                if(!text.contains("messages",Tag.TAG_LIST))return false;
+                if(text.contains("color")&&(!text.contains("color",Tag.TAG_STRING)||!text.getString("color").equals("black"))
+                    ||text.contains("has_glowing_text")&&(!text.contains("has_glowing_text",Tag.TAG_BYTE)||text.getBoolean("has_glowing_text")))return false;
+                var decoded=SignText.DIRECT_CODEC.parse(NbtOps.INSTANCE,text).result().orElse(null);
+                if(decoded==null||decoded.getColor()!=DyeColor.BLACK||decoded.hasGlowingText())return false;
                 for(String list:List.of("messages","filtered_messages")){
-                    if(!text.contains(list,Tag.TAG_LIST)){if(list.equals("filtered_messages"))continue;return false;}
+                    if(!text.contains(list)){if(list.equals("filtered_messages"))continue;return false;}
+                    if(!text.contains(list,Tag.TAG_LIST))return false;
                     var rows=text.getList(list,Tag.TAG_STRING);if(rows.size()!=4)return false;
                     for(int j=0;j<4;j++){
-                        var line=Component.Serializer.fromJson(rows.getString(j));if(line==null)return false;
-                        if(face.equals("front_text")){
-                            if(!(line.getContents() instanceof TranslatableContents contents)||!contents.getKey().equals("riftstrata.lost_village.board."+keys.get(j))
-                                ||contents.getArgs().length!=0||!line.getSiblings().isEmpty()||!line.getStyle().isEmpty())return false;
-                        }else if(!line.getString().isBlank())return false;
+                        var expected=face.equals("front_text")?Component.translatable("riftstrata.lost_village.board."+keys.get(j)):Component.literal("");
+                        // Native Gson can allocate a value-empty Style distinct from Style.EMPTY.
+                        // Compare canonical authored JSON trees directly, before a component parser
+                        // can normalize away an unknown field, a fallback or explicit styling.
+                        if(!JsonParser.parseString(rows.getString(j)).equals(Component.Serializer.toJsonTree(expected)))return false;
                     }
                 }
             }
