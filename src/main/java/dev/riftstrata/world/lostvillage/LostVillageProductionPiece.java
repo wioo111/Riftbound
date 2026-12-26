@@ -13,6 +13,7 @@ import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.WorldGenRegion;
@@ -130,7 +131,11 @@ public final class LostVillageProductionPiece extends StructurePiece {
                 LostVillageProductionWitness.note(region.getLevel(),supplied,instance,footings);
                 com.mojang.logging.LogUtils.getLogger().info("RIFTSTRATA_LOST_VILLAGE_PRODUCTION_WRITE root={} chunk={} order={}",instance.root(),chunk,order);
             }
-        }catch(Exception e){hold(chunk,instance,e.toString());}
+        }catch(Exception e){
+            // A native HOLD remains a failure; retain the exact causal stack
+            // instead of omitting the failing block entity/update distinction.
+            com.mojang.logging.LogUtils.getLogger().warn("RIFTSTRATA_LOST_VILLAGE_PRODUCTION_HOLD root={} chunk={} reason={}",instance.root(),chunk,e.toString(),e);
+        }
     }
     private boolean source(WorldGenRegion region,ChunkAccess supplied,BoundingBox writable,List<BoundingBox> foreign,Map<BlockPos,Integer> footings)throws Exception{
         var c=supplied.getPos();BlockPos a=instance.local(new BlockPos(c.getMinBlockX(),instance.origin().getY(),c.getMinBlockZ()));
@@ -209,12 +214,7 @@ public final class LostVillageProductionPiece extends StructurePiece {
         BlockPos sign=instance.world(m.markers.get("sign"));
         if(new ChunkPos(sign).equals(supplied.getPos())){
             if(!(region.getBlockEntity(sign) instanceof SignBlockEntity be))throw new IllegalStateException("authored sign missing "+sign);
-            var text=be.getFrontText().setMessage(0,Component.translatable("riftstrata.lost_village.board.retreat"))
-                .setMessage(1,Component.translatable("riftstrata.lost_village.board.cellar"))
-                .setMessage(2,Component.translatable("riftstrata.lost_village.board.bell_tower"))
-                .setMessage(3,Component.translatable("riftstrata.lost_village.board.old_well"));
-            be.setText(text,true);be.setChanged();
-            if(!validBoardTag(be.saveWithFullMetadata()))throw new IllegalStateException("authored sign payload "+sign);
+            initializeBoard(be,sign);
         }
         BlockPos cage=instance.world(m.markers.get("forge_cage"));
         if(new ChunkPos(cage).equals(supplied.getPos())){
@@ -256,6 +256,30 @@ public final class LostVillageProductionPiece extends StructurePiece {
             &&tag.getInt("MaxNearbyEntities")==1&&tag.getInt("RequiredPlayerRange")==4&&tag.getInt("SpawnRange")==2
             &&tag.getCompound("SpawnData").getCompound("entity").getString("id").equals("riftstrata:coffin_revenant")
             &&tag.getCompound("ForgeData").getByte("RiftstrataLostForgeCage")==1;
+    }
+    /** Fresh native Proto signs may not own a live Level. Native setText
+     * immediately calls markUpdated/sendBlockUpdated on that null Level.
+     * Initialize only the authored front text through its own native codec.
+     * Never assign a Level or invoke live player/world notification here. */
+    static void initializeBoard(SignBlockEntity be,BlockPos sign){
+        var text=be.getFrontText().setMessage(0,Component.translatable("riftstrata.lost_village.board.retreat"))
+            .setMessage(1,Component.translatable("riftstrata.lost_village.board.cellar"))
+            .setMessage(2,Component.translatable("riftstrata.lost_village.board.bell_tower"))
+            .setMessage(3,Component.translatable("riftstrata.lost_village.board.old_well"));
+        var before=be.saveWithFullMetadata();
+        var encoded=SignText.DIRECT_CODEC.encodeStart(NbtOps.INSTANCE,text).result().orElseThrow(
+            ()->new IllegalStateException("authored sign codec "+sign));
+        if(!(encoded instanceof CompoundTag front))throw new IllegalStateException("authored sign front payload "+sign);
+        var expected=before.copy();expected.put("front_text",front);
+        be.load(expected);
+        be.setChanged();
+        var actual=be.saveWithFullMetadata();
+        if(!validBoardTag(actual)||!front.equals(actual.getCompound("front_text")))
+            throw new IllegalStateException("authored sign payload "+sign);
+        // All native unmodified fields remain identical, including back,
+        // id/position and any legitimate Forge persistent data.
+        before.remove("front_text");actual.remove("front_text");
+        if(!before.equals(actual))throw new IllegalStateException("authored sign unrelated payload changed "+sign);
     }
     static boolean validBoardTag(CompoundTag tag){
         if(!tag.getString("id").equals("minecraft:sign")||tag.getBoolean("is_waxed"))return false;
