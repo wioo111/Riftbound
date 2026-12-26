@@ -44,16 +44,17 @@ public final class MarineFreshSettlement {
     private static final Map<ServerLevel,Ready> ACTIVE=new WeakHashMap<>();
     private enum Stage { NEW_CHUNK, GRAVITY }
     private record Identity(WeakReference<ServerLevel> level,ChunkPos chunk,Map<Structure,Set<Long>> refs){}
+    private record Owner(Structure structure,long root){}
     private static final class Pending {
-        final Identity identity;final Set<Long> roots=new HashSet<>();final Int2ObjectOpenHashMap<BlockState> cells=new Int2ObjectOpenHashMap<>();boolean top;
+        final Identity identity;final Set<Owner> owners=new HashSet<>();final Int2ObjectOpenHashMap<BlockState> cells=new Int2ObjectOpenHashMap<>();final BitSet authored=new BitSet();boolean top;
         Pending(Identity identity){this.identity=identity;}
     }
     private static final class Ready {
         final Identity identity;final WeakReference<LevelChunk> chunk;final WeakReference<LevelChunkSection> section;
-        final Int2ObjectOpenHashMap<BlockState> cells;final long born;final Stage stage;
+        final Int2ObjectOpenHashMap<BlockState> cells;final long born;final Stage stage;final Set<Owner> owners;final BitSet authored;
         int quiet;volatile boolean canceled;
-        Ready(Identity id,LevelChunk chunk,Int2ObjectOpenHashMap<BlockState> cells,long born,Stage stage){
-            identity=id;this.chunk=new WeakReference<>(chunk);section=new WeakReference<>(key(chunk));this.cells=cells;this.born=born;this.stage=stage;
+        Ready(Identity id,LevelChunk chunk,Int2ObjectOpenHashMap<BlockState> cells,long born,Stage stage,Set<Owner> owners,BitSet authored){
+            identity=id;this.chunk=new WeakReference<>(chunk);section=new WeakReference<>(key(chunk));this.cells=cells;this.born=born;this.stage=stage;this.owners=owners;this.authored=authored;
         }
     }
     /** Both the queued and in-flight full mask count against the original
@@ -83,8 +84,13 @@ public final class MarineFreshSettlement {
     private static int packed(BlockPos p){return (p.getX()&15)|((p.getZ()&15)<<4)|((p.getY()+2048)<<8);}
     private static BlockPos pos(ChunkPos c,int key){return new BlockPos(c.getMinBlockX()+(key&15),(key>>>8)-2048,c.getMinBlockZ()+((key>>>4)&15));}
     private static boolean sourceWet(BlockState s){return s!=null&&(s.is(Blocks.WATER)||s.is(Blocks.BUBBLE_COLUMN));}
-    static synchronized boolean capture(WorldGenRegion region,ProtoChunk proto,long root,Map<BlockPos,BlockState> expected){
-        if(proto.getClass()!=ProtoChunk.class||proto.isUpgrading()||proto.isOldNoiseGeneration()||proto.getStatus().isOrAfter(ChunkStatus.FULL)||!proto.getPos().equals(region.getCenter())){MarinePlacementWitness.invalidateNative(proto);return false;}
+    private static int sourceIndex(ChunkAccess chunk,BlockPos p){
+        int y=p.getY()-chunk.getMinBuildHeight();
+        if(y<0||y>=chunk.getHeight()||chunk.getHeight()>384||!new ChunkPos(p).equals(chunk.getPos()))return -1;
+        return (y<<8)|(p.getX()&15)|((p.getZ()&15)<<4);
+    }
+    static synchronized boolean capture(WorldGenRegion region,ProtoChunk proto,Structure owner,long root,Map<BlockPos,BlockState> expected,List<BlockPos> authored){
+        if(owner==null||proto.getClass()!=ProtoChunk.class||proto.isUpgrading()||proto.isOldNoiseGeneration()||proto.getStatus().isOrAfter(ChunkStatus.FULL)||!proto.getPos().equals(region.getCenter())){MarinePlacementWitness.invalidateNative(proto);return false;}
         var level=region.getLevel();var k=key(proto);var pending=PENDING.get(k);
         if(pending==null){if(fullEntries()>=MAX_PENDING){LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD capacity tile={}",proto.getPos());MarinePlacementWitness.invalidateNative(proto);return false;}pending=new Pending(new Identity(new WeakReference<>(level),proto.getPos(),refs(proto)));PENDING.put(k,pending);}
         if(pending.top||!exact(pending.identity,level,proto)){PENDING.remove(k);LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD changed identity tile={}",proto.getPos());MarinePlacementWitness.invalidateNative(proto);return false;}
@@ -96,7 +102,8 @@ public final class MarineFreshSettlement {
         }
         if(pending.cells.size()+additions>MAX_LOCAL||fullRows()+additions>MAX_ROWS){PENDING.remove(k);LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD row budget tile={}",proto.getPos());MarinePlacementWitness.invalidateNative(proto);return false;}
         if(!MarinePlacementWitness.beginNative(proto)){PENDING.remove(k);return false;}
-        pending.roots.add(root);for(var e:expected.entrySet())if(!e.getValue().hasBlockEntity())pending.cells.putIfAbsent(packed(e.getKey()),e.getValue());
+        pending.owners.add(new Owner(owner,root));for(var e:expected.entrySet())if(!e.getValue().hasBlockEntity())pending.cells.putIfAbsent(packed(e.getKey()),e.getValue());
+        for(var p:authored){int i=sourceIndex(proto,p);var state=expected.get(p);if(i>=0&&state!=null&&!state.hasBlockEntity())pending.authored.set(i);}
         return true;
     }
     private static final class Top extends Feature<NoneFeatureConfiguration>{
@@ -107,7 +114,7 @@ public final class MarineFreshSettlement {
             var q=region.getCenter();var supplied=region.getChunk(q.x,q.z,ChunkStatus.CARVERS,false);
             if(supplied==null||supplied.getClass()!=ProtoChunk.class||supplied.isUpgrading()||supplied.isOldNoiseGeneration())return false;
             Pending p;synchronized(MarineFreshSettlement.class){p=PENDING.get(key(supplied));if(p==null||p.top)return false;p.top=true;}
-            if(!exact(p.identity,region.getLevel(),supplied)||!repair(region,supplied,p.cells,MAX_EDITS,"feature")){synchronized(MarineFreshSettlement.class){PENDING.remove(key(supplied));}MarinePlacementWitness.invalidateNative(supplied);return false;}
+            if(!exact(p.identity,region.getLevel(),supplied)||!repair(region,supplied,p,MAX_EDITS,"feature")){synchronized(MarineFreshSettlement.class){PENDING.remove(key(supplied));}MarinePlacementWitness.invalidateNative(supplied);return false;}
             return true;
         }
     }
@@ -124,25 +131,50 @@ public final class MarineFreshSettlement {
         if(!sourceWet(wanted))return false;
         return actual.is(Blocks.SAND)||actual.is(Blocks.RED_SAND)||actual.is(Blocks.GRAVEL)||wanted.is(Blocks.BUBBLE_COLUMN)&&(actual.is(Blocks.WATER)||actual.is(Blocks.BUBBLE_COLUMN));
     }
-    private static boolean hasBE(ChunkAccess chunk,BlockPos p){
+    static boolean hasBE(ChunkAccess chunk,BlockPos p){
         if(chunk.getBlockEntityNbt(p)!=null)return true;
         if(chunk instanceof ProtoChunk proto)return proto.getBlockEntities().containsKey(p);
         if(chunk instanceof LevelChunk level)return level.getBlockEntities().containsKey(p);
         return true;
     }
-    private static boolean base(ChunkAccess chunk,Int2ObjectOpenHashMap<BlockState> mask,int k,BlockState wanted){
+    private static boolean noForeign(ServerLevel level,WorldGenRegion region,ChunkAccess local,Set<Owner> owners,BlockPos p){
+        // Every source cell was already individually preflighted against the
+        // canonical native foreign geometry. The extra geology exception
+        // rechecks current actual foreign boxes without loading their roots.
+        int references=0,pieces=0;
+        for(var e:local.getAllReferences().entrySet())for(long root:e.getValue()){
+            if(owners.contains(new Owner(e.getKey(),root)))continue;if(++references>96)return false;
+            int x=ChunkPos.getX(root),z=ChunkPos.getZ(root);ChunkAccess supplied;
+            if(region!=null){if(!region.hasChunk(x,z))return false;supplied=region.getChunk(x,z,ChunkStatus.STRUCTURE_STARTS,false);}
+            else supplied=level.getChunkSource().getChunkNow(x,z);
+            if(supplied==null)return false;var st=supplied.getStartForStructure(e.getKey());
+            if(st==null||!st.isValid()||st.getChunkPos().toLong()!=root)return false;
+            for(var part:st.getPieces()){if(++pieces>2048||part.getBoundingBox().isInside(p))return false;}
+        }
+        for(var e:local.getAllStarts().entrySet())if(e.getValue().isValid()&&!owners.contains(new Owner(e.getKey(),local.getPos().toLong())))
+            for(var part:e.getValue().getPieces()){if(++pieces>2048||part.getBoundingBox().isInside(p))return false;}
+        return !owners.isEmpty();
+    }
+    private static boolean sourceGeode(ServerLevel level,WorldGenRegion region,ChunkAccess chunk,Set<Owner> owners,BitSet authored,BlockPos p,BlockState actual){
+        try{
+            int i=sourceIndex(chunk,p);
+            return owners.size()==1&&i>=0&&authored.get(i)&&MarineFreshGeology.late(level,chunk,p,actual)&&noForeign(level,region,chunk,owners,p);
+        }catch(RuntimeException unavailable){return false;}
+    }
+    private static boolean base(ChunkAccess chunk,Int2ObjectOpenHashMap<BlockState> mask,int k,BlockState wanted,java.util.function.BiPredicate<BlockPos,BlockState> geology){
         if(!wanted.is(Blocks.BUBBLE_COLUMN))return true;
         for(int i=k-256;i>=0;i-=256){
             var state=mask.get(i);if(state==null)return false;
             var p=pos(chunk.getPos(),i);var actual=chunk.getBlockState(p);if(actual.hasBlockEntity()||hasBE(chunk,p))return false;
-            if(state.is(Blocks.BUBBLE_COLUMN)){if(state.getValue(BubbleColumnBlock.DRAG_DOWN)!=wanted.getValue(BubbleColumnBlock.DRAG_DOWN)||!accepted(state,actual)&&!replaceable(state,actual))return false;continue;}
-            return state.is(wanted.getValue(BubbleColumnBlock.DRAG_DOWN)?Blocks.MAGMA_BLOCK:Blocks.SOUL_SAND)&&(actual.equals(state)||replaceable(state,actual));
+            if(state.is(Blocks.BUBBLE_COLUMN)){if(state.getValue(BubbleColumnBlock.DRAG_DOWN)!=wanted.getValue(BubbleColumnBlock.DRAG_DOWN)||!accepted(state,actual)&&!replaceable(state,actual)&&!geology.test(p,actual))return false;continue;}
+            return state.is(wanted.getValue(BubbleColumnBlock.DRAG_DOWN)?Blocks.MAGMA_BLOCK:Blocks.SOUL_SAND)&&(actual.equals(state)||replaceable(state,actual)||geology.test(p,actual));
         }
         return false;
     }
     private enum Apply { OK, HOLD, DEFER }
-    private static boolean repair(net.minecraft.world.level.WorldGenLevel level,ChunkAccess chunk,Int2ObjectOpenHashMap<BlockState> mask,int cap,String phase){
-        return repair0(chunk,mask,cap,phase,()->true,(p,s)->level.setBlock(p,s,18))==Apply.OK;
+    private static boolean repair(WorldGenRegion region,ChunkAccess chunk,Pending pending,int cap,String phase){
+        return repair0(chunk,pending.cells,cap,phase,()->true,(p,s)->region.setBlock(p,s,18),
+            (p,state)->sourceGeode(region.getLevel(),region,chunk,pending.owners,pending.authored,p,state))==Apply.OK;
     }
     private static boolean adjacentFull(ServerLevel level,ChunkPos c){
         // Native LevelChunk callbacks/lighting can inspect adjacent block
@@ -156,12 +188,13 @@ public final class MarineFreshSettlement {
         var c=chunk.getPos();
         java.util.function.BooleanSupplier canWrite=()->!r.canceled&&level.getChunkSource().getChunkNow(c.x,c.z)==chunk
             &&r.section.get()==key(chunk)&&exact(r.identity,level,chunk)&&!playerNear(level,c)&&adjacentFull(level,c);
-        return repair0(chunk,r.cells,cap,phase,canWrite,(p,s)->canWrite.getAsBoolean()&&level.setBlock(p,s,18));
+        return repair0(chunk,r.cells,cap,phase,canWrite,(p,s)->canWrite.getAsBoolean()&&level.setBlock(p,s,18),
+            (p,state)->r.stage==Stage.NEW_CHUNK&&sourceGeode(level,null,chunk,r.owners,r.authored,p,state));
     }
     @FunctionalInterface private interface Setter{boolean set(BlockPos p,BlockState s);}
     private static Apply repair0(ChunkAccess chunk,Int2ObjectOpenHashMap<BlockState> mask,int cap,String phase,
-                                 java.util.function.BooleanSupplier canWrite,Setter setter){
-        var edits=new ArrayList<Edit>();
+                                 java.util.function.BooleanSupplier canWrite,Setter setter,java.util.function.BiPredicate<BlockPos,BlockState> geology){
+        var edits=new ArrayList<Edit>();int geodeEdits=0;
         for(var e:mask.int2ObjectEntrySet()){
             var p=pos(chunk.getPos(),e.getIntKey());var wanted=e.getValue();var actual=chunk.getBlockState(p);
             // This mask explicitly excludes authored BEs. Pending or live
@@ -173,10 +206,11 @@ public final class MarineFreshSettlement {
             if(accepted(wanted,actual))continue;
             // Same non-fluid authored state can legitimately update neighbour-dependent properties.
             if(wanted.getBlock()==actual.getBlock()&&!wanted.is(Blocks.BUBBLE_COLUMN)&&!wanted.is(Blocks.WATER))continue;
-            if(edits.size()>=cap||!replaceable(wanted,actual)||phase.equals("gravity_once")&&!gravityAllowed(wanted,actual)||!base(chunk,mask,e.getIntKey(),wanted)){
+            boolean ordinary=replaceable(wanted,actual),provedGeode=!ordinary&&!phase.equals("gravity_once")&&geology.test(p,actual);
+            if(edits.size()>=cap||!ordinary&&!provedGeode||phase.equals("gravity_once")&&!gravityAllowed(wanted,actual)||!base(chunk,mask,e.getIntKey(),wanted,geology)){
                 LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD phase={} tile={} pos={} wanted={} actual={}",phase,chunk.getPos(),p,wanted,actual);return Apply.HOLD;
             }
-            edits.add(new Edit(p,actual,wanted));
+            if(provedGeode)geodeEdits++;edits.add(new Edit(p,actual,wanted));
         }
         if(!edits.isEmpty()&&!canWrite.getAsBoolean())return Apply.DEFER;
         edits.sort(Comparator.comparingInt(e->e.wanted().is(Blocks.BUBBLE_COLUMN)?2:e.wanted().getFluidState().isEmpty()&&!e.wanted().isAir()?0:1));
@@ -198,6 +232,7 @@ public final class MarineFreshSettlement {
         }catch(RuntimeException invalid){
             rollback(chunk,setter,edits,used);LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD mutation exception phase={} tile={}",phase,chunk.getPos(),invalid);return Apply.HOLD;
         }
+        if(geodeEdits>0)LOG.info("RIFTSTRATA_MARINE_NATIVE_GEOLOGY phase={} tile={} geode={}",phase,chunk.getPos(),geodeEdits);
         LOG.info("RIFTSTRATA_MARINE_SETTLE_NATIVE phase={} tile={} mask={} edits={}",phase,chunk.getPos(),mask.size(),edits.size());return Apply.OK;
     }
     private static void rollback(ChunkAccess chunk,Setter setter,List<Edit> edits,int used){
@@ -232,7 +267,7 @@ public final class MarineFreshSettlement {
         synchronized(MarineFreshSettlement.class){
             p=PENDING.remove(key(chunk));if(p==null)return;
             if(event.isNewChunk()&&p.top&&exact(p.identity,level,chunk)&&!near){
-                READY.computeIfAbsent(level,l->new ArrayDeque<>()).addLast(new Ready(p.identity,chunk,p.cells,born,Stage.NEW_CHUNK));queued=true;
+                READY.computeIfAbsent(level,l->new ArrayDeque<>()).addLast(new Ready(p.identity,chunk,p.cells,born,Stage.NEW_CHUNK,Set.copyOf(p.owners),p.authored));queued=true;
             }
         }
         if(!queued){
@@ -300,7 +335,7 @@ public final class MarineFreshSettlement {
             LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD gravity mask budget tile={}",c);invalidateReady(r);return new Step(null,true);
         }
         if(wet.isEmpty())return new Step(null,true,true);
-        return new Step(new Ready(r.identity,chunk,wet,r.born,Stage.GRAVITY),true);
+        return new Step(new Ready(r.identity,chunk,wet,r.born,Stage.GRAVITY,Set.of(),new BitSet()),true);
     }
     private static synchronized Ready take(ServerLevel level){
         var q=READY.get(level);if(q==null||q.isEmpty()||ACTIVE.containsKey(level))return null;
