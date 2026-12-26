@@ -41,26 +41,52 @@ public final class MarineFreshSettlement {
     private static final int MAX_PENDING=128,MAX_ROWS=262144,MAX_LOCAL=24576,MAX_GRAVITY_LOCAL=8192,MAX_EDITS=384,MAX_GRAVITY_EDITS=64,QUIET=80,MAX_AGE=1200;
     private static final Map<LevelChunkSection,Pending> PENDING=new WeakHashMap<>();
     private static final Map<ServerLevel,ArrayDeque<Ready>> READY=new WeakHashMap<>();
+    private static final Map<ServerLevel,Ready> ACTIVE=new WeakHashMap<>();
+    private enum Stage { NEW_CHUNK, GRAVITY }
     private record Identity(WeakReference<ServerLevel> level,ChunkPos chunk,Map<Structure,Set<Long>> refs){}
     private static final class Pending {
         final Identity identity;final Set<Long> roots=new HashSet<>();final Int2ObjectOpenHashMap<BlockState> cells=new Int2ObjectOpenHashMap<>();boolean top;
         Pending(Identity identity){this.identity=identity;}
     }
     private static final class Ready {
-        final Identity identity;final WeakReference<LevelChunk> chunk;final WeakReference<LevelChunkSection> section;final Int2ObjectOpenHashMap<BlockState> wet;final long born;int quiet;
-        Ready(Identity id,LevelChunk chunk,Int2ObjectOpenHashMap<BlockState> wet,long born){identity=id;this.chunk=new WeakReference<>(chunk);section=new WeakReference<>(key(chunk));this.wet=wet;this.born=born;}
+        final Identity identity;final WeakReference<LevelChunk> chunk;final WeakReference<LevelChunkSection> section;
+        final Int2ObjectOpenHashMap<BlockState> cells;final long born;final Stage stage;
+        int quiet;volatile boolean canceled;
+        Ready(Identity id,LevelChunk chunk,Int2ObjectOpenHashMap<BlockState> cells,long born,Stage stage){
+            identity=id;this.chunk=new WeakReference<>(chunk);section=new WeakReference<>(key(chunk));this.cells=cells;this.born=born;this.stage=stage;
+        }
+    }
+    /** Both the queued and in-flight full mask count against the original
+     * pending budget; handing off an entry never increases that budget. */
+    private static int fullEntries(){
+        int n=PENDING.size();for(var q:READY.values())for(var r:q)if(r.stage==Stage.NEW_CHUNK)n++;
+        for(var r:ACTIVE.values())if(r.stage==Stage.NEW_CHUNK)n++;return n;
+    }
+    private static long fullRows(){
+        long n=0;for(var p:PENDING.values())n+=p.cells.size();
+        for(var q:READY.values())for(var r:q)if(r.stage==Stage.NEW_CHUNK)n+=r.cells.size();
+        for(var r:ACTIVE.values())if(r.stage==Stage.NEW_CHUNK)n+=r.cells.size();return n;
     }
     private MarineFreshSettlement(){}
     private static LevelChunkSection key(ChunkAccess c){return c.getSections()[0];}
     private static Map<Structure,Set<Long>> refs(ChunkAccess c){var out=new HashMap<Structure,Set<Long>>();for(var e:c.getAllReferences().entrySet())if(!e.getValue().isEmpty())out.put(e.getKey(),Set.copyOf(e.getValue()));return Map.copyOf(out);}
-    private static boolean exact(Identity id,ServerLevel level,ChunkAccess c){return id.level().get()==level&&id.chunk().equals(c.getPos())&&id.refs().equals(refs(c));}
+    private static boolean exact(Identity id,ServerLevel level,ChunkAccess c){
+        if(id.level().get()!=level||!id.chunk().equals(c.getPos()))return false;
+        int n=0;for(var e:c.getAllReferences().entrySet()){
+            if(e.getValue().isEmpty())continue;n++;
+            var current=id.refs().get(e.getKey());
+            if(current==null||current.size()!=e.getValue().size())return false;
+            for(long v:e.getValue())if(!current.contains(v))return false;
+        }
+        return n==id.refs().size();
+    }
     private static int packed(BlockPos p){return (p.getX()&15)|((p.getZ()&15)<<4)|((p.getY()+2048)<<8);}
     private static BlockPos pos(ChunkPos c,int key){return new BlockPos(c.getMinBlockX()+(key&15),(key>>>8)-2048,c.getMinBlockZ()+((key>>>4)&15));}
     private static boolean sourceWet(BlockState s){return s!=null&&(s.is(Blocks.WATER)||s.is(Blocks.BUBBLE_COLUMN));}
     static synchronized boolean capture(WorldGenRegion region,ProtoChunk proto,long root,Map<BlockPos,BlockState> expected){
         if(proto.getClass()!=ProtoChunk.class||proto.isUpgrading()||proto.isOldNoiseGeneration()||proto.getStatus().isOrAfter(ChunkStatus.FULL)||!proto.getPos().equals(region.getCenter())){MarinePlacementWitness.invalidateNative(proto);return false;}
         var level=region.getLevel();var k=key(proto);var pending=PENDING.get(k);
-        if(pending==null){if(PENDING.size()>=MAX_PENDING){LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD capacity tile={}",proto.getPos());MarinePlacementWitness.invalidateNative(proto);return false;}pending=new Pending(new Identity(new WeakReference<>(level),proto.getPos(),refs(proto)));PENDING.put(k,pending);}
+        if(pending==null){if(fullEntries()>=MAX_PENDING){LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD capacity tile={}",proto.getPos());MarinePlacementWitness.invalidateNative(proto);return false;}pending=new Pending(new Identity(new WeakReference<>(level),proto.getPos(),refs(proto)));PENDING.put(k,pending);}
         if(pending.top||!exact(pending.identity,level,proto)){PENDING.remove(k);LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD changed identity tile={}",proto.getPos());MarinePlacementWitness.invalidateNative(proto);return false;}
         int additions=0;
         for(var e:expected.entrySet()){
@@ -68,8 +94,8 @@ public final class MarineFreshSettlement {
             if((p.getX()>>4)!=proto.getPos().x||(p.getZ()>>4)!=proto.getPos().z||p.getY()<region.getMinBuildHeight()||p.getY()>=region.getMaxBuildHeight()||p.getY()<-2048||p.getY()>2047){PENDING.remove(k);MarinePlacementWitness.invalidateNative(proto);return false;}
             var old=pending.cells.get(packed(p));if(old==null)additions++;else if(!old.equals(s)){PENDING.remove(k);LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD conflicting mask tile={} pos={}",proto.getPos(),p);MarinePlacementWitness.invalidateNative(proto);return false;}
         }
-        int total=0;for(var p:PENDING.values())total+=p.cells.size();
-        if(pending.cells.size()+additions>MAX_LOCAL||total+additions>MAX_ROWS){PENDING.remove(k);LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD row budget tile={}",proto.getPos());MarinePlacementWitness.invalidateNative(proto);return false;}
+        if(pending.cells.size()+additions>MAX_LOCAL||fullRows()+additions>MAX_ROWS){PENDING.remove(k);LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD row budget tile={}",proto.getPos());MarinePlacementWitness.invalidateNative(proto);return false;}
+        if(!MarinePlacementWitness.beginNative(proto)){PENDING.remove(k);return false;}
         pending.roots.add(root);for(var e:expected.entrySet())if(!e.getValue().hasBlockEntity())pending.cells.putIfAbsent(packed(e.getKey()),e.getValue());
         return true;
     }
@@ -98,90 +124,249 @@ public final class MarineFreshSettlement {
         if(!sourceWet(wanted))return false;
         return actual.is(Blocks.SAND)||actual.is(Blocks.RED_SAND)||actual.is(Blocks.GRAVEL)||wanted.is(Blocks.BUBBLE_COLUMN)&&(actual.is(Blocks.WATER)||actual.is(Blocks.BUBBLE_COLUMN));
     }
+    private static boolean hasBE(ChunkAccess chunk,BlockPos p){
+        if(chunk.getBlockEntityNbt(p)!=null)return true;
+        if(chunk instanceof ProtoChunk proto)return proto.getBlockEntities().containsKey(p);
+        if(chunk instanceof LevelChunk level)return level.getBlockEntities().containsKey(p);
+        return true;
+    }
     private static boolean base(ChunkAccess chunk,Int2ObjectOpenHashMap<BlockState> mask,int k,BlockState wanted){
         if(!wanted.is(Blocks.BUBBLE_COLUMN))return true;
         for(int i=k-256;i>=0;i-=256){
             var state=mask.get(i);if(state==null)return false;
-            var actual=chunk.getBlockState(pos(chunk.getPos(),i));if(actual.hasBlockEntity())return false;
+            var p=pos(chunk.getPos(),i);var actual=chunk.getBlockState(p);if(actual.hasBlockEntity()||hasBE(chunk,p))return false;
             if(state.is(Blocks.BUBBLE_COLUMN)){if(state.getValue(BubbleColumnBlock.DRAG_DOWN)!=wanted.getValue(BubbleColumnBlock.DRAG_DOWN)||!accepted(state,actual)&&!replaceable(state,actual))return false;continue;}
             return state.is(wanted.getValue(BubbleColumnBlock.DRAG_DOWN)?Blocks.MAGMA_BLOCK:Blocks.SOUL_SAND)&&(actual.equals(state)||replaceable(state,actual));
         }
         return false;
     }
-    private static boolean repair(net.minecraft.world.level.WorldGenLevel level,ChunkAccess chunk,Int2ObjectOpenHashMap<BlockState> mask,int cap,String phase){return repair0(chunk,mask,cap,phase,(p,s)->level.setBlock(p,s,18));}
-    private static boolean repair(ServerLevel level,ChunkAccess chunk,Int2ObjectOpenHashMap<BlockState> mask,int cap,String phase){return repair0(chunk,mask,cap,phase,(p,s)->level.setBlock(p,s,18));}
+    private enum Apply { OK, HOLD, DEFER }
+    private static boolean repair(net.minecraft.world.level.WorldGenLevel level,ChunkAccess chunk,Int2ObjectOpenHashMap<BlockState> mask,int cap,String phase){
+        return repair0(chunk,mask,cap,phase,()->true,(p,s)->level.setBlock(p,s,18))==Apply.OK;
+    }
+    private static boolean adjacentFull(ServerLevel level,ChunkPos c){
+        // Native LevelChunk callbacks/lighting can inspect adjacent block
+        // states even with known-shape flags. Only actual edits need an
+        // already resident 3x3; never acquire an unloaded dependency.
+        for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)
+            if(level.getChunkSource().getChunkNow(c.x+x,c.z+z)==null)return false;
+        return true;
+    }
+    private static Apply repairLoaded(ServerLevel level,LevelChunk chunk,Ready r,int cap,String phase){
+        var c=chunk.getPos();
+        java.util.function.BooleanSupplier canWrite=()->!r.canceled&&level.getChunkSource().getChunkNow(c.x,c.z)==chunk
+            &&r.section.get()==key(chunk)&&exact(r.identity,level,chunk)&&!playerNear(level,c)&&adjacentFull(level,c);
+        return repair0(chunk,r.cells,cap,phase,canWrite,(p,s)->canWrite.getAsBoolean()&&level.setBlock(p,s,18));
+    }
     @FunctionalInterface private interface Setter{boolean set(BlockPos p,BlockState s);}
-    private static boolean repair0(ChunkAccess chunk,Int2ObjectOpenHashMap<BlockState> mask,int cap,String phase,Setter setter){
+    private static Apply repair0(ChunkAccess chunk,Int2ObjectOpenHashMap<BlockState> mask,int cap,String phase,
+                                 java.util.function.BooleanSupplier canWrite,Setter setter){
         var edits=new ArrayList<Edit>();
         for(var e:mask.int2ObjectEntrySet()){
             var p=pos(chunk.getPos(),e.getIntKey());var wanted=e.getValue();var actual=chunk.getBlockState(p);
+            // This mask explicitly excludes authored BEs. Pending or live
+            // native BEs in its cells always remain protected, even for an
+            // apparently matching block state.
+            if(actual.hasBlockEntity()||hasBE(chunk,p)){
+                LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD phase={} tile={} pos={} protected BE wanted={} actual={}",phase,chunk.getPos(),p,wanted,actual);return Apply.HOLD;
+            }
             if(accepted(wanted,actual))continue;
             // Same non-fluid authored state can legitimately update neighbour-dependent properties.
             if(wanted.getBlock()==actual.getBlock()&&!wanted.is(Blocks.BUBBLE_COLUMN)&&!wanted.is(Blocks.WATER))continue;
-            if(edits.size()>=cap||chunk.getBlockEntity(p)!=null||!replaceable(wanted,actual)||phase.equals("gravity_once")&&!gravityAllowed(wanted,actual)||!base(chunk,mask,e.getIntKey(),wanted)){LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD phase={} tile={} pos={} wanted={} actual={}",phase,chunk.getPos(),p,wanted,actual);return false;}
+            if(edits.size()>=cap||!replaceable(wanted,actual)||phase.equals("gravity_once")&&!gravityAllowed(wanted,actual)||!base(chunk,mask,e.getIntKey(),wanted)){
+                LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD phase={} tile={} pos={} wanted={} actual={}",phase,chunk.getPos(),p,wanted,actual);return Apply.HOLD;
+            }
             edits.add(new Edit(p,actual,wanted));
         }
+        if(!edits.isEmpty()&&!canWrite.getAsBoolean())return Apply.DEFER;
         edits.sort(Comparator.comparingInt(e->e.wanted().is(Blocks.BUBBLE_COLUMN)?2:e.wanted().getFluidState().isEmpty()&&!e.wanted().isAir()?0:1));
         int used=0;
-        for(var e:edits){if(!chunk.getBlockState(e.pos()).equals(e.old())||!setter.set(e.pos(),e.wanted())){rollback(setter,edits,used);LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD mutation phase={} tile={}",phase,chunk.getPos());return false;}used++;}
-        for(var e:edits)if(!accepted(e.wanted(),chunk.getBlockState(e.pos()))){rollback(setter,edits,used);LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD readback phase={} tile={}",phase,chunk.getPos());return false;}
-        LOG.info("RIFTSTRATA_MARINE_SETTLE_NATIVE phase={} tile={} mask={} edits={}",phase,chunk.getPos(),mask.size(),edits.size());return true;
+        try{
+            for(var e:edits){
+                if(!chunk.getBlockState(e.pos()).equals(e.old())||hasBE(chunk,e.pos())){
+                    rollback(chunk,setter,edits,used);LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD mutation phase={} tile={}",phase,chunk.getPos());return Apply.HOLD;
+                }
+                // Include this attempt in rollback even if native setter throws after mutation.
+                used++;
+                if(!setter.set(e.pos(),e.wanted())){
+                    rollback(chunk,setter,edits,used);LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD mutation phase={} tile={}",phase,chunk.getPos());return Apply.HOLD;
+                }
+            }
+            for(var e:edits)if(!accepted(e.wanted(),chunk.getBlockState(e.pos()))){
+                rollback(chunk,setter,edits,used);LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD readback phase={} tile={}",phase,chunk.getPos());return Apply.HOLD;
+            }
+        }catch(RuntimeException invalid){
+            rollback(chunk,setter,edits,used);LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD mutation exception phase={} tile={}",phase,chunk.getPos(),invalid);return Apply.HOLD;
+        }
+        LOG.info("RIFTSTRATA_MARINE_SETTLE_NATIVE phase={} tile={} mask={} edits={}",phase,chunk.getPos(),mask.size(),edits.size());return Apply.OK;
     }
-    private static void rollback(Setter setter,List<Edit> edits,int used){for(int i=used-1;i>=0;i--)setter.set(edits.get(i).pos(),edits.get(i).old());}
-    private static Int2ObjectOpenHashMap<BlockState> exposed(Pending p){
-        var wet=new Int2ObjectOpenHashMap<BlockState>();int[] keys=p.cells.keySet().toIntArray();java.util.Arrays.sort(keys);
+    private static void rollback(ChunkAccess chunk,Setter setter,List<Edit> edits,int used){
+        for(int i=used-1;i>=0;i--){var e=edits.get(i);
+            try{
+                var actual=chunk.getBlockState(e.pos());if(actual.equals(e.old()))continue;
+                if(!actual.equals(e.wanted())||hasBE(chunk,e.pos())||!setter.set(e.pos(),e.old())||!chunk.getBlockState(e.pos()).equals(e.old()))
+                    LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD rollback tile={} pos={}",chunk.getPos(),e.pos());
+            }catch(RuntimeException invalid){LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD rollback exception tile={} pos={}",chunk.getPos(),e.pos(),invalid);}
+        }
+    }
+    private static Int2ObjectOpenHashMap<BlockState> exposed(Int2ObjectOpenHashMap<BlockState> cells){
+        var wet=new Int2ObjectOpenHashMap<BlockState>();int[] keys=cells.keySet().toIntArray();java.util.Arrays.sort(keys);
         boolean[] open=new boolean[256];int[] previous=new int[256];java.util.Arrays.fill(previous,Integer.MAX_VALUE);
         for(int i=keys.length-1;i>=0;i--){
-            int k=keys[i],col=k&255;var state=p.cells.get(k);
+            int k=keys[i],col=k&255;var state=cells.get(k);
             if(!sourceWet(state))continue;
-            boolean exposed=previous[col]==k+256?open[col]:p.cells.get(k+256)==null;
+            boolean exposed=previous[col]==k+256?open[col]:cells.get(k+256)==null;
             previous[col]=k;open[col]=exposed;if(!exposed)continue;
             wet.put(k,state);
-            if(state.is(Blocks.BUBBLE_COLUMN)){var below=p.cells.get(k-256);if(below!=null&&(below.is(Blocks.SOUL_SAND)||below.is(Blocks.MAGMA_BLOCK)))wet.put(k-256,below);}
+            if(state.is(Blocks.BUBBLE_COLUMN)){var below=cells.get(k-256);if(below!=null&&(below.is(Blocks.SOUL_SAND)||below.is(Blocks.MAGMA_BLOCK)))wet.put(k-256,below);}
             if(wet.size()>MAX_GRAVITY_LOCAL)return null;
         }
         return wet;
     }
-    @SubscribeEvent public static synchronized void onLoad(ChunkEvent.Load event){
+    @SubscribeEvent public static void onLoad(ChunkEvent.Load event){
         if(!(event.getLevel() instanceof ServerLevel level)||!(event.getChunk() instanceof LevelChunk chunk)||!level.getServer().isSameThread())return;
-        Pending p=PENDING.remove(key(chunk));if(p==null)return;
-        if(!event.isNewChunk()||!p.top||!exact(p.identity,level,chunk)){MarinePlacementWitness.invalidateNative(chunk);return;}
-        if(playerNear(level,chunk.getPos())){LOG.info("RIFTSTRATA_MARINE_SETTLE_SKIP_PLAYER phase=load tile={}",chunk.getPos());MarinePlacementWitness.invalidateNative(chunk);return;}
-        if(!repair(level,chunk,p.cells,MAX_EDITS,"new_chunk")){MarinePlacementWitness.invalidateNative(chunk);return;}
-        var wet=exposed(p);if(wet==null){LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD gravity mask budget tile={}",chunk.getPos());MarinePlacementWitness.invalidateNative(chunk);return;}if(wet.isEmpty())return;
-        var q=READY.computeIfAbsent(level,l->new ArrayDeque<>());int rows=0;for(var r:q)rows+=r.wet.size();
-        if(q.size()>=MAX_PENDING||rows+wet.size()>131072){LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD gravity queue budget tile={}",chunk.getPos());MarinePlacementWitness.invalidateNative(chunk);return;}
-        q.addLast(new Ready(p.identity,chunk,wet,level.getGameTime()));
+        // Native load is inside the ChunkMap FULL future. No world read,
+        // setter, neighbour update or synchronous chunk request here.
+        synchronized(MarineFreshSettlement.class){if(!PENDING.containsKey(key(chunk)))return;}
+        var near=playerNear(level,chunk.getPos());long born=level.getGameTime();Pending p;boolean queued=false;
+        synchronized(MarineFreshSettlement.class){
+            p=PENDING.remove(key(chunk));if(p==null)return;
+            if(event.isNewChunk()&&p.top&&exact(p.identity,level,chunk)&&!near){
+                READY.computeIfAbsent(level,l->new ArrayDeque<>()).addLast(new Ready(p.identity,chunk,p.cells,born,Stage.NEW_CHUNK));queued=true;
+            }
+        }
+        if(!queued){
+            if(near)LOG.info("RIFTSTRATA_MARINE_SETTLE_SKIP_PLAYER phase=load tile={}",chunk.getPos());
+            else LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD phase=load identity tile={}",chunk.getPos());
+            MarinePlacementWitness.invalidateNative(chunk);
+        }
     }
     private static boolean flight(ServerLevel level,Ready r){
         var c=r.identity.chunk();var bounds=new AABB(c.getMinBlockX(),level.getMinBuildHeight(),c.getMinBlockZ(),c.getMaxBlockX()+1,level.getMaxBuildHeight(),c.getMaxBlockZ()+1);
         int[] lowest=new int[256];java.util.Arrays.fill(lowest,Integer.MAX_VALUE);
-        for(int k:r.wet.keySet())lowest[k&255]=Math.min(lowest[k&255],pos(c,k).getY());
+        for(int k:r.cells.keySet())lowest[k&255]=Math.min(lowest[k&255],pos(c,k).getY());
         for(var e:level.getEntitiesOfClass(FallingBlockEntity.class,bounds)){
             var p=e.blockPosition();if(p.getY()>=lowest[packed(p)&255])return true;
         }
         return false;
     }
-    @SubscribeEvent public static synchronized void tick(TickEvent.LevelTickEvent e){
-        if(e.phase!=TickEvent.Phase.END||!(e.level instanceof ServerLevel level))return;var q=READY.get(level);if(q==null)return;
-        int budget=q.size(),due=0;for(int i=0;i<budget;i++){
-            var r=q.removeFirst();var chunk=r.chunk.get();var c=r.identity.chunk();
-            if(chunk==null||r.section.get()!=key(chunk)||level.getChunkSource().getChunkNow(c.x,c.z)!=chunk)continue;
-            if(level.getGameTime()-r.born>MAX_AGE){MarinePlacementWitness.invalidateNative(chunk);continue;}
-            if(playerNear(level,c)){LOG.info("RIFTSTRATA_MARINE_SETTLE_SKIP_PLAYER phase=gravity tile={}",c);MarinePlacementWitness.invalidateNative(chunk);continue;}
-            if(level.isPositionEntityTicking(new BlockPos(c.getMiddleBlockX(),level.getSeaLevel(),c.getMiddleBlockZ())))r.quiet++;else r.quiet=0;
-            if(r.quiet<QUIET||due>=8){q.addLast(r);continue;}due++;
-            if(!exact(r.identity,level,chunk)){MarinePlacementWitness.invalidateNative(chunk);continue;}
-            if(flight(level,r)){LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD phase=gravity falling in flight tile={}",c);MarinePlacementWitness.invalidateNative(chunk);continue;}
-            if(!repair(level,chunk,r.wet,MAX_GRAVITY_EDITS,"gravity_once"))MarinePlacementWitness.invalidateNative(chunk);
-        }
-        if(q.isEmpty())READY.remove(level);
+    private static void invalidateReady(Ready r){
+        var section=r.section.get();if(section==null)return;
+        var chunk=r.chunk.get();
+        // Never invalidate the new section of a stale/rebound chunk object.
+        if(chunk!=null&&key(chunk)==section)MarinePlacementWitness.invalidateNative(chunk);
+        else MarinePlacementWitness.invalidateProvisionalSection(section);
     }
-    @SubscribeEvent public static synchronized void onUnload(ChunkEvent.Unload e){if(e.getLevel() instanceof ServerLevel level){PENDING.remove(key(e.getChunk()));var q=READY.get(level);if(q!=null){q.removeIf(r->{if(r.chunk.get()==e.getChunk()){MarinePlacementWitness.invalidateNative(e.getChunk());return true;}return false;});if(q.isEmpty())READY.remove(level);}}}
-    @SubscribeEvent public static synchronized void onLevelUnload(LevelEvent.Unload e){if(e.getLevel() instanceof ServerLevel level){READY.remove(level);PENDING.values().removeIf(p->p.identity.level().get()==level);}}
-    private static synchronized void playerEdit(ServerLevel level,BlockPos p){var q=READY.get(level);if(q==null)return;var c=new ChunkPos(p);q.removeIf(r->{if(Math.abs(r.identity.chunk().x-c.x)<=1&&Math.abs(r.identity.chunk().z-c.z)<=1){var active=r.chunk.get();if(active!=null)MarinePlacementWitness.invalidateNative(active);return true;}return false;});if(q.isEmpty())READY.remove(level);}
+    private record Step(Ready next,boolean used,boolean publish){
+        Step(Ready next,boolean used){this(next,used,false);}
+    }
+    private static Step advance(ServerLevel level,Ready r,boolean allowed){
+        var chunk=r.chunk.get();var c=r.identity.chunk();
+        if(chunk==null){invalidateReady(r);return new Step(null,false);}
+        if(r.canceled||r.section.get()!=key(chunk)||!exact(r.identity,level,chunk)){
+            invalidateReady(r);return new Step(null,false);
+        }
+        if(level.getGameTime()-r.born>MAX_AGE){
+            LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD phase={} expiry tile={}",r.stage,c);
+            invalidateReady(r);return new Step(null,false);
+        }
+        var actual=level.getChunkSource().getChunkNow(c.x,c.z);
+        // The load event may precede publication of the FULL future.
+        // Wait finitely for this already-supplied identity, never request it.
+        if(actual==null)return new Step(r,false);
+        if(actual!=chunk||chunk.isUpgrading()||chunk.isOldNoiseGeneration()){
+            invalidateReady(r);return new Step(null,false);
+        }
+        if(playerNear(level,c)){
+            LOG.info("RIFTSTRATA_MARINE_SETTLE_SKIP_PLAYER phase={} tile={}",r.stage,c);
+            invalidateReady(r);return new Step(null,false);
+        }
+        if(r.stage==Stage.GRAVITY){
+            if(level.isPositionEntityTicking(new BlockPos(c.getMiddleBlockX(),level.getSeaLevel(),c.getMiddleBlockZ())))r.quiet++;else r.quiet=0;
+            if(r.quiet<QUIET)return new Step(r,false);
+        }
+        if(!allowed)return new Step(r,false);
+        if(r.stage==Stage.GRAVITY&&flight(level,r)){
+            LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD phase=gravity falling in flight tile={}",c);invalidateReady(r);return new Step(null,true);
+        }
+        var result=repairLoaded(level,chunk,r,r.stage==Stage.NEW_CHUNK?MAX_EDITS:MAX_GRAVITY_EDITS,r.stage==Stage.NEW_CHUNK?"new_chunk":"gravity_once");
+        if(result==Apply.DEFER)return new Step(r,true);
+        if(result==Apply.HOLD||r.canceled||level.getChunkSource().getChunkNow(c.x,c.z)!=chunk||!exact(r.identity,level,chunk)){
+            invalidateReady(r);return new Step(null,true);
+        }
+        if(r.stage==Stage.GRAVITY)return new Step(null,true,true);
+        var wet=exposed(r.cells);
+        if(wet==null){
+            LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD gravity mask budget tile={}",c);invalidateReady(r);return new Step(null,true);
+        }
+        if(wet.isEmpty())return new Step(null,true,true);
+        return new Step(new Ready(r.identity,chunk,wet,r.born,Stage.GRAVITY),true);
+    }
+    private static synchronized Ready take(ServerLevel level){
+        var q=READY.get(level);if(q==null||q.isEmpty()||ACTIVE.containsKey(level))return null;
+        var r=q.removeFirst();if(q.isEmpty())READY.remove(level);ACTIVE.put(level,r);return r;
+    }
+    private static synchronized boolean finish(ServerLevel level,Ready old,Ready next){
+        if(ACTIVE.get(level)!=old)return false;
+        ACTIVE.remove(level);if(old.canceled)return false;if(next==null)return true;
+        if(next.stage==Stage.GRAVITY&&old.stage!=Stage.GRAVITY){
+            var q=READY.get(level);int n=0,rows=0;if(q!=null)for(var r:q)if(r.stage==Stage.GRAVITY){n++;rows+=r.cells.size();}
+            if(n>=MAX_PENDING||rows+next.cells.size()>131072)return false;
+        }
+        READY.computeIfAbsent(level,l->new ArrayDeque<>()).addLast(next);return true;
+    }
+    @SubscribeEvent public static void tick(TickEvent.LevelTickEvent e){
+        if(e.phase!=TickEvent.Phase.END||!(e.level instanceof ServerLevel level)||!level.getServer().isSameThread())return;
+        int budget;synchronized(MarineFreshSettlement.class){var q=READY.get(level);budget=q==null?0:q.size();}
+        int due=0;for(int i=0;i<budget;i++){
+            var r=take(level);if(r==null)break;Step step=new Step(null,false);
+            try{step=advance(level,r,due<8);}
+            catch(RuntimeException unavailable){invalidateReady(r);LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD END exception tile={}",r.identity.chunk(),unavailable);}
+            finally{
+                if(!finish(level,r,step.next())){
+                    invalidateReady(r);
+                    LOG.warn("RIFTSTRATA_MARINE_SETTLE_HOLD canceled or gravity queue budget tile={}",r.identity.chunk());
+                }else if(step.publish()){
+                    var chunk=r.chunk.get();if(chunk!=null&&r.section.get()==key(chunk))MarinePlacementWitness.completeNative(chunk);else invalidateReady(r);
+                }
+            }
+            if(step.used())due++;
+        }
+    }
+    private static void cancel(Ready r,List<Ready> changed){
+        r.canceled=true;changed.add(r);
+    }
+    @SubscribeEvent public static void onUnload(ChunkEvent.Unload e){
+        if(!(e.getLevel() instanceof ServerLevel level))return;var chunk=e.getChunk();var changed=new ArrayList<Ready>();boolean pending;
+        synchronized(MarineFreshSettlement.class){
+            pending=PENDING.remove(key(chunk))!=null;
+            var q=READY.get(level);if(q!=null){q.removeIf(r->{if(r.chunk.get()==chunk){cancel(r,changed);return true;}return false;});if(q.isEmpty())READY.remove(level);}
+            var active=ACTIVE.get(level);if(active!=null&&active.chunk.get()==chunk)cancel(active,changed);
+        }
+        if(pending)MarinePlacementWitness.invalidateNative(chunk);
+        for(var r:changed)invalidateReady(r);
+    }
+    @SubscribeEvent public static void onLevelUnload(LevelEvent.Unload e){
+        if(!(e.getLevel() instanceof ServerLevel level))return;var changed=new ArrayList<Ready>();var sections=new ArrayList<LevelChunkSection>();
+        synchronized(MarineFreshSettlement.class){
+            var q=READY.remove(level);if(q!=null)for(var r:q)cancel(r,changed);
+            var active=ACTIVE.remove(level);if(active!=null)cancel(active,changed);
+            PENDING.entrySet().removeIf(p->{if(p.getValue().identity.level().get()==level){sections.add(p.getKey());return true;}return false;});
+        }
+        for(var section:sections)MarinePlacementWitness.invalidateProvisionalSection(section);
+        for(var r:changed)invalidateReady(r);
+    }
+    private static void playerEdit(ServerLevel level,BlockPos pos){
+        var c=new ChunkPos(pos);var changed=new ArrayList<Ready>();
+        java.util.function.Predicate<Ready> nearby=r->Math.abs(r.identity.chunk().x-c.x)<=1&&Math.abs(r.identity.chunk().z-c.z)<=1;
+        synchronized(MarineFreshSettlement.class){
+            var q=READY.get(level);if(q!=null){q.removeIf(r->{if(nearby.test(r)){cancel(r,changed);return true;}return false;});if(q.isEmpty())READY.remove(level);}
+            var active=ACTIVE.get(level);if(active!=null&&nearby.test(active))cancel(active,changed);
+        }
+        for(var r:changed)invalidateReady(r);
+    }
     @SubscribeEvent public static void place(BlockEvent.EntityPlaceEvent e){if(e.getLevel() instanceof ServerLevel level&&e.getEntity() instanceof Player)playerEdit(level,e.getPos());}
     @SubscribeEvent public static void broken(BlockEvent.BreakEvent e){if(e.getLevel() instanceof ServerLevel level)playerEdit(level,e.getPos());}
     @SubscribeEvent public static void interact(PlayerInteractEvent.RightClickBlock e){if(e.getLevel() instanceof ServerLevel level)playerEdit(level,e.getPos());}
-    public static synchronized int pending(ServerLevel level){var q=READY.get(level);return q==null?0:q.size();}
+    public static synchronized int pending(ServerLevel level){var q=READY.get(level);return(q==null?0:q.size())+(ACTIVE.containsKey(level)?1:0);}
 }
