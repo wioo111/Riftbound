@@ -81,7 +81,7 @@ function initializeCoreMod(){
         function field(n,opcode,cl,nm,ds){return n instanceof Field&&n.getOpcode()===opcode&&n.owner===cl&&n.name===nm&&n.desc===ds;}
         function same(a,b){return a!==null&&b!==null&&a.equals(b);}
         function validatePredicate(m){
-            need(m.access===(O.ACC_PRIVATE|O.ACC_STATIC|O.ACC_SYNTHETIC)&&m.maxStack===3&&m.maxLocals===2&&m.tryCatchBlocks.size()===0,'native bee predicate access/locals/handlers changed');
+            need(m.access===(O.ACC_PRIVATE|O.ACC_STATIC|O.ACC_SYNTHETIC)&&m.maxStack===3&&m.maxLocals===2&&m.tryCatchBlocks.size()===0&&m.exceptions.size()===0,'native bee predicate access/locals/handlers/throws changed');
             var a=executable(m);need(a.length===14,'native bee predicate instruction roster changed');
             var op=[O.ALOAD,O.ALOAD,O.INVOKEVIRTUAL,O.IFEQ,O.ALOAD,O.ALOAD,O.GETSTATIC,O.INVOKEVIRTUAL,O.INVOKEVIRTUAL,O.IFEQ,O.ICONST_1,O.GOTO,O.ICONST_0,O.IRETURN];
             for(var k=0;k<op.length;k++)need(a[k].getOpcode()===op[k],'native bee predicate opcode '+k);
@@ -129,18 +129,18 @@ function initializeCoreMod(){
             need(links===1&&shuffleIndex>=0&&filterIndex>shuffleIndex&&placeSetIndex>filterIndex&&beIndex>placeSetIndex,'native bee selection/place/BE flow changed');
             // Build on a private MethodNode copy. Until the final single list
             // replacement, an exception leaves the actual incoming method intact.
-            var cloned=new MethodNode(method.access,method.name,method.desc,method.signature,Java.to(method.exceptions.toArray(),'java.lang.String[]'));
+            var cloned=new MethodNode(method.access,method.name,method.desc,method.signature,null);
             method.accept(cloned);var positive=validatePredicate(cloned);
             var patch=new L();patch.add(new V(O.ALOAD,0));patch.add(new V(O.ALOAD,1));
             patch.add(new M(O.INVOKESTATIC,'dev/riftstrata/world/lostvillage/LostVillageBeeDecorationGuard','allowNativeBeeCandidate',desc,false));
             cloned.instructions.insertBefore(positive,patch);cloned.instructions.remove(positive);
             cloned.maxStack=Math.max(3,cloned.maxStack);
-            A.log('INFO','RIFTSTRATA_LOST_VILLAGE_BEE_HOOK_READY exact native candidate filter verified',Java.to([],'java.lang.Object[]'));
+            A.log('INFO','RIFTSTRATA_LOST_VILLAGE_BEE_HOOK_READY exact native candidate filter verified');
             node.methods.set(methodIndex,cloned); // final operation: atomically publish only the verified clone
         }catch(problem){
             // No node edit is attempted until the exact ABI and complete flow
             // have passed. Unknown modded/native signatures retain vanilla.
-            Java.type('java.lang.System').out.println('RIFTSTRATA_LOST_VILLAGE_BEE_HOOK_HOLD native candidate ABI/flow unavailable: '+problem);
+            A.log('WARN','RIFTSTRATA_LOST_VILLAGE_BEE_HOOK_HOLD native candidate ABI/flow unavailable: '+String(problem));
         }
         return node;
     }}};
