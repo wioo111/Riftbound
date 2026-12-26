@@ -26,8 +26,11 @@ for token in ('LIMIT=24,SURFACE_LIMIT=5,UNDERGROUND_LIMIT=19,TTL=20','MobCategor
               'm->ordinaryOccupant(m,center),found,LIMIT','player instanceof FakePlayer||player.isSpectator()||!player.isAlive()',
               'player.distanceToSqr(p.getX()+.5,p.getY(),p.getZ()+.5)>RADIUS_SQR',
               'if(s.full(candidateLayer)){e.setResult(Event.Result.DENY);return;}','for(var s:budgets)s.reserve(candidateLayer)',
-              'StackWalker.Option.RETAIN_CLASS_REFERENCE','stream.limit(32)','frame.getDeclaringClass()!=ForgeEventFactory.class',
-              'frame.getMethodType().equals(expected[i].type())','nativePath(MEMBER_PATH)','nativePath(PLACEMENT_PATH)',
+              'StackWalker.Option.RETAIN_CLASS_REFERENCE','stream.limit(32)','frame.getDeclaringClass()!=EventBus.class',
+              'frame.getMethodType().equals(expected.type())','nativePath(MEMBER_PATH)','nativePath(PLACEMENT_PATH)',
+              'MethodType.methodType(boolean.class,Event.class,IEventBusInvokeDispatcher.class)',
+              'MethodType.methodType(boolean.class,Event.class)','!matches(frame,DISPATCH)||!it.hasNext()||!matches(it.next(),POST)',
+              'for(var wanted:expected)if(!it.hasNext()||!matches(it.next(),wanted))return false;',
               'BlockPos.MutableBlockPos.class,double.class','SpawnPlacements.class,MethodType.methodType',
               'source.liveRows()','exactTypes(live,biome.value().getMobSettings().getMobs(MobCategory.MONSTER).unwrap())',
               'getChunkNow(x>>4,z>>4)','!chunk.hasPrimedHeightmap(FLOOR)','chunk.getHeight(FLOOR,x&15,z&15)+1',
@@ -110,25 +113,30 @@ for a,b in itertools.product(range(26),repeat=2):
 p=[Proof(types=2)];assert admit(p,1,'NATURAL',True,'DEFAULT',1,10,(2,-33,4),True,True,True,True,[24])[0]=='DEFAULT';checks+=1
 # The closest factory frame must be the exact adjacent native path. Outer
 # legitimate frames cannot lend proof through arbitrary nested callbacks.
+dispatch=('EventBus','postEventDispatcherDescriptor');post=('EventBus','postEventDescriptor')
 forge=('Forge','getPotentialSpawnsDescriptor');mobs=('Native','mobsAtDescriptor');member=('Native','canSpawnMobAtDescriptor');valid=('Native','validPositionDescriptor');draw=('Native','weightedDrawDescriptor')
-member_path=[forge,mobs,member,valid]
+member_path=[dispatch,post,forge,mobs,member,valid]
 placement_forge=('Forge','placementDescriptor');placement=('SpawnPlacement','rulesDescriptor')
-placement_path=[placement_forge,placement,valid]
+placement_path=[dispatch,post,placement_forge,placement,valid]
 def path(frames,expected):
     frames=frames[:32]
     for i,f in enumerate(frames):
-        if f[0]=='Forge':return frames[i:i+len(expected)]==expected
+        if f[0]=='EventBus':return frames[i:i+len(expected)]==expected
     return False
 for expected in (member_path,placement_path):
     assert path([('Listener','call')]*5+expected,expected)
     assert path([('Listener','call')]*(32-len(expected))+expected,expected)
     assert not path([('Listener','call')]*(33-len(expected))+expected,expected)
-    assert not path([('Forge','unknownDescriptor')]+expected,expected)
-    assert not path(expected[:1]+[('Other','callback')]+expected[1:],expected)
+    assert not path([('EventBus','unknownDescriptor')]+expected,expected)
+    assert not path(expected[:2]+[('Other','callback')]+expected[2:],expected)
     assert not path(expected[:-1],expected)
     assert not path([('Other','x')]+list(reversed(expected)),expected)
-    checks+=7
-assert not path([forge,mobs,draw,valid],member_path);checks+=1
+    # The concrete third-party direct nested EventBus.post: there is no
+    # extra ForgeFactory frame, only two post frames and an outer listener.
+    assert not path([dispatch,post,('ThirdParty','listener')]+expected,expected)
+    assert not path([dispatch,('ThirdParty','customDispatcher')]+expected,expected)
+    checks+=9
+assert not path([dispatch,post,forge,mobs,draw,valid],member_path);checks+=1
 for path_ok,live_ok in itertools.product((False,True),repeat=2):
     p=[Proof()];state,_=admit(p,1,'NATURAL',True,'DEFAULT',1,10,(2,-33,4),True,True,True,True,[24],path_ok,live_ok)
     assert (state=='DENY')==(path_ok and live_ok) and p[0] is None
